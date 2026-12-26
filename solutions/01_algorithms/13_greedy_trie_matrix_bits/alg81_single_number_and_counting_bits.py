@@ -3,7 +3,7 @@
 Pattern: bit manipulation (XOR cancellation; DP on i >> 1)       Similar: LeetCode 136, 338
 Why it matters: two short warm-ups that check you are fluent with bitwise operators. The
 same shifts and masks show up in bitmask DP, bitsets, hashing, and packing low-bit
-quantised weights into bytes.
+quantized weights into bytes.
 
 Problem
 -------

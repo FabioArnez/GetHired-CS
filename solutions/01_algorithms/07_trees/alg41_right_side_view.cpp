@@ -26,7 +26,7 @@ vector<int> right_side_view(TreeNode* root) {
 // -----
 // Complexity: O(n) time, O(w) extra space for the widest level.
 // * std::queue also has back(), the element added last. At the start of a round, that is the right-most node.
-// * front() and back() on an empty queue are undefined behaviour, so the root is pushed only if it exists.
+// * front() and back() on an empty queue are undefined behavior, so the root is pushed only if it exists.
 // * The DFS version is shorter: visit the right child first, and store the value when depth == view.size(). Compare it
 //   as ssize(view), or keep depth as size_t: a signed and an unsigned number in one comparison is a common warning.
 // * DFS needs O(h) stack, BFS O(w) memory. A chain is bad for the first, a full tree for the second.

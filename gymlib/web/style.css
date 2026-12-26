@@ -15,7 +15,7 @@
   --code-bg: #f2f2ef;
   --hover: #eef2ff;
   --mark: #fde68a;
-  /* syntax colours for code in rendered Markdown (GitHub-like) */
+  /* syntax colors for code in rendered Markdown (GitHub-like) */
   --tk-keyword: #b61b26;
   --tk-string: #0a3069;
   --tk-number: #0550ae;
@@ -395,7 +395,7 @@ table.bars td.num { text-align: right; white-space: nowrap; font-family: var(--m
 .panel .cheat-body td { overflow-wrap: anywhere; }
 mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 1px; }
 
-/* ---- syntax colours (gymlib/web/app.js: colorCode) */
+/* ---- syntax colors (gymlib/web/app.js: colorCode) */
 code.hl .tk-keyword, code.hl .tk-operator { color: var(--tk-keyword); }
 code.hl .tk-string { color: var(--tk-string); }
 code.hl .tk-number, code.hl .tk-atom { color: var(--tk-number); }
@@ -736,7 +736,7 @@ button.seq-cell.pickable { border-radius: 0; height: 30px; }
 .pickable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; z-index: 2; }
 .pickable:disabled { opacity: 1; }
 .gnode.chain.pickable { overflow: visible; }
-/* the badge of a list cell sits in the cell's own corner, where no neighbouring cell can cover it */
+/* the badge of a list cell sits in the cell's own corner, where no neighboring cell can cover it */
 .seq-cell:has(> .pick-no) { z-index: 3; }
 .seq-cell > .pick-no { top: -7px; right: -1px; min-width: 13px; height: 13px; padding: 0 2px; line-height: 13px; font-size: 9.5px; }
 .pick-no { position: absolute; top: -8px; right: -8px; min-width: 16px; height: 16px; padding: 0 3px; border-radius: 8px; background: var(--ok); color: var(--panel); font-family: system-ui, sans-serif; font-size: 10.5px; font-weight: 700; line-height: 16px; text-align: center; }

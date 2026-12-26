@@ -95,7 +95,7 @@ def test_returns_use_raw_advantages_when_normalizing():
     adv_n, ret_n = m.compute_gae(r, v, d, last_v, normalize=True)
     torch.testing.assert_close(ret_n, ret_raw, msg="normalize must not change the returns (value targets)")
     torch.testing.assert_close(ret_raw, adv_raw + v)
-    assert abs(adv_n.mean().item()) < 1e-6 and abs(adv_n.std().item() - 1.0) < 1e-6, "normalised advantages"
+    assert abs(adv_n.mean().item()) < 1e-6 and abs(adv_n.std().item() - 1.0) < 1e-6, "normalized advantages"
     torch.testing.assert_close(adv_n, (adv_raw - adv_raw.mean()) / (adv_raw.std() + 1e-8))
 
 

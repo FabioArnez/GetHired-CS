@@ -123,10 +123,10 @@ def kth_smallest(root: TreeNode, k: int) -> int:
 # Notes
 # -----
 # Complexity: O(h + k) time: the first pop happens after walking down h nodes, and each
-#   later step is amortised O(1). O(h) extra space for the stack.
+#   later step is amortized O(1). O(h) extra space for the stack.
 #
 # Why iterative: Python's default recursion limit is about 1000 frames, and BSTs built from
-# sorted input degenerate into chains. The explicit-stack loop above is worth memorising; it
+# sorted input degenerate into chains. The explicit-stack loop above is worth memorizing; it
 # is also exactly the BST iterator of LeetCode 173 (next() = the body of one outer iteration).
 #
 # Recursive version (fine for balanced trees): a generator makes early stopping easy.

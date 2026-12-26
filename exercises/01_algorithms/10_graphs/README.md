@@ -6,10 +6,10 @@ traversal** (connected components, flood fill), **BFS shortest path** (unweighte
 sort** (dependencies), **Dijkstra** (non-negative weights) and **union-find** (connectivity while
 edges arrive). The first step is always to say what the nodes and edges are.
 
-## Recognise it
+## Recognize it
 
 * An explicit graph: edge lists `[u, v]`, adjacency lists, `[u, v, w]` with weights.
-* A **grid** where you move between neighbouring cells: islands, mazes, spreading processes.
+* A **grid** where you move between neighboring cells: islands, mazes, spreading processes.
 * **Dependencies / prerequisites / "must come before"**: a directed graph; think topological sort.
 * **"Minimum number of steps / moves / transformations"** with equal cost per step: BFS.
 * **"Minimum total cost / time"** with different weights: Dijkstra.
@@ -27,7 +27,7 @@ for u, v in edges:
     graph[v].append(u)                   # only for UNDIRECTED graphs
 
 DIRS4 = ((1, 0), (-1, 0), (0, 1), (0, -1))
-def neighbours(r, c, rows, cols):        # grid cells; check bounds BEFORE indexing:
+def neighbors(r, c, rows, cols):         # grid cells; check bounds BEFORE indexing:
     for dr, dc in DIRS4:                 # grid[-1] silently wraps around in Python
         nr, nc = r + dr, c + dc
         if 0 <= nr < rows and 0 <= nc < cols:
@@ -42,7 +42,7 @@ def flood_fill(grid, r0, c0, seen):
     seen[r0][c0] = True                  # mark when PUSHING
     while stack:
         r, c = stack.pop()               # pop() = DFS; deque.popleft() = BFS; both visit the component
-        for nr, nc in neighbours(r, c, len(grid), len(grid[0])):
+        for nr, nc in neighbors(r, c, len(grid), len(grid[0])):
             if grid[nr][nc] == "1" and not seen[nr][nc]:
                 seen[nr][nc] = True
                 stack.append((nr, nc))
@@ -72,7 +72,7 @@ def bfs(start, target):
 * **Multi-source BFS**: put all sources in the queue at distance 0 (Rotting Oranges, alg57).
 * **By level**: `for _ in range(len(queue))` processes exactly one distance layer (one minute, one step).
 * **8 directions**: loop `dr, dc` over `(-1, 0, 1)` (Shortest Path in a Binary Matrix, alg58).
-* **Implicit neighbours**: generate them on the fly (Word Ladder, alg61, with wildcard buckets).
+* **Implicit neighbors**: generate them on the fly (Word Ladder, alg61, with wildcard buckets).
 * **Bidirectional BFS**: expand the smaller of two frontiers, one from each end; stop when they meet.
 
 ## Template 3: topological sort
@@ -98,7 +98,7 @@ def topo_order(n, edges):                # edge (u, v): u must come before v
     return order if len(order) == n else []    # leftover nodes lie on (or behind) a cycle
 ```
 
-DFS three-colour version (cycle check; reverse post-order is a topological order):
+DFS three-color version (cycle check; reverse post-order is a topological order):
 
 ```python
 UNSEEN, ON_PATH, DONE = 0, 1, 2
@@ -112,7 +112,7 @@ def has_cycle(u):
     return False
 ```
 
-Two colours are not enough: a node reached twice through a diamond (0->1->3, 0->2->3) is not a
+Two colors are not enough: a node reached twice through a diamond (0->1->3, 0->2->3) is not a
 cycle. Only an edge into a node that is still ON_PATH is.
 
 ## Template 4: Dijkstra with heapq (non-negative weights)
@@ -173,7 +173,7 @@ components. It cannot delete edges.
 |---|---|---|
 | components, flood fill, reachability | DFS or BFS + visited | O(V + E) |
 | fewest steps, all steps equal | BFS (multi-source if many starts) | O(V + E) |
-| order with dependencies, detect a directed cycle | Kahn or DFS three-colour | O(V + E) |
+| order with dependencies, detect a directed cycle | Kahn or DFS three-color | O(V + E) |
 | cheapest path, weights >= 0 | Dijkstra with heapq | O((V + E) log V) |
 | connected yet? cycle in an undirected graph? | union-find | ~O(1) per edge |
 
@@ -211,7 +211,7 @@ components. It cannot delete edges.
 | alg58 | Shortest Path in a Binary Matrix | BFS shortest path, 8 directions, blocked endpoints |
 | alg60 | Redundant Connection | union-find with path compression and union by rank |
 | alg88 | Connected Components and Graph Valid Tree | counting components; tree = connected + n - 1 edges |
-| alg56 | Course Schedule: Cycles and Topological Order | Kahn's algorithm and DFS three-colour |
+| alg56 | Course Schedule: Cycles and Topological Order | Kahn's algorithm and DFS three-color |
 | alg89 | Alien Dictionary | building the graph from adjacent words; the prefix trap; topological sort |
 | alg59 | Network Delay Time | Dijkstra with heapq and stale entries |
 | alg61 | Word Ladder | BFS on an implicit graph; wildcard buckets; bidirectional BFS |

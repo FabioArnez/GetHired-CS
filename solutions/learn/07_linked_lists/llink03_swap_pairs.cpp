@@ -1,4 +1,4 @@
-// llink03 · Swap Neighbours in Pairs
+// llink03 · Swap Neighbors in Pairs
 //
 // Given in gym.hpp: `struct ListNode { int val; ListNode* next; };` with the constructor
 // `ListNode(int val, ListNode* next)`. `nullptr` is the empty list. The dummy is a local variable, not a `new` node,

@@ -3,10 +3,10 @@
 // The tests use ASCII text only, so you may compare bytes (`s.as_bytes()`).
 
 // >>> HIDE
-/// How many palindromes have their centre at lo, hi: the same index for odd lengths, neighbours for even ones.
+/// How many palindromes have their center at lo, hi: the same index for odd lengths, neighbors for even ones.
 fn rings(s: &[u8], lo: usize, hi: usize) -> usize {
-    let leftwards = s[..=lo].iter().rev();
-    leftwards.zip(&s[hi..]).take_while(|(a, b)| a == b).count()
+    let leftward = s[..=lo].iter().rev();
+    leftward.zip(&s[hi..]).take_while(|(a, b)| a == b).count()
 }
 
 // <<< HIDE
@@ -39,7 +39,7 @@ pub fn longest_palindrome(s: &str) -> String {
 // Complexity: O(n^2) time, O(1) extra space.
 // * With indices, lo would have to go below 0, which a usize cannot. Zipping the reversed left part with the right part
 //   ends at both borders by itself.
-// * &s[n..] is the empty slice, so the last character needs no special case for its even centre.
+// * &s[n..] is the empty slice, so the last character needs no special case for its even center.
 // * For text outside ASCII, bytes are wrong: comparing them can cut a character in two. Collect into a Vec<char> first
 //   (O(n) memory).
 // * The function returns a new String. fn longest_palindrome(s: &str) -> &str would give a view into s without a copy:

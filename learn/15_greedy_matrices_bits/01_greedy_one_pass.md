@@ -8,7 +8,7 @@ leads_to = ["alg76", "alg77", "alg83"]
 summary = "Solve a problem in one pass that carries a single number, and argue why its choices are safe, or show with a small example that they are not."
 +++
 
-**After this lesson you can** recognise a problem that one pass can solve by carrying a single number, name
+**After this lesson you can** recognize a problem that one pass can solve by carrying a single number, name
 that number, and give the argument that the pass is right, or the small example that shows it is wrong.
 
 ## Start with a guess
@@ -78,7 +78,7 @@ number of meetings for every list of requests?
 
 The meeting that starts first may run all day, and the shortest one may sit across two others. The rule that
 works is **take the meeting that ends first**, because it leaves the room free for the longest time
-afterwards. As a pass, with "sort first, then one pass" from the lesson on sorting and binary search:
+afterward. As a pass, with "sort first, then one pass" from the lesson on sorting and binary search:
 
 1. **Sort by end.**
 2. **Carry one number**, `free_from`: the time from which the room is free again.
@@ -87,7 +87,7 @@ afterwards. As a pass, with "sort first, then one pass" from the lesson on sorti
 
 On six requests, already sorted by end:
 
-| meeting | `free_from` before | decision | `free_from` afterwards |
+| meeting | `free_from` before | decision | `free_from` afterward |
 |---|---|---|---|
 | [1, 4] | 0 | take | 4 |
 | [3, 5] | 4 | skip, it starts before 4 | 4 |
@@ -218,7 +218,7 @@ def first_good_start(charge, use):
 
 On `charge = [3, 1, 2, 5, 1, 2]` and `use = [2, 4, 1, 3, 2, 2]`:
 
-| `i` | `charge[i] - use[i]` | `battery` | `start` afterwards |
+| `i` | `charge[i] - use[i]` | `battery` | `start` afterward |
 |---|---|---|---|
 | 0 | +1 | 1 | 0 |
 | 1 | -3 | -2: ran dry, back to 0 | 2 |
@@ -450,7 +450,7 @@ and putting the 4 in the place of a 3 changes the amount to 7, which is no longe
 choice may be trusted only when swapping it into a best answer keeps the answer valid and no worse.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of a greedy pass when the input is long, the statement asks for "the first", "the most", "the fewest"
 or "as many as possible", and an O(n) or O(n log n) solution is expected. Then look for the number. Ask what

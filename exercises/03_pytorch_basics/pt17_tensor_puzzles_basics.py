@@ -2,11 +2,11 @@
 
 Skills: broadcasting, index-relation tables, integer-tensor indexing, where, matmul as a masked sum
 Similar: Tensor Puzzles 1 to 11 (srush/Tensor-Puzzles)
-Why it matters: every "vectorise this loop" question, and most silent shape bugs in research
+Why it matters: every "vectorize this loop" question, and most silent shape bugs in research
 code, come down to fluency with broadcasting and indexing: seeing that a double loop over
 (row, column) is a table `arange(n)[:, None] OP arange(m)`, that a gather is an integer index,
 and that a masked sum is a matmul with a 0/1 table. These puzzles take the library away so that
-only those moves are left. Afterwards, dense one-liners in attention masks, positional encodings
+only those moves are left. Afterward, dense one-liners in attention masks, positional encodings
 and loss code become much quicker to write, read and explain.
 
 Problem

@@ -19,7 +19,7 @@ pub fn count_packings(weights: &[usize], room: usize) -> u64 {
         //    left, as it was before this item). Walk the capacities in the direction that keeps it so.
         // >>> SOLUTION
         for c in (w..=room).rev() {
-            ways[c] += ways[c - w]; // downwards: ways[c - w] does not contain this item yet
+            ways[c] += ways[c - w]; // downward: ways[c - w] does not contain this item yet
         }
         // <<< SOLUTION
     }

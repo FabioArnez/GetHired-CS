@@ -4,7 +4,7 @@ Implement the building blocks of modern models from scratch in PyTorch: attentio
 block, a tiny GPT, the Llama/Mistral ingredients (RoPE, RMSNorm, SwiGLU, GQA, KV cache), decoding, and the wider
 toolbox (MoE, ViT, LoRA, VAE, DDPM, AdaLN-Zero, LSTM, BPE).
 
-These are the "implement X live" questions of LLM and world-model labs. The maths is rarely the hard part. What
+These are the "implement X live" questions of LLM and world-model labs. The math is rarely the hard part. What
 interviewers watch is whether you can produce a correct, shape-consistent implementation under time pressure while
 explaining it, and whether you can answer the follow-ups (cost, memory, stability, what production systems do).
 
@@ -76,7 +76,7 @@ token embedding (V x D)  +  position embedding (T_max x D)      GPT-2: learned t
 +------------------------------------------------------------------------------+
     |
     v
-final Norm                      (pre-norm blocks never normalise the stream itself)
+final Norm                      (pre-norm blocks never normalize the stream itself)
     |
     v
 LM head (D x V)                 (often tied to the token embedding)
@@ -152,17 +152,17 @@ Difficulty and target times are in `python gym.py list 04`.
 | ar11 | Sparse Mixture-of-Experts with Top-2 Routing | Routers, top-k dispatch, load balancing, compute vs parameter count |
 | ar12 | Vision Transformer | Patch embedding, class token or pooling, positional embeddings for images |
 | ar13 | LoRA Linear Layer | Low-rank adapters, scaling, zero init, merging into the base weight |
-| ar14 | Variational Autoencoder and the ELBO | Reparameterisation trick, KL term, the ELBO as a loss |
+| ar14 | Variational Autoencoder and the ELBO | Reparameterization trick, KL term, the ELBO as a loss |
 | ar15 | DDPM: Noise Schedule, Training Loss, Sampling Step | Forward process in closed form, epsilon-prediction, one reverse step |
 | ar16 | AdaLN-Zero Conditioning | Conditioning a transformer on time/class/action (DiT), zero-init gates |
 | ar17 | LSTM Cell from Scratch | Gates and cell state; why the additive cell update helps gradients flow |
-| ar18 | Byte-Pair Encoding Tokeniser | Merge learning and encoding, why tokenisation matters for LLMs |
-| ar19 | Beam Search Decoding | Batched beams, finished hypotheses, length normalisation, an exact stopping rule |
+| ar18 | Byte-Pair Encoding Tokenizer | Merge learning and encoding, why tokenization matters for LLMs |
+| ar19 | Beam Search Decoding | Batched beams, finished hypotheses, length normalization, an exact stopping rule |
 | ar20 | Speculative Decoding | Draft-then-verify sampling, the accept/reject rule, why the output distribution is exactly the target's |
 
 **Suggested order.** Core path: ar01 → ar02 → ar03 → ar04 → ar05. Then the modern LLM stack: ar07 → ar06 → ar08 →
-ar09 → ar10. The rest can be done in any order. For world-model and robotics roles, prioritise ar03 (block-causal
-masks), ar12, ar14, ar15 and ar16. For LLM labs, prioritise ar08-ar11, ar13 and ar18.
+ar09 → ar10. The rest can be done in any order. For world-model and robotics roles, prioritize ar03 (block-causal
+masks), ar12, ar14, ar15 and ar16. For LLM labs, prioritize ar08-ar11, ar13 and ar18.
 
 **Mock round.** Once the core path is green, redo ar05 from an empty file (block included) in 45 minutes, narrating
 as you go, then add a KV cache to it.

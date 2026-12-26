@@ -5,7 +5,7 @@
 
 int widest_spacing(const vector<int>& spots, int k) {
     auto can_place = [&](int gap) {
-        // 2. feasible: can k stalls stand so that every two neighbours are at least `gap` apart?
+        // 2. feasible: can k stalls stand so that every two neighbors are at least `gap` apart?
         int placed = 1;         // the first stall goes on the first spot
         int last = spots[0];    // the position of the stall placed most recently
         for (int s : spots) {   // the first spot changes nothing: its distance to itself is 0, and gap >= 1

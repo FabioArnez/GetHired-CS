@@ -33,26 +33,26 @@ def test_probabilities_do_not_depend_on_the_rest_of_the_batch():
     torch.testing.assert_close(alone, in_batch, msg="an example's probabilities changed with its batch")
 
 
-# ---------------------------------------------------------------- normalise_features
+# ---------------------------------------------------------------- normalize_features
 
 
-def test_normalise_matches_layer_norm():
+def test_normalize_matches_layer_norm():
     x = torch.randn(6, 4, generator=gen(2)) * 3.0 + torch.arange(4.0)  # N != D
-    got = m.normalise_features(x)
+    got = m.normalize_features(x)
     assert got.shape == (6, 4)
     torch.testing.assert_close(got, F.layer_norm(x, (4,), eps=1e-5), atol=1e-5, rtol=1e-5)
 
 
-def test_normalise_rows_have_zero_mean_and_unit_variance():
+def test_normalize_rows_have_zero_mean_and_unit_variance():
     x = torch.randn(3, 8, generator=gen(3)) * 5.0 + 2.0
-    got = m.normalise_features(x)
+    got = m.normalize_features(x)
     torch.testing.assert_close(got.mean(dim=1), torch.zeros(3), atol=1e-5, rtol=0)
     torch.testing.assert_close(got.var(dim=1, unbiased=False), torch.ones(3), atol=1e-3, rtol=0)
 
 
-def test_normalise_a_single_example():
+def test_normalize_a_single_example():
     x = torch.tensor([[1.0, 2.0, 3.0, 6.0]])
-    torch.testing.assert_close(m.normalise_features(x), F.layer_norm(x, (4,), eps=1e-5), atol=1e-5, rtol=1e-5)
+    torch.testing.assert_close(m.normalize_features(x), F.layer_norm(x, (4,), eps=1e-5), atol=1e-5, rtol=1e-5)
 
 
 # ---------------------------------------------------------------- fit_linear_regression

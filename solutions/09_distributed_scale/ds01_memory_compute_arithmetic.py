@@ -18,12 +18,12 @@ Six small pure-Python functions (no torch needed). GB means 10**9 bytes througho
                   two LayerNorms, each with a gain and a bias: 2 * (2 * d_model);
      * a final LayerNorm: 2 * d_model.
 2. `training_memory_gb(n_params, param_bytes=2, grad_bytes=2, optim_bytes=12) -> float`
-   Weights + gradients + optimiser state, before activations. The defaults are AdamW in mixed
+   Weights + gradients + optimizer state, before activations. The defaults are AdamW in mixed
    precision: bf16 weights (2) and gradients (2), plus an fp32 master copy and Adam's m and v
    (4 + 4 + 4 = 12). Hence the "16 bytes per parameter" rule.
 3. `train_flops(n_params, n_tokens) -> float`: the 6 * N * D rule for one training run.
 4. `training_days(flops, n_gpus, peak_flops, mfu) -> float`: wall-clock days when each GPU sustains
-   mfu * peak_flops FLOP/s (MFU = model FLOPs utilisation, typically 0.3 to 0.5).
+   mfu * peak_flops FLOP/s (MFU = model FLOPs utilization, typically 0.3 to 0.5).
 5. `kv_cache_bytes(batch, seq_len, n_layers, n_kv_heads, head_dim, bytes_per_elem=2) -> int`:
    keys AND values, for every layer, KV head, position and sequence of the batch.
 6. `max_micro_batch(budget_bytes, static_bytes, act_bytes_per_sample) -> int`: the largest integer b
@@ -115,12 +115,12 @@ def max_micro_batch(budget_bytes: int, static_bytes: int, act_bytes_per_sample: 
 #   Pure fp32 Adam is also 16 (4 + 4 + 8): mixed precision does not shrink the training state, it
 #   speeds up the matmuls and halves the ACTIVATION memory. Inference in bf16 needs 2 bytes/param
 #   (7B -> 14 GB), int8 1, int4 0.5, plus the KV cache.
-# * Sharding the 16 bytes over W GPUs (per-GPU bytes/param): DDP 16; ZeRO-1 (optimiser) 4 + 12/W;
+# * Sharding the 16 bytes over W GPUs (per-GPU bytes/param): DDP 16; ZeRO-1 (optimizer) 4 + 12/W;
 #   ZeRO-2 (+ grads) 2 + 14/W; ZeRO-3 / FSDP (+ weights) 16/W. A 7B model on 8 GPUs with FSDP:
 #   112 / 8 = 14 GB each, leaving ~60 GB of an 80 GB card for activations -> max_micro_batch.
 # * Activations (Korthikanti et al. 2022, bf16, no recomputation): about s*b*d*(34 + 5*a*s/d) bytes
 #   per layer (s seq len, b micro-batch, d width, a heads). The 5*a*s/d term is the attention matrix,
-#   which FlashAttention never materialises. Full activation checkpointing keeps only each block's
+#   which FlashAttention never materializes. Full activation checkpointing keeps only each block's
 #   input (2*s*b*d bytes per layer) and recomputes the rest: +1 forward, i.e. ~8ND instead of 6ND
 #   hardware FLOPs. MFU counts the model's 6ND only; HFU counts the recomputation too.
 # * Where 6ND comes from: a matmul with an (m x n) weight costs 2mn FLOPs per token forward; the
@@ -131,7 +131,7 @@ def max_micro_batch(budget_bytes: int, static_bytes: int, act_bytes_per_sample: 
 #   inference cost depends on N, so over-training a small model is cheaper to serve.
 # * KV cache: Llama-2-7B needs 0.5 MiB per token (2 * 32 * 32 * 128 * 2 bytes), so a 32k context is
 #   16 GiB per sequence: this is why GQA (fewer KV heads), MQA, MLA, paged attention and KV
-#   quantisation exist. kv_cache_bytes(1, 4096, 80, 8, 128) = 1.34e9: a 70B model with 8 KV heads
+#   quantization exist. kv_cache_bytes(1, 4096, 80, 8, 128) = 1.34e9: a 70B model with 8 KV heads
 #   caches less per token than the 7B model with 32.
 # * mlp_ratio for SwiGLU: three matrices of d x h equal two matrices with ratio 1.5 * h / d. Llama-2-7B
 #   (h = 11008) -> ratio 4.03125, and the formula gives 6.74e9 parameters, as published.
@@ -139,5 +139,5 @@ def max_micro_batch(budget_bytes: int, static_bytes: int, act_bytes_per_sample: 
 #   reach 35-55% MFU. Always say GB vs GiB (7% apart) and dense vs sparse peak FLOPs.
 # * Follow-ups: "why not a bigger micro-batch?" (activations, then use gradient accumulation);
 #   "where is the rest of the memory?" (fragmentation, NCCL buffers, CUDA context ~1-2 GB,
-#   temporary buffers of the optimiser step). Related: ds02 collectives, ds03 DDP by hand.
+#   temporary buffers of the optimizer step). Related: ds02 collectives, ds03 DDP by hand.
 # <<< HIDE

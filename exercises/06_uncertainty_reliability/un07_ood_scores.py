@@ -16,9 +16,9 @@ NumPy. logits (N, C); features (N, D) from a penultimate layer; labels (N,) in {
         Stable (use the max trick; no scipy).
   * fit_mahalanobis(features, labels, shrinkage=0.0) -> (means (K, D), cov (D, D))
         Class means mu_k, and ONE covariance shared by all classes: the pooled within-class
-        covariance with the maximum-likelihood normalisation,
+        covariance with the maximum-likelihood normalization,
             S = (1/N) sum_i (x_i - mu_{y_i}) (x_i - mu_{y_i})^T,
-        then shrunk towards a scaled identity: cov = (1 - shrinkage) * S + shrinkage * (tr(S) / D) * I.
+        then shrunk toward a scaled identity: cov = (1 - shrinkage) * S + shrinkage * (tr(S) / D) * I.
   * mahalanobis_score(features, means, cov) -> (M,)
         min over classes k of the squared distance (x - mu_k)^T cov^{-1} (x - mu_k).
         Higher = more OoD. Do not form cov^{-1}: use a Cholesky factor and linear solves.
@@ -37,7 +37,7 @@ Examples
 
 Aim for
 -------
-No loops over samples; at most a loop over classes (a vectorised pairwise-distance form avoids it).
+No loops over samples; at most a loop over classes (a vectorized pairwise-distance form avoids it).
 """
 
 from __future__ import annotations

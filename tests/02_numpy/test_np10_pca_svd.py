@@ -58,7 +58,7 @@ def test_explained_variance_ratio_uses_all_directions():
     np.testing.assert_allclose(m.PCA(4).fit(X).explained_variance_ratio_.sum(), 1.0, rtol=1e-12)
 
 
-def test_transform_projects_centred_data():
+def test_transform_projects_centered_data():
     X = make_data(2)
     p = m.PCA(3).fit(X)
     Z = p.transform(X)
@@ -114,8 +114,8 @@ def test_effective_rank():
                                err_msg="rank-1 matrix -> effective rank 1")
 
 
-def test_effective_rank_does_not_centre():
-    # all-ones matrix: rank 1 as given (centring it would give the zero matrix and a nan)
+def test_effective_rank_does_not_center():
+    # all-ones matrix: rank 1 as given (centering it would give the zero matrix and a nan)
     got = m.effective_rank(np.ones((10, 3)))
-    assert np.isfinite(got), f"effective_rank(ones) = {got}: use the singular values of X as given, no centring"
+    assert np.isfinite(got), f"effective_rank(ones) = {got}: use the singular values of X as given, no centering"
     np.testing.assert_allclose(got, 1.0, rtol=1e-8)

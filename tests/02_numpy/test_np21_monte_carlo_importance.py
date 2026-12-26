@@ -20,7 +20,7 @@ def test_mc_estimate_of_second_moment():
     mean, se, (lo, hi) = m.mc_estimate(lambda x: x**2, std_normal, n, np.random.default_rng(0))
     assert abs(se - math.sqrt(2.0 / n)) < 0.1 * math.sqrt(2.0 / n), f"stderr {se:.5f}, expected about sqrt(2/n) = {math.sqrt(2 / n):.5f}"
     assert abs(mean - 1.0) < 5 * se, f"E[X^2] estimate {mean:.4f}, expected 1"
-    assert abs((lo + hi) / 2 - mean) < 1e-12, "the interval must be centred on the estimate"
+    assert abs((lo + hi) / 2 - mean) < 1e-12, "the interval must be centered on the estimate"
     assert abs((hi - lo) - 2 * 1.96 * se) < 1e-3 * se, f"95% interval width {hi - lo:.5f}, expected 2 * 1.96 * stderr"
     assert lo < 1.0 < hi
 
@@ -94,22 +94,22 @@ def wide_log_proposal(x):
     return -(x**2) / 18.0 - math.log(3.0 * math.sqrt(2 * math.pi))
 
 
-def test_self_normalised_is_moments():
+def test_self_normalized_is_moments():
     n = 100_000
-    mean, ess = m.self_normalised_is(lambda x: x, gaussian_log_target, wide_proposal, wide_log_proposal, n,
+    mean, ess = m.self_normalized_is(lambda x: x, gaussian_log_target, wide_proposal, wide_log_proposal, n,
                                      np.random.default_rng(6))
     assert np.isfinite(mean), f"estimate is {mean}: subtract the max log-weight before exp"
     assert abs(mean - 3.0) < 0.03, f"E[X] = {mean:.4f}, expected 3.0"
     assert 1.0 <= ess <= n, f"ESS {ess} must lie in [1, n]"
     assert 0.05 * n < ess < 0.5 * n, f"ESS {ess:.0f} looks wrong for this proposal (expected roughly 0.14 n)"
-    second, _ = m.self_normalised_is(lambda x: x**2, gaussian_log_target, wide_proposal, wide_log_proposal, n,
+    second, _ = m.self_normalized_is(lambda x: x**2, gaussian_log_target, wide_proposal, wide_log_proposal, n,
                                      np.random.default_rng(7))
     assert abs(second - 9.25) < 0.1, f"E[X^2] = {second:.4f}, expected 9.25"
 
 
-def test_self_normalised_is_with_proposal_equal_to_target():
+def test_self_normalized_is_with_proposal_equal_to_target():
     rng_a, rng_b = np.random.default_rng(8), np.random.default_rng(8)
-    est, ess = m.self_normalised_is(np.cos, wide_log_proposal, wide_proposal, wide_log_proposal, 1000, rng_a)
+    est, ess = m.self_normalized_is(np.cos, wide_log_proposal, wide_proposal, wide_log_proposal, 1000, rng_a)
     x = wide_proposal(1000, rng_b)
     assert abs(ess - 1000) < 1e-6, f"equal weights must give ESS = n = 1000, got {ess}"
     assert abs(est - np.cos(x).mean()) < 1e-12, "equal weights must give the plain average"

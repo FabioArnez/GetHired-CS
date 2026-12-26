@@ -3,7 +3,7 @@
 Skills: sufficient statistics across ranks, differentiable all_reduce, shared randomness     Similar: wm03, LeJEPA
 Why it matters: SIGReg (LeJEPA, LeWorldModel) compares the empirical characteristic function of projected
 embeddings with the Gaussian one. It is a BATCH statistic, so under DDP each GPU sees only B/W samples and
-the naive port silently changes the regulariser: wrong batch size N, statistics averaged after a nonlinearity,
+the naive port silently changes the regularizer: wrong batch size N, statistics averaged after a nonlinearity,
 different random projections per GPU, a gradient scale that shrinks with the GPU count. "Make your SIGReg
 correct on 64 GPUs" is a natural follow-up to implementing it.
 

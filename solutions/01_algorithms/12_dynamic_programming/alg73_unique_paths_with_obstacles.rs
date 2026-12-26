@@ -25,7 +25,7 @@ pub fn unique_paths_with_obstacles(grid: &[Vec<i32>]) -> i64 {
 // -----
 // Complexity: O(rows * cols) time, O(cols) space.
 // * Overflow panics in a debug build and wraps silently in a release build. checked_add, wrapping_add and
-//   saturating_add say which behaviour you want.
+//   saturating_add say which behavior you want.
 // * Indexing is the clear way here, because ways[c] and ways[c - 1] are both needed: iter_mut lends only one element
 //   at a time.
 // <<< HIDE

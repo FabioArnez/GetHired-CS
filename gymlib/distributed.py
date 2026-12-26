@@ -1,6 +1,6 @@
 """Run a function on N CPU processes with a real torch.distributed (gloo) process group.
 
-Used by the 09_distributed_scale tests, so multi-GPU code can be practised on a laptop::
+Used by the 09_distributed_scale tests, so multi-GPU code can be practiced on a laptop::
 
     from gymlib.distributed import run_distributed
 

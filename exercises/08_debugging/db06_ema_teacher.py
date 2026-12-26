@@ -1,6 +1,6 @@
 """db06 · EMA Teacher Gone Wrong (3 bugs)  (medium · 20 min)
 
-Skills: EMA target networks, optimiser step order, parameters vs buffers      Similar: BYOL, DINO, I-JEPA
+Skills: EMA target networks, optimizer step order, parameters vs buffers      Similar: BYOL, DINO, I-JEPA
 Why it matters: every self-distillation method (BYOL, DINO, I-JEPA, V-JEPA, data2vec) has a teacher that
 is an exponential moving average of the student. The update is four lines long and easy to get subtly
 wrong; world-model and SSL labs expect you to write it, and to explain what each mistake does.
@@ -18,8 +18,8 @@ teacher is never trained by gradient descent; it follows the student slowly:
     floating-point buffer (BatchNorm running_mean / running_var); integer buffers (num_batches_tracked)
     are copied from the student. Parameters and buffers are matched by position (same architecture).
   * `train_step(student, teacher, opt, x_student, x_teacher, momentum)`: computes the loss (squared
-    distance between L2-normalised student and teacher outputs, teacher without gradient), takes one
-    optimiser step on the student, then moves the teacher towards the UPDATED student. Returns the loss.
+    distance between L2-normalized student and teacher outputs, teacher without gradient), takes one
+    optimizer step on the student, then moves the teacher toward the UPDATED student. Returns the loss.
 
 Observed: with momentum = 0.996 the teacher should lag far behind the student, yet after a few steps
 its weights are almost identical to the student's, and the run collapses. The teacher, evaluated on

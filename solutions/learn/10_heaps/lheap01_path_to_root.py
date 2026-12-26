@@ -64,7 +64,7 @@ def path_to_root(h: list[int], i: int) -> list[int]:
 #   It is the LAST item of the list. Without the stop, the loop would read the last item and then stay at
 #   index -1 for ever, because (-1 - 1) // 2 is -1 again.
 # What the path tells you: in a heap every value on it is less than or equal to the one before, because each
-#   is the parent of the one before. So the path read upwards never rises, although the list as a whole is
+#   is the parent of the one before. So the path read upward never rises, although the list as a whole is
 #   not sorted.
 # This path is the whole world of a push: the new item starts in the last slot and is compared with these
 #   values only, one after the other. That is why a push costs O(log n).

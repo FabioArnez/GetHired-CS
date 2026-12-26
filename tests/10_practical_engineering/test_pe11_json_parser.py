@@ -189,7 +189,7 @@ def test_level4_never_index_error():
                 raise AssertionError(f"parse({d[:k]!r}) raised {type(e).__name__}: {e}")
 
 
-# ---------------- randomised comparison with json ----------------
+# ---------------- randomized comparison with json ----------------
 
 def rand_str(rng):
     alphabet = ['a', 'Z', ' ', '"', '\\', '/', '\n', '\t', '\r', '\b', '\f', '\x00', '\x1f', 'é', '中', '\U0001F600', '\U0001D11E', '{', ']', ',', ':']

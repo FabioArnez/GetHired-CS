@@ -20,7 +20,7 @@ pub fn vertical_order(root: Option<Rc<RefCell<TreeNode>>>) -> Vec<Vec<i32>> {
     cells.sort_unstable();
 
     cells
-        .chunk_by(|a, b| a.0 == b.0) // neighbours with the same column belong together
+        .chunk_by(|a, b| a.0 == b.0) // neighbors with the same column belong together
         .map(|column| column.iter().map(|&(_, _, val)| val).collect())
         .collect()
     // <<< SOLUTION
@@ -32,7 +32,7 @@ pub fn vertical_order(root: Option<Rc<RefCell<TreeNode>>>) -> Vec<Vec<i32>> {
 // Complexity: O(n log n) time, O(n) extra space.
 // * sort_unstable is usually faster than sort and needs no extra memory. Equal tuples are identical, so nobody can see
 //   whether the sort was stable.
-// * chunk_by cuts a slice into runs of equal neighbours without copying. It only looks at neighbours: sort first.
+// * chunk_by cuts a slice into runs of equal neighbors without copying. It only looks at neighbors: sort first.
 // * For another order: sort_by_key(|&(col, row, val)| (col, Reverse(row), val)), with Reverse from std::cmp.
 // * A BTreeMap<i32, Vec<(i32, i32)>> keeps the columns sorted, but the cells inside still have to be sorted. A HashMap
 //   has no order, and its order even changes from run to run.

@@ -63,7 +63,7 @@ def call_order(events: list[tuple[int, str] | None]) -> list[str]:
         else:
             severity, name = event
             # -severity: the most serious patient becomes the smallest tuple.
-            # arrivals: settles ties in favour of the earlier patient, and is never equal for two patients,
+            # arrivals: settles ties in favor of the earlier patient, and is never equal for two patients,
             # so the names are never compared.
             heapq.heappush(heap, (-severity, arrivals, name))
             arrivals += 1

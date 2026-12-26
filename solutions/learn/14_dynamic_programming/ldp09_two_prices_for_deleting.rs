@@ -26,7 +26,7 @@ pub fn cheapest_to_equal(a: &str, b: &str, cost_a: i32, cost_b: i32) -> i32 {
                 dp[i][j] = dp[i - 1][j - 1]; // 2. equal last letters: keep both, pay nothing
             } else {
                 // 2. different last letters: delete one of them. Each way has its own
-                //    neighbouring cell and its own price. Take the cheaper.
+                //    neighboring cell and its own price. Take the cheaper.
                 // >>> SOLUTION
                 dp[i][j] = (dp[i - 1][j] + cost_a).min(dp[i][j - 1] + cost_b);
                 // <<< SOLUTION

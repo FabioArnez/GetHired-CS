@@ -41,7 +41,7 @@ def brute(nums, k):
 
 
 def one_pass(nums, k):
-    # a second reference, for inputs on which counting upwards from 1 would take too long
+    # a second reference, for inputs on which counting upward from 1 would take too long
     for i, v in enumerate(nums):
         if v - (i + 1) >= k:
             return k + i
@@ -83,7 +83,7 @@ def test_answer_just_around_a_value():
     check([3, 6, 7], 3)
 
 
-def test_random_against_counting_upwards():
+def test_random_against_counting_upward():
     rng = random.Random(31)
     for _ in range(500):
         nums = sorted(rng.sample(range(1, 40), rng.randint(0, 12)))

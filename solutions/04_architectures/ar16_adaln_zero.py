@@ -1,7 +1,7 @@
 """ar16 · AdaLN-Zero Conditioning  (medium · 25 min)
 
 Skills: conditioning by modulation, zero-init residual gates    Similar: DiT (Peebles & Xie, 2023)
-Why it matters: adaptive LayerNorm with zero-initialised gates is how DiT injects the diffusion step and
+Why it matters: adaptive LayerNorm with zero-initialized gates is how DiT injects the diffusion step and
 class, and how DiT-style world-model predictors (e.g. LeWorldModel's action-conditioned predictor) inject
 actions. Expect to write the block, then explain why it is the identity at init and why it still learns.
 
@@ -17,7 +17,7 @@ use the names):
   * `attn`: nn.MultiheadAttention(d_model, n_heads, batch_first=True) (self-attention, no mask)
   * `mlp`: nn.Sequential(nn.Linear(d_model, H), nn.GELU(approximate="tanh"), nn.Linear(H, d_model)),
     H = int(mlp_ratio * d_model)
-  * `modulation`: nn.Linear(cond_dim, 6 * d_model), with weight AND bias initialised to zero.
+  * `modulation`: nn.Linear(cond_dim, 6 * d_model), with weight AND bias initialized to zero.
 
 `forward(x, cond) -> (B, T, d_model)`, with x: (B, T, d_model) and cond: (B, cond_dim):
 
@@ -26,7 +26,7 @@ use the names):
     x = x + gate2 * MLP ( modulate(norm2(x), shift2, scale2) )
 
 (every (B, d_model) chunk broadcasts over the T tokens). Because the modulation layer starts at zero,
-all gates are 0 and the block is exactly the identity at initialisation, yet the modulation weights
+all gates are 0 and the block is exactly the identity at initialization, yet the modulation weights
 still receive a gradient.
 
 Examples
@@ -88,7 +88,7 @@ class AdaLNZeroBlock(nn.Module):
         # #   self.attn = nn.MultiheadAttention(d_model, n_heads, batch_first=True)
         # #   self.mlp  = nn.Sequential(Linear(d_model, H), GELU(approximate="tanh"), Linear(H, d_model)),
         # #               with H = int(mlp_ratio * d_model)
-        # #   self.modulation = nn.Linear(cond_dim, 6 * d_model), zero-initialised (weight and bias)
+        # #   self.modulation = nn.Linear(cond_dim, 6 * d_model), zero-initialized (weight and bias)
         # raise NotImplementedError
         # <<< SOLUTION
 
@@ -111,8 +111,8 @@ class AdaLNZeroBlock(nn.Module):
 #   so the modulation weights move at the first step; the attention and MLP weights get exactly zero
 #   gradient at step 0 (their output is multiplied by 0) and start learning once the gates open.
 #   A stack of such blocks starts as the identity map: very stable for deep diffusion / world models.
-# * "1 + scale": a zero modulation must mean "leave the normalised features alone". With h * scale a
-#   zero-initialised scale would wipe out the features.
+# * "1 + scale": a zero modulation must mean "leave the normalized features alone". With h * scale a
+#   zero-initialized scale would wipe out the features.
 # * Why no affine in the LayerNorm: the per-sample shift / scale produced from cond replace the learned
 #   gamma / beta (they would be redundant). This is FiLM (Perez et al., 2018) applied after a norm.
 # * DiT compared in-context conditioning (cond as extra tokens), cross-attention, adaLN and adaLN-Zero;
@@ -120,13 +120,13 @@ class AdaLNZeroBlock(nn.Module):
 #   a sizeable fraction for large D; PixArt-alpha shares one modulation MLP across blocks (adaLN-single).
 # * Pitfalls: chunk order (shift, scale, gate) x (attn, mlp) must be consistent; forgetting SiLU on the
 #   conditioning; broadcasting (B, D) against (B, T, D) without the token axis (a shape error when B != T,
-#   silent nonsense when B == T); zero-initialising the attention / MLP instead of the modulation.
+#   silent nonsense when B == T); zero-initializing the attention / MLP instead of the modulation.
 # * Follow-ups an interviewer may ask:
 #   - Per-timestep conditioning (one action per frame)? cond becomes (B, T, C) and the chunks (B, T, D):
 #     skip the unsqueeze. A world-model predictor typically adds a causal mask over time steps.
 #   - What does DiT feed as cond? The sum of the timestep embedding (sinusoidal + MLP) and the class
 #     embedding. In an action-conditioned predictor, an embedding of the action (sequence).
-#   - How does the final layer look? adaLN (shift, scale only) then a zero-initialised Linear projection,
+#   - How does the final layer look? adaLN (shift, scale only) then a zero-initialized Linear projection,
 #     so the whole network outputs 0 at init.
 # * Related: ar04 (pre-LN block), ar15 (DDPM), wm08 (LeWM training step).
 # <<< HIDE

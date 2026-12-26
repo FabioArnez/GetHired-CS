@@ -152,7 +152,7 @@ A colleague writes `vector<int>& evens(const vector<int>& nums)` (with a `&` aft
 the result". What goes wrong, and why is there nothing to avoid?
 ---
 The function would return a reference to its local vector, which is destroyed when the function ends. The caller then
-reads memory that is no longer valid, and that is undefined behaviour: it may even seem to work. Returning by value
+reads memory that is no longer valid, and that is undefined behavior: it may even seem to work. Returning by value
 does not copy here. The result is built in place or moved, at a constant cost.
 :::
 

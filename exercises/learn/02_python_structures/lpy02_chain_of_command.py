@@ -11,7 +11,7 @@ to. Exactly one person, the one at the top, reports to nobody: their entry is -1
 Return the chain of command of person `start` as a list: it begins with the person at the top, ends with
 `start`, and every person in it is followed by the person who reports to them on the way down to `start`.
 
-Following the bosses upwards from anyone always reaches the top (there are no loops). `boss` must not be changed.
+Following the bosses upward from anyone always reaches the top (there are no loops). `boss` must not be changed.
 
 Examples
 --------
@@ -29,7 +29,7 @@ too deep for a recursive solution.
 
 Aim for
 -------
-O(k) time for a chain of k people. Walking upwards from `start` finds the chain in the wrong order. Decide
+O(k) time for a chain of k people. Walking upward from `start` finds the chain in the wrong order. Decide
 where in your result each newly found person goes, and what that costs.
 """
 

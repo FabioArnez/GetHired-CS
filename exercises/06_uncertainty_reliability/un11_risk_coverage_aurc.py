@@ -3,8 +3,8 @@
 Skills: sorting, cumulative sums, tie groups with np.unique (NumPy)     Similar: Geifman et al. 2019 (AURC)
 Why it matters: "let the model abstain when unsure" is the most deployable use of uncertainty,
 and the risk-coverage curve is how safety teams evaluate it. The exercise trains the sorting +
-cumsum pattern and a principled treatment of ties, which matter a lot for quantised or
-verbalised (LLM) confidences.
+cumsum pattern and a principled treatment of ties, which matter a lot for quantized or
+verbalized (LLM) confidences.
 
 Problem
 -------

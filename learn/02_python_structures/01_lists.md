@@ -17,7 +17,7 @@ Before any explanation, try the question below. A wrong guess costs nothing, and
 explanation stick.
 
 ::: quiz
-Both functions build a list of n numbers. For n = 100 000, how do their running times compare?
+Both functions build a list of n numbers. For n = 100,000, how do their running times compare?
 
 ```python
 def build_at_end(n):
@@ -91,7 +91,7 @@ move none: **O(1)**.
 
 What if there is no spare slot? Then `append` first moves the whole row to a larger block with new spare slots,
 which costs O(n); because each new block is larger in proportion to the list, this happens rarely, and the cost
-per `append`, averaged over many appends, stays constant, which is called **amortised O(1)**.
+per `append`, averaged over many appends, stays constant, which is called **amortized O(1)**.
 
 The same picture gives the cost of everything else:
 
@@ -140,7 +140,7 @@ for f in (build_at_end, build_at_front, empty_from_end, empty_from_front):
 `nums` is a list of one million numbers. Which of these lines does the same small amount of work however long
 the list is?
 
-- [ ] `nums.insert(500_000, 5)` :: Slot 500 000 is found in one step, but it is occupied. Think about what has to happen to the values from there to the end before 5 can go in.
+- [ ] `nums.insert(500_000, 5)` :: Slot 500,000 is found in one step, but it is occupied. Think about what has to happen to the values from there to the end before 5 can go in.
 - [ ] `5 in nums` :: A list cannot compute where a value is. It compares 5 with one slot after another until it finds it or reaches the end.
 - [ ] `nums.remove(5)` :: It first has to find 5, comparing from the left, and then it has to close the gap that 5 leaves.
 - [x] `nums[500_000] = 5` :: Right. The place of a slot is computed from its index, in the middle of the list as anywhere else, and overwriting a slot moves nothing: O(1). The other three walk the list or move its values: O(n).
@@ -207,7 +207,7 @@ def handle_all(nums):
 |---|---|---|
 | `nums[i]`, `nums[i] = x`, `nums[-1]` | O(1) | the place of the slot is computed |
 | `len(nums)` | O(1) | the length is stored |
-| `nums.append(x)` | O(1) amortised | fills a spare slot at the end |
+| `nums.append(x)` | O(1) amortized | fills a spare slot at the end |
 | `nums.pop()` | O(1) | empties the last slot |
 | `nums.insert(0, x)`, `nums.pop(0)` | O(n) | every value moves one slot |
 | `nums.insert(i, x)`, `nums.pop(i)`, `del nums[i]` | O(n) | the values after position `i` move |
@@ -244,7 +244,7 @@ last, before_last = scores[-1], scores[-2]   # negative indices: 8 and 9
 
 - `enumerate(names)` replaces `for i in range(len(names))` followed by `names[i]`. It adds O(1) per round.
 - `zip(a, b)` also adds O(1) per round, and stops at the end of the shorter list. `zip(nums, nums[1:])` pairs
-  every value with its right-hand neighbour; the slice is one O(n) copy.
+  every value with its right-hand neighbor; the slice is one O(n) copy.
 - A comprehension, `[expression for x in items if condition]`, appends for you, so it costs O(n).
 - `reversed(nums)` reads the slots from the end. `nums[::-1]` builds a reversed copy. `nums.reverse()` reverses
   the list itself and returns `None`.
@@ -419,7 +419,7 @@ must first move one slot to the right: n moves for a list of n values. A loop th
 in total. A loop that inserts at the front n times makes 0 + 1 + 2 + ... moves, about n²/2, which is O(n²).
 :::
 
-## How to recognise it
+## How to recognize it
 
 A list is the right structure when you need values in an order, read them by position, and add or remove at
 the end. In any loop, check each line against the cost table: `insert(0, ...)`, `pop(0)`, `remove`, `in`, a

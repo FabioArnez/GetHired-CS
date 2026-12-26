@@ -17,7 +17,7 @@ int max_profit(const vector<int>& prices) {
 // Notes
 // -----
 // Complexity: O(n) time, O(1) extra space.
-// * Starting with INT_MAX covers the empty vector without a special case; prices[0] would be undefined behaviour
+// * Starting with INT_MAX covers the empty vector without a special case; prices[0] would be undefined behavior
 //   there.
 // * The order of the two lines also prevents an overflow: with lowest still INT_MAX, p - lowest overflows as soon as
 //   p is below -1. After the min it cannot.

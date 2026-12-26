@@ -35,7 +35,7 @@ int best_walk(const vector<vector<int>>& grid) {
 // -----
 // Complexity: exponential in the number of cells, about 3^(cells) at worst. O(rows * cols) space.
 // * Without a table of marks: take the grid by value, write 0 into a cell while it is on the path, and write its
-//   number back afterwards. The copy belongs to the function, and a 0 already means "do not enter".
+//   number back afterward. The copy belongs to the function, and a 0 already means "do not enter".
 // * With 16 cells, the marks also fit into the bits of one int. Passed by value, such a mask needs no unmarking.
 // * function<int(int, int)> is an indirect call. In a search with many thousand small calls a plain recursive
 //   function with the grid and the marks as parameters is faster.

@@ -135,7 +135,7 @@ class Browser:
     # ---- what a test does
 
     def view(self, width: int = 1280, height: int = 900, scheme: str = "light", touch: bool = False) -> None:
-        """The size of the window and the colour scheme that the page sees."""
+        """The size of the window and the color scheme that the page sees."""
         self.send("Emulation.setDeviceMetricsOverride", width=width, height=height, deviceScaleFactor=1, mobile=touch)
         self.send("Emulation.setEmulatedMedia", features=[{"name": "prefers-color-scheme", "value": scheme}])
 

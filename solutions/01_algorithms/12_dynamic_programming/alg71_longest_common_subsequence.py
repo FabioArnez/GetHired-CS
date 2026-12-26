@@ -84,7 +84,7 @@ def lcs_length(a: str, b: str) -> int:
 #
 # Follow-ups interviewers ask:
 #   * Return the subsequence itself?  Keep the full table and walk back from (n, m): on a match
-#     step diagonally and emit the character, otherwise move towards the larger neighbour.
+#     step diagonally and emit the character, otherwise move toward the larger neighbor.
 #   * Longest common SUBSTRING (contiguous)?  L[i][j] = L[i-1][j-1] + 1 on a match, else 0;
 #     the answer is the maximum entry, not L[n][m].
 #   * Minimum insertions + deletions to turn a into b?  n + m - 2 * LCS.

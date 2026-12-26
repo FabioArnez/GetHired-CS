@@ -3,7 +3,7 @@
 
 bool can_finish(int num_courses, const vector<vector<int>>& prerequisites) {
     // >>> SOLUTION
-    // DFS with three colours. (Kahn's algorithm, as in find_order, works just as well.)
+    // DFS with three colors. (Kahn's algorithm, as in find_order, works just as well.)
     vector<vector<int>> graph(num_courses);
     for (const auto& edge : prerequisites) graph[edge[1]].push_back(edge[0]);  // edge[1] comes before edge[0]
 

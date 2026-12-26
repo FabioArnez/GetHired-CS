@@ -273,11 +273,11 @@ compare your trie with a `Counter` on hundreds of random operations, and they co
 ## What it costs, and why it is built this way
 
 ::: quiz
-A counting trie holds 100 000 words. `count("planet")` starts at the root and goes down one node per letter,
+A counting trie holds 100,000 words. `count("planet")` starts at the root and goes down one node per letter,
 and at each node it finds the child for the next letter in a dict. About how many steps does the call take, and
 how many would it take if the trie held ten times as many words?
 
-- [ ] About 100 000, and ten times as many for the larger trie: the word has to be compared with every stored word :: That is the cost of looking through a list. The walk compares nothing with other words: at each node, the next letter alone decides where to go.
+- [ ] About 100,000, and ten times as many for the larger trie: the word has to be compared with every stored word :: That is the cost of looking through a list. The walk compares nothing with other words: at each node, the next letter alone decides where to go.
 - [ ] About 17, and 20 for the larger trie: a search in a tree of n things takes about log₂ n steps :: That is a binary search tree, where every step halves what is left to search. In a trie a step uses up one letter of the word. Which number decides how many steps there are?
 - [ ] About 6 × 26, for both tries: at every node, all 26 letters have to be tried :: The children are in a dict, so the child for one letter is found in one step on average, without trying the other letters.
 - [x] 6, and 6 again for the larger trie :: Right. One step per letter and a dict lookup at each step: O(L) for a word of L letters. The number of words in the trie is not in that cost, because the walk never looks at another word.
@@ -322,7 +322,7 @@ How can "how many of the added words start with `ca`?" be answered from these nu
 :::
 
 ::: explain
-A program holds 200 000 words and is asked, again and again, "how many of the words start with this prefix?".
+A program holds 200,000 words and is asked, again and again, "how many of the words start with this prefix?".
 Compare two ways to hold the words: a counting trie, and a sorted list that is searched with `bisect`. When is
 the sorted list the better choice?
 ---

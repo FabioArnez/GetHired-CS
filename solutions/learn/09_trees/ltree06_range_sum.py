@@ -125,12 +125,12 @@ def range_sum(root: TreeNode | None, lo: int, hi: int) -> int:
 # Notes
 # -----
 # Complexity: O(height + k) time, where k is the number of values in the range. The calls go down two paths, one
-#   towards `lo` and one towards `hi`, and visit what lies between them. O(height) space for the waiting calls.
+#   toward `lo` and one toward `hi`, and visit what lies between them. O(height) space for the waiting calls.
 # The twist: the range has two ends, so there are two ways for a node to rule out a subtree. A node below the
 #   range rules out its LEFT subtree, a node above the range rules out its RIGHT one. `count_smaller` in the
 #   lesson had only the second case.
 # A walk that visits every node and adds up the values in the range gives the same sums in O(n) per call. On a
-#   balanced tree of 32 767 nodes and a narrow range that is about 32 767 visits where about 40 are enough.
+#   balanced tree of 32,767 nodes and a narrow range that is about 32,767 visits where about 40 are enough.
 # An empty range (lo > hi) needs no special case: every node is then below `lo` or above `hi`, and nothing is
 #   ever added.
 # Follow-up: count the values in the range in O(height), without the k. That needs every node to store the size

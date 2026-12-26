@@ -28,6 +28,6 @@ long long count_pairs_within(const vector<int>& nums, int limit) {
 // * Only the count needs 64 bits. hi - lo is an int and is widened when it is added. The formula n * (n - 1) / 2 with
 //   an int n overflows before anything is widened: write 1LL * n * (n - 1) / 2.
 // * nums[lo] + nums[hi] is an int as well. If the values may lie near 2^31, add them as 1LL * nums[lo] + nums[hi].
-// * A brute force in C++ looks at about 10^9 pairs in a second. For n = 200 000 there are 2 * 10^10 of them.
+// * A brute force in C++ looks at about 10^9 pairs in a second. For n = 200,000 there are 2 * 10^10 of them.
 // * The version with a binary search per value uses upper_bound(nums.begin() + i + 1, nums.end(), limit - nums[i]).
 // <<< HIDE

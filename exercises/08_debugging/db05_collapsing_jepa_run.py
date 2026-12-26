@@ -3,17 +3,17 @@
 Skills: JEPA world models, SIGReg (Epps-Pulley on random projections), axes     Similar: LeJEPA, LeWorldModel
 Why it matters: world-model labs train encoder + predictor end to end in latent space, and the failure
 they fear is representation collapse. Debugging a collapsing run means checking the anti-collapse
-regulariser against its definition, axis by axis, and checking the data that reaches the loss.
+regularizer against its definition, axis by axis, and checking the data that reaches the loss.
 
 The situation
 -------------
 A LeWorldModel-style training step. An encoder maps observations (B, T, obs_dim) to embeddings
 emb (B, T, D); a predictor maps (emb_t, a_t) to a prediction of emb_{t+1}; SIGReg pushes the
-distribution of the embeddings towards an isotropic Gaussian N(0, I) so that the trivial solution
-(every observation -> the same embedding) is penalised.
+distribution of the embeddings toward an isotropic Gaussian N(0, I) so that the trivial solution
+(every observation -> the same embedding) is penalized.
 
 `SIGReg(knots=17, num_proj=256)`, called as `sigreg(proj, generator=None)` with proj (T, B, D):
-  1. Draw A = torch.randn(D, num_proj, generator=generator) and normalise each COLUMN to unit
+  1. Draw A = torch.randn(D, num_proj, generator=generator) and normalize each COLUMN to unit
      norm: every column is a random direction on the sphere. Resampled at every call.
   2. Project: x = proj @ A, shape (T, B, M). For each time step t and direction m, compare the
      empirical characteristic function over the BATCH, ecf(u) = mean_b exp(i u x[t, b, m]), with the

@@ -7,7 +7,7 @@
 ```
 GetHired-CS/
 ├── gym.py                  the CLI
-├── PLAN.md                 daily session, ten-week programme, sprints, readiness checks
+├── PLAN.md                 daily session, ten-week program, sprints, readiness checks
 ├── exercises/              ← you work here (generated stubs + track/pattern guides)
 ├── solutions/              reference solutions (source of truth for stubs, hints and Notes)
 ├── tests/                  pytest files, one per exercise

@@ -47,7 +47,7 @@ def length_of_longest_substring(s: str) -> int:
     best = 0
     for right, ch in enumerate(s):
         # Only a copy INSIDE the window matters. Without the `>= left` check, "abba" would
-        # move left backwards when we reach the final "a".
+        # move left backward when we reach the final "a".
         if last.get(ch, -1) >= left:
             left = last[ch] + 1
         last[ch] = right
@@ -64,7 +64,7 @@ def length_of_longest_substring(s: str) -> int:
 #   * "Jump" (above): remember last indices and move `left` directly past the repeat.
 #   * "While-shrink": keep a set of the window's characters; when s[right] is in it,
 #     remove s[left] and advance left until it is not. Still O(n): each index is added once
-#     and removed at most once (amortised argument - say it out loud).
+#     and removed at most once (amortized argument - say it out loud).
 # Common bugs:
 #   * Forgetting `last[ch] >= left` (test "abba": the answer is 2, the bug gives 3).
 #   * Updating best before fixing the window, or using right - left instead of right - left + 1.

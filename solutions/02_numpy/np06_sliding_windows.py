@@ -110,7 +110,7 @@ def conv1d(x: np.ndarray, k: np.ndarray) -> np.ndarray:
 #   * 2-D / multi-channel: the same trick gives im2col (np15), and conv becomes one matmul of
 #     shape (B * L, C_in * K) @ (C_in * K, C_out).
 #   * Why do DL libraries skip the flip? The kernel is learned, so flipped or not is just a
-#     reparametrisation; cross-correlation avoids an extra operation.
+#     reparametrization; cross-correlation avoids an extra operation.
 #   * Long kernels: FFT convolution costs O(n log n) instead of O(n K).
 #   * Causal convolution (WaveNet, TCNs, state-space models): pad K - 1 zeros on the LEFT only,
 #     so out[t] depends on x[:t + 1].

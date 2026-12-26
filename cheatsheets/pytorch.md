@@ -65,7 +65,7 @@ Class labels and indices must be `int64` (`long`); masks are `bool`.
 | `np.linalg.*`, `np.einsum` | `torch.linalg.*`, `torch.einsum` | same names: `solve`, `cholesky`, `eigh`, `svd`, `slogdet`, `norm` |
 | `np.allclose`, `np.testing.assert_allclose` | `torch.allclose`, `torch.testing.assert_close` | |
 
-## Maths and reductions
+## Math and reductions
 
 | Want | Code |
 |---|---|
@@ -211,7 +211,7 @@ n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
 ```
 
 - `nn.Linear(d_in, d_out)`: `weight` is `(d_out, d_in)`, `y = x @ W.T + b`; applies to the last dim of any shape.
-- `model.train()` / `model.eval()` switch dropout and batch-norm behaviour. They do **not** disable gradients.
+- `model.train()` / `model.eval()` switch dropout and batch-norm behavior. They do **not** disable gradients.
 - `model.state_dict()` / `model.load_state_dict(sd)` hold parameters **and** persistent buffers.
 - `named_parameters()`, `named_modules()`, `children()`; weight tying: `self.head.weight = self.tok_emb.weight`.
 - Forward hook (pt14): `h = layer.register_forward_hook(lambda mod, inp, out: feats.append(out.detach()))`,
@@ -288,9 +288,9 @@ simple = DataLoader(TensorDataset(torch.randn(100, 8), torch.randint(0, 3, (100,
 
 Masked mean over real tokens: `(h * mask[..., None]).sum(1) / mask.sum(1, keepdim=True).clamp(min=1)`.
 
-## Optimisers and schedules
+## Optimizers and schedules
 
-| Optimiser | Update (per parameter, gradient `g`) |
+| Optimizer | Update (per parameter, gradient `g`) |
 |---|---|
 | SGD + momentum (PyTorch form) | `buf = mu * buf + g`; `p -= lr * buf` (Nesterov: `p -= lr * (g + mu * buf)`) |
 | Adam | `m = b1*m + (1-b1)*g`; `v = b2*v + (1-b2)*g**2`; `m_hat = m / (1 - b1**t)`; `v_hat = v / (1 - b2**t)`; `p -= lr * m_hat / (sqrt(v_hat) + eps)` |
@@ -341,7 +341,7 @@ Group options: `opt.param_groups[i]["lr"]`; a per-group `"lr"` key overrides the
 | `nn.Conv2d(C_in, C_out, k, stride, padding)` | `(B, C_in, H, W)` → `(B, C_out, H', W')` | `H' = floor((H + 2p - d(k - 1) - 1) / s) + 1`; `padding="same"` for stride 1 |
 | `nn.ConvTranspose2d` | | `H' = (H - 1)s - 2p + d(k - 1) + output_padding + 1` |
 | `nn.MaxPool2d(2)`, `nn.AdaptiveAvgPool2d(1)` | | global pooling: `x.mean((-2, -1))` |
-| `nn.LayerNorm(D)` | normalises the last dim | `eps=1e-5`; RMSNorm: `x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps) * w` |
+| `nn.LayerNorm(D)` | normalizes the last dim | `eps=1e-5`; RMSNorm: `x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + eps) * w` |
 | `nn.BatchNorm1d(C)` | `(B, C)` or `(B, C, L)` | statistics per channel over batch (and length); uses running stats in `eval()`; `nn.BatchNorm2d` for images |
 | `nn.Dropout(p)` | | scales kept units by `1 / (1 - p)` in training; identity in `eval()` |
 | `nn.LSTM(D, Hd, batch_first=True)` | `(B, T, D)` → `out (B, T, Hd), (h, c)` | `h, c` are `(layers, B, Hd)` |
@@ -403,7 +403,7 @@ from torch.distributions import Categorical, Independent, Normal, kl_divergence
 
 mu, log_std = torch.zeros(4, 2, requires_grad=True), torch.zeros(4, 2, requires_grad=True)
 policy = Independent(Normal(mu, log_std.exp()), 1)   # diagonal Gaussian; log_prob sums over the last dim
-action = policy.rsample()                            # reparameterised: gradients reach mu and log_std
+action = policy.rsample()                            # reparameterized: gradients reach mu and log_std
 logp = policy.log_prob(action)                       # (4,)
 tokens = Categorical(logits=torch.randn(4, 3))       # pass logits, not probabilities
 kl = kl_divergence(tokens, Categorical(logits=torch.zeros(4, 3)))   # (4,), KL(tokens || uniform)
@@ -411,7 +411,7 @@ kl = kl_divergence(tokens, Categorical(logits=torch.zeros(4, 3)))   # (4,), KL(t
 
 | Want | Code |
 |---|---|
-| sample without / with gradients | `d.sample()` (no gradient; REINFORCE uses `log_prob`), `d.rsample()` (reparameterisation trick) |
+| sample without / with gradients | `d.sample()` (no gradient; REINFORCE uses `log_prob`), `d.rsample()` (reparameterization trick) |
 | log-density, entropy | `d.log_prob(x)`, `d.entropy()` |
 | treat the last dims as one event | `Independent(Normal(mu, std), 1)`: `log_prob` returns one value per row |
 | tanh-squashed Gaussian (rl07) | `TransformedDistribution(Normal(mu, std), [TanhTransform(cache_size=1)])` (from `torch.distributions.transforms`) |
@@ -420,7 +420,7 @@ kl = kl_divergence(tokens, Categorical(logits=torch.zeros(4, 3)))   # (4,), KL(t
 ## A GPT in the nanoGPT style (ar04, ar05, ar10)
 
 Karpathy's nanoGPT (github.com/karpathy/nanoGPT) is the reference most interviewers have in mind for "write a small
-GPT". Its author marked it deprecated in November 2025 in favour of the larger nanochat, but `model.py` and
+GPT". Its author marked it deprecated in November 2025 in favor of the larger nanochat, but `model.py` and
 `train.py` are still the clearest compact version. This keeps its names (`c_attn`, `c_proj`, `wte`, `wpe`, `ln_f`);
 ar05 asks you to write the same model, so try that first.
 
@@ -474,7 +474,7 @@ class Block(nn.Module):
         self.ln_2, self.mlp = nn.LayerNorm(cfg.n_embd), FeedForward(cfg)
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        x = x + self.attn(self.ln_1(x))                       # pre-LN: normalise each sub-layer's INPUT
+        x = x + self.attn(self.ln_1(x))                       # pre-LN: normalize each sub-layer's INPUT
         return x + self.mlp(self.ln_2(x))
 
 
@@ -486,7 +486,7 @@ class GPT(nn.Module):
         self.wpe = nn.Embedding(cfg.block_size, cfg.n_embd)   # learned absolute positions
         self.drop = nn.Dropout(cfg.dropout)
         self.h = nn.ModuleList([Block(cfg) for _ in range(cfg.n_layer)])
-        self.ln_f = nn.LayerNorm(cfg.n_embd)                  # final norm: pre-LN leaves the stream un-normalised
+        self.ln_f = nn.LayerNorm(cfg.n_embd)                  # final norm: pre-LN leaves the stream un-normalized
         self.lm_head = nn.Linear(cfg.n_embd, cfg.vocab_size, bias=False)
         self.wte.weight = self.lm_head.weight                 # weight tying: one (V, C) matrix
         self.apply(self._init_weights)
@@ -545,15 +545,15 @@ def estimate_loss(model: nn.Module, data: torch.Tensor, block_size: int, batch_s
 | Detail interviewers ask about | nanoGPT's choice | Why |
 |---|---|---|
 | vocabulary size | GPT-2's 50257 padded to 50304 | a multiple of 64 makes the matmuls faster |
-| q, k, v | one `c_attn` Linear of width `3C`, split, then `F.scaled_dot_product_attention(is_causal=True)` | one big matmul beats three small ones; the fused kernel never materialises `T x T` |
+| q, k, v | one `c_attn` Linear of width `3C`, split, then `F.scaled_dot_product_attention(is_causal=True)` | one big matmul beats three small ones; the fused kernel never materializes `T x T` |
 | block wiring | pre-LN `x + attn(ln_1(x))`, `x + mlp(ln_2(x))`, then a final `ln_f` | trains more stably at depth than post-LN |
 | init | N(0, 0.02) for Linear and Embedding weights, zero biases; every `c_proj.weight` N(0, 0.02 / sqrt(2 · n_layer)) | each layer adds two residual branches; the scaling keeps the residual stream's variance from growing with depth |
 | weight tying | `wte.weight = lm_head.weight` | saves `V · C` parameters (about 39M in GPT-2 small); `get_num_params` therefore subtracts only `wpe` |
 | loss | `F.cross_entropy(logits.view(-1, V), targets.view(-1), ignore_index=-1)` | targets of -1 are skipped |
 | inference forward | `lm_head` on `x[:, [-1], :]` only | saves `T - 1` big vocabulary matmuls per step |
 | `generate` | crop to `block_size`, divide by temperature, optional top-k, `torch.multinomial`, append | no KV cache (ar09 adds one) |
-| weight decay | parameters with `dim >= 2` (matmul weights, embeddings) get 0.1; biases and LayerNorm gains get 0 | the `decay` / `no_decay` groups in "Optimisers and schedules" |
-| optimiser | AdamW, lr 6e-4, betas (0.9, 0.95), gradient clipping at 1.0 | GPT-3 settings |
+| weight decay | parameters with `dim >= 2` (matmul weights, embeddings) get 0.1; biases and LayerNorm gains get 0 | the `decay` / `no_decay` groups in "Optimizers and schedules" |
+| optimizer | AdamW, lr 6e-4, betas (0.9, 0.95), gradient clipping at 1.0 | GPT-3 settings |
 | schedule | linear warmup, cosine decay to `min_lr = lr / 10` | `warmup_cosine` above |
 | data | one long `uint16` token file read with `np.memmap`; random windows; `y` is `x` shifted by one | no padding and no epochs |
 | gradient accumulation | `loss / grad_accum_steps` before `backward`; under DDP, gradients sync only on the last micro-step (`require_backward_grad_sync`) | the same update as one big batch |

@@ -73,6 +73,6 @@ def test_random_strings():
 
 def test_deep_nesting():
     n = 50_000
-    assert m.is_valid("(" * n + ")" * n) is True, "deep nesting (50 000 levels) should be valid"
+    assert m.is_valid("(" * n + ")" * n) is True, "deep nesting (50,000 levels) should be valid"
     assert m.is_valid("([{" * n + "}])" * n) is True
     assert m.is_valid("(" * n + ")" * (n - 1)) is False

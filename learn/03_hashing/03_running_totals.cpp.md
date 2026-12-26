@@ -33,10 +33,10 @@ vector<long long> build_prefix(const vector<int>& nums) {
 
 Three things to know:
 
-- A sum needs more room than its values: 100 000 values of 10^9 add up to 10^14. The type of the total, of the table
+- A sum needs more room than its values: 100,000 values of 10^9 add up to 10^14. The type of the total, of the table
   **and** of the keys in the set or map must be `long long`. An `unordered_set<int>` cuts a larger total off without an
   error, and then finds stretches that do not exist.
-- `prefix[-1]` is not the last entry. It reads outside the vector, which is undefined behaviour. The last entry is
+- `prefix[-1]` is not the last entry. It reads outside the vector, which is undefined behavior. The last entry is
   `prefix.back()`.
 - `partial_sum` from the standard library builds the table without the leading 0, and it adds in the type of the input
   values. With a `vector<int>` it can overflow even if the output is a `vector<long long>`.

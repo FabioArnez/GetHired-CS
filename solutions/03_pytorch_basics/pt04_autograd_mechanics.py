@@ -141,7 +141,7 @@ def second_derivative(f: Callable[[torch.Tensor], torch.Tensor], x: torch.Tensor
 #   custom autograd.Function). stop_gradient is the heart of BYOL / SimSiam / I-JEPA target
 #   branches: without it the joint embedding collapses much faster.
 # * Follow-ups: "gradient penalty (WGAN-GP)": grad of D(x_hat) w.r.t. x_hat with
-#   create_graph=True, then penalise (||g|| - 1)^2 and backprop through it. "Why can't I call
+#   create_graph=True, then penalize (||g|| - 1)^2 and backprop through it. "Why can't I call
 #   backward twice?" -> graph freed; use retain_graph=True (or recompute the forward).
 # * Related: pt05 (custom Functions), pt14 (hooks), 06_uncertainty_reliability (ODIN-style
 #   input perturbations use input gradients).

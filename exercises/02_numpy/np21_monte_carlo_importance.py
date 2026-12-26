@@ -4,13 +4,13 @@ Skills: standard errors, confidence intervals, likelihood-ratio weights, ESS    
 Why it matters: every expectation you cannot integrate (an ELBO, a policy gradient, a failure
 probability of a controller) is estimated by Monte Carlo, and a researcher is expected to report
 it with an error bar. Importance sampling is the tool for rare events (safety-critical robotics,
-tail risks) and for off-policy RL; self-normalised IS is what you use when the target density is
+tail risks) and for off-policy RL; self-normalized IS is what you use when the target density is
 only known up to a constant (Bayesian posteriors, energy-based models).
 
 Problem
 -------
   * mc_estimate(f, sample, n, rng) -> (mean, stderr, (lo, hi))
-        Plain Monte Carlo for E[f(X)]: x = sample(n, rng) draws n samples, f is vectorised.
+        Plain Monte Carlo for E[f(X)]: x = sample(n, rng) draws n samples, f is vectorized.
         stderr = sample standard deviation of f(x) (ddof=1) / sqrt(n); the 95% interval is
         mean -/+ 1.96 * stderr.
   * tail_prob_plain(a, n, rng) -> (estimate, stderr)
@@ -20,10 +20,10 @@ Problem
         (shift defaults to a): draw x ~ q, weight w(x) = p(x) / q(x) with p = N(0, 1), and
         average 1[x > a] * w(x). stderr as in mc_estimate, applied to 1[x > a] * w(x).
         Simplify log w(x) by hand before coding it.
-  * self_normalised_is(f, log_target, sample_proposal, log_proposal, n, rng) -> (estimate, ess)
+  * self_normalized_is(f, log_target, sample_proposal, log_proposal, n, rng) -> (estimate, ess)
         E_p[f(X)] when p is known only up to a constant: log_target(x) = log p(x) + c with an
         unknown (possibly huge, e.g. +1000) c. With x = sample_proposal(n, rng) and
-        log w = log_target(x) - log_proposal(x), normalise the weights to sum to 1 (stably) and
+        log w = log_target(x) - log_proposal(x), normalize the weights to sum to 1 (stably) and
         return sum_i w_i f(x_i) and the effective sample size ess = 1 / sum_i w_i^2.
 
 Examples
@@ -36,7 +36,7 @@ Examples
 
 Aim for
 -------
-Vectorised, O(n). Work with log-weights and subtract their max before exponentiating.
+Vectorized, O(n). Work with log-weights and subtract their max before exponentiating.
 """
 
 from __future__ import annotations
@@ -69,7 +69,7 @@ def tail_prob_is(a: float, n: int, rng: np.random.Generator, shift: float | None
     raise NotImplementedError
 
 
-def self_normalised_is(
+def self_normalized_is(
     f: Callable[[np.ndarray], np.ndarray],
     log_target: Callable[[np.ndarray], np.ndarray],
     sample_proposal: Callable[[int, np.random.Generator], np.ndarray],

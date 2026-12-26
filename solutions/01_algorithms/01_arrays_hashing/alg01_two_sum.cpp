@@ -19,7 +19,7 @@ vector<int> two_sum(const vector<long long>& nums, long long target) {
 // -----
 // Complexity: O(n) time on average, O(n) space.
 // * Use find, not seen[target - x]: operator[] inserts a missing key, which would then look like index 0.
-// * `target - nums[j]` in int overflows for large values, and signed overflow is undefined behaviour.
+// * `target - nums[j]` in int overflows for large values, and signed overflow is undefined behavior.
 // * unordered_map is a hash table (O(1) on average); map is a balanced tree (O(log n), keys in order).
 // * seen.reserve(nums.size()) avoids rehashing and is worth mentioning.
 // * ssize(nums) is the signed size (C++20): comparing an int with nums.size() mixes signed and unsigned.

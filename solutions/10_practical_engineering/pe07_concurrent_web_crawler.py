@@ -175,7 +175,7 @@ def crawl(
 #   * Politeness?  Respect robots.txt, a per-host rate limit / delay (a token bucket),
 #     a descriptive User-Agent, and low per-host concurrency; max_workers is a global cap, not a per-host one.
 #   * Real-world hardening?  Timeouts on every fetch, bounded retries with backoff for transient errors (see pe04), URL
-#     normalisation (trailing slashes, default ports, query order), a depth limit and a page limit against crawler traps,
+#     normalization (trailing slashes, default ports, query order), a depth limit and a page limit against crawler traps,
 #     content-type checks, and a persistent frontier to resume.
 #   * Memory for billions of URLs?  A Bloom filter or sharded on-disk set for `seen` (false positives just skip a page).
 # <<< HIDE

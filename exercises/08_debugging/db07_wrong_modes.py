@@ -56,9 +56,9 @@ class Net(nn.Module):
 
 def make_blobs(n: int = 300, seed: int = 0) -> tuple[torch.Tensor, torch.Tensor]:
     g = torch.Generator().manual_seed(seed)
-    centres = torch.tensor([[2.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 2.0, 0.0]])
+    centers = torch.tensor([[2.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 2.0, 0.0]])
     y = torch.randint(0, 3, (n,), generator=g)
-    x = centres[y] + 0.7 * torch.randn(n, 4, generator=g) + 5.0  # offset: BatchNorm statistics matter
+    x = centers[y] + 0.7 * torch.randn(n, 4, generator=g) + 5.0  # offset: BatchNorm statistics matter
     return x, y
 
 

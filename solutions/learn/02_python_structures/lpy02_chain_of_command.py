@@ -11,7 +11,7 @@ to. Exactly one person, the one at the top, reports to nobody: their entry is -1
 Return the chain of command of person `start` as a list: it begins with the person at the top, ends with
 `start`, and every person in it is followed by the person who reports to them on the way down to `start`.
 
-Following the bosses upwards from anyone always reaches the top (there are no loops). `boss` must not be changed.
+Following the bosses upward from anyone always reaches the top (there are no loops). `boss` must not be changed.
 
 Examples
 --------
@@ -29,7 +29,7 @@ too deep for a recursive solution.
 
 Aim for
 -------
-O(k) time for a chain of k people. Walking upwards from `start` finds the chain in the wrong order. Decide
+O(k) time for a chain of k people. Walking upward from `start` finds the chain in the wrong order. Decide
 where in your result each newly found person goes, and what that costs.
 """
 
@@ -66,7 +66,7 @@ def chain_of_command(boss: list[int], start: int) -> list[int]:
 # Complexity: O(k) time and O(k) space for a chain of k people. `boss` is only read.
 # The twist: the data arrives in the opposite order to the one you must return. That is the lesson's
 #   "collect at the end, reverse once". `chain.insert(0, person)` and `chain = [person] + chain` both give the
-#   right answer and both are O(k^2): on a chain of 500 000 people that is the difference between a few
+#   right answer and both are O(k^2): on a chain of 500,000 people that is the difference between a few
 #   hundredths of a second and many seconds.
 # `chain.reverse()` reverses in place and returns None, so `return chain.reverse()` returns None. Write the
 #   two lines, or `return chain[::-1]` (a reversed copy, also O(k)).

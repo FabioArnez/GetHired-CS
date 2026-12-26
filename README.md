@@ -1,6 +1,6 @@
 # GetHired-CS
 
-**Practise for computer-science and machine-learning interviews on your own computer.** Learn a pattern, solve problems against
+**Practice for computer-science and machine-learning interviews on your own computer.** Learn a pattern, solve problems against
 the clock, and see each one again before you forget it.
 
 ![An exercise: the list on the left, the editor with the test results in the middle, the problem on the right](docs/images/exercise.webp)
@@ -40,7 +40,7 @@ pitfalls and the follow-up questions interviewers ask.
 
 There are also [mock interviews](docs/gui.md) with a countdown and locked hints, theory flashcards, and searchable cheat sheets.
 
-## What you can practise
+## What you can practice
 
 | Track | Exercises | For example |
 |---|:---:|---|
@@ -64,11 +64,11 @@ There are also [mock interviews](docs/gui.md) with a countdown and locked hints,
 | learn a topic from the start | [Lessons](docs/lessons.md) |
 | know how redos, hints and times work | [How practice works](docs/practice.md) |
 | see everything the web page can do | [The web page](docs/gui.md) |
-| practise in C++ or Rust | [C++ and Rust](docs/languages.md) |
+| practice in C++ or Rust | [C++ and Rust](docs/languages.md) |
 | look up a command | [Commands](docs/commands.md) |
 | see each track and the theory in detail | [Tracks and theory](docs/tracks.md) |
 | add or fix an exercise | [Layout, and adding exercises](docs/contributing.md) |
 
-## Licence
+## License
 
 [MIT](LICENSE). Work by others that is included here is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

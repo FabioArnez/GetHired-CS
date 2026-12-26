@@ -5,7 +5,7 @@ O(log n). You reach for one whenever a question needs **"the best few so far"** 
 smallest, repeatedly"** while the data keeps changing: top-k, running medians, merging sorted
 streams, scheduling, Dijkstra.
 
-## Recognise it
+## Recognize it
 
 * **"k largest / k smallest / k closest / k most frequent"**, especially with k much smaller than n.
 * **A stream**: numbers arrive one at a time and you must answer after each one.

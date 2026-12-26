@@ -90,7 +90,7 @@ Here is the call stack during `digit_sum(472)`, one row per moment, with the top
 | 4 | `n = 47` with `rest = 4`, `n = 472` | returns 7 + 4 = 11 |
 | 5 | `n = 472` with `rest = 11` | returns 2 + 11 = 13 |
 
-Read the table downwards. The stack **grows** until the base case is reached (moments 1 to 3). Then it
+Read the table downward. The stack **grows** until the base case is reached (moments 1 to 3). Then it
 **unwinds**: the frames are closed one by one, the newest first, and each hands its answer to the frame below
 it (moments 3 to 5). At moment 3 three names `n` exist at once, and none disturbs the others, because every
 call has its own frame.
@@ -219,7 +219,7 @@ from `i` on is either `nums[i]` or the best of the rest.
 
 You may trust the call because of a chain: the call for `i + 1` is right if the call for `i + 2` is right, and
 so on, and the chain ends at the base case, which you can check by looking at it. That leaves three things for
-you to check: the base case is right, the one step is right, and **every smaller call moves towards the base
+you to check: the base case is right, the one step is right, and **every smaller call moves toward the base
 case**. Here `i` grows by 1 with every call and the base case sits at `len(nums) - 1`, so it is reached.
 "Smaller" describes the work that is left, not the argument: `i` gets larger while the part of the list that is
 still to be looked at gets shorter.
@@ -237,7 +237,7 @@ def largest(nums):
 A recursion ends only if every chain of calls arrives at a base case. Two mistakes prevent that:
 
 - **There is no base case**, or it stands after the recursive call, so it is never tested.
-- **A call does not move towards the base case**: it passes over it (a test for `n == 0` when `n` goes down by 2
+- **A call does not move toward the base case**: it passes over it (a test for `n == 0` when `n` goes down by 2
   from an odd number), or it passes on an argument that has not changed.
 
 Then every call makes another call and the stack only grows. Python does not let it grow without limit. When
@@ -293,9 +293,9 @@ A slice is a copy. The first call copies n − 1 items, the second n − 2, and 
 a job that needs n additions. Every copy also stays alive for as long as its call waits. Pass the list on
 unchanged and move an index instead, as `largest_from` does. Then every call does O(1) work.
 
-| the sum of a list of n numbers | time | extra space | n = 900 | n = 5 000 |
+| the sum of a list of n numbers | time | extra space | n = 900 | n = 5,000 |
 |---|---|---|---|---|
-| recursion with `nums[1:]` | O(n²) | O(n²): the copies | 404 550 items copied | `RecursionError` |
+| recursion with `nums[1:]` | O(n²) | O(n²): the copies | 404,550 items copied | `RecursionError` |
 | recursion with an index | O(n) | O(n): the frames | about 900 frames | `RecursionError` |
 | a loop | O(n) | O(1) | one variable | no problem |
 
@@ -441,7 +441,7 @@ In those languages a recursion that goes too deep runs out of stack memory: a `S
 usually a crash in C and C++. Python counts its frames and raises `RecursionError`, an ordinary exception, at a
 depth of about 1000. `sys.setrecursionlimit` moves the limit, but for a deep recursion that is one long chain
 the safer habit is a loop. Python also never reuses the frame of a function whose last action is the recursive
-call (there is no tail-call optimisation), so writing the call last saves no memory.
+call (there is no tail-call optimization), so writing the call last saves no memory.
 :::
 
 ## Your turn
@@ -483,14 +483,14 @@ branches, such as lists inside lists or trees: its depth is then the depth of th
 small, and a loop would need a stack of its own.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of recursion when the input contains smaller inputs of the same shape: a number without its last digit,
 a list from the next position on, a list inside a list, a folder inside a folder. The strongest signal is
 nesting to a depth that you do not know in advance. Phrases such as "at any depth", "inside each other" and
 "and so on" point at it.
 
-Before you write, say three things aloud: the promise, the base case, and why every call moves towards the base
+Before you write, say three things aloud: the promise, the base case, and why every call moves toward the base
 case. In an interview, add the cost: "one call per level, so the stack is as deep as the nesting".
 
 It is the wrong tool for a plain walk along a long list or a count from n down to 0. That is a chain of n

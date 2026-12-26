@@ -3,14 +3,14 @@
 Pattern: BFS shortest path on an unweighted grid (8 directions)   Similar: LeetCode 1091
 Why it matters: BFS is THE shortest-path algorithm when every move costs the same. Grid
 path planning (occupancy grids for robots and drones) is a natural setting, and the
-interview checks the details: 8 neighbours, blocked start/goal, counting cells vs moves,
+interview checks the details: 8 neighbors, blocked start/goal, counting cells vs moves,
 and marking cells as visited at the right moment.
 
 Problem
 -------
 Implement `shortest_path_binary_matrix(grid: list[list[int]]) -> int` for an n x n grid of
 0s (free) and 1s (blocked). A path goes from the top-left cell (0, 0) to the bottom-right
-cell (n - 1, n - 1) through free cells only, moving to any of the 8 neighbouring cells
+cell (n - 1, n - 1) through free cells only, moving to any of the 8 neighboring cells
 (horizontal, vertical or diagonal) at each step.
 
 Return the LENGTH of the shortest such path, measured as the number of cells it visits,
@@ -49,7 +49,7 @@ HINTS = [
     "BFS from (0, 0) with the distance stored per cell. The first time the queue reaches "
     "(n - 1, n - 1), its distance is the answer. Check first that start and end are free.",
     "dist[0][0] = 1; the queue starts with (0, 0). Pop (r, c); for dr in (-1, 0, 1) and dc in (-1, "
-    "0, 1): if the neighbour is inside, free and unvisited, set its dist = dist[r][c] + 1 (mark it "
+    "0, 1): if the neighbor is inside, free and unvisited, set its dist = dist[r][c] + 1 (mark it "
     "NOW) and push it.",
 ]
 # <<< HIDE
@@ -80,14 +80,14 @@ def shortest_path_binary_matrix(grid: list[list[int]]) -> int:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(n^2) time (each cell is queued at most once and has 8 neighbours), O(n^2) space.
+# Complexity: O(n^2) time (each cell is queued at most once and has 8 neighbors), O(n^2) space.
 #
 # Why BFS is correct: the queue holds cells in non-decreasing order of distance (all cells at
 # distance d are dequeued before any at distance d + 1), so the first time a cell is reached,
 # it is reached by a shortest path. This holds only when all edges have the same cost.
 #
 # Pitfalls:
-#   * 4 neighbours instead of 8: fails [[0, 1], [1, 0]].
+#   * 4 neighbors instead of 8: fails [[0, 1], [1, 0]].
 #   * Counting moves instead of cells: the answer for [[0]] is 1, not 0.
 #   * Not checking grid[0][0] and grid[n-1][n-1] first: [[1]] must give -1.
 #   * Marking visited when POPPING: still correct, but the same cell can be queued up to 8 times,

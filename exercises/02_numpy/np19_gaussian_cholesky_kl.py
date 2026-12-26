@@ -13,7 +13,7 @@ Implement, for a symmetric positive-definite covariance matrix (D, D):
   * solve_lower(L, B) -> X
         Solve L X = B by forward substitution. L (D, D) lower triangular with a non-zero diagonal;
         B is (D,) or (D, K) and X has the same shape as B. One Python loop over the D rows is
-        fine; vectorise over the K right-hand sides.
+        fine; vectorize over the K right-hand sides.
   * mvn_logpdf(x, mean, cov) -> (N,)
         log N(x_n | mean, cov) for x (N, D), mean (D,):
             -0.5 * (D log(2 pi) + log det(cov) + (x - mean)^T cov^{-1} (x - mean))

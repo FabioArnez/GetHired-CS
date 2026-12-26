@@ -24,7 +24,7 @@ vector<vector<int>> insert(const vector<vector<int>>& intervals, const vector<in
 // Notes
 // -----
 // Complexity: O(n) time, O(n) for the output.
-// * Test it != end() before you read *it: && stops at the first false, and *end() is undefined behaviour.
+// * Test it != end() before you read *it: && stops at the first false, and *end() is undefined behavior.
 // * out.insert with a range appends the rest in one call and grows the vector at most once. push_back in the other
 //   loops may grow it several times; out.reserve(intervals.size() + 1) avoids that.
 // * partition_point finds both borders in O(log n), but copying the intervals stays O(n).

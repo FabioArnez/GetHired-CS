@@ -3,7 +3,7 @@
 Pattern: recursive DFS comparing two trees in lockstep, tried at every node     Similar: LeetCode 100, 572
 Why it matters: "walk two structures in lockstep" is the core of tree equality, symmetry checks,
 diffing and unification, and calling one recursive function from inside another is a step up
-from single-tree recursion. The follow-up (do it in linear time) leads to serialisation and
+from single-tree recursion. The follow-up (do it in linear time) leads to serialization and
 hashing of trees - the idea behind Merkle trees and deduplicating repeated sub-expressions.
 
 Problem

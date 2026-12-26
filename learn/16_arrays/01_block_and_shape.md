@@ -52,7 +52,7 @@ print(a[:, 2])                    # a whole column: ":" means "everything along 
 ```
 
 The restriction to one type and one block is what you get speed for. An operation on whole arrays runs in compiled
-code over neighbouring numbers, without looking at a Python object for each one.
+code over neighboring numbers, without looking at a Python object for each one.
 
 ```python run
 import time
@@ -277,7 +277,7 @@ axes, so row c of the result is column c of the original. Both only write a new 
 memory (a new shape and new step sizes), and no number is moved or copied, so the time does not depend on the size.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of the block whenever a result has the right shape and the wrong numbers: somewhere a reshape did what a
 transpose should have done. Think of views whenever an array changes that nobody seemed to write to. In an

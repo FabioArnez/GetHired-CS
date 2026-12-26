@@ -99,7 +99,7 @@ def test_random_against_brute_force():
         check(n, prereqs)
 
 
-def test_random_dags_with_relabelled_courses():
+def test_random_dags_with_relabeled_courses():
     rng = random.Random(2)
     for _ in range(100):
         n = rng.randint(2, 40)

@@ -23,7 +23,7 @@ ListNode* insert_sorted(ListNode* head, int x) {
 // Complexity: O(n) time for the walk, O(1) for the insertion itself, O(1) extra space.
 // * `prev->next = new ListNode(x, prev->next)` does both links in one line: the new node is complete before the
 //   assignment changes prev->next.
-// * The same walk with a pointer to a link needs no dummy, a favourite of C++ interviewers: ListNode** link = &head;
+// * The same walk with a pointer to a link needs no dummy, a favorite of C++ interviewers: ListNode** link = &head;
 //   while (*link && (*link)->val < x) link = &(*link)->next; *link = new ListNode(x, *link);
 // * std::list::insert(it, x) is O(1) once you have the iterator. Finding the place still walks: lower_bound on list
 //   iterators makes O(log n) comparisons and O(n) steps.

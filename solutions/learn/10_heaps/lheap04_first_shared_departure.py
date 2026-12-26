@@ -82,7 +82,7 @@ def first_shared_departure(timetables: Sequence[Sequence[int]]) -> int | None:
 #   Extra space: O(k).
 # The twist compared with the lesson's example: nothing is collected. The loop only compares each minute with
 #   the one handed over before it, and that is enough because the heap hands the minutes over in rising order:
-#   equal minutes are neighbours in that order.
+#   equal minutes are neighbors in that order.
 # Why two equal minutes in a row must come from two lines: a timetable is strictly increasing, so one line
 #   never delivers the same minute twice.
 # Ties inside the heap: two entries with the same minute are compared on their second element, the line

@@ -2,8 +2,8 @@
 
 Skills: torch.func (stack_module_state, functional_call, vmap), variance across members     Similar: PETS, MOPO, Plan2Explore
 Why it matters: planners exploit world-model errors - they find action sequences where the
-model is wrong in their favour. The standard fix is to measure epistemic uncertainty with an
-ensemble and add it to the planning cost. Evaluating K models in one vectorised call (instead
+model is wrong in their favor. The standard fix is to measure epistemic uncertainty with an
+ensemble and add it to the planning cost. Evaluating K models in one vectorized call (instead
 of a Python loop) is the modern PyTorch idiom, and the uncertainty term is where planning meets
 active inference: the "epistemic value" of expected free energy.
 
@@ -109,7 +109,7 @@ def plan_cost(
 # >>> HIDE
 # Notes
 # -----
-# * Vectorising an ensemble: vmap(functional_call) turns "run K models" into batched kernels:
+# * Vectorizing an ensemble: vmap(functional_call) turns "run K models" into batched kernels:
 #   for a Linear layer the stacked weight is (K, out, in) and vmap executes
 #   torch.einsum("koi,ni->kno", W, x) + b[:, None] - exactly what you would write by hand with
 #   stacked weights (bmm). The hand-written einsum is faster to trace but tied to one architecture;
@@ -120,10 +120,10 @@ def plan_cost(
 #   variance = mean of member variances (aleatoric, if members predict variances) + variance of
 #   member means (epistemic, this term). It shrinks with more data; aleatoric noise does not.
 # * The planner-exploits-the-model problem: CEM/MPPI search for the lowest predicted cost, and a
-#   model error in the right direction looks like a shortcut. Penalising disagreement
+#   model error in the right direction looks like a shortcut. Penalizing disagreement
 #   (+beta * dis, a pessimistic / risk-averse objective as in MOPO-style offline model-based RL)
 #   keeps plans where the model is trustworthy. Rewarding it (-beta * dis, as in Plan2Explore)
-#   instead drives EXPLORATION towards informative regions.
+#   instead drives EXPLORATION toward informative regions.
 # * Active inference view: expected free energy splits into pragmatic
 #   value (expected cost / log-preference - the task term) and epistemic value (expected
 #   information gain about hidden states or parameters). Ensemble disagreement is a standard
@@ -133,10 +133,10 @@ def plan_cost(
 #   mean (cheap, one trajectory). PETS-style "trajectory sampling" rolls out each member
 #   separately (K trajectories) and measures the spread of final states instead - it captures how
 #   uncertainty compounds, at K times the cost. A single-model alternative with a SIGReg-trained
-#   encoder: latents are pushed towards N(0, I), so ||z||^2 of imagined latents is a cheap
+#   encoder: latents are pushed toward N(0, I), so ||z||^2 of imagined latents is a cheap
 #   out-of-distribution score (a hypothesis worth testing, related to LaREx's latent entropy).
 # * Pitfalls: loop over members (K times slower on GPU); unbiased variance with K = 2 (doubles
-#   the number - fine, but be consistent); members initialised identically (zero disagreement
+#   the number - fine, but be consistent); members initialized identically (zero disagreement
 #   everywhere: diversity comes from different seeds / bootstraps); forgetting in_dims=None for
 #   the shared inputs (vmap would try to split z across members).
 # <<< HIDE

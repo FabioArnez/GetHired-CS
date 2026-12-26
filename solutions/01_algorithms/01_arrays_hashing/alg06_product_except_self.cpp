@@ -25,7 +25,7 @@ vector<int> product_except_self(const vector<int>& nums) {
 // Notes
 // -----
 // Complexity: O(n) time, O(1) extra space besides the output.
-// * Ask how large the products can get: 30^7 already exceeds an int, and signed overflow is undefined behaviour. The
+// * Ask how large the products can get: 30^7 already exceeds an int, and signed overflow is undefined behavior. The
 //   last `prefix *= nums[i]` computes the product of all numbers, so it can overflow although every answer fits.
 // * `for (size_t i = n - 1; i >= 0; --i)` never ends: an unsigned number is always >= 0. Count down with an int.
 // * Returning `out` by value costs nothing: the vector is moved, or built in place at the caller. Do not write

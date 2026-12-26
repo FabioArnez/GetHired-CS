@@ -96,7 +96,7 @@ def test_overconfident_model_has_large_ece():
     assert 0.0 <= ece <= mce <= 1.0
 
 
-def test_ece_is_biased_upwards_on_small_samples():
+def test_ece_is_biased_upward_on_small_samples():
     # Same perfectly calibrated process: ECE on 100 samples is far from 0, on 50k it is close.
     rng = np.random.default_rng(4)
 

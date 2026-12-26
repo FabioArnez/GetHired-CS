@@ -26,7 +26,7 @@ Constraints
 
 Aim for
 -------
-O(n) time with a loop that fills a list. The tests use a row of 100 000 cells: a recursion with a memory would
+O(n) time with a loop that fills a list. The tests use a row of 100,000 cells: a recursion with a memory would
 need a chain of calls far deeper than Python allows.
 """
 

@@ -1,9 +1,9 @@
-"""np11 · k-Nearest-Neighbours Classifier  (easy · 20 min)
+"""np11 · k-Nearest-Neighbors Classifier  (easy · 20 min)
 
-Skills: distance matrix, argpartition, vectorised vote with a tie rule     Similar: sklearn KNeighborsClassifier
+Skills: distance matrix, argpartition, vectorized vote with a tie rule     Similar: sklearn KNeighborsClassifier
 Why it matters: a quick end-to-end "implement a classifier in NumPy" question that combines
 three idioms (distance matrix, top-k, counting per row). It is also the backbone of k-NN
-out-of-distribution scores on embeddings (distance to the k-th neighbour).
+out-of-distribution scores on embeddings (distance to the k-th neighbor).
 
 Problem
 -------
@@ -12,8 +12,8 @@ necessarily 0..C-1 without gaps); query points X_test (M, d). Implement
 
     pairwise_sq_dists(A, B) -> (len(A), len(B)) squared Euclidean distances, no loops.
 
-    majority_vote(neighbour_labels, n_classes) -> (M,)
-        neighbour_labels is an (M, k) int array with values in [0, n_classes). For each row,
+    majority_vote(neighbor_labels, n_classes) -> (M,)
+        neighbor_labels is an (M, k) int array with values in [0, n_classes). For each row,
         return the most frequent label; if several labels tie, return the SMALLEST of them.
 
     knn_predict(X_train, y_train, X_test, k) -> (M,) int
@@ -31,8 +31,8 @@ Examples
 
 Aim for
 -------
-No Python loops over queries or neighbours. O(M N d) for distances, O(M N) for selecting
-neighbours with argpartition, O(M (k + C)) for the vote.
+No Python loops over queries or neighbors. O(M N d) for distances, O(M N) for selecting
+neighbors with argpartition, O(M (k + C)) for the vote.
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ import numpy as np
 # >>> HIDE
 HINTS = [
     "Distances: the ||a||^2 + ||b||^2 - 2 a.b trick from np01 gives the (M, N) matrix in one matmul.",
-    "Neighbours: np.argpartition(D2, k - 1, axis=1)[:, :k] are the column indices of the k "
+    "Neighbors: np.argpartition(D2, k - 1, axis=1)[:, :k] are the column indices of the k "
     "smallest distances per row (order does not matter for a vote); y_train[those] is (M, k).",
     "Vote: counts = np.zeros((M, C), int); np.add.at(counts, (np.arange(M)[:, None], labels), 1). "
     "counts.argmax(axis=1) returns the FIRST maximum, i.e. the smallest label among ties.",
@@ -57,12 +57,12 @@ def pairwise_sq_dists(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     # <<< SOLUTION
 
 
-def majority_vote(neighbour_labels: np.ndarray, n_classes: int) -> np.ndarray:
+def majority_vote(neighbor_labels: np.ndarray, n_classes: int) -> np.ndarray:
     # >>> SOLUTION
-    M = neighbour_labels.shape[0]
+    M = neighbor_labels.shape[0]
     counts = np.zeros((M, n_classes), dtype=np.int64)
     rows = np.arange(M)[:, None]  # (M, 1) broadcasts against (M, k)
-    np.add.at(counts, (rows, neighbour_labels), 1)  # unbuffered: repeated labels accumulate
+    np.add.at(counts, (rows, neighbor_labels), 1)  # unbuffered: repeated labels accumulate
     return counts.argmax(axis=1)  # argmax returns the first (= smallest) label among ties
     # <<< SOLUTION
 
@@ -81,7 +81,7 @@ def knn_predict(X_train: np.ndarray, y_train: np.ndarray, X_test: np.ndarray, k:
 # Complexity: distances O(M N d) time and O(M N) memory (chunk the queries if M N is large);
 #   argpartition O(M N); vote O(M (k + C)). No training cost at all: k-NN is "lazy".
 # Tie rules (always state them): vote ties -> smallest label here; other common choices are
-#   the label of the single nearest neighbour among the tied classes, or distance-weighted
+#   the label of the single nearest neighbor among the tied classes, or distance-weighted
 #   votes (weights 1 / d), which make exact ties unlikely. For binary problems pick an odd k.
 # Pitfalls:
 #   * counts[rows, labels] += 1 is buffered: repeated labels in a row count once. Use np.add.at,
@@ -89,15 +89,15 @@ def knn_predict(X_train: np.ndarray, y_train: np.ndarray, X_test: np.ndarray, k:
 #   * np.bincount works on 1-D arrays only; for a per-row count, offset the labels:
 #     np.bincount((labels + C * np.arange(M)[:, None]).ravel(), minlength=M * C).reshape(M, C).
 #   * Predicting on the training set with k = 1 gives 100% accuracy (each point is its own
-#     neighbour): evaluate on held-out data or exclude self-matches.
-#   * Features on different scales: standardise first, or the largest feature decides alone.
+#     neighbor): evaluate on held-out data or exclude self-matches.
+#   * Features on different scales: standardize first, or the largest feature decides alone.
 # Follow-ups:
 #   * Large N: exact search is O(N) per query; use KD-trees (low d), or approximate methods
-#     (HNSW graphs, IVF / product quantisation as in FAISS) for embeddings.
+#     (HNSW graphs, IVF / product quantization as in FAISS) for embeddings.
 #   * Curse of dimensionality: in high d, distances concentrate (nearest and farthest become
 #     similar), which is why k-NN on raw pixels is poor but works on learned embeddings.
 #   * k-NN OoD detection (Sun et al., 2022): the distance to the k-th nearest training
-#     embedding (after L2 normalisation) is a strong, assumption-free OoD score.
-#   * Regression: average the neighbours' targets instead of voting.
+#     embedding (after L2 normalization) is a strong, assumption-free OoD score.
+#   * Regression: average the neighbors' targets instead of voting.
 # Related: np01 (distances), np04 (top-k with argpartition), np09 (k-means).
 # <<< HIDE

@@ -1,10 +1,10 @@
-"""pt09 · Optimisers from Scratch: SGD with Momentum, Adam, AdamW  (medium · 30 min)
+"""pt09 · Optimizers from Scratch: SGD with Momentum, Adam, AdamW  (medium · 30 min)
 
 Skills: torch.optim.Optimizer API (param_groups, state, step), in-place updates under no_grad
 Similar: "implement Adam" (a classic ML-coding question)
 Why it matters: writing Adam from memory, with bias correction and the AdamW distinction,
 is one of the most common ML coding questions. It also tests whether you know how PyTorch
-optimisers are structured (param_groups carry hyper-parameters, self.state carries buffers),
+optimizers are structured (param_groups carry hyper-parameters, self.state carries buffers),
 which you need for schedulers, parameter groups (pt11) and checkpointing (pt15).
 
 Background
@@ -17,18 +17,18 @@ whose .grad is None must be skipped (no update, no decay, no state).
 
 Problem
 -------
-Implement `step(closure=None)` for three optimisers whose __init__ is given. If a closure is
+Implement `step(closure=None)` for three optimizers whose __init__ is given. If a closure is
 passed, call it (with gradients enabled) first and return its result; otherwise return None.
 
   * `SGDMomentum(params, lr, momentum=0.0, weight_decay=0.0)` = torch.optim.SGD with
     dampening=0, nesterov=False:
         g = grad + weight_decay * p
         buf = g                    on the first step (for this parameter)
-        buf = momentum * buf + g   afterwards              (only if momentum != 0; else buf = g)
+        buf = momentum * buf + g   afterward              (only if momentum != 0; else buf = g)
         p   = p - lr * buf
   * `Adam(params, lr=1e-3, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)` = torch.optim.Adam.
     With t the per-parameter step count (1 on the first step):
-        g = grad + weight_decay * p                        (L2 regularisation, "coupled")
+        g = grad + weight_decay * p                        (L2 regularization, "coupled")
         m = b1 * m + (1 - b1) * g;       v = b2 * v + (1 - b2) * g^2        (m, v start at 0)
         m_hat = m / (1 - b1^t);          v_hat = v / (1 - b2^t)
         p = p - lr * m_hat / (sqrt(v_hat) + eps)
@@ -152,7 +152,7 @@ class Adam(Optimizer):
                 t, m, v = state["step"], state["exp_avg"], state["exp_avg_sq"]
                 m.mul_(b1).add_(g, alpha=1 - b1)
                 v.mul_(b2).addcmul_(g, g, value=1 - b2)
-                # bias correction: m and v start at 0, so early EMAs are biased towards 0
+                # bias correction: m and v start at 0, so early EMAs are biased toward 0
                 bc1, bc2 = 1 - b1**t, 1 - b2**t
                 denom = v.sqrt().div_(math.sqrt(bc2)).add_(eps)  # sqrt(v_hat) + eps
                 p.addcdiv_(m, denom, value=-lr / bc1)  # p -= lr * m_hat / denom
@@ -179,9 +179,9 @@ class AdamW(Adam):
 # -----
 # * Why AdamW differs from Adam + L2 (Loshchilov & Hutter, 2019). With L2 the decay term
 #   wd * p is added to the gradient and then divided by sqrt(v_hat): weights with a large
-#   gradient history are barely regularised, weights with tiny gradients are regularised hugely.
+#   gradient history are barely regularized, weights with tiny gradients are regularized hugely.
 #   On the very first step with zero data gradient, Adam+L2 moves every weight by about lr
-#   towards 0 regardless of its size (m_hat / sqrt(v_hat) = sign(p)): 10 -> 9.9 in the example.
+#   toward 0 regardless of its size (m_hat / sqrt(v_hat) = sign(p)): 10 -> 9.9 in the example.
 #   AdamW applies decay outside the adaptive scaling: every weight shrinks by the same factor
 #   (1 - lr * wd), which is what "weight decay" means for SGD. That is why LLM recipes use
 #   AdamW with wd ~0.1 and exclude biases / norms / embeddings (pt11).
@@ -192,7 +192,7 @@ class AdamW(Adam):
 #   about lr * sign(g). Without correction m would be 10x too small and sqrt(v) ~30x too small
 #   at t = 1 (first update ~3 lr). eps inside vs outside the sqrt is a known source of small mismatches.
 # * Memory: Adam keeps two fp32 buffers per parameter (8 bytes/param) on top of params and
-#   grads: the reason for ZeRO / FSDP sharding of optimiser state, 8-bit Adam, Adafactor.
+#   grads: the reason for ZeRO / FSDP sharding of optimizer state, 8-bit Adam, Adafactor.
 # * PyTorch SGD momentum is "p -= lr * buf, buf = mu * buf + g" (lr outside the buffer), which
 #   differs from the textbook v = mu * v - lr * g when lr changes during training.
 #   Nesterov: use g + mu * buf instead of buf in the update.
@@ -201,7 +201,7 @@ class AdamW(Adam):
 #   modifying p.grad in place (g += wd * p) corrupts gradients other code may read; creating
 #   state for params with grad None (they would still be decayed each step).
 # * Follow-ups: "Why eps?" (division by zero, also acts as a trust region: large eps -> SGD with
-#   momentum); "Adam vs SGD generalisation"; "what does Lion / Muon change?" (sign of the
-#   momentum; orthogonalised momentum for matrices).
+#   momentum); "Adam vs SGD generalization"; "what does Lion / Muon change?" (sign of the
+#   momentum; orthogonalized momentum for matrices).
 # * Related: pt10 (schedules, clipping), pt11 (parameter groups), pt15 (optimizer.state_dict()).
 # <<< HIDE

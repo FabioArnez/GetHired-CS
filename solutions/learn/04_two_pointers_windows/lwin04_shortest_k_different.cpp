@@ -26,7 +26,7 @@ int shortest_k_different(const vector<int>& nums, int k) {
 // * find, then --it->second, then erase(it) is one lookup. counts[x] followed by counts.erase(x) is two.
 // * counts.size() counts keys, not copies, and a key with the count 0 is still a key. Without erase the loop would not
 //   stop, and left would run out of the vector.
-// * INT_MAX is a safe start for a minimum as long as nobody adds to it: INT_MAX + 1 is undefined behaviour.
+// * INT_MAX is a safe start for a minimum as long as nobody adds to it: INT_MAX + 1 is undefined behavior.
 // * When the values are small, for example letters, a vector<int> of counts and a separate number of different values
 //   are faster than a map.
 // <<< HIDE

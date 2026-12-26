@@ -57,7 +57,7 @@ def count_packings(weights: list[int], room: int) -> int:
         #    "leave it" (the count the cell holds) with "take it" (the count of the cell w places to the
         #    left, as it was before this item). Walk the capacities in the direction that keeps it so.
         # >>> SOLUTION
-        for c in range(room, w - 1, -1):  # downwards: ways[c - w] does not contain this item yet
+        for c in range(room, w - 1, -1):  # downward: ways[c - w] does not contain this item yet
             ways[c] += ways[c - w]
         # <<< SOLUTION
     return ways[room]  # 5. where the answer is: all items, the full capacity
@@ -70,7 +70,7 @@ def count_packings(weights: list[int], room: int) -> int:
 # The twist: the combining step is a sum, not a max, and the row starts with ones. "At most c" is what makes
 #   the first row all ones: the empty choice fits into every capacity. (For "exactly c" the row would start
 #   as 1 followed by zeros.)
-# Direction: walking upwards, ways[c - w] would already include choices that contain this item, and adding it
+# Direction: walking upward, ways[c - w] would already include choices that contain this item, and adding it
 #   again would count packings that hold the item twice. count_packings([2], 6) would return 4, not 2.
 # Capacities below w are not visited: the item does not fit, and "leave it" keeps the count as it is.
 # Python's integers do not overflow, which matters here: with 100 light items the count has 31 digits.

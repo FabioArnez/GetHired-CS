@@ -23,7 +23,7 @@ def test_examples():
     check([1, 2, 2, 7])
 
 
-def test_equal_neighbours_are_not_a_drop():
+def test_equal_neighbors_are_not_a_drop():
     check([4, 4, 4])
     check([6, 6, 5, 5])
 

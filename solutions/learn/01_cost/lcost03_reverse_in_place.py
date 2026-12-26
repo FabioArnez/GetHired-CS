@@ -41,7 +41,7 @@ def reverse_in_place(nums: list[int]) -> None:
         # >>> SOLUTION
         nums[i], nums[j] = nums[j], nums[i]
         # <<< SOLUTION
-        # 4. move both indices one place towards the middle.
+        # 4. move both indices one place toward the middle.
         # >>> SOLUTION
         i += 1
         j -= 1

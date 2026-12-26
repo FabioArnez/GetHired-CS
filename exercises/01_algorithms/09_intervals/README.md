@@ -5,7 +5,7 @@ genomic regions, bounding boxes in 1-D. Almost every one of them is solved by **
 linear sweep** that keeps a small amount of state (the last merged interval, the rooms in use, two
 pointers). The hard part is not the algorithm but the boundary conditions.
 
-## Recognise it
+## Recognize it
 
 * The input is a list of pairs `[start, end]`: meetings, bookings, ranges, segments.
 * **"Merge", "overlap", "free time", "insert", "intersect", "how many at once", "minimum rooms"**.

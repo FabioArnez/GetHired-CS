@@ -530,11 +530,11 @@ def test_a_table_tells_what_the_next_line_reads_and_writes():
     assert "`dp[1][1]` changed from 0 to 1" in next(s["note"] for s in steps if s["note"].startswith("Line 9 ran"))
 
 
-def test_a_graph_is_read_off_a_dict_or_a_list_of_neighbours():
+def test_a_graph_is_read_off_a_dict_or_a_list_of_neighbors():
     steps = run(GRAPHS)["steps"]
     v = dict(steps[-1]["frames"][0]["vars"])
     assert tracer.graph_of(v["adj"]) == {"nodes": ["A", "B", "C", "D"], "edges": [("A", "B", None), ("A", "C", None), ("B", "A", None), ("C", "A", None)]}
-    assert tracer.graph_of(v["roads"])["edges"][:2] == [("S", "A", "4"), ("S", "B", "1")], "a neighbour may come with a weight"
+    assert tracer.graph_of(v["roads"])["edges"][:2] == [("S", "A", "4"), ("S", "B", "1")], "a neighbor may come with a weight"
     assert tracer.graph_of(v["ring"])["nodes"] == [0, 1, 2] and tracer.graph_of(v["flat"]) is None
     assert tracer.graph_layout(steps, "adj") == {"nodes": [["A", 0.5, 0], ["B", 0.0, 1], ["C", 1.0, 1], ["D", 2.4, 0]], "directed": False, "flow": "down"}
     roads = tracer.graph_layout(steps, "roads")

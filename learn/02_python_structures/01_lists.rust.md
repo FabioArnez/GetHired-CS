@@ -17,7 +17,7 @@ fn main() {
 
 | Python | Rust | cost |
 |---|---|---|
-| `nums.append(x)` | `v.push(x)` | O(1), amortised |
+| `nums.append(x)` | `v.push(x)` | O(1), amortized |
 | `nums.pop()` | `v.pop()`, an `Option` | O(1) |
 | `nums.insert(0, x)`, `nums.pop(0)` | `v.insert(0, x)`, `v.remove(0)` | O(n) |
 | `x in nums` | `v.contains(&x)` | O(n) |

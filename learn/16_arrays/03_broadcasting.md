@@ -279,8 +279,8 @@ along axis 2 removes the 4 and leaves one number for each of the 6 * 9 pairs of 
 - **The stretching is free.** No copies are written. NumPy reads the same numbers several times.
 - **The result is not.** For n and m things it holds n * m numbers, and each of them takes time to compute and memory
   to keep: 8 bytes for a `float64` or an `int64`, 1 byte for a True or False.
-- **Every pair of rows costs one axis more.** With 10 000 rows on each side and 100 numbers per row, the array in the
-  middle has 10 000 * 10 000 * 100 numbers. That is 80 GB as `float64`, even if the next line reduces it to one number
+- **Every pair of rows costs one axis more.** With 10,000 rows on each side and 100 numbers per row, the array in the
+  middle has 10,000 * 10,000 * 100 numbers. That is 80 GB as `float64`, even if the next line reduces it to one number
   per pair, because the large array is built first.
 
 There are two ways out. Handle the rows of one side in portions, say 500 at a time, and reduce each portion before the
@@ -288,12 +288,12 @@ next one starts. Or find a formula that reaches the result for all pairs without
 interviewer who asks for "every pair" will usually ask for the memory next.
 
 ::: quiz
-`a` has 20 000 numbers and `b` has 30 000, both `float64` (8 bytes per number). How much memory does the result of
+`a` has 20,000 numbers and `b` has 30,000, both `float64` (8 bytes per number). How much memory does the result of
 `a[:, None] - b[None, :]` need?
 
 - [ ] About 0.4 MB, as much as `a` and `b` together :: That is what the two inputs need. The result has a cell for every pair.
 - [ ] Next to nothing, because stretched arrays are not copied :: The stretched inputs are not copied, that is true. But the differences are new numbers, and they have to be stored somewhere.
-- [x] About 4.8 GB :: 20 000 * 30 000 is 600 million cells, at 8 bytes each.
+- [x] About 4.8 GB :: 20,000 * 30,000 is 600 million cells, at 8 bytes each.
 - [ ] About 0.24 MB, the size of the larger input :: The result takes the larger length on **each** of its two axes, so the two lengths are multiplied.
 :::
 
@@ -335,7 +335,7 @@ that is 3 against 4, an error. With 4 columns it fits, and the mean of row j is 
 to stand on axis 0, in shape (4, 1): `x.mean(axis=1, keepdims=True)`, or `x.mean(axis=1)[:, None]`.
 :::
 
-## How to recognise it
+## How to recognize it
 
 The signal is the word "every" used twice: every departure with every arrival, each query with each document. In code
 it is a double loop whose body uses only `a[i]` and `b[j]`. Give each side an axis of its own, and say the shape of the

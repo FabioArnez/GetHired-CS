@@ -749,7 +749,7 @@ def test_trace_and_pattern_blocks_parse(tmp_path):
     half_open = ls.parse_lesson(write_lesson(tmp_path, PATH_FILES["learn/01_basics/01_stepping.md"].replace("nums[lo..hi] mark=nums[mid] hide=target", "nums[lo:hi] stack=st,undo queue=q")))
     assert half_open.blocks[1]["options"]["spans"][0]["inclusive"] is False
     assert (half_open.blocks[1]["options"]["stack"], half_open.blocks[1]["options"]["queue"]) == (["st", "undo"], ["q"])
-    for bad in ("span=nums", "mark=mid", "colour=red", "span=nums[lo-hi]"):
+    for bad in ("span=nums", "mark=mid", "color=red", "span=nums[lo-hi]"):
         with pytest.raises(ls.LessonError) as err:
             ls.parse_lesson(write_lesson(tmp_path, PATH_FILES["learn/01_basics/01_stepping.md"].replace("span=nums[lo..hi]", bad)))
         assert "cannot read the option" in str(err.value), f"{bad}: {err.value}"
@@ -1534,7 +1534,7 @@ Row by row.
 """
 
 HAND_GRAPH = """::: hand show=adj,order graph=adj
-Click A, then its neighbours in the order they are listed.
+Click A, then its neighbors in the order they are listed.
 
 ```python
 adj = {"A": ["B", "C"], "B": ["A"], "C": ["A"]}
@@ -1670,7 +1670,7 @@ def test_selfcheck_validates_drawings(drawings):
             "`h` cannot be drawn as a grid (grid=h)",
             "cell=g[...] needs `g` to be drawn with grid= or table=",
             "shade=h[...] needs `h` to be drawn with grid=, table= or graph=",
-            "has a neighbour that is not a key of the dict",
+            "has a neighbor that is not a key of the dict",
             "has 11 nodes; keep a drawn graph within 10",
             "`p` cannot be drawn as a forest (forest=p)",
             "`xs` cannot be drawn as intervals (intervals=xs)",

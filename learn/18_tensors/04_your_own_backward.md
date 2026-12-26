@@ -78,7 +78,7 @@ The table of "how much does output i move when input j moves" is called the **Ja
 incoming vector multiplied by that table, so the job of `backward` has the name **vector-Jacobian product**.
 
 ::: hand show=J labels=J[outputs,inputs]
-The operation takes the differences of neighbours: y0 = x1 - x0, y1 = x2 - x1, y2 = x3 - x2. `J` is its table: a row
+The operation takes the differences of neighbors: y0 = x1 - x0, y1 = x2 - x1, y2 = x3 - x2. `J` is its table: a row
 for each output, a column for each input, and in each cell how much that output moves when that input moves by 1. All
 cells show 0 at the start. Click every cell that is **not** 0, in reading order: upper rows first, and from left to
 right within a row. You are finished when no such cell is left.
@@ -311,7 +311,7 @@ and in many operations nearly all of them are 0. The loss is a single number, so
 enough to work out one number for each input, and that can be done directly, at a cost close to that of the forward pass.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of a custom backward when a gradient is `nan` or `inf` although the true slope is harmless, when an operation
 keeps far more in memory than its rule needs, or when a step is flat (rounding, picking the largest) and something in

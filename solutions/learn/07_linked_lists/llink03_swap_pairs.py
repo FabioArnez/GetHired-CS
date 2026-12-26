@@ -1,4 +1,4 @@
-"""llink03 · Swap Neighbours in Pairs  (easy · 10 min)
+"""llink03 · Swap Neighbors in Pairs  (easy · 10 min)
 
 Lesson: Rewiring: change the links without losing the list (learn/07_linked_lists)
 Kind: complete the missing lines. The dummy, the loop and the names for the two nodes of a pair are given.

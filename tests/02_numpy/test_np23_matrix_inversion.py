@@ -234,7 +234,7 @@ def test_solve_needs_pivoting(i):
 
 def test_solve_does_not_form_the_inverse(monkeypatch):
     def no_invert(A):
-        raise AssertionError("solve must not call invert: factorise with lu, then substitute")
+        raise AssertionError("solve must not call invert: factorize with lu, then substitute")
 
     monkeypatch.setattr(m, "invert", no_invert)
     A = np.array([[4.0, 1.0, 2.0], [1.0, 5.0, 3.0], [2.0, 3.0, 6.0]])

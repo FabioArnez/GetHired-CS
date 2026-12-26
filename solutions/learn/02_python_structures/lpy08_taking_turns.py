@@ -43,7 +43,7 @@ HINTS = [
     "Each turn: `job, left = queue.popleft()`. If `left <= turn` the job is finished: append `job` to the "
     "answer. Otherwise `queue.append((job, left - turn))`.",
     "Use `collections.deque` and `popleft()`. `pop(0)` on a list gives the same answers but shifts the whole "
-    "line on every turn, which is far too slow for 200 000 jobs.",
+    "line on every turn, which is far too slow for 200,000 jobs.",
 ]
 # <<< HIDE
 
@@ -69,7 +69,7 @@ def finish_order(work: list[int], turn: int) -> list[int]:
 # The twist compared with the lesson's help desk: an item that is not finished goes back into the queue, and
 #   each item carries two things (who it is, and how much is left). A queue of tuples does both.
 # The trap is `line.pop(0)` on a list: correct, but every call moves the rest of the line one slot to the left.
-#   With 200 000 jobs that is tens of billions of moves. `popleft()` on a deque moves nothing.
+#   With 200,000 jobs that is tens of billions of moves. `popleft()` on a deque moves nothing.
 # A list with a moving "front" index (read `line[front]`, then `front += 1`) is also O(1) per turn, but the
 #   list keeps every finished entry: it grows by one slot per turn and is never trimmed.
 # Without simulating: job i finishes in round ceil(work[i] / turn), and within one round jobs finish in index

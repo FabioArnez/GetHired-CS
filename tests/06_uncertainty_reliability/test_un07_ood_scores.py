@@ -90,12 +90,12 @@ def test_mahalanobis_detects_off_manifold_ood():
     # which a Euclidean detector barely notices but the covariance-aware one does.
     rng = np.random.default_rng(4)
     scale = np.array([3.0, 0.1])
-    centres = np.array([[0.0, 0.0], [0.0, 5.0]])
+    centers = np.array([[0.0, 0.0], [0.0, 5.0]])
     labels = np.repeat([0, 1], 300)
-    train = centres[labels] + rng.normal(size=(600, 2)) * scale
+    train = centers[labels] + rng.normal(size=(600, 2)) * scale
     means, cov = m.fit_mahalanobis(train, labels, shrinkage=0.01)
-    id_test = centres[np.repeat([0, 1], 200)] + rng.normal(size=(400, 2)) * scale
-    ood = centres[np.repeat([0, 1], 200)] + np.array([0.0, 1.0]) + rng.normal(size=(400, 2)) * 0.1
+    id_test = centers[np.repeat([0, 1], 200)] + rng.normal(size=(400, 2)) * scale
+    ood = centers[np.repeat([0, 1], 200)] + np.array([0.0, 1.0]) + rng.normal(size=(400, 2)) * 0.1
     X = np.r_[id_test, ood]
     is_ood = np.r_[np.zeros(400), np.ones(400)]
     auc_maha = auroc(m.mahalanobis_score(X, means, cov), is_ood)

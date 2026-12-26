@@ -10,7 +10,7 @@ Q_Z90 = np.array([S2, 0.0, 0.0, S2])  # 90 degrees about z
 
 def random_quats(rng, n):
     q = rng.normal(size=(n, 4))
-    return q * rng.uniform(0.5, 2.0, size=(n, 1))  # deliberately NOT unit: implementations must normalise
+    return q * rng.uniform(0.5, 2.0, size=(n, 1))  # deliberately NOT unit: implementations must normalize
 
 
 def expm_skew(axis, angle, terms=40):
@@ -39,7 +39,7 @@ def test_known_90_degree_rotations():
     Rx = m.axis_angle_to_matrix(np.array([1.0, 0.0, 0.0]), np.pi / 2)
     np.testing.assert_allclose(Rx, [[1, 0, 0], [0, 0, -1], [0, 1, 0]], atol=1e-12)
     np.testing.assert_allclose(Rx @ [0, 1, 0], [0, 0, 1], atol=1e-12, err_msg="+90 deg about x maps y to z")
-    Ry = m.axis_angle_to_matrix(np.array([0.0, 2.0, 0.0]), np.pi / 2)  # unnormalised axis
+    Ry = m.axis_angle_to_matrix(np.array([0.0, 2.0, 0.0]), np.pi / 2)  # unnormalized axis
     np.testing.assert_allclose(Ry @ [0, 0, 1], [1, 0, 0], atol=1e-12, err_msg="+90 deg about y maps z to x")
 
 

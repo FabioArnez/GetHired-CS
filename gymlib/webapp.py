@@ -356,7 +356,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def make_server(port: int = 8765, token: str | None = None) -> ThreadingHTTPServer:
-    """Bind the first free port from `port` upwards (port 0 = any free port)."""
+    """Bind the first free port from `port` upward (port 0 = any free port)."""
     last_error: OSError | None = None
     candidates = [0] if port == 0 else range(port, port + 20)
     for p in candidates:

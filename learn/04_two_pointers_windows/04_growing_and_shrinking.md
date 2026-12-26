@@ -39,12 +39,12 @@ print(best)
 `total` is always the sum of the values from position `left` to position `right`. Each round takes one more
 value in on the right, and the `while` loop then drops values on the left until the total is at most 5 again.
 `best` is the largest number of values the stretch ever held: 3, for the values 1, 1, 2 at the end. No four
-neighbours in this list add up to 5 or less.
+neighbors in this list add up to 5 or less.
 :::
 
 ## The slow way: try every stretch
 
-A **stretch** of a list is a run of neighbouring values (a contiguous subarray), and a **window** is a stretch
+A **stretch** of a list is a run of neighboring values (a contiguous subarray), and a **window** is a stretch
 that you move along the list. A window of fixed size answers questions about every k values in a row. In the
 next problem no length is given, because the length is the question.
 
@@ -70,8 +70,8 @@ loop always runs to the end of the list, which is n + (n - 1) + ... + 1 addition
 
 | n values | additions when the whole list fits |
 |---|---|
-| 1 000 | about 500 000 |
-| 100 000 | about 5 000 000 000 |
+| 1,000 | about 500,000 |
+| 100,000 | about 5,000,000,000 |
 
 Look at what is repeated. Suppose the walk from `start` got as far as position `end` before the sum went over
 the budget. The stretch from `start + 1` to `end` is a part of that one, so it fits as well. The slow version
@@ -145,7 +145,7 @@ def longest_within(nums, budget):
 
 Here it is on `[2, 3, 4, 1, 1, 2]` with `budget = 5`, one row per round:
 
-| `right` | enters | leaves | `left` afterwards | `total` | length | `best` |
+| `right` | enters | leaves | `left` afterward | `total` | length | `best` |
 |---|---|---|---|---|---|---|
 | 0 | 2 | | 0 | 2 | 1 | 1 |
 | 1 | 3 | | 0 | 5 | 2 | 2 |
@@ -370,7 +370,7 @@ stopped being valid. After the loop there is nothing left to record: every valid
 
 Here is `shortest_reaching` on `[1, 4, 2, 3, 1, 6]` with `target = 7`:
 
-| `right` | enters | valid windows recorded (their lengths) | `left` afterwards | `total` afterwards | `best` |
+| `right` | enters | valid windows recorded (their lengths) | `left` afterward | `total` afterward | `best` |
 |---|---|---|---|---|---|
 | 0 | 1 | none | 0 | 1 | none yet |
 | 1 | 4 | none | 0 | 5 | none yet |
@@ -534,7 +534,7 @@ breaks that: a stretch that was over the budget can come back under it later. On
 of 3 the window drops the 5 at once and reports 2, although the whole list fits.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for this window when a problem asks for the **longest** or the **shortest stretch** (a substring, a
 contiguous subarray) that satisfies a condition, and the condition only gets worse as the stretch grows, or

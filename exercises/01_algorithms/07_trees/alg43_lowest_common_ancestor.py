@@ -1,7 +1,7 @@
 """alg43 · Lowest Common Ancestor  (medium · 25 min)
 
 Pattern: post-order DFS that reports what it found              Similar: LeetCode 236
-Why it matters: a favourite because the elegant solution is short but needs a precise
+Why it matters: a favorite because the elegant solution is short but needs a precise
 argument for why it is correct. Being able to state what your recursive function returns
 ("the LCA if both are below me, else whichever target I found, else None") is the skill.
 

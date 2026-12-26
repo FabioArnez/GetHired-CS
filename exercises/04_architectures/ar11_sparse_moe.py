@@ -23,7 +23,7 @@ Implement `SparseMoE(d_model, d_hidden, n_experts, top_k=2)`:
     Return y: (B, T, d_model) and router_logits: (B, T, n_experts) (needed for the auxiliary loss).
   * Sparsity requirement: call each expert ONCE per forward pass, on a (n_e, d_model) batch holding
     exactly the n_e tokens routed to it (skip experts with no tokens). Running every expert on every
-    token and masking afterwards is numerically fine but defeats the purpose; the tests count the
+    token and masking afterward is numerically fine but defeats the purpose; the tests count the
     rows each expert processes.
 
 Also implement the Switch-Transformer load-balancing loss

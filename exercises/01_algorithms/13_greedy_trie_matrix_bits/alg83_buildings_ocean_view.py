@@ -2,7 +2,7 @@
 
 Pattern: right-to-left scan with a running maximum                 Similar: LeetCode 1762
 Why it matters: "compare each element with everything on one side" is O(n^2) until you notice
-that only one summary of that side matters (here: its maximum). Recognising which summary
+that only one summary of that side matters (here: its maximum). Recognizing which summary
 suffices, a running max, a monotonic stack, a prefix sum, is a recurring interview skill.
 
 Problem

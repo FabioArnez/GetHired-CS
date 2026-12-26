@@ -96,7 +96,7 @@ def pad_collate(batch: list[tuple[torch.Tensor, torch.Tensor]], pad_value: int =
     lengths = torch.tensor([len(s) for s in seqs], dtype=torch.long)  # (B,)
     B, T = len(seqs), int(lengths.max()) if len(seqs) else 0
     tokens = torch.full((B, T), pad_value, dtype=torch.long)
-    for i, s in enumerate(seqs):  # a loop over the batch is fine: B is small, copies are vectorised
+    for i, s in enumerate(seqs):  # a loop over the batch is fine: B is small, copies are vectorized
         tokens[i, : len(s)] = s
     mask = torch.arange(T)[None, :] < lengths[:, None]  # (1, T) vs (B, 1) -> (B, T) bool
     return {"tokens": tokens, "lengths": lengths, "mask": mask, "labels": torch.stack(labels)}
@@ -117,7 +117,7 @@ def masked_mean_pool(h: torch.Tensor, mask: torch.Tensor) -> torch.Tensor:
 #   lengths ("stack expects each tensor to be equal size"). Padding per batch (not to a global
 #   maximum) keeps tensors as small as possible.
 # * Reduce padding further by bucketing: sort indices by length in chunks and batch
-#   neighbours together (a custom Sampler / batch_sampler). Transformers can instead pack
+#   neighbors together (a custom Sampler / batch_sampler). Transformers can instead pack
 #   several sequences into one row with a block-diagonal attention mask.
 # * Using the mask downstream:
 #     - attention: mask out padded KEYS (True = may attend, as in ar02) -> key_mask[:, None, None, :];

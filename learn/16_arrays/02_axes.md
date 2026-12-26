@@ -29,7 +29,7 @@ print(x.sum(axis=0).tolist())
 
 The result has three numbers, one for each column: 1 + 10, 2 + 20, 3 + 30. The answer many people expect is
 `[6, 60]`, the totals of the two rows. Axis 0 is the axis of the rows, so `axis=0` sounds like "for each row". It
-means the opposite: the rows are what gets added together, and they are gone afterwards.
+means the opposite: the rows are what gets added together, and they are gone afterward.
 :::
 
 ## The axis you name is the one that disappears
@@ -320,7 +320,7 @@ combined, and one mean per column is left. To find the shape, write down the sha
 axis: (rows, columns) without the first length is (columns,). With `keepdims=True` the crossed-out length becomes 1.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Look for the words "per", "for each" and "of its own". The thing they name stays; every other axis goes into `axis=`.
 If the result is then used against the same array ("of its **own** total"), add `keepdims=True`.
@@ -331,5 +331,5 @@ reduction cannot help when the numbers to be combined do not lie along an axis, 
 a long list of purchases by many customers. That needs labels: see the lesson "Sums and means per group".
 
 PyTorch follows the same rule and writes `dim=` and `keepdim=`. The gym exercises "Batch Norm Forward and Backward"
-(np14) and "Normalisation Layers: LayerNorm, RMSNorm, BatchNorm1d" (pt13) turn on this question: along which axes are
+(np14) and "Normalization Layers: LayerNorm, RMSNorm, BatchNorm1d" (pt13) turn on this question: along which axes are
 the statistics computed, and so which axes disappear?

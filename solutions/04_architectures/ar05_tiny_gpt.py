@@ -1,6 +1,6 @@
 """ar05 · Tiny GPT  (hard · 45 min)
 
-Skills: embeddings, weight tying, initialisation, next-token loss       Similar: nanoGPT, GPT-2
+Skills: embeddings, weight tying, initialization, next-token loss       Similar: nanoGPT, GPT-2
 Why it matters: "build a small GPT and train it on a toy sequence" is a common take-home and
 live-coding task at LLM labs, and a good test of whether you know the whole pipeline, from
 token ids to a loss, including the details people get wrong: tied embeddings, the final
@@ -19,7 +19,7 @@ Implement `GPT(vocab_size, block_size, d_model, n_layers, n_heads)` with these a
   * `ln_f    = nn.LayerNorm(d_model)`                  final norm (needed with pre-LN blocks)
   * `lm_head = nn.Linear(d_model, vocab_size, bias=False)`, with its weight TIED to the
     token embedding: `lm_head.weight` must be the same Parameter as `tok_emb.weight`.
-  * Initialisation (GPT-2 style): every nn.Linear and nn.Embedding weight ~ N(0, 0.02^2),
+  * Initialization (GPT-2 style): every nn.Linear and nn.Embedding weight ~ N(0, 0.02^2),
     every nn.Linear bias = 0, LayerNorms left at their defaults (weight 1, bias 0).
 
 `forward(idx, targets=None) -> (logits, loss)`:
@@ -35,7 +35,7 @@ Examples
 --------
     model = GPT(vocab_size=64, block_size=16, d_model=32, n_layers=2, n_heads=4)
     logits, loss = model(torch.randint(64, (3, 10)), targets=torch.randint(64, (3, 10)))
-    logits.shape -> (3, 10, 64);  loss -> about log(64) = 4.16 at initialisation
+    logits.shape -> (3, 10, 64);  loss -> about log(64) = 4.16 at initialization
 
 Shapes
 ------
@@ -60,7 +60,7 @@ HINTS = [
     "x = block(x) for each block; x = ln_f(x); logits = lm_head(x).",
     "Hint 2: tie the weights with one assignment in __init__: self.lm_head.weight = self.tok_emb.weight. "
     "model.parameters() then yields that Parameter once.",
-    "Hint 3: initialise with a loop over self.modules(): if isinstance(module, (nn.Linear, nn.Embedding)) "
+    "Hint 3: initialize with a loop over self.modules(): if isinstance(module, (nn.Linear, nn.Embedding)) "
     "call nn.init.normal_(module.weight, 0.0, 0.02); for an nn.Linear with a bias, nn.init.zeros_(module.bias).",
     "Hint 4: loss = F.cross_entropy(logits.reshape(-1, V), targets.reshape(-1)). Parameters: each block has "
     "12 D^2 + 13 D; add V*D (shared embedding/head), block_size*D and 2*D for ln_f.",
@@ -109,7 +109,7 @@ class GPT(nn.Module):
                 nn.init.zeros_(module.bias)
         # === STUB
         # # TODO: store vocab_size / block_size; create tok_emb, pos_emb, blocks, ln_f, lm_head;
-        # #       tie lm_head.weight to tok_emb.weight; initialise weights N(0, 0.02^2), biases 0.
+        # #       tie lm_head.weight to tok_emb.weight; initialize weights N(0, 0.02^2), biases 0.
         # raise NotImplementedError
         # <<< SOLUTION
 

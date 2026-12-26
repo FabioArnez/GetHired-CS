@@ -1,7 +1,7 @@
 """wm05 · Random Token Masking with argsort and gather  (medium · 25 min)
 
 Skills: per-sample random permutations, argsort, torch.gather, inverse permutations    Similar: MAE, I-JEPA, V-JEPA
-Why it matters: every masked-modelling pipeline (MAE, the JEPA family) starts by dropping a
+Why it matters: every masked-modeling pipeline (MAE, the JEPA family) starts by dropping a
 random subset of tokens per sample, processing only the kept ones, and later putting tokens
 back in their original positions. Doing it batched, without a loop over samples, is a
 standard indexing drill - and the argsort trick is worth knowing by heart.
@@ -97,7 +97,7 @@ def unshuffle(x_shuffled: torch.Tensor, ids_restore: torch.Tensor) -> torch.Tens
 #   shuffled order and forgetting to unshuffle it; mixing up ids_shuffle and ids_restore.
 # * JEPA variants: I-JEPA / V-JEPA use structured masks instead - contiguous blocks (wm06), and
 #   in video "tubes" (the same spatial mask repeated over time) so the predictor cannot copy
-#   a token from the neighbouring frame. MAE's reconstruction loss is computed only on
+#   a token from the neighboring frame. MAE's reconstruction loss is computed only on
 #   removed tokens: (loss_per_token * mask).sum() / mask.sum().
 # * Follow-ups: "How do you give the encoder positional information after dropping tokens?"
 #   (add positional embeddings BEFORE masking, or gather the pos-embeddings with the same index);

@@ -27,7 +27,7 @@ int differing_positions(uint64_t a, uint64_t b) {
 // * In one line since C++20: popcount(a ^ b), from <bit>. It takes unsigned types only. Say that you know it, then
 //   write the loop.
 // * The types are unsigned on purpose. With a signed type, diff - 1 overflows for the smallest number, and that is
-//   undefined behaviour.
+//   undefined behavior.
 // * a ^ b != 0 means a ^ (b != 0) in C++, because != binds tighter than ^, & and |. Put the brackets.
 // * For int parameters, convert first: unsigned diff = a ^ b;. A shift loop on a negative int would never reach 0,
 //   because >> brings in copies of the sign bit.

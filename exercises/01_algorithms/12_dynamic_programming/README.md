@@ -2,12 +2,12 @@
 
 Dynamic programming (DP) is **recursion plus reuse**. You write the answer to a problem in terms of
 answers to smaller versions of the same problem; when the plain recursion would ask the same
-smaller question many times, you store each answer once and look it up afterwards.
+smaller question many times, you store each answer once and look it up afterward.
 
 Two properties make it work:
 
 * **Optimal substructure**: the answer for a state is built from the answers for smaller states
-  (the best path to a cell extends the best path to one of its neighbours).
+  (the best path to a cell extends the best path to one of its neighbors).
 * **Overlapping subproblems**: the recursion reaches the same state along many different routes,
   so storing answers turns exponential time into (number of states) x (cost per state).
 
@@ -17,7 +17,7 @@ induction is a bottom-up table. In general, the states are the nodes of a DAG, t
 its edges, and the evaluation order is a topological order. Every exercise here is a shortest,
 longest or counting path problem on such a DAG.
 
-## Recognise it
+## Recognize it
 
 Signals in the question:
 
@@ -74,9 +74,9 @@ grid = [[2, 1, 4],
 
 * State: `best(r, c)` = minimum cost of a path from (0, 0) to (r, c), including both cells.
 * Transition: the last move into (r, c) came from above or from the left, so
-  `best(r, c) = grid[r][c] + min(best(r - 1, c), best(r, c - 1))`, using only neighbours inside the grid.
+  `best(r, c) = grid[r][c] + min(best(r - 1, c), best(r, c - 1))`, using only neighbors inside the grid.
 * Base case: `best(0, 0) = grid[0][0]`.
-* Order: row by row, left to right (both neighbours come earlier). Answer: `best(R - 1, C - 1)`.
+* Order: row by row, left to right (both neighbors come earlier). Answer: `best(R - 1, C - 1)`.
 
 ### Stage 1: plain recursion (correct, exponential)
 
@@ -101,7 +101,7 @@ This re-solves `best(r, c)` once for every path that reaches it: about C(R + C -
 is 3.5 x 10^10 for a 20 x 20 grid. Always say this version out loud first: it pins down the
 recurrence, and the next two steps are mechanical.
 
-### Stage 2: memoisation (top-down DP), one line
+### Stage 2: memoization (top-down DP), one line
 
 ```python
 from functools import cache
@@ -119,7 +119,7 @@ def min_path_sum(grid):
 Now there are R x C states with O(1) work each: O(R * C) time and memory. Three Python details:
 
 * Define the cached function **inside** the solver, so the cache belongs to one call and is thrown
-  away afterwards (a module-level `@cache` keeps stale answers from a previous grid).
+  away afterward (a module-level `@cache` keeps stale answers from a previous grid).
 * The arguments must be hashable: pass indices, not lists (the function closes over `grid`).
 * The recursion depth equals the length of the longest chain of calls (here R + C). Python's limit
   is about 1000 frames, so a 1-D DP over 10^5 elements raises `RecursionError`. The tests of alg68
@@ -156,7 +156,7 @@ grid        best
 ```
 
 To recover the path itself, keep this table and walk back from the bottom-right corner, each time
-stepping to the neighbour (above or left) whose value produced the current one.
+stepping to the neighbor (above or left) whose value produced the current one.
 
 ### Stage 4: rolling array (O(C) memory)
 
@@ -195,7 +195,7 @@ when you must reconstruct the solution (you need the full table), and say that t
 | `dp[i][j]`, two prefixes | `a[:i]` against `b[:j]`, with a row and column for the empty prefix | alg71, alg74 |
 | `dp[r][c]`, grid cells | everything that flows into a cell | alg73, the worked example |
 | `dp[i][j]`, intervals | the substring `s[i..j]`; fill by increasing length | palindromes, matrix-chain order |
-| `dp[mask]`, subsets | which of n <= 20 items are used | travelling salesman (Held-Karp) |
+| `dp[mask]`, subsets | which of n <= 20 items are used | traveling salesman (Held-Karp) |
 
 ## Loop order is part of the recurrence: two classic traps
 
@@ -325,7 +325,7 @@ when asked, and explain why (recursion depth, constant factors, the option of ro
 | alg73 | Unique Paths with Obstacles | 2-D grid counting; blocked cells as base cases |
 | alg69 | Coin Change | min over choices, +inf sentinel, why greedy fails |
 | alg72 | Word Break | feasibility over prefixes; exponential trap without memo |
-| alg90 | Palindromic Substrings: Count and Longest | expand around 2n - 1 centres, or an interval table |
+| alg90 | Palindromic Substrings: Count and Longest | expand around 2n - 1 centers, or an interval table |
 | alg71 | Longest Common Subsequence | the padded two-prefix table |
 | alg74 | Edit Distance | three operations; WER / CER in speech and text evaluation |
 | alg75 | Partition Equal Subset Sum | 0/1 knapsack, the downward loop, the bitset trick |

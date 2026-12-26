@@ -10,9 +10,9 @@ Problem
 -------
 Conventions: quaternions are NumPy arrays q = (w, x, y, z) (scalar first), Hamilton product, and
 represent the rotation of a vector v as q (0, v) q*. Rotation matrices act on column vectors
-(v' = R v). Inputs need not be unit: normalise quaternions and axes where needed. NumPy only.
+(v' = R v). Inputs need not be unit: normalize quaternions and axes where needed. NumPy only.
 
-1. `quat_to_matrix(q) -> (3, 3)` rotation matrix of the (normalised) quaternion.
+1. `quat_to_matrix(q) -> (3, 3)` rotation matrix of the (normalized) quaternion.
 2. `matrix_to_quat(R) -> (4,)` unit quaternion with quat_to_matrix(q) == R. q and -q are the same
    rotation: either is accepted. Must be accurate for ALL rotations, including angles near 180 deg
    (where w ~ 0): choose the numerically largest of w, x, y, z to divide by (Shepperd's method).
@@ -21,7 +21,7 @@ represent the rotation of a vector v as q (0, v) q*. Rotation matrices act on co
 4. `quat_rotate(q, v) -> v'` rotates v of shape (3,) or (N, 3) (row vectors) by q.
 5. `axis_angle_to_matrix(axis, angle) -> (3, 3)` via Rodrigues' formula
        R = I + sin(theta) [k]_x + (1 - cos(theta)) [k]_x^2,    k = axis / |axis|,
-   with [k]_x the skew-symmetric cross-product matrix; right-hand rule (positive = counter-clockwise).
+   with [k]_x the skew-symmetric cross-product matrix; right-hand rule (positive = counterclockwise).
 6. Homogeneous transforms T = [[R, t], [0, 0, 0, 1]] (4, 4):
    `make_transform(R, t)`, `invert_transform(T)` (use R^T, not a general 4x4 inverse), and
    `transform_points(T, p)` for p of shape (N, 3) -> (N, 3). Composition is T1 @ T2 (apply T2 first).

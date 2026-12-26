@@ -4,7 +4,7 @@
 #include "gym.hpp"
 
 // >>> HIDE
-// How many palindromes have their centre at lo, hi: the same index for odd lengths, neighbours for even ones.
+// How many palindromes have their center at lo, hi: the same index for odd lengths, neighbors for even ones.
 int rings(const string& s, int lo, int hi) {
     int count = 0;
     while (lo >= 0 && hi < ssize(s) && s[lo] == s[hi]) {

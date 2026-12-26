@@ -10,7 +10,7 @@ Problem
 -------
 Every class takes a `clock` argument: a zero-argument callable returning the current time in
 seconds as a float. Never call `time.time()` yourself; always call `self._clock()`. Tests
-script the clock. Times never go backwards. Use only the standard library.
+script the clock. Times never go backward. Use only the standard library.
 
 Level 1 - TokenBucket(capacity, refill_rate, clock)
     A bucket holds up to `capacity` tokens and starts FULL. Tokens arrive continuously at
@@ -55,11 +55,11 @@ Examples
 Constraints
 -----------
 capacity, limit >= 1; refill_rate > 0; window > 0; cost >= 1 (may be a float for buckets).
-Up to 10^5 calls; each must be O(1) amortised.
+Up to 10^5 calls; each must be O(1) amortized.
 
 Aim for
 -------
-O(1) amortised per call. Say out loud the trade-offs: token bucket allows bursts and is
+O(1) amortized per call. Say out loud the trade-offs: token bucket allows bursts and is
 O(1) space; the log is exact but O(limit) space; the counter is O(1) space but approximate.
 """
 
@@ -203,7 +203,7 @@ class KeyedLimiter:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: bucket O(1) time/space; log O(1) amortised time, O(limit) space; counter O(1) both.
+# Complexity: bucket O(1) time/space; log O(1) amortized time, O(limit) space; counter O(1) both.
 # Common bugs:
 #   * Forgetting to advance last_time on a denied call (the same elapsed time is then credited twice).
 #   * Not capping tokens at capacity after a long idle period (allows an unbounded burst).

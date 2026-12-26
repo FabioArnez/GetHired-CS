@@ -69,7 +69,7 @@ def test_random_against_sorted():
 
 def test_many_lists_is_n_log_k():
     # 2000 lists of 25 nodes: merging one list after another re-walks the growing result (~5e7 node
-    # visits, several seconds); a heap needs ~50 000 * log2(2000) comparisons.
+    # visits, several seconds); a heap needs ~50,000 * log2(2000) comparisons.
     rng = random.Random(2)
     k, per_list = 2_000, 25
     value_lists = [sorted(rng.randint(0, 10**6) for _ in range(per_list)) for _ in range(k)]

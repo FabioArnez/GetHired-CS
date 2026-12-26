@@ -13,7 +13,7 @@ purpose, and read three common error messages about gradients.
 
 ## Start with a guess
 
-In the lesson "A gradient by hand, and how to check it" you went backwards through a loss yourself. PyTorch does that
+In the lesson "A gradient by hand, and how to check it" you went backward through a loss yourself. PyTorch does that
 for you. You mark a tensor with `requires_grad=True`, compute a loss, call `backward()` on it, and find the gradient in
 the tensor's `.grad`. Guess first; a wrong answer is fine.
 
@@ -152,7 +152,7 @@ The slopes were 8, 4 and -2, but `w.grad` held 8, 12 and 10. In the last round t
 still went left, from 1 to -1.5, because old slopes were part of the total.
 :::
 
-So a loop has to clear the gradient once per round, with `w.grad = None`. (An optimiser's `zero_grad()` does this for
+So a loop has to clear the gradient once per round, with `w.grad = None`. (An optimizer's `zero_grad()` does this for
 all its tensors.) Any place works as long as it lies between the update and the next `backward()`.
 
 If you want a gradient in a variable of your own, `torch.autograd.grad(loss, w)` returns it (in a tuple) and adds
@@ -197,7 +197,7 @@ first one has two paths: `h` = 6 from moving `w` directly, and 2 * `w` = 6 throu
 ## An update belongs outside the record
 
 A step of gradient descent changes `w` itself. That is not a part of the loss, so it must not be recorded, and `w` must
-still be the same leaf afterwards.
+still be the same leaf afterward.
 
 ::: quiz
 `w` is a leaf that requires a gradient, and `loss.backward()` has just run. The program will go on with more rounds of
@@ -285,7 +285,7 @@ gradient descent. The loss is given; the three things that have to happen after 
 :::
 
 ::: exercise lten06 write
-Fit the two numbers of a decay curve, and return the history of the loss as plain numbers. No optimiser: the updates are
+Fit the two numbers of a decay curve, and return the history of the loss as plain numbers. No optimizer: the updates are
 yours.
 :::
 
@@ -299,7 +299,7 @@ gradient of the sum. It is a trap in a training loop, because old gradients stay
 the steps then follow a mixture of old and new slopes.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Four symptoms point to this lesson. A `.grad` is `None`: the tensor is not a leaf, did not ask, or lies behind a
 `detach` or a `no_grad`. A loss falls and then climbs, although the step is small: look for the line that clears the

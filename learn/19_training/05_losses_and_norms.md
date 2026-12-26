@@ -1,15 +1,15 @@
 +++
 id = "mod5"
-title = "Losses and normalisation from the formula"
+title = "Losses and normalization from the formula"
 minutes = 50
 tier = "core"
 requires = ["ten1", "vec3", "mod1"]
 leads_to = ["pt12", "pt13"]
-summary = "Say what a loss function expects and divides by, and which cells share one mean in every normalisation."
+summary = "Say what a loss function expects and divides by, and which cells share one mean in every normalization."
 +++
 
-**After this lesson you can** say what a classification loss expects and what its "mean" divides by, recognise the
-mistakes that run without an error, and name the cells that share one mean in batch, layer and group normalisation.
+**After this lesson you can** say what a classification loss expects and what its "mean" divides by, recognize the
+mistakes that run without an error, and name the cells that share one mean in batch, layer and group normalization.
 
 ## Start with a guess
 
@@ -139,9 +139,9 @@ training examples are classified correctly. What is the most likely cause?
 - [ ] The targets are class numbers, and they should be probabilities :: `cross_entropy` takes both forms, and both can reach 0 when the scores are right.
 :::
 
-## Normalisation: always the same formula
+## Normalization: always the same formula
 
-While a network trains, the numbers inside it can drift to other sizes. A normalisation layer brings them back to a fixed
+While a network trains, the numbers inside it can drift to other sizes. A normalization layer brings them back to a fixed
 size before the next layer sees them:
 
 ```text
@@ -238,13 +238,13 @@ for norm in (nn.LayerNorm(3), nn.BatchNorm1d(3)):
 ```
 
 Layer norm uses the three numbers of example 0 and nothing else: True. For batch norm, example 0 lay below the mean of
-every column at first and above it afterwards, so its output went from -1 to 1: False.
+every column at first and above it afterward, so its output went from -1 to 1: False.
 :::
 
 In use, a model often gets a single example, and its answer should not depend on the rest of a batch. So batch norm keeps
-a **running mean** and a **running variance** per feature, as buffers. In training mode it normalises with the batch, and
-moves the stored values a part of the way towards those of the batch. That part is called `momentum`, 0.1 by default.
-After `eval()` it normalises with the stored values and leaves them alone.
+a **running mean** and a **running variance** per feature, as buffers. In training mode it normalizes with the batch, and
+moves the stored values a part of the way toward those of the batch. That part is called `momentum`, 0.1 by default.
+After `eval()` it normalizes with the stored values and leaves them alone.
 
 ::: trace hide=norm
 One feature, a batch of two examples, and a momentum of 0.5. The stored mean starts at 0.
@@ -266,7 +266,7 @@ In training mode the mean was 4, that of the batch, and 2 became -1. The stored 
 After `eval()` the 2 is compared with the stored 2 and becomes 0, in a batch or alone.
 :::
 
-The normalisations that stay within one example store nothing and do the same in both modes. So the usual choice is batch
+The normalizations that stay within one example store nothing and do the same in both modes. So the usual choice is batch
 norm for image networks with large batches, group norm for images when the batches are small, and layer norm or RMS norm
 for sequences.
 
@@ -292,11 +292,11 @@ counts. Take care with what the weighted mean divides by.
 :::
 
 ::: exercise lmod10 write
-Group normalisation for signals of shape (batch, channels, length). Count the means before you write the first line.
+Group normalization for signals of shape (batch, channels, length). Count the means before you write the first line.
 :::
 
 ::: explain
-Transformers normalise the features of each position by themselves (layer norm or RMS norm) and not over the batch. Give
+Transformers normalize the features of each position by themselves (layer norm or RMS norm) and not over the batch. Give
 two reasons why batch norm would be awkward for batches of sentences.
 ---
 Sentences differ in length, so a mean over batch and time would include padding, or would need the mask. The output for a
@@ -304,11 +304,11 @@ sentence would also depend on the other sentences in its batch. And in use, batc
 may not fit the text at hand, while a norm over the features of one position works the same in training and in use.
 :::
 
-## How to recognise it
+## How to recognize it
 
-For a loss, ask what goes in (scores, logs or probabilities) and what the mean divides by. For a normalisation, ask which
+For a loss, ask what goes in (scores, logs or probabilities) and what the mean divides by. For a normalization, ask which
 cells share a mean, and write down the shape of the means before any code. If results change with the batch size, or are
 good in training and poor in use, look for a batch norm and a missing `eval()`.
 
-In the gym, "Losses from Scratch" (pt12) asks for four losses that stay right for extreme scores, and "Normalisation
+In the gym, "Losses from Scratch" (pt12) asks for four losses that stay right for extreme scores, and "Normalization
 Layers: LayerNorm, RMSNorm, BatchNorm1d" (pt13) for three layers that agree with PyTorch's.

@@ -12,9 +12,9 @@ Problem
     "."   bare ground
 
 In one step the fire spreads: every tree that has a burning cell directly above it, below it, to its left or
-to its right catches fire. Cells that burn keep burning, bare ground stays bare, and diagonal neighbours do
+to its right catches fire. Cells that burn keep burning, bare ground stays bare, and diagonal neighbors do
 not count. Only the cells that burn at the START of the step spread the fire: a tree that catches fire in
-this step does not set its own neighbours alight until the next step.
+this step does not set its own neighbors alight until the next step.
 
 Return the forest after one step as a NEW grid, a new list of new rows. The grid that was passed in must be
 exactly as it was before the call.
@@ -37,7 +37,7 @@ Constraints
 Aim for
 -------
 O(rows * cols) time. Decide where the old values live while you write the new ones, and check every
-neighbour against the edges of the grid before you index.
+neighbor against the edges of the grid before you index.
 """
 
 from __future__ import annotations

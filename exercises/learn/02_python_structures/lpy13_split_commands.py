@@ -26,7 +26,7 @@ Examples
 
 Aim for
 -------
-O(n) time for a stream of n integers: move a position forwards, never cut off the front of the list.
+O(n) time for a stream of n integers: move a position forward, never cut off the front of the list.
 """
 
 from __future__ import annotations

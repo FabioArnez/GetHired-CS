@@ -3,7 +3,7 @@
 Skills: partial pivoting, Gauss–Jordan, LU, triangular solves, numerical singularity    Similar: np.linalg.inv/solve/det
 Why it matters: this comes up as a quick quiz question (a Glassdoor report of a Google DeepMind
 research-scientist intern quiz lists "how do you invert a matrix efficiently?" next to the cost of
-linear-algebra operations; the expected answer is "factorise with LU / Cholesky and solve, don't
+linear-algebra operations; the expected answer is "factorize with LU / Cholesky and solve, don't
 form the inverse") and as live coding (one Glassdoor report from a robotics start-up, Skild AI,
 describes inverting a matrix in place on CoderPad, then discussing time and space complexity).
 The same machinery sits behind Gaussian log-likelihoods, Kalman filters and Newton steps.
@@ -31,7 +31,7 @@ says so. The rule is relative to the scale of A: 1e-20 * I is perfectly invertib
         subtract multiples of row k from EVERY other row (above and below) so that column k becomes
         the k-th column of I. At the end M = [I | A^{-1}].
   * lu(A) -> (P, L, U)
-        LU factorisation with partial pivoting, P @ A == L @ U, where P is an (n, n) permutation
+        LU factorization with partial pivoting, P @ A == L @ U, where P is an (n, n) permutation
         matrix (0/1 entries), L is unit lower triangular (ones on the diagonal; pivoting guarantees
         |L_ij| <= 1) and U is upper triangular. Same pivot choice and singularity rule as invert.
         (scipy.linalg.lu uses the transposed convention A = P L U.)
@@ -57,9 +57,9 @@ Examples
 
 Aim for
 -------
-O(n^3) time: one Python loop over the n pivot columns, and inside it only vectorised row
+O(n^3) time: one Python loop over the n pivot columns, and inside it only vectorized row
 operations (a row swap and an outer-product update); triangular solves loop over rows and are
-vectorised over the k right-hand sides. Say out loud why you pivot, what "singular" means in
+vectorized over the k right-hand sides. Say out loud why you pivot, what "singular" means in
 floating point, and why solve beats invert.
 """
 

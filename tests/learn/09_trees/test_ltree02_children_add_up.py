@@ -23,7 +23,7 @@ def random_shape(rng, n):
 
 def fill(rng, nodes):
     """Give the leaves random values and every parent the sum of its children. A child is always created after
-    its parent, so going through the nodes backwards handles children first."""
+    its parent, so going through the nodes backward handles children first."""
     for node in reversed(nodes):
         children = [c for c in (node.left, node.right) if c is not None]
         node.val = sum(c.val for c in children) if children else rng.randint(-5, 9)

@@ -1,6 +1,6 @@
 ## In Rust
 
-The steps are the same. A `HashMap` from a node to a `Vec` of neighbours is the adjacency list, a `HashSet` holds the
+The steps are the same. A `HashMap` from a node to a `Vec` of neighbors is the adjacency list, a `HashSet` holds the
 marks, and a `Vec` is the stack.
 
 ```rust run like=trace1
@@ -22,7 +22,7 @@ fn main() {
     while let Some(node) = stack.pop() {
         // 2. a node was taken
         for &nb in &adj[&node] {
-            // 3. look at each neighbour
+            // 3. look at each neighbor
             if seen.insert(nb) {
                 stack.push(nb);
             }
@@ -38,7 +38,7 @@ In most interview problems the nodes are the numbers 0 to n - 1. Then no hashing
 
 ```rust
 let n = 5;
-let mut adj: Vec<Vec<usize>> = vec![vec![]; n]; // adj[u]: the neighbours of u
+let mut adj: Vec<Vec<usize>> = vec![vec![]; n]; // adj[u]: the neighbors of u
 let mut seen = vec![false; n];                  // seen[u]: has u been marked?
 adj[3].push(4);
 adj[4].push(3);

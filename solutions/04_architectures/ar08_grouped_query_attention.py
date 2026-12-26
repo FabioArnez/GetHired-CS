@@ -110,7 +110,7 @@ class GroupedQueryAttention(nn.Module):
 #   convert MHA checkpoints to GQA by mean-pooling the K/V heads of each group and "uptraining").
 # * repeat_interleave vs repeat: interleave gives [k0, k0, k1, k1] (group = consecutive query
 #   heads), repeat gives [k0, k1, k0, k1]. Both are valid models if trained from scratch, but
-#   only one matches a given checkpoint. Efficient kernels do not materialise the repeated
+#   only one matches a given checkpoint. Efficient kernels do not materialize the repeated
 #   tensor at all: they reshape q to (B, KV, n_rep, T, Dh) and broadcast k, v over n_rep (or
 #   use SDPA's enable_gqa / FlashAttention's native GQA support).
 # * With RoPE (ar06): rotate q (H heads) and k (KV heads) before repeating; the cache stores

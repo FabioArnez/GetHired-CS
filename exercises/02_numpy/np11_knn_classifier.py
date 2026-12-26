@@ -1,9 +1,9 @@
-"""np11 · k-Nearest-Neighbours Classifier  (easy · 20 min)
+"""np11 · k-Nearest-Neighbors Classifier  (easy · 20 min)
 
-Skills: distance matrix, argpartition, vectorised vote with a tie rule     Similar: sklearn KNeighborsClassifier
+Skills: distance matrix, argpartition, vectorized vote with a tie rule     Similar: sklearn KNeighborsClassifier
 Why it matters: a quick end-to-end "implement a classifier in NumPy" question that combines
 three idioms (distance matrix, top-k, counting per row). It is also the backbone of k-NN
-out-of-distribution scores on embeddings (distance to the k-th neighbour).
+out-of-distribution scores on embeddings (distance to the k-th neighbor).
 
 Problem
 -------
@@ -12,8 +12,8 @@ necessarily 0..C-1 without gaps); query points X_test (M, d). Implement
 
     pairwise_sq_dists(A, B) -> (len(A), len(B)) squared Euclidean distances, no loops.
 
-    majority_vote(neighbour_labels, n_classes) -> (M,)
-        neighbour_labels is an (M, k) int array with values in [0, n_classes). For each row,
+    majority_vote(neighbor_labels, n_classes) -> (M,)
+        neighbor_labels is an (M, k) int array with values in [0, n_classes). For each row,
         return the most frequent label; if several labels tie, return the SMALLEST of them.
 
     knn_predict(X_train, y_train, X_test, k) -> (M,) int
@@ -31,8 +31,8 @@ Examples
 
 Aim for
 -------
-No Python loops over queries or neighbours. O(M N d) for distances, O(M N) for selecting
-neighbours with argpartition, O(M (k + C)) for the vote.
+No Python loops over queries or neighbors. O(M N d) for distances, O(M N) for selecting
+neighbors with argpartition, O(M (k + C)) for the vote.
 """
 
 from __future__ import annotations
@@ -45,7 +45,7 @@ def pairwise_sq_dists(A: np.ndarray, B: np.ndarray) -> np.ndarray:
     raise NotImplementedError
 
 
-def majority_vote(neighbour_labels: np.ndarray, n_classes: int) -> np.ndarray:
+def majority_vote(neighbor_labels: np.ndarray, n_classes: int) -> np.ndarray:
     # TODO: your code here
     raise NotImplementedError
 

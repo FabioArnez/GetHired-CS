@@ -1,8 +1,8 @@
 """wm02 · VICReg Loss  (medium · 25 min)
 
 Skills: per-dimension statistics, covariance matrices, off-diagonal masks     Similar: VICReg (Bardes et al., 2022)
-Why it matters: VICReg is the standard non-contrastive anti-collapse regulariser and the
-direct ancestor of the regularisers used in JEPA world models (VICReg-style terms in PLDM;
+Why it matters: VICReg is the standard non-contrastive anti-collapse regularizer and the
+direct ancestor of the regularizers used in JEPA world models (VICReg-style terms in PLDM;
 SIGReg in LeJEPA / LeWM replaces it). Expect to write it from memory and to say which collapse mode
 each term prevents.
 
@@ -16,7 +16,7 @@ z_a, z_b of shape (N, D) (row i of each is a view of the same item):
   * Variance, per branch z: std_d = sqrt(Var_d(z) + eps) with the UNBIASED variance over the
     batch (divide by N - 1); v(z) = mean over d of max(0, gamma - std_d).
     var = (v(z_a) + v(z_b)) / 2.
-  * Covariance, per branch z: centre z over the batch, C = z_c.T @ z_c / (N - 1), shape (D, D);
+  * Covariance, per branch z: center z over the batch, C = z_c.T @ z_c / (N - 1), shape (D, D);
     c(z) = (sum of the squared OFF-diagonal entries of C) / D.
     cov = c(z_a) + c(z_b)   (a sum, as in the reference implementation).
   * total = sim_w * inv + var_w * var + cov_w * cov.

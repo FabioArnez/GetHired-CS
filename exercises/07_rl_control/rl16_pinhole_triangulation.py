@@ -1,7 +1,7 @@
 """rl16 · Pinhole Cameras: Projection and Triangulation  (medium · 30 min)
 
 Skills: homogeneous coordinates, K [R|t], DLT via SVD, batched linear algebra     Similar: multiple-view geometry
-Why it matters: camera geometry is the bridge between pixels and metres in robotics and
+Why it matters: camera geometry is the bridge between pixels and meters in robotics and
 world-model work (UAV navigation, wrist cameras, 3D-aware encoders). It is a plausible
 follow-up in robotics research-engineer loops, and DLT
 triangulation is a compact test of "can you turn geometry into a null-space problem".
@@ -43,7 +43,7 @@ Inputs are float64 arrays; outputs are float64 (bool for the mask).
 
 Aim for
 -------
-Fully vectorised (batched einsum / matmul, batched SVD). Say out loud: intrinsics map
+Fully vectorized (batched einsum / matmul, batched SVD). Say out loud: intrinsics map
 camera frame to pixels, extrinsics map world to camera frame, and P = K [R|t].
 """
 

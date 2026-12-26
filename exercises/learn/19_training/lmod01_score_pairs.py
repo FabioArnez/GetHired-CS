@@ -16,7 +16,7 @@ A library wants to know which book suits which reader. A reader is described by 
 `forward(readers, books)` takes tensors of shape (n, left) and (m, right) and returns the scores, shape (n, m).
 
 The starting values are given: `weight` starts as the random tensor `start`, `bias` starts at 0. Both must be registered, so
-that an optimiser finds them and `state_dict()` holds them under exactly these names.
+that an optimizer finds them and `state_dict()` holds them under exactly these names.
 
 Examples
 --------

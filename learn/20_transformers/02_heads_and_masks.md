@@ -43,7 +43,7 @@ returns one blend of the three. So a transformer layer runs several lookups at o
 its own. Each of them is called a **head**.
 
 To keep the cost the same, the heads divide the vector among themselves. With dim = 12 and 3 heads, each head works with
-queries, keys and values of length 4. Afterwards the 3 results of length 4 are put side by side, which gives 12 numbers
+queries, keys and values of length 4. Afterward the 3 results of length 4 are put side by side, which gives 12 numbers
 again, and a last matrix (dim, dim) mixes what the heads have found.
 
 | | with 1 head | with H heads of width dim / H |
@@ -82,7 +82,7 @@ as a stack, so the head axis must stand **in front of** the time axis: (heads, t
 ```
 
 **What is safe.** Splitting the last axis is always safe: feature number f belongs to head `f // head_dim`, the slow part
-comes first. Moving axes is safe. Merging is safe when heads and head_dim are neighbours, in this order.
+comes first. Moving axes is safe. Merging is safe when heads and head_dim are neighbors, in this order.
 
 **What scrambles.** A reshape straight from (time, dim) to (heads, time, head_dim), or straight back. The number of
 elements fits, so there is no error. But a reshape keeps the reading order, and it fills head 0 with the first
@@ -174,7 +174,7 @@ Take the scores 2, 1, 3, and the third key is forbidden. There are three ideas f
 
 | | what the softmax sees | shares | result |
 |---|---|---|---|
-| set the **share** to 0 afterwards | 2, 1, 3 | 0.24, 0.09, 0 | the shares add up to 0.33 |
+| set the **share** to 0 afterward | 2, 1, 3 | 0.24, 0.09, 0 | the shares add up to 0.33 |
 | set the **score** to 0 | 2, 1, 0 | 0.67, 0.24, 0.09 | the forbidden key still gets 0.09 |
 | set the score to **minus infinity** | 2, 1, -inf | 0.73, 0.27, 0 | right |
 
@@ -310,7 +310,7 @@ scores to minus infinity before the softmax takes them out of the sum from the s
 only with each other.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of a mask whenever somebody asks "may this position know that?": the future in a prediction, filler in a batch. The
 symptom of a missing one is a training loss that is suspiciously low, with a model that fails when it has to generate, or

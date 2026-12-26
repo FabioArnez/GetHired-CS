@@ -41,7 +41,7 @@ Shapes
 
 Aim for
 -------
-Fully vectorised. Derive the compact dx formula; with x_hat = (x - mu) / sqrt(var + eps):
+Fully vectorized. Derive the compact dx formula; with x_hat = (x - mu) / sqrt(var + eps):
     dx = gamma / (N * sqrt(var + eps)) * (N * dout - sum(dout) - x_hat * sum(dout * x_hat))
 with the sums over the batch axis.
 """
@@ -59,7 +59,7 @@ HINTS = [
     "For dx, let g = dout * gamma (the gradient w.r.t. x_hat). mu and var depend on every row, so "
     "dx has three terms: the direct one g * inv_std, one through the mean, one through the variance.",
     "Putting them together: dx = inv_std / N * (N * g - g.sum(0) - x_hat * (g * x_hat).sum(0)). "
-    "Remember: running_var gets var * N / (N - 1), but the normalisation uses the biased var.",
+    "Remember: running_var gets var * N / (N - 1), but the normalization uses the biased var.",
 ]
 # <<< HIDE
 
@@ -83,7 +83,7 @@ class BatchNorm1d:
 
         N = x.shape[0]
         mu = x.mean(axis=0)
-        var = x.var(axis=0)  # biased (ddof=0): this is what normalises the batch
+        var = x.var(axis=0)  # biased (ddof=0): this is what normalizes the batch
         inv_std = 1.0 / np.sqrt(var + self.eps)
         x_hat = (x - mu) * inv_std
         out = self.gamma * x_hat + self.beta
@@ -127,11 +127,11 @@ class BatchNorm1d:
 #   exactly, and sum_j dx_j x_hat_j ~ 0 (exactly 0 when eps = 0). The output does not change when
 #   you shift (or, for eps = 0, rescale) a feature across the batch, so the gradient has no
 #   component along those directions.
-# * Biased vs unbiased: the batch is normalised with the biased variance (divide by N), but the
+# * Biased vs unbiased: the batch is normalized with the biased variance (divide by N), but the
 #   running variance stores the unbiased one (divide by N - 1), because it estimates the population
 #   variance used at test time. PyTorch's `momentum` is the weight of the NEW value (0.1), the
 #   opposite of the usual EMA "decay" (0.9) -- a classic off-by-convention bug.
-# * Common bugs: normalising with the running stats in training mode; updating running stats in eval
+# * Common bugs: normalizing with the running stats in training mode; updating running stats in eval
 #   mode; forgetting eps (a constant feature gives 0/0 = nan); summing over the wrong axis;
 #   N = 1 in training mode (variance 0, unbiased variance undefined: PyTorch raises an error).
 # Follow-ups
@@ -140,7 +140,7 @@ class BatchNorm1d:
 #     batch size 1 at inference) make the two disagree; fixes are LayerNorm / GroupNorm, or
 #     recomputing the statistics ("precise BN").
 #   - "LayerNorm backward?": the same formula with the statistics taken over the feature axis
-#     (axis=1) for each sample; no running statistics, identical train and eval behaviour.
+#     (axis=1) for each sample; no running statistics, identical train and eval behavior.
 #   - "Conv nets (BatchNorm2d)?": statistics per channel over (N, H, W): reshape to (N*H*W, C).
 #   - "Why does BN help?": smoother loss landscape / better conditioning; it also couples samples
 #     in a batch (a leak that matters for contrastive and SSL methods -- one reason JEPA-style

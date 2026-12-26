@@ -34,7 +34,7 @@ from __future__ import annotations
 HINTS = [
     "The first gap handles the cell that was taken off the stack: look at `grid[r][c]`.",
     "`if grid[r][c] == \"$\": coins += 1`. Counting here, where a cell is taken, counts every reached cell once.",
-    "The second gap is three tests on the neighbour (nr, nc), in this order: is it inside the grid, is it not "
+    "The second gap is three tests on the neighbor (nr, nc), in this order: is it inside the grid, is it not "
     "rock, is it new? The order matters: `grid[nr][nc]` must not be read for a cell outside.",
     "`if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != \"#\" and (nr, nc) not in seen:` then "
     "`seen.add((nr, nc))` and `stack.append((nr, nc))`.",
@@ -69,11 +69,11 @@ def coins_in_reach(grid: list[str], r: int, c: int) -> int:
 # Notes
 # -----
 # Complexity: O(rows * cols) time and space. A cell is marked when it is put on the stack, so it gets there
-#   once, and each cell that is taken looks at four neighbours.
+#   once, and each cell that is taken looks at four neighbors.
 # The twists: the answer is not the region itself but something counted inside it, and "open" now means two
 #   characters. Testing `!= "#"` covers both; testing `== "."` would treat a coin as a wall.
 # Count where a cell is taken off the stack (or where it is marked): both happen once per cell. Counting inside
-#   the direction loop without the `seen` test would count a coin once for every neighbour that looks at it.
+#   the direction loop without the `seen` test would count a coin once for every neighbor that looks at it.
 # The bounds test comes first for a reason. `and` stops at the first test that fails, so `grid[nr][nc]` is never
 #   read for a cell outside. Without the test, row -1 would be the last row (the third example would find the
 #   coin through the "top" of the map) and column `cols` would raise IndexError.

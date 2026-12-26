@@ -31,5 +31,5 @@ pub fn count_triangles(lengths: &[i32]) -> i32 {
 //   with k -= 1 needs more care with a usize.
 // * sort_unstable sorts in place without extra memory. Equal numbers cannot be told apart, so a stable sort gains
 //   nothing.
-// * With n = 2000 there are at most 1 331 334 000 triples, which just fits in an i32. From n = 2346 on, use i64.
+// * With n = 2000 there are at most 1,331,334,000 triples, which just fits in an i32. From n = 2346 on, use i64.
 // <<< HIDE

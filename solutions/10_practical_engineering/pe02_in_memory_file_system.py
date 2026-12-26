@@ -4,7 +4,7 @@ Skills: class design, trie of dicts, path parsing, precise error semantics      
 Why it matters: practical-engineering rounds check that you can turn a loose spec into a clean
 class whose edge cases are all decided, not that you know a trick. "Implement a basic file system
 interface in Python" appears in one first-hand Google DeepMind research-engineer report (Glassdoor);
-the levelled format below mirrors CodeSignal-style progressive assessments (the platform Mistral uses).
+the leveled format below mirrors CodeSignal-style progressive assessments (the platform Mistral uses).
 
 Problem
 -------
@@ -125,7 +125,7 @@ class FileSystem:
         if not isinstance(path, str) or not path.startswith("/"):
             raise ValueError(f"path must be absolute (start with '/'), got {path!r}")
         # "/a//b/".split("/") == ['', 'a', '', 'b', '']: dropping the empty strings is the whole
-        # normalisation of repeated and trailing slashes.
+        # normalization of repeated and trailing slashes.
         return [p for p in path.split("/") if p]
 
     def _walk_dirs(self, names: list[str], path: str) -> dict:
@@ -283,7 +283,7 @@ class FileSystem:
 #     fnmatch.fnmatchcase; "**" means "zero or more directories" (branch: consume it or not).
 #   * Permissions: mode bits per node; traversal needs x on every directory, create/delete needs
 #     w on the parent, read needs r on the file. Raise PermissionError. Owners and groups next.
-#   * Relative paths, a current directory, "." and "..": normalise with a stack (push names, pop on
+#   * Relative paths, a current directory, "." and "..": normalize with a stack (push names, pop on
 #     "..", never above "/") before walking (LeetCode 71).
 #   * Links: hard links make the tree a DAG (reference count before freeing); symlinks need a
 #     resolution depth limit to stop loops (ELOOP).

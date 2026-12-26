@@ -5,7 +5,7 @@ Kind: write it yourself.
 
 Problem
 -------
-Return the length of the longest stretch of neighbouring characters that occurs at two different places in the
+Return the length of the longest stretch of neighboring characters that occurs at two different places in the
 string `s`. The two occurrences start at different positions, and they may overlap. Return 0 if no character
 occurs twice.
 

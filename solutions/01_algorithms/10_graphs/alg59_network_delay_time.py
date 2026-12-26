@@ -7,7 +7,7 @@ should be able to write Dijkstra with {{heapq :: a heap}} from memory and explai
 
 Problem
 -------
-A network has `n` nodes labelled 1..n. `times` lists directed edges [u, v, w]: a signal
+A network has `n` nodes labeled 1..n. `times` lists directed edges [u, v, w]: a signal
 sent from u reaches v after w >= 0 time units. A signal is sent from node `k` at time 0
 and travels along every edge.
 

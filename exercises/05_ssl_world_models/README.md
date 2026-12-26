@@ -24,7 +24,7 @@ python gym.py solution wm03  # the reference, with Notes: complexity, pitfalls, 
 |---|---|---|---|
 | wm01 | Symmetric InfoNCE (CLIP Loss) | medium · 20 min | Cosine logits, `arange` labels, both directions, temperature; alignment vs uniformity |
 | wm02 | VICReg Loss | medium · 25 min | Variance hinge on the std, off-diagonal covariance, which term stops which collapse |
-| wm03 | SIGReg: The Sliced Epps–Pulley Regulariser | hard · 35 min | LeWM's SIGReg forward: random unit directions, ECF vs Gaussian CF, quadrature weights, × N |
+| wm03 | SIGReg: The Sliced Epps–Pulley Regularizer | hard · 35 min | LeWM's SIGReg forward: random unit directions, ECF vs Gaussian CF, quadrature weights, × N |
 | wm04 | EMA Target Network and Momentum Schedule | easy · 20 min | `deepcopy`, frozen target, `torch._foreach_*` EMA, buffers, cosine momentum ramp |
 | wm05 | Random Token Masking with argsort and gather | medium · 25 min | Per-sample permutations via `argsort(noise)`, `gather`, inverse permutation, MAE unshuffle |
 | wm06 | Multi-Block Mask Collator | hard · 40 min | I-JEPA-style target blocks and a context block with the targets cut out; ragged → stacked |
@@ -37,7 +37,7 @@ python gym.py solution wm03  # the reference, with Notes: complexity, pitfalls, 
 | wm13 | Constrained Planning: Penalty, Rejection, Augmented Lagrangian | hard · 40 min | Three ways to keep a plan out of an obstacle, and the dual update |
 | wm14 | Ensemble Disagreement as an Epistemic Planning Cost | medium · 30 min | `stack_module_state` + `vmap(functional_call)`, variance across members, uncertainty-aware cost |
 
-**Suggested order.** Collapse and regularisers first (wm01 → wm02 → wm09 → wm03), then the two training steps (wm04 →
+**Suggested order.** Collapse and regularizers first (wm01 → wm02 → wm09 → wm03), then the two training steps (wm04 →
 wm05 → wm06 → wm07, then wm08), then planning (wm10 → wm11 → wm12 → wm13 → wm14).
 
 **Short on time?** Do wm03, wm08, wm11 and wm13, then ds05 (DDP-correct SIGReg). Redo wm03 and wm08 from fresh stubs
@@ -48,9 +48,9 @@ wm05 → wm06 → wm07, then wm08), then planning (wm10 → wm11 → wm12 → wm
 ## The JEPA family: two ways to avoid collapse
 
 A **joint-embedding predictive architecture (JEPA)** encodes an input x and a target y, then predicts the target's
-*embedding* from the input's embedding: minimise `D(pred(enc(x)), enc(y))` in latent space, not in pixel space. For
+*embedding* from the input's embedding: minimize `D(pred(enc(x)), enc(y))` in latent space, not in pixel space. For
 world models, x is the current observation (plus actions) and y is a future observation. Because the encoder is
-trained too, the loss has a trivial minimiser: map everything to a constant. The two lineages differ in how they rule
+trained too, the loss has a trivial minimizer: map everything to a constant. The two lineages differ in how they rule
 that out.
 
 | | V-JEPA lineage (I-JEPA, V-JEPA, V-JEPA 2) | LeJEPA lineage (LeJEPA, LeWM, LeVJEPA) |
@@ -58,12 +58,12 @@ that out.
 | Target | EMA copy of the encoder, under `no_grad` (stop-gradient) | the same encoder, gradients flow into the target |
 | Anti-collapse | training dynamics: the slow teacher cannot be dragged to a constant | an explicit loss term, SIGReg, which a collapsed embedding violates |
 | Prediction task | masked latent prediction: context tokens → target-block tokens | LeWM: frames + actions at t → embedding at t + n_preds |
-| Target processing | layer norm on the teacher's features; L1 (V-JEPA) or L2 (I-JEPA) | no teacher-side normalisation; MSE on the (projected) embeddings |
+| Target processing | layer norm on the teacher's features; L1 (V-JEPA) or L2 (I-JEPA) | no teacher-side normalization; MSE on the (projected) embeddings |
 | Extra hyper-parameters | momentum schedule, teacher/student asymmetry | λ (about 0.09 in the LeWM reference config), number of projections |
 | Exercises | wm04, wm05, wm06, wm07 | wm03, wm08 |
 
 Around them: contrastive methods (CLIP, SimCLR; VL-JEPA uses a bidirectional InfoNCE to align with text) avoid
-collapse with negatives (wm01). VICReg-style regularisers (VICReg; PLDM for planning) constrain the batch's variance and
+collapse with negatives (wm01). VICReg-style regularizers (VICReg; PLDM for planning) constrain the batch's variance and
 covariance (wm02). SIGReg is the distributional version: it matches every 1-D projection of the embeddings to N(0, 1),
 not only the first two moments.
 
@@ -107,7 +107,7 @@ loop (model predictive control, MPC):
 
 LeWM's reference cost is the squared distance between the **last** predicted embedding and the goal embedding (wm11).
 
-**Optimisers.**
+**Optimizers.**
 - **CEM** (wm11). Sample candidates from N(mean, std), roll them out, keep the `k` lowest-cost elites, refit mean and
   std, repeat. Keep candidate 0 equal to the current mean and put a floor under the std. Defaults in a common PushT
   setting: 300 samples, 30 elites, 30 iterations, horizon 5.
@@ -127,7 +127,7 @@ LeWM's reference cost is the squared distance between the **last** predicted emb
   The multipliers learn how hard each constraint pushes back.
 
 **Epistemic costs** (wm14). A planner searches for low predicted cost, so it will find the places where the model is
-wrong in its favour. Penalising ensemble disagreement (`+β·disagreement`) keeps plans where the model is trustworthy.
+wrong in its favor. Penalizing ensemble disagreement (`+β·disagreement`) keeps plans where the model is trustworthy.
 Rewarding it (`−β·disagreement`) drives exploration, which is the epistemic-value term of expected free energy in
 active inference. State which sign you want and why.
 

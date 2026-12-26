@@ -26,7 +26,7 @@ vector<int> final_prices(const vector<int>& prices) {
 // Notes
 // -----
 // Complexity: O(n) time, because each position is pushed once and popped at most once. O(n) space.
-// * !stack.empty() must be the first part of the condition. back() on an empty vector is undefined behaviour, and it
+// * !stack.empty() must be the first part of the condition. back() on an empty vector is undefined behavior, and it
 //   often returns an old value instead of crashing.
 // * stack<int> works too, with top(), pop() and push(). A vector can also be printed and walked through, which helps
 //   when you explain your code. A variable called stack hides the type of that name: then the type is std::stack.

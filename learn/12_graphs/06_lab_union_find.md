@@ -80,7 +80,7 @@ the same list drawn as trees, every item under its parent:
 ```
 
 Each group is a tree, with a root at the top as in the module on trees. Two things are different here. A node
-knows its parent and not its children, so every walk goes upwards. And a node may have any number of children.
+knows its parent and not its children, so every walk goes upward. And a node may have any number of children.
 Several trees side by side are called a **forest**. A tree of this forest is not a picture of the edges that
 arrived. It is bookkeeping: all it says is "these items are one group, and this root stands for them".
 
@@ -95,7 +95,7 @@ at the same root?
 
 These are the invariants: true before every call, and true again after it.
 
-1. **Every walk upwards ends at a root.** No chain of parents leads back to an item it has passed.
+1. **Every walk upward ends at a root.** No chain of parents leads back to an item it has passed.
 2. **One root per group.** Two items are in the same group exactly when their walks end at the same root.
 3. **A root knows the size of its group.** A second list, `size`, holds for every root the number of items in
    its tree. The entry of an item that is not a root is out of date, and nobody reads it.
@@ -195,7 +195,7 @@ and 0, then 5 and 0, and the root with the smaller group went under the other on
 ## Path compression: every find tidies up
 
 Union by size makes `find` O(log n). The second improvement needs a few lines and brings the cost close to
-O(1). When `find(x)` arrives at the root, it has learnt the root of every item it passed on the way. **Path
+O(1). When `find(x)` arrives at the root, it has learned the root of every item it passed on the way. **Path
 compression** writes that down: every item on the walked path gets the root as its parent.
 
 ```text
@@ -224,7 +224,7 @@ Two things to watch when you write it:
   gone. It is the trap you know from rewiring linked lists: save where you are going before you cut the link.
 - **Use loops, not recursion.** A `find` that calls itself is short, but it goes one call deeper for every item
   of the path, and Python stops at about 1000 open calls. With union by size your own trees never get that
-  deep. A forest that comes from somewhere else can be much deeper, and one test plants a chain of 50 000
+  deep. A forest that comes from somewhere else can be much deeper, and one test plants a chain of 50,000
   items.
 
 ::: hand show=parent,todo,roots forest=parent
@@ -313,7 +313,7 @@ print(chain, by_size)
 
 1023 steps against 10. A group that starts with one item can double ten times before it holds all 1024, so no
 item is ever more than ten steps from its root: that is log₂ 1024. For a million items the two numbers are
-999 999 and 20. One comparison of two sizes in `union` is the whole difference between O(n) and O(log n) for
+999,999 and 20. One comparison of two sizes in `union` is the whole difference between O(n) and O(log n) for
 `find`.
 :::
 
@@ -326,10 +326,10 @@ index:     0  1  2  3  4  5
 parent:   [0, 0, 1, 2, 3, 3]       one tree:   0 <- 1 <- 2 <- 3 <- 4    and 5 hangs under 3 too
 ```
 
-What is in `parent` afterwards?
+What is in `parent` afterward?
 
-- [ ] `[0, 0, 1, 2, 3, 3]`: a find only reads, so the list is as it was :: A find without compression only reads. With path compression it also writes: it has learnt the root of every item it passed, and it stores that.
-- [ ] `[0, 0, 1, 2, 0, 3]`: the item that was asked for points at the root now :: Item 4 does point at the root afterwards. But the walk passed 3 and 2 as well, and their root is known too. What happens to them?
+- [ ] `[0, 0, 1, 2, 3, 3]`: a find only reads, so the list is as it was :: A find without compression only reads. With path compression it also writes: it has learned the root of every item it passed, and it stores that.
+- [ ] `[0, 0, 1, 2, 0, 3]`: the item that was asked for points at the root now :: Item 4 does point at the root afterward. But the walk passed 3 and 2 as well, and their root is known too. What happens to them?
 - [x] `[0, 0, 0, 0, 0, 3]`: every item of the walked path points at the root :: Right. The walk was 4, 3, 2, 1, 0, so 4, 3 and 2 now hang directly under 0, where 1 was already. Item 5 was not on the path and keeps its parent 3. It profits all the same: 3 is one step from the root now, so the next `find(5)` takes two steps where it would have taken four.
 - [ ] `[0, 0, 0, 0, 0, 0]`: the whole tree is flattened :: A find knows only the items it has passed. The list leads from an item to its parent and never to its children, so the walk from 4 cannot know that 5 exists.
 :::

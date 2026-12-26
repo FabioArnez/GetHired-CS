@@ -32,5 +32,5 @@ string min_remove_to_make_valid(const string& s) {
 //   std::erase(copy, mark) once at the end (C++20). It is the old erase(remove(..), end()) in one call, O(n).
 // * vector<bool> stores single bits. keep[i] returns a small helper object and not a bool&, so `auto& k = keep[i]`
 //   does not compile. vector<char> avoids such surprises.
-// * out += c is amortised O(1). `out = out + c` copies the string every time.
+// * out += c is amortized O(1). `out = out + c` copies the string every time.
 // <<< HIDE

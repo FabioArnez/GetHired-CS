@@ -1,7 +1,7 @@
 """alg17 · Minimum Window Substring  (hard · 35 min)
 
 Pattern: variable-size window, shrink while valid, "missing" counter        Similar: LeetCode 76
-Why it matters: the hardest classic window problem and a favourite "hard" in coding loops. It
+Why it matters: the hardest classic window problem and a favorite "hard" in coding loops. It
 tests whether you can keep a window's validity in O(1) per step (one integer, `missing`)
 instead of re-comparing two histograms every time.
 

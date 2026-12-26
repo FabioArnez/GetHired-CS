@@ -10,7 +10,7 @@ use std::collections::BinaryHeap;
 // <<< HIDE
 pub fn network_delay_time(times: &[(usize, usize, i32)], n: usize, k: usize) -> i32 {
     // >>> SOLUTION
-    let mut graph = vec![vec![]; n + 1]; // node -> (neighbour, weight); nodes start at 1
+    let mut graph = vec![vec![]; n + 1]; // node -> (neighbor, weight); nodes start at 1
     for &(u, v, w) in times {
         graph[u].push((v, w));
     }

@@ -6,7 +6,7 @@ Kind: complete the missing lines. The loop and its body are given.
 Problem
 -------
 A peak is a position whose value is strictly larger than the value just before it and strictly larger than the
-value just after it. The first and the last position are never peaks, because each has only one neighbour.
+value just after it. The first and the last position are never peaks, because each has only one neighbor.
 
 Return the number of peaks in `nums`.
 
@@ -21,7 +21,7 @@ Examples
 
 Aim for
 -------
-One loop that visits exactly the positions with two neighbours. Trace the first round and the last round on
+One loop that visits exactly the positions with two neighbors. Trace the first round and the last round on
 [5, 1, 2] by hand before you run the tests.
 """
 
@@ -29,7 +29,7 @@ from __future__ import annotations
 
 # >>> HIDE
 HINTS = [
-    "The loop body reads nums[i - 1] and nums[i + 1]. In every round, both must be real neighbours of position i.",
+    "The loop body reads nums[i - 1] and nums[i + 1]. In every round, both must be real neighbors of position i.",
     "For i = 0, nums[i - 1] is nums[-1], which is the last item. Python does not complain, so it is up to you: "
     "the first round must be i = 1.",
     "The largest valid index is len(nums) - 1, and the body reads nums[i + 1]. So the last round is "
@@ -42,7 +42,7 @@ HINTS = [
 
 def count_peaks(nums: list[int]) -> int:
     peaks = 0
-    # 1. first round: set `first` to the smallest i for which nums[i - 1] is the left neighbour of position i.
+    # 1. first round: set `first` to the smallest i for which nums[i - 1] is the left neighbor of position i.
     # 2. last round: set `last` to the largest i for which nums[i + 1] exists.
     # >>> SOLUTION
     first = 1

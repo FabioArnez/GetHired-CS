@@ -1,6 +1,6 @@
 """wm07 · EMA-JEPA Training Step (V-JEPA Style)  (hard · 40 min)
 
-Skills: masked latent prediction, no_grad targets, gather, optimiser step ordering, EMA     Similar: I-JEPA, V-JEPA 2
+Skills: masked latent prediction, no_grad targets, gather, optimizer step ordering, EMA     Similar: I-JEPA, V-JEPA 2
 Why it matters: this is the training step of the V-JEPA lineage in about 15 lines: a context
 encoder sees only the visible tokens, a predictor guesses the representations of the hidden
 ones, and an EMA copy of the encoder provides the targets. Getting every detail right
@@ -140,12 +140,12 @@ def train_step(
 # -----
 # * Where the anti-collapse comes from: the targets are produced by a network that receives no
 #   gradient (no_grad + EMA), so the online branch cannot "move the targets to meet it". A
-#   constant representation would still minimise the loss - EMA + stop-gradient only make that
+#   constant representation would still minimize the loss - EMA + stop-gradient only make that
 #   solution hard to reach dynamically. Compare LeWM (wm08): targets carry gradients and SIGReg
 #   rules the constant solution out explicitly.
 # * Why layer-norm the targets: it removes the per-token scale and offset of the target features,
 #   so the predictor cannot win by shrinking everything, and it keeps the L1 loss on a fixed
-#   scale while the target encoder drifts. (I-JEPA / V-JEPA both normalise the target features.)
+#   scale while the target encoder drifts. (I-JEPA / V-JEPA both normalize the target features.)
 # * Why L1: V-JEPA regresses with L1, which is less sensitive than L2 to a few badly predicted
 #   tokens; I-JEPA used L2 - know both and say why you would pick one.
 # * Compute: the context encoder only processes Nc tokens (cheap: attention is O(Nc^2)), the
@@ -159,7 +159,7 @@ def train_step(
 # * DDP: wrap encoder and predictor in DDP; the target encoder stays a plain module updated
 #   locally on each rank (weights stay identical because the online weights are). With multiple
 #   target blocks (wm06), V-JEPA runs the predictor once per block and averages the losses.
-# * Follow-ups: "What is the momentum schedule?" (wm04: a ramp towards 1.0); "What would you
+# * Follow-ups: "What is the momentum schedule?" (wm04: a ramp toward 1.0); "What would you
 #   monitor for collapse?" (wm09: per-dimension std and RankMe of the target features); "How do
 #   you evaluate?" (frozen-backbone attentive probe, V-JEPA style).
 # <<< HIDE

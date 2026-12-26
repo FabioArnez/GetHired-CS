@@ -118,14 +118,14 @@ Rules — `python gym.py selfcheck` enforces the first two:
 3. **Prefer references over hand-computed constants**: brute force, `itertools`, `torch.nn.functional`, `nn.*`
    modules, `torch.linalg`, `np.linalg`. Plus the docstring examples, verbatim.
 4. **Edge cases**: empty / single element / duplicates / negatives / ties / all-masked rows, as relevant.
-5. **Randomised checks** with a fixed seed (`random.Random(1)`, `np.random.default_rng(0)`, `torch.Generator().manual_seed(0)`).
+5. **Randomized checks** with a fixed seed (`random.Random(1)`, `np.random.default_rng(0)`, `torch.Generator().manual_seed(0)`).
 6. **Fast and CPU-only**: whole file well under 2 s; never use CUDA or MPS. Keep tensors small.
 7. **Beginner-friendly failures**: assertion messages that say what was expected and on which input
    (`assert got == want, f"f({x}) = {got}, expected {want}"`). Use `np.testing.assert_allclose` /
    `torch.testing.assert_close` for floats.
 8. **Beware `pytest.raises(RuntimeError)`**: `NotImplementedError` is a subclass, so it passes on the empty stub. Raise and catch a more specific error.
 9. **Do not over-constrain**: accept any valid order when the problem allows it (sort before comparing); test
-   behaviour and the documented interface, not private helpers.
+   behavior and the documented interface, not private helpers.
 9. **Complexity checks** (optional, algorithms): one large input that a naive O(n²) solution would not finish in
    ~1 s, while the reference finishes in < 0.2 s. Use sparingly.
 10. Training-style tests (a loss decreases, accuracy reached): tiny data, ≤ 300 steps, fixed seeds, thresholds with
@@ -142,7 +142,7 @@ Rules — `python gym.py selfcheck` enforces the first two:
   AI-safety teams, FAANG-style coding loops). Do not claim that a specific company asks a specific question.
 * The user is a strong ML researcher (uncertainty, OoD detection, JEPA theory, UAV robotics) but new to
   LeetCode-style practice: make statements unambiguous, examples concrete, and Notes explanatory.
-* British spelling in prose (optimise, vectorised), ASCII in code.
+* American spelling in prose (optimize, vectorized), ASCII in code.
 * Group guide pages (e.g. algorithm patterns) go in `exercises/<track>/<group>/README.md`; track overviews in
   `exercises/<track>/README.md`. These are hand-written Markdown and are not generated.
 

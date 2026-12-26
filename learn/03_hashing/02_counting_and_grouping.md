@@ -36,7 +36,7 @@ print(most_common([5, 2, 5, 9, 2, 5]))
 
 For each value `x`, the inner loop walks the whole list and counts the copies of `x`. The value 5 has three
 copies, more than any other value, so the function returns 5 together with its count. Two values after `return`,
-separated by a comma, make a tuple, which is why the output has round brackets.
+separated by a comma, make a tuple, which is why the output has parentheses.
 :::
 
 ## The slow way, and why it is slow
@@ -45,8 +45,8 @@ That function is correct. Its cost is the problem. For every one of the n values
 
 | n | comparisons |
 |---|---|
-| 1 000 | 1 000 000 |
-| 100 000 | 10 000 000 000 |
+| 1,000 | 1,000,000 |
+| 100,000 | 10,000,000,000 |
 
 Look at what the inner loop is for. It asks one question, again and again: **how many times does this value
 occur?** In the last lesson the memory was a set, and it answered "have I seen this value?" with yes or no. Here
@@ -114,7 +114,7 @@ Parts 3 and 4 are usually written as one line: `counts[x] = counts.get(x, 0) + 1
 
 Here is the loop on `[5, 2, 5, 9, 2, 5]`, one row per round:
 
-| `x` | `counts.get(x, 0)` | `counts` afterwards |
+| `x` | `counts.get(x, 0)` | `counts` afterward |
 |---|---|---|
 | 5 | 0 | {5: 1} |
 | 2 | 0 | {5: 1, 2: 1} |
@@ -216,7 +216,7 @@ something else has to happen in the same pass, as in `earlier_copies` above.
 
 ## What a count can answer
 
-Building the count is one pass, O(n). Afterwards it answers a whole family of questions:
+Building the count is one pass, O(n). Afterward it answers a whole family of questions:
 
 | question | how | cost, once the count exists |
 |---|---|---|
@@ -301,7 +301,7 @@ def by_first_letter(words):
 
 Here is the loop on `["cat", "bee", "cow", "ant", "bat"]`:
 
-| `w` | key | `groups` afterwards |
+| `w` | key | `groups` afterward |
 |---|---|---|
 | "cat" | "c" | {"c": ["cat"]} |
 | "bee" | "b" | {"c": ["cat"], "b": ["bee"]} |
@@ -466,7 +466,7 @@ members of a group and different for items of different groups, and it must be h
 a tuple, not a list.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a **count** when a problem says "how many times", "most frequent", "appears exactly once" or "more
 than half", or when it asks whether two collections hold the same items in a different order. Reach for

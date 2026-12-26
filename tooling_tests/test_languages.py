@@ -434,7 +434,7 @@ def test_running_the_reference_writes_nothing(gym, lang):
 
 @pytest.mark.parametrize("lang", COMPILED)
 def test_selfcheck_finds_a_slow_answer_that_passes_and_leaves_no_programs(gym, lang):
-    """The programs of its temporary stubs are of no use to anybody afterwards."""
+    """The programs of its temporary stubs are of no use to anybody afterward."""
     slow = (gym["root"] / "tests" / "slow" / ALG01).with_suffix(langs.LANGS[lang].ext)
     slow.parent.mkdir(parents=True, exist_ok=True)
     solution = (gym["root"] / "solutions" / ALG01).with_suffix(slow.suffix)

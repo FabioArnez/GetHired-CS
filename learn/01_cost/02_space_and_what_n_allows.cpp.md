@@ -24,7 +24,7 @@ int main() {
 }
 ```
 
-`push_back` is amortised O(1), as `append` is. `v.capacity()` tells you how many elements the current block can hold.
+`push_back` is amortized O(1), as `append` is. `v.capacity()` tells you how many elements the current block can hold.
 When you know the final size, ask for the whole block at once, and nothing is moved later:
 
 ```cpp part
@@ -33,7 +33,7 @@ out.reserve(nums.size());  // the capacity is n now, the size is still 0
 ```
 
 The step budget is larger than in Python: count on 10^8 to 10^9 simple steps per second. So O(n²) is still fine for n
-up to about 20 000. For n = 10^5 it is 10^10 steps, and that is too slow in C++ too.
+up to about 20,000. For n = 10^5 it is 10^10 steps, and that is too slow in C++ too.
 
 Three things to know:
 

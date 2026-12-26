@@ -24,7 +24,7 @@ Examples
     knight_moves(8, (0, 0), (0, 1))   ->  3      (the square next door is three moves away)
     knight_moves(8, (0, 0), (7, 7))   ->  6
     knight_moves(8, (3, 3), (3, 3))   ->  0
-    knight_moves(3, (0, 0), (1, 1))   ->  -1     (on a 3 x 3 board no move lands on the centre)
+    knight_moves(3, (0, 0), (1, 1))   ->  -1     (on a 3 x 3 board no move lands on the center)
 
 Constraints
 -----------

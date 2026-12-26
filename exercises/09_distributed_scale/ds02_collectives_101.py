@@ -7,7 +7,7 @@ These functions run on 2 CPU processes (gloo backend) in the tests, exactly as o
 
 Problem
 -------
-Each function is called on every rank of an initialised process group, with that rank's
+Each function is called on every rank of an initialized process group, with that rank's
 local data. Use torch.distributed (imported as `dist`); `dist.get_rank()` and
 `dist.get_world_size()` tell you where you are.
 

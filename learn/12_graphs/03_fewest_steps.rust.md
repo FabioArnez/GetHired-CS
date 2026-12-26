@@ -13,7 +13,7 @@ fn distances(adj: &HashMap<char, Vec<char>>, start: char) -> BTreeMap<char, i32>
     while let Some(node) = queue.pop_front() {
         // 2. a node was taken from the front
         for &nb in &adj[&node] {
-            // 3. a neighbour without a distance
+            // 3. a neighbor without a distance
             if !dist.contains_key(&nb) {
                 dist.insert(nb, dist[&node] + 1);
                 queue.push_back(nb);

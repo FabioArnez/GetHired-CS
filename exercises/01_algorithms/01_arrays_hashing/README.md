@@ -3,7 +3,7 @@
 **The idea:** spend O(n) memory on a hash map or set so that "have I seen X?", "how many X?" and "where is
 X?" cost O(1) instead of a scan. This is the most common way to turn an O(n^2) brute force into O(n).
 
-## How to recognise it
+## How to recognize it
 
 - The brute force has an **inner loop that searches** for something (a complement, a duplicate, a match).
 - The problem talks about **counts, frequencies, duplicates, anagrams, groups**.
@@ -70,7 +70,7 @@ for value, c in counts.items():
 Hash operations are O(1) **on average**; the worst case is O(n) with many collisions. Say "average" once and
 move on unless asked. Space is O(n) for the map, O(k) when keys come from a fixed alphabet of size k (26
 letters: O(1)). When memory is the constraint, the usual alternative is to **sort** (O(n log n) time,
-O(1) extra) and scan neighbours.
+O(1) extra) and scan neighbors.
 
 ## Exercises (easiest first)
 
@@ -90,4 +90,4 @@ Warm-ups that feed into this group: py01 (Counter), py02 (defaultdict grouping),
 py13 (set vs list membership). alg06 is the odd one out (prefix/suffix products, no hashing), included
 here because it is the same "precompute so you don't repeat work" idea; it leads to alg13. alg84 is
 about strings rather than hashing: it trains designing an unambiguous format (length-prefixed framing),
-the same idea as alg46's tree serialisation.
+the same idea as alg46's tree serialization.

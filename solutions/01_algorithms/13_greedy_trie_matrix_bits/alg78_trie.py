@@ -1,7 +1,7 @@
 """alg78 · Implement a Trie  (medium · 25 min)
 
 Pattern: prefix tree (nested maps + end-of-word flag)            Similar: LeetCode 208
-Why it matters: the data structure behind autocomplete, longest-match tokenisers and
+Why it matters: the data structure behind autocomplete, longest-match tokenizers and
 constrained decoding (masking a language model's next-token choices to stay inside a set of
 allowed strings). It is also a clean small class to design live: nodes, invariants, methods.
 

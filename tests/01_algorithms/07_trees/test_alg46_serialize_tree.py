@@ -71,7 +71,7 @@ def test_single_node_and_small_shapes():
 
 def test_mirror_shapes_get_different_strings():
     a, b = ser(m.from_level_list([1, 2])), ser(m.from_level_list([1, None, 2]))
-    assert a != b, f"[1, 2] and [1, None, 2] are different trees but both serialise to {a!r}"
+    assert a != b, f"[1, 2] and [1, None, 2] are different trees but both serialize to {a!r}"
 
 
 def test_negative_multi_digit_and_repeated_values():
@@ -92,7 +92,7 @@ def test_random_round_trips():
 
 
 def test_the_string_is_self_contained():
-    # Serialise several trees, then destroy the originals, then decode in reverse order.
+    # Serialize several trees, then destroy the originals, then decode in reverse order.
     # Works only if all the information is in the string (no globals, caches, ids).
     rng = random.Random(2)
     trees = [random_tree(rng, rng.randint(0, 15)) for _ in range(20)]
@@ -120,7 +120,7 @@ def test_deep_and_large_trees():
 
 
 def test_long_text():
-    # 10 000 nodes with long numbers give about 140 000 characters. Cutting the front off the text for every token,
+    # 10,000 nodes with long numbers give about 140,000 characters. Cutting the front off the text for every token,
     # or joining the texts of the subtrees again at every level, copies most of it thousands of times.
     root = random_tree(random.Random(4), 10_000, -(2**31), 2**31 - 1)
     for _ in range(5 if langs.compiled() else 1):

@@ -23,7 +23,7 @@ pub fn count_runs(nums: &[i32], lo: usize, hi: usize) -> usize {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time for 2n - 1 calls, O(log n) stack: 100 000 values need 18 frames.
+// Complexity: O(n) time for 2n - 1 calls, O(log n) stack: 100,000 values need 18 frames.
 // * In Rust, slices cost nothing: &nums[..k] is a pointer and a length, not a copy as in Python. The idiomatic
 //   version has one parameter: let (a, b) = nums.split_at(nums.len() / 2), then join by comparing a.last() with
 //   b.first().

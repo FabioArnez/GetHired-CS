@@ -11,14 +11,14 @@ Three small utilities from a tabular-regression and classification codebase:
 
   * `class_probabilities(logits)`: logits (N, C) -> probabilities (N, C); every ROW is a softmax over
     the C classes.
-  * `normalise_features(x, eps=1e-5)`: x (N, D) -> (N, D); every ROW (one example) is centred and scaled
+  * `normalize_features(x, eps=1e-5)`: x (N, D) -> (N, D); every ROW (one example) is centered and scaled
     to unit variance across its D features: (x - row mean) / sqrt(row variance + eps), population
     variance. This is F.layer_norm(x, (D,)) without the affine parameters.
   * `fit_linear_regression(x, y, steps=300, lr=0.1, seed=0)`: x (N, D), y (N, 1); fits nn.Linear(D, 1)
     by full-batch gradient descent on the mean squared error and returns (model, losses).
 
 Observed: nothing ever crashes, whatever the shapes, and every output has the expected shape. But the
-predicted probabilities for a batch of one example are all exactly 1.0, the normalised features of a
+predicted probabilities for a batch of one example are all exactly 1.0, the normalized features of a
 single example are all 0, and the regression, trained on noiseless linear data, converges to
 predicting the mean of y for every input: weights ~0, final loss equal to var(y) instead of ~0.
 There are exactly 3 bugs, one per function.
@@ -26,7 +26,7 @@ There are exactly 3 bugs, one per function.
 What the tests check
 --------------------
   * class_probabilities against torch.softmax, with N != C and N = 1.
-  * normalise_features against F.layer_norm, with N != D and N = 1.
+  * normalize_features against F.layer_norm, with N != D and N = 1.
   * fit_linear_regression recovers the true weights and bias of noiseless linear data.
 """
 
@@ -40,7 +40,7 @@ def class_probabilities(logits: torch.Tensor) -> torch.Tensor:
     return torch.softmax(logits, dim=0)
 
 
-def normalise_features(x: torch.Tensor, eps: float = 1e-5) -> torch.Tensor:
+def normalize_features(x: torch.Tensor, eps: float = 1e-5) -> torch.Tensor:
     mu = x.mean(dim=0)
     var = x.var(dim=0, unbiased=False)
     return (x - mu) / torch.sqrt(var + eps)

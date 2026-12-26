@@ -82,7 +82,7 @@ def test_random_against_repeated_sweeps():
 
 def test_long_chain_needs_no_recursion():
     n = 100_000
-    roads = [[i + 1, i] for i in range(n - 1)]  # listed "backwards": the route from 0 uses every road the other way
+    roads = [[i + 1, i] for i in range(n - 1)]  # listed "backward": the route from 0 uses every road the other way
     assert m.can_travel(n, roads, 0, n - 1, set()) is True, f"a chain of {n} junctions: expected True from end to end"
     got = m.can_travel(n, roads, 0, n - 1, {n // 2})
     assert got is False, f"a chain of {n} junctions with junction {n // 2} closed: expected False, got {got!r}"

@@ -9,7 +9,7 @@ def test_epsilon_greedy_breaks_ties_at_random():
     rng = np.random.default_rng(0)
     q = np.array([0.0, 5.0, 5.0, 1.0])
     picks = np.array([m.epsilon_greedy(q, 0.0, rng) for _ in range(400)])
-    assert set(picks.tolist()) <= {1, 2}, f"epsilon = 0 must pick a maximiser (1 or 2), got {set(picks.tolist())}"
+    assert set(picks.tolist()) <= {1, 2}, f"epsilon = 0 must pick a maximizer (1 or 2), got {set(picks.tolist())}"
     frac = np.mean(picks == 1)
     assert 0.35 < frac < 0.65, f"ties must be broken uniformly at random; action 1 chosen {frac:.0%} of the time"
 

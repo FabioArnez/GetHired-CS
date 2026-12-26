@@ -36,7 +36,7 @@ long long calculate(const string& s) {
 //   wrong without a warning.
 // * `s + '+'` makes one copy of the string. Without this sentinel the last number needs a special case, which is easy
 //   to get wrong when the text ends in spaces.
-// * isdigit takes an int that must be in the range of unsigned char (or EOF): a negative char is undefined behaviour,
+// * isdigit takes an int that must be in the range of unsigned char (or EOF): a negative char is undefined behavior,
 //   hence the cast.
 // * Only the last term can still change, so two variables (sum of the finished terms, last term) replace the vector:
 //   O(1) space.

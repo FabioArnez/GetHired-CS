@@ -3,7 +3,7 @@
 Skills: DP with quadratic value functions, Riccati recursion, stability checks     Similar: LQR, iLQR, MPC
 Why it matters: LQR is the one continuous control problem with an exact Bellman solution, and it is
 the inner loop of iLQR, DDP and many MPC solvers. Deriving the backward recursion (value function
-x^T P x, minimise over u, read off K) is a classic robotics and model-based-RL interview question;
+x^T P x, minimize over u, read off K) is a classic robotics and model-based-RL interview question;
 it also shows you can connect RL's Bellman equations to control.
 
 Problem
@@ -38,7 +38,7 @@ Shapes
 
 Aim for
 -------
-O(T (n^3 + m^3)). Use np.linalg.solve, not inv. Symmetrise P after each step.
+O(T (n^3 + m^3)). Use np.linalg.solve, not inv. Symmetrize P after each step.
 """
 
 from __future__ import annotations
@@ -47,7 +47,7 @@ import numpy as np
 
 
 def double_integrator(dt: float) -> tuple[np.ndarray, np.ndarray]:
-    """x = [position, velocity], u = force on a unit mass (exact discretisation for constant u)."""
+    """x = [position, velocity], u = force on a unit mass (exact discretization for constant u)."""
     A = np.array([[1.0, dt], [0.0, 1.0]])
     B = np.array([[0.5 * dt**2], [dt]])
     return A, B

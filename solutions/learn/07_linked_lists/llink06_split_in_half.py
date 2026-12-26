@@ -51,7 +51,7 @@ HINTS = [
     "that for 4 nodes, and for 5?",
     "It is the first of the two middle nodes when the length is even (position (n - 1) // 2). The lesson's "
     "table says which test of the loop makes `slow` end there: `while fast.next and fast.next.next:`.",
-    "That test reads `fast.next` straight away, so deal with the empty list first: `if head is None: return None`.",
+    "That test reads `fast.next` right away, so deal with the empty list first: `if head is None: return None`.",
     "After the loop: `second = slow.next`, then `slow.next = None`, then `return second`. Save before you cut.",
 ]
 # <<< HIDE

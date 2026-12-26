@@ -29,19 +29,19 @@ can it stand, the cell `S` included?
 ```
 
 - [ ] 9 :: That is the number of open cells on the whole map. Some of them lie behind walls: try to walk from S to the two cells at the right-hand edge.
-- [ ] 7 :: You let the robot slip round corners, for example from the top row down to the open cell in the middle of the second row. A diagonal step is not allowed: two cells are neighbours only when they share a side.
+- [ ] 7 :: You let the robot slip round corners, for example from the top row down to the open cell in the middle of the second row. A diagonal step is not allowed: two cells are neighbors only when they share a side.
 - [x] 4 :: Right: S, the two cells above it, and the cell to the right of the topmost one. Every other open cell lies behind a wall or touches this group only at a corner.
 - [ ] 3 :: Count the cell S as well: the robot is standing on it.
 :::
 
 ## A grid is a graph that nobody wrote down
 
-Read the map as a graph. Every open cell is a node. Two open cells are neighbours when they share a side: one
+Read the map as a graph. Every open cell is a node. Two open cells are neighbors when they share a side: one
 lies directly above, below, left or right of the other. The robot's question, "which cells can I get to?", is
 then the question of the last lesson: which nodes can be reached from this one? The walk with a stack and a
 `seen` set answers it.
 
-One thing is different. Nobody hands you an adjacency list, and you do not build one. The neighbours of a cell
+One thing is different. Nobody hands you an adjacency list, and you do not build one. The neighbors of a cell
 can be worked out from its position whenever they are needed, so the grid itself is all the storage the graph
 needs.
 
@@ -58,7 +58,7 @@ grid = ["..#.#",
 The robot's cell S is row 2, column 0. A cell is named by the pair `(r, c)`, a tuple, so cells can be put into
 a set.
 
-## The neighbours of a cell: four small steps
+## The neighbors of a cell: four small steps
 
 Writing out "the cell above, the cell below, the cell to the left, the cell to the right" as four separate
 pieces of code invites mistakes. A **direction table** says it once: a list of four pairs, each saying how the
@@ -69,17 +69,17 @@ DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]      # down, up, right, left
 ```
 
 Down is `+1` in the row, because rows are counted from the top. For the cell `(r, c)`, a loop over the table
-visits its four neighbours, and each one has to pass three tests before the walk may use it:
+visits its four neighbors, and each one has to pass three tests before the walk may use it:
 
 1. **Step.** `nr, nc = r + dr, c + dc` is the cell one step away in the direction `(dr, dc)`.
-2. **Inside?** `0 <= nr < rows and 0 <= nc < cols`. A cell at the edge has neighbours that do not exist.
+2. **Inside?** `0 <= nr < rows and 0 <= nc < cols`. A cell at the edge has neighbors that do not exist.
 3. **Open?** `grid[nr][nc] == "."`. A wall is not a node of the graph.
 4. **New?** `(nr, nc) not in seen`. If so, mark it and put it on the stack, as in the last lesson.
 
 The test "inside?" must come before the grid is read. The next question shows what happens otherwise.
 
 ::: predict
-The cell `(r, c)` is the top left corner of this grid, so it has no neighbour above it and none to its left.
+The cell `(r, c)` is the top left corner of this grid, so it has no neighbor above it and none to its left.
 What does the program print? There are two lines.
 
 ```python
@@ -104,7 +104,7 @@ only when the position is inside.
 ## Flood fill from one cell
 
 Here is the whole walk. It is the walk of the last lesson line for line, except that `for nb in adj[node]` has
-become steps 1 to 3, which work the neighbours out on the spot.
+become steps 1 to 3, which work the neighbors out on the spot.
 
 ```python
 DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]            # down, up, right, left
@@ -130,7 +130,7 @@ def region(grid, r, c):
 
 On the robot's map, from S at `(2, 0)`, one row per cell taken:
 
-| cell taken | down | up | right | left | stack afterwards |
+| cell taken | down | up | right | left | stack afterward |
 |---|---|---|---|---|---|
 | (2, 0) | (3, 0) wall | (1, 0) **new** | (2, 1) wall | (2, -1) outside | (1, 0) |
 | (1, 0) | (2, 0) seen | (0, 0) **new** | (1, 1) wall | (1, -1) outside | (0, 0) |
@@ -142,11 +142,11 @@ connected to it is called a **flood fill**: the marking runs like water from the
 can get to. The paint-bucket tool of a drawing program is a flood fill.
 
 Step through it on a smaller grid. Filled cells are in `seen`, outlined cells wait on the stack. The cell
-`(r, c)` that was taken is ringed, and the neighbour `(nr, nc)` gets a dashed ring whenever it lies inside the
+`(r, c)` that was taken is ringed, and the neighbor `(nr, nc)` gets a dashed ring whenever it lies inside the
 grid.
 
 ::: trace grid=grid shade=grid[seen,stack] cell=grid[r][c] hide=rows,cols
-Each cell that is taken looks in four directions. Watch why a neighbour is turned away: it is outside, it is a
+Each cell that is taken looks in four directions. Watch why a neighbor is turned away: it is outside, it is a
 wall, or it is in `seen` already.
 
 ```python
@@ -178,8 +178,8 @@ Now fill a region yourself.
 
 ::: hand show=grid grid=grid shade=grid[taken,waiting]
 Fill the region that contains the cell in row 2, column 2, with a stack. That cell is marked and put on the
-stack. Then, again and again: take the cell that was put on the stack last, and look at its four neighbours in
-the order down, up, right, left; a neighbour that is inside the grid, open (`.`) and not marked yet is marked
+stack. Then, again and again: take the cell that was put on the stack last, and look at its four neighbors in
+the order down, up, right, left; a neighbor that is inside the grid, open (`.`) and not marked yet is marked
 and put on the stack. Click the cells in the order in which they are taken off the stack, starting with row 2,
 column 2. Filled cells have been taken, outlined cells are waiting on the stack. Press Done when the stack is
 empty.
@@ -204,7 +204,7 @@ while waiting:
             waiting.append((nr, nc))
 ```
 
-The start cell put all four of its neighbours on the stack, and the left one, added last, was taken first. The
+The start cell put all four of its neighbors on the stack, and the left one, added last, was taken first. The
 walk then followed that arm to its end before it came back for the cell on the right, then for the arm going
 up, and last of all for the cell below the start, which had waited since the first round. The two open cells
 at the right-hand edge were never marked: no open path leads to them.
@@ -260,7 +260,7 @@ That costs the memory you were saving, but keeps the code short. In an interview
 
 ## The recursive form, and why it breaks on large grids
 
-As in the last lesson, the fill can be written as a function that calls itself for every new neighbour:
+As in the last lesson, the fill can be written as a function that calls itself for every new neighbor:
 
 ```python run
 def fill(grid, r, c, seen):
@@ -284,20 +284,20 @@ for size in (5, 20, 40):
 Run it. The grid of 40 by 40 cells fails, and that is a small grid. On open ground this fill runs down the
 first column, up the second, down the third, and every one of those cells is reached by a call made from
 inside the call for the cell before it. Nothing returns until the last cell is marked, so the calls that wait
-are as many as the cells: 1 600 here, and Python stops at about 1 000. Change `40` to `25` and it gets through.
+are as many as the cells: 1,600 here, and Python stops at about 1,000. Change `40` to `25` and it gets through.
 
 So the recursive form is fine for a board of 8 by 8 cells and wrong for an image or a map. Grids in interview
 problems often have 200 or 300 rows and columns: use the loop with a stack of your own.
 
 ::: quiz
 A grid has 300 rows and 300 columns, and every cell is open. A flood fill written as a recursive function,
-which calls itself for every neighbour that is inside, open and not yet marked, starts in a corner. What
+which calls itself for every neighbor that is inside, open and not yet marked, starts in a corner. What
 happens in Python?
 
-- [ ] It works: a cell has four neighbours, so at most four calls wait at any time :: Four is how many calls one call can make, one after the other. The calls that wait are the cells on the path from the start to the current cell, and that path winds through the grid.
-- [ ] It works, but takes about 90 000² steps because of the recursion :: Every cell is still marked once, so the time stays near 4 × 90 000 tests. The trouble with the recursion is its depth, not its time.
-- [x] It stops with `RecursionError`: far more than 1 000 calls wait inside each other :: Right. On open ground the fill reaches each cell from inside the call for the cell before it, so the depth grows to the size of the region: up to 90 000 here.
-- [ ] It never ends, because a recursion has no stack that could run empty :: Every call marks a cell that was not marked before, and there are only 90 000 cells, so it has to end. It ends badly, for another reason.
+- [ ] It works: a cell has four neighbors, so at most four calls wait at any time :: Four is how many calls one call can make, one after the other. The calls that wait are the cells on the path from the start to the current cell, and that path winds through the grid.
+- [ ] It works, but takes about 90,000² steps because of the recursion :: Every cell is still marked once, so the time stays near 4 × 90,000 tests. The trouble with the recursion is its depth, not its time.
+- [x] It stops with `RecursionError`: far more than 1,000 calls wait inside each other :: Right. On open ground the fill reaches each cell from inside the call for the cell before it, so the depth grows to the size of the region: up to 90,000 here.
+- [ ] It never ends, because a recursion has no stack that could run empty :: Every call marks a cell that was not marked before, and there are only 90,000 cells, so it has to end. It ends badly, for another reason.
 :::
 
 ## What a fill costs
@@ -335,7 +335,7 @@ of the map and spreads up, down, left and right. **Which open cells stay dry?**
 ```
 
 The slow plan asks every open cell "can you get to the edge?" and answers each question with a fill of its
-own. A dry hall of 1 000 cells is then walked 1 000 times, once from each of its cells. On a large map that
+own. A dry hall of 1,000 cells is then walked 1,000 times, once from each of its cells. On a large map that
 is up to (rows × cols)² steps.
 
 The quick plan turns the question round. For some cells the answer is known before any walk starts: an open
@@ -361,7 +361,7 @@ cells, never diagonally and never through walls (`#`). How many open cells stay 
     # # # . # #
 ```
 
-- [ ] 0 :: Look at the room of four cells at the top left. Each of its neighbours is a wall or belongs to the room, and the opening in the top row touches it only at a corner.
+- [ ] 0 :: Look at the room of four cells at the top left. Each of its neighbors is a wall or belongs to the room, and the opening in the top row touches it only at a corner.
 - [x] 4 :: Right: the room at the top left. The water comes in at three edge cells. One of them is a dead end, and the other two share the corridor in the fourth row.
 - [ ] 6 :: That is the number of cells that get wet. The question asks for the open cells that stay dry.
 - [ ] 7 :: You counted only the three cells on the edge as wet. The water spreads on from them: follow it from the right-hand edge along the fourth row.
@@ -396,7 +396,7 @@ print(paint([list("..#"), list(".#."), list("#..")], 0, 0))
 
 ::: exercise lgraph03 complete
 A fill from one cell, on a map with two kinds of open cell. Fill in what happens to a cell when it is taken,
-and the three tests on a neighbour.
+and the three tests on a neighbor.
 :::
 
 ::: exercise lgraph04 write
@@ -414,11 +414,11 @@ again: up to rows × cols fills, each over up to rows × cols cells, which is O(
 marks every cell at most once, because all its starting cells share one `seen` set: O(rows × cols).
 :::
 
-## How to recognise it
+## How to recognize it
 
 The input is a grid: a map, a board, an image, a floor plan. The question is about cells that hang together:
-"region", "area", "room", "island", "connected", "enclosed", "spreads to its neighbours". Then a cell is a
-node, the direction table gives its neighbours, and the walk of the last lesson fills a region. If the
+"region", "area", "room", "island", "connected", "enclosed", "spreads to its neighbors". Then a cell is a
+node, the direction table gives its neighbors, and the walk of the last lesson fills a region. If the
 question is about one cell, start the fill there. If it is about the edge of the grid or about some other
 set of special cells ("which cells can reach an exit?"), start one fill from all of those cells.
 

@@ -63,7 +63,7 @@ def subarray_sum(nums: list[int], k: int) -> int:
 # Why not a sliding window? A window works when extending it can only increase the sum
 #   (all values positive): then "sum too big -> shrink from the left" is safe. With negatives
 #   or zeros, extending can lower the sum, so no monotone rule tells you which end to move.
-# The {0: 1} initialisation counts slices that start at index 0 (P[i] = P[0] = 0). Forgetting
+# The {0: 1} initialization counts slices that start at index 0 (P[i] = P[0] = 0). Forgetting
 #   it is the most common bug; the example [3] with k = 3 exposes it.
 # Order inside the loop: look up BEFORE inserting the current prefix; otherwise with k = 0
 #   every position would match itself (an empty slice).

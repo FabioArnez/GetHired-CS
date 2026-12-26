@@ -22,7 +22,7 @@ def binary_dataset(n=128, dim=16, n_protos=4, flip=0.05, seed=0):
     return (x + flips) % 2
 
 
-# ----------------------------------------------------------------------------- KL and reparameterisation
+# ----------------------------------------------------------------------------- KL and reparameterization
 
 
 def test_kl_docstring_examples():

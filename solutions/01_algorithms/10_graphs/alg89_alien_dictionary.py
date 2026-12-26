@@ -121,7 +121,7 @@ def alien_order(words: list[str]) -> str:
 #
 # Cycle detection: Kahn outputs a letter only when all its predecessors are out. On a cycle,
 # every letter waits for another one, so none of them ever reaches in-degree 0 and the output
-# is shorter than the number of letters. (The DFS alternative: three colours, a back edge to an
+# is shorter than the number of letters. (The DFS alternative: three colors, a back edge to an
 # ON_PATH letter means a cycle; the reverse post-order is the answer. See alg56.)
 #
 # Pitfalls:

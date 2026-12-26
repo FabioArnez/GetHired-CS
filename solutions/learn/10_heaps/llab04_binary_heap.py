@@ -197,7 +197,7 @@ class MinHeap:
 # Why the SMALLER child in `_sift_down`: the child that moves up becomes the parent of the other child.
 # Common bugs: forgetting that the right child may not exist (`child + 1 < n`); `pop` on a heap of one item
 #   (after `items.pop()` the list is empty and there is no index 0 to write to); starting `heapify` at index 0
-#   and going forwards (an item sifted down early can land above a subtree that is not a heap yet).
+#   and going forward (an item sifted down early can land above a subtree that is not a heap yet).
 # What Python's own heapq does differently:
 #   - It is a set of functions on a plain list (`heappush(heap, x)`), not a class: there is no object that owns
 #     the list.

@@ -1,4 +1,4 @@
-"""rl12 · Behaviour Cloning with Action Chunking  (medium · 30 min)
+"""rl12 · Behavior Cloning with Action Chunking  (medium · 30 min)
 
 Skills: windowing with padding masks, masked losses, temporal ensembling     Similar: ACT (ALOHA), Diffusion Policy
 Why it matters: modern robot-learning policies (ACT, Diffusion Policy, pi0, OpenVLA-OFT) predict a
@@ -23,7 +23,7 @@ step t is the LAST step of its episode (the end of the data also ends an episode
    chunk s (predicted at time s) proposes chunks[s, j] for time s + j. The executed action at time t
    averages every proposal for t, from the chunks s = max(0, t - H + 1), ..., t, with weights
        w_i = exp(-k * i),   i = 0 for the OLDEST contributing chunk, 1 for the next, ...
-   normalised to sum to 1 (ACT's convention: k > 0 favours older predictions, k = 0 is a plain mean).
+   normalized to sum to 1 (ACT's convention: k > 0 favors older predictions, k = 0 is a plain mean).
 4. `fit_chunk_policy(obs, actions, dones, horizon, steps=300, lr=1e-2, seed=0) -> ChunkPolicy`:
    torch.manual_seed(seed); build chunks and mask; create `ChunkPolicy(obs_dim, act_dim, horizon)`
    (given); train it full-batch with Adam(lr) on masked_l1_loss(policy(obs), chunks, mask).
@@ -59,7 +59,7 @@ HINTS = [
     "Valid entries: idx < T and ep[idx] == ep[t]. Clamp idx to T - 1 before indexing, gather "
     "actions[idx_clamped] (T, H, A), and zero the padding with mask[..., None].",
     "temporal_ensemble: for each t, the contributors are s = lo..t with lo = max(0, t - H + 1); their "
-    "proposals are chunks[s, t - s]; weights torch.exp(-k * torch.arange(t - lo + 1)), normalised. "
+    "proposals are chunks[s, t - s]; weights torch.exp(-k * torch.arange(t - lo + 1)), normalized. "
     "A loop over t is fine here (execution is online anyway).",
 ]
 # <<< HIDE
@@ -159,7 +159,7 @@ def fit_chunk_policy(
 # >>> HIDE
 # Notes
 # -----
-# * Complexity: chunk construction O(T * H * A) time and memory (it materialises the windows;
+# * Complexity: chunk construction O(T * H * A) time and memory (it materializes the windows;
 #   large datasets build them lazily in the Dataset's __getitem__). Ensembling O(T * H * A).
 # * Why chunking helps with compounding errors: a single-step BC policy makes a small error at every
 #   step, drifts off the expert's state distribution, and errors compound (O(T^2 eps) regret in the
@@ -179,7 +179,7 @@ def fit_chunk_policy(
 #   K steps (DDIM for speed). It represents multimodal action distributions well and executes chunks
 #   with receding-horizon control (predict 16, execute 8).
 # * VLA models in one paragraph: vision-language-action models start from a pretrained VLM and output
-#   robot actions. OpenVLA (7B, Llama-2 + SigLIP/DINOv2) discretises each action dimension into 256
+#   robot actions. OpenVLA (7B, Llama-2 + SigLIP/DINOv2) discretizes each action dimension into 256
 #   bins and predicts them as tokens autoregressively; OpenVLA-OFT switches to parallel decoding of
 #   continuous action chunks with an L1 loss. pi0 (Physical Intelligence) attaches a flow-matching
 #   "action expert" to a PaliGemma VLM and generates 50-step action chunks at up to 50 Hz, trained on

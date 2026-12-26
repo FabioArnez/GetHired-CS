@@ -2,7 +2,7 @@
 
 Pattern: 1-D DP over prefixes (feasibility)                      Similar: LeetCode 139
 Why it matters: a feasibility DP ("can the prefix be built?") where the naive recursion is
-exponential on innocent-looking inputs. The same prefix lattice is what subword tokenisers
+exponential on innocent-looking inputs. The same prefix lattice is what subword tokenizers
 search when they segment text into vocabulary pieces.
 
 Problem
@@ -25,7 +25,7 @@ Constraints
 Aim for
 -------
 O(n * L) substring checks, where n = len(s) and L = the longest word length (or O(n^2) if
-you try every split point). The tests include inputs where recursion without memoisation
+you try every split point). The tests include inputs where recursion without memoization
 never finishes.
 """
 

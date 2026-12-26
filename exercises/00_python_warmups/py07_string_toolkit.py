@@ -11,7 +11,7 @@ Problem
       Words are separated by runs of whitespace. Return the words in reverse order joined by
       single spaces, with no leading or trailing spaces.
   * is_palindrome(s: str) -> bool
-      True if s reads the same backwards after lower-casing it and dropping every character
+      True if s reads the same backward after lower-casing it and dropping every character
       that is not alphanumeric (str.isalnum). The empty string is a palindrome.
   * first_unique_index(s: str) -> int
       Index of the first character that occurs exactly once in s, or -1.

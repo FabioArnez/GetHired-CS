@@ -21,7 +21,7 @@ pub fn count_sign_ways(nums: &[i32], target: i32) -> i32 {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(2^n) time for 2^(n+1) - 1 calls, O(n) stack. With n <= 16 that is 131 071 calls.
+// Complexity: O(2^n) time for 2^(n+1) - 1 calls, O(n) stack. With n <= 16 that is 131,071 calls.
 // * split_first returns the first number and a slice of the others. A slice is a pointer and a length, so passing
 //   `rest` costs as little as passing a position. In fact count_sign_ways could call itself, without a second
 //   function.

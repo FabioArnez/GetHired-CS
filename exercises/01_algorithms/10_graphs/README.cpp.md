@@ -9,8 +9,8 @@ vector<vector<int>> build_graph(int n, const vector<pair<int, int>>& edges) {  /
 }
 
 
-vector<pair<int, int>> neighbours(int r, int c, int rows, int cols) {  // grid cells; check bounds BEFORE indexing:
-    vector<pair<int, int>> out;                                        // grid[-1] is undefined behaviour
+vector<pair<int, int>> neighbors(int r, int c, int rows, int cols) {   // grid cells; check bounds BEFORE indexing:
+    vector<pair<int, int>> out;                                        // grid[-1] is undefined behavior
     for (auto [dr, dc] : {pair{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) {
         int nr = r + dr, nc = c + dc;
         if (0 <= nr && nr < rows && 0 <= nc && nc < cols) out.push_back({nr, nc});

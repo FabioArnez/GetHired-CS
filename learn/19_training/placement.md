@@ -23,11 +23,11 @@ plain tensor, not an `nn.Parameter`, so it is not counted: 14 + 8 = 22.
 :::
 
 ::: quiz
-A model with linear layers, dropout and batch normalisation is in training mode. Which of these lines, run on its own, can
+A model with linear layers, dropout and batch normalization is in training mode. Which of these lines, run on its own, can
 change a value in `model.state_dict()`?
 
-- [ ] `loss.backward()` :: It fills the `.grad` of the parameters. The parameters themselves stay as they are until the optimiser steps, and gradients are not in the state dict.
-- [x] `model(x)` :: In training mode a forward pass updates the running averages of batch normalisation. They are buffers, and buffers are in the state dict.
+- [ ] `loss.backward()` :: It fills the `.grad` of the parameters. The parameters themselves stay as they are until the optimizer steps, and gradients are not in the state dict.
+- [x] `model(x)` :: In training mode a forward pass updates the running averages of batch normalization. They are buffers, and buffers are in the state dict.
 - [ ] `optimizer.zero_grad()` :: It empties the `.grad` of the parameters, and gradients are not in the state dict.
 - [ ] `model.eval()` :: It sets a flag on every layer, which changes what later forward passes do. The flag is not in the state dict.
 :::

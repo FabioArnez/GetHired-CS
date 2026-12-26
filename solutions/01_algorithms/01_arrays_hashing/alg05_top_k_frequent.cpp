@@ -29,5 +29,5 @@ vector<int> top_k_frequent(const vector<int>& nums, int k) {
 // * Heap alternative, O(m log k) for m distinct values: a priority_queue is a max-heap, so a heap that drops its
 //   smallest count needs greater<> as the comparator, and pairs with the count in first place.
 // * nth_element puts the k most frequent pairs in front in O(m) on average, without sorting them.
-// * A comparator must be a strict order: `a.count >= b.count` is undefined behaviour, `>` is right.
+// * A comparator must be a strict order: `a.count >= b.count` is undefined behavior, `>` is right.
 // <<< HIDE

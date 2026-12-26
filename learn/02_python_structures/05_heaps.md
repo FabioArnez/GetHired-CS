@@ -165,8 +165,8 @@ of the tree holds twice as many items as the level above, so n items need only a
 | items | levels |
 |---|---|
 | 7 | 3 |
-| 1 000 | 10 |
-| 1 000 000 | 20 |
+| 1,000 | 10 |
+| 1,000,000 | 20 |
 
 So `heappush` and `heappop` are **O(log n)**, and reading `heap[0]` is **O(1)**.
 
@@ -174,7 +174,7 @@ Now step through six pushes and three pops. The view draws the heap as the plain
 only about `heap[0]`, the one slot whose content the heap rule lets you know in advance.
 
 ::: trace
-Before each of the first three pushes, and before each pop, decide what `heap[0]` will be afterwards. For a
+Before each of the first three pushes, and before each pop, decide what `heap[0]` will be afterward. For a
 pop that is the item that becomes the new root, not the item that is handed out.
 
 ```python
@@ -199,10 +199,10 @@ index 1. The three pops handed out the items in ascending order: 2, 3, 4.
 A heap holds one million numbers, and `heapq.heappush` adds one more. At most how many swaps does that one push
 make?
 
-- [ ] About 1 000 000: the later items shift to keep the list in order :: A heap is not kept in sorted order, and nothing shifts. The new item starts in the last slot and only ever swaps with its own parent.
-- [x] About 20: one swap per level of the tree :: Right. The item climbs from the bottom towards the root, one level per swap, and a tree of a million items has about 20 levels.
+- [ ] About 1,000,000: the later items shift to keep the list in order :: A heap is not kept in sorted order, and nothing shifts. The new item starts in the last slot and only ever swaps with its own parent.
+- [x] About 20: one swap per level of the tree :: Right. The item climbs from the bottom toward the root, one level per swap, and a tree of a million items has about 20 levels.
 - [ ] None: a push is `append` under another name :: A push does start by putting the item in the last slot. But if the item is smaller than its parent, the heap rule is broken and has to be repaired.
-- [ ] About 500 000: half of the items, on average :: That is the cost of inserting into a sorted list. In a heap the new item only meets its own ancestors: its parent, the parent of its parent, and so on up to the root.
+- [ ] About 500,000: half of the items, on average :: That is the cost of inserting into a sorted list. In a heap the new item only meets its own ancestors: its parent, the parent of its parent, and so on up to the root.
 :::
 
 ::: predict
@@ -236,7 +236,7 @@ it in heap order:
 | `heap[0]` | the smallest item, without removing it | O(1) |
 
 `heapify` costs O(n), which is less than the O(n log n) that n pushes can cost. It works from the bottom of the
-tree upwards, and most of the items are near the bottom, where there is little distance to fall.
+tree upward, and most of the items are near the bottom, where there is little distance to fall.
 
 Two warnings. `heappop` on an empty list raises `IndexError`, so check `if heap:` first. And change a heap only
 through these functions: `heap.append(x)` or `heap[0] = x` can break the heap rule, and `heapq` will not notice.
@@ -393,8 +393,8 @@ in front, and negate a number to turn its order round.
 ## Your turn
 
 ::: arrange
-There are several piles of sweets. `k` times, someone takes the largest pile and eats half of it, rounded
-down. Build the function that returns how many sweets are left. It needs a max-heap, so every pile is stored
+There are several piles of candies. `k` times, someone takes the largest pile and eats half of it, rounded
+down. Build the function that returns how many candies are left. It needs a max-heap, so every pile is stored
 negated.
 
 ```python
@@ -432,7 +432,7 @@ and O(n²) over n arrivals. If all the items are known at the start and nothing 
 (O(n log n)) and reading the list in order is the simpler choice and costs the same.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a heap when a problem keeps asking for the smallest or largest item of a collection that changes
 between the questions. The signals are "the k largest", "the next one by time", "the most urgent", "the cheapest

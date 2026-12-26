@@ -52,7 +52,7 @@ def test_exactly_three_values():
     check([1, 9, 9])
 
 
-def test_equal_neighbours_are_not_peaks():
+def test_equal_neighbors_are_not_peaks():
     check([3, 3, 3])
     check([1, 6, 6, 1])
 

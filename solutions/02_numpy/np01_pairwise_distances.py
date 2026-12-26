@@ -1,7 +1,7 @@
 """np01 · Pairwise Distances Without Loops  (easy · 15 min)
 
 Skills: broadcasting, the ||a - b||^2 expansion, one matmul for all pairs     Similar: scipy cdist
-Why it matters: the classic "vectorise this double loop" warm-up of ML coding screens, and the
+Why it matters: the classic "vectorize this double loop" warm-up of ML coding screens, and the
 kernel inside k-NN, k-means, RBF kernels, contrastive losses and retrieval. Interviewers look
 for the expansion trick, the memory argument, and whether you know about tiny negative values.
 
@@ -93,7 +93,7 @@ def cosine_similarity(A: np.ndarray, B: np.ndarray) -> np.ndarray:
 #   tensor: with n = m = 10^4 and d = 512 that is 400 GB in float64.
 # Pitfalls:
 #   * Forgetting the clip: euclidean(X, X) then has nan on the diagonal, typically when the
-#     data have a large offset (norms ~ 1e6, differences ~ 1). Centring the data first (distances
+#     data have a large offset (norms ~ 1e6, differences ~ 1). Centering the data first (distances
 #     are translation invariant) also reduces the cancellation.
 #   * Float32: the cancellation error is ~1e-7 * ||a||^2, so tiny distances between large
 #     vectors are very inaccurate. If you need exact small distances, compute them directly
@@ -106,7 +106,7 @@ def cosine_similarity(A: np.ndarray, B: np.ndarray) -> np.ndarray:
 #   * "Mahalanobis distance?"  With Sigma = L L^T (Cholesky), whiten: a -> L^{-1} a, then use
 #     the same code (np19).
 #   * "RBF kernel matrix?"  np.exp(-sq_euclidean(A, B) / (2 * sigma^2)).
-#   * "Cosine vs Euclidean?"  For unit vectors ||a - b||^2 = 2 - 2 cos(a, b): nearest neighbours
-#     agree. That is why embeddings are often L2-normalised before retrieval.
+#   * "Cosine vs Euclidean?"  For unit vectors ||a - b||^2 = 2 - 2 cos(a, b): nearest neighbors
+#     agree. That is why embeddings are often L2-normalized before retrieval.
 # Related: np04 (top-k), np09 (k-means), np11 (k-NN).
 # <<< HIDE

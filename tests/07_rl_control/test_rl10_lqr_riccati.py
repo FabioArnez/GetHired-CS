@@ -93,7 +93,7 @@ def test_finite_horizon_beats_perturbed_gains():
         assert J_pert >= J_opt - 1e-10, f"perturbed gains gave a lower cost ({J_pert:.6f} < {J_opt:.6f})"
 
 
-def test_infinite_horizon_solves_dare_and_stabilises():
+def test_infinite_horizon_solves_dare_and_stabilizes():
     for name, (A, B, Q, R) in (
         ("double integrator", (*m.double_integrator(0.1), np.diag([1.0, 0.1]), np.array([[0.01]]))),
         ("unstable 3-state system", unstable_system()),

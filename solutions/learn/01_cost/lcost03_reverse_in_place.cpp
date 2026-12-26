@@ -12,7 +12,7 @@ void reverse_in_place(vector<int>& nums) {
         // >>> SOLUTION
         swap(nums[i], nums[j]);
         // <<< SOLUTION
-        // 4. move both indices one place towards the middle.
+        // 4. move both indices one place toward the middle.
         // >>> SOLUTION
         ++i;
         --j;

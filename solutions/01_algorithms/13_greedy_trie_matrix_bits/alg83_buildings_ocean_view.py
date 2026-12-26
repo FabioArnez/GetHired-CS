@@ -2,7 +2,7 @@
 
 Pattern: right-to-left scan with a running maximum                 Similar: LeetCode 1762
 Why it matters: "compare each element with everything on one side" is O(n^2) until you notice
-that only one summary of that side matters (here: its maximum). Recognising which summary
+that only one summary of that side matters (here: its maximum). Recognizing which summary
 suffices, a running max, a monotonic stack, a prefix sum, is a recurring interview skill.
 
 Problem
@@ -67,12 +67,12 @@ def ocean_view(heights: list[int]) -> list[int]:
 #         stack.append(i)
 #     return stack                                   # already in increasing order
 #   The stack holds indices of strictly decreasing heights: exactly the current ocean-view set.
-#   Each index is pushed and popped at most once: O(n) amortised.
+#   Each index is pushed and popped at most once: O(n) amortized.
 #
 # Common bugs:
 #   * Using >= instead of >: equal heights block the view ([2, 2, 2] -> [2], not [0, 1, 2]).
 #   * Forgetting to reverse (returning [4, 2, 0] for [5, 1, 4, 2, 3]).
-#   * Initialising the running max with heights[-1] and then skipping the last building.
+#   * Initializing the running max with heights[-1] and then skipping the last building.
 #
 # Follow-ups interviewers ask:
 #   * Ocean on the LEFT?  Scan left to right with the same running max.

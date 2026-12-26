@@ -8,7 +8,7 @@ Problem
 A camera watches a scene in which little happens. To save bandwidth, each new picture is cut into tiles, and only the
 tiles that changed are sent.
 
-`old` and `new` are two grey pictures of the same shape (height, width). `tile` is a pair `(tile_height, tile_width)`. The
+`old` and `new` are two gray pictures of the same shape (height, width). `tile` is a pair `(tile_height, tile_width)`. The
 tiles do not overlap and cover the picture. They are numbered in reading order: along the upper row of tiles from left to
 right, then along the next row.
 

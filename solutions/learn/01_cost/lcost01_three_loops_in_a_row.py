@@ -73,7 +73,7 @@ def count_steps(n: int) -> int:
 # Notes
 # -----
 # Complexity of count_steps: O(1). Complexity of `program`: O(n^2).
-# Step 6, keep the largest term: the total is n^2/2 + 3.5n. At n = 1 000 000 part C is about 5 * 10^11 steps and
+# Step 6, keep the largest term: the total is n^2/2 + 3.5n. At n = 1,000,000 part C is about 5 * 10^11 steps and
 #   parts A and B together are 4 * 10^6, so part C decides the class and the rest disappears.
 # The twist in part B: a nested loop is not automatically quadratic. The inner loop makes 3 rounds whatever n
 #   is, so the part costs 3n and is linear.

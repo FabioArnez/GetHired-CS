@@ -142,7 +142,7 @@ def multiblock_masks(
 #   non-empty context, but only just: the context block has >= 169 patches and four targets
 #   cover at most 4 * 42 = 168 (rounding can make a "39-patch" block 7 x 6).
 # * V-JEPA extends this to video: the same 2-D blocks are repeated over time ("tubes"), so the
-#   predictor cannot copy the answer from a neighbouring frame; context and targets are then
+#   predictor cannot copy the answer from a neighboring frame; context and targets are then
 #   index sets over (t, r, c) tokens.
 # * Pitfalls: row/column swaps in the flat index (it is r * W + c); off-by-one in randint's
 #   exclusive upper bound (use H - h + 1); forgetting to remove the targets from the context;
@@ -151,5 +151,5 @@ def multiblock_masks(
 # * Follow-ups: "How do you use these indices?" -> gather tokens: x.gather(1, idx[..., None].expand(-1, -1, D))
 #   for the context encoder, and the predictor gets mask tokens + positional embeddings at the
 #   target indices (wm07). "Why not random tokens as in MAE (wm05)?" -> scattered masks are too
-#   easy to inpaint from neighbours, so representations become less semantic.
+#   easy to inpaint from neighbors, so representations become less semantic.
 # <<< HIDE

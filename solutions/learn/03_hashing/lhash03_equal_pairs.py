@@ -62,5 +62,5 @@ def equal_pairs(nums: list[int]) -> int:
 #   itself and [4] would give 1.
 # The other route: count everything first, then add c * (c - 1) // 2 for each count c (the number
 #   of ways to choose two of c copies). Same answer, two passes; it is the same sum 0 + 1 + ... + (c - 1).
-# The brute force compares all pairs, O(n^2): 100 000 equal values would need about 5 * 10^9 comparisons.
+# The brute force compares all pairs, O(n^2): 100,000 equal values would need about 5 * 10^9 comparisons.
 # <<< HIDE

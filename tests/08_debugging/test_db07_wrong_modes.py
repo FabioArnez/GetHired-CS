@@ -121,7 +121,7 @@ def test_mc_dropout_samples_differ_and_are_probabilities():
     assert probs.std(dim=0).mean() > 1e-3, "dropout must be active during MC sampling"
 
 
-def test_mc_dropout_on_a_single_example_and_mode_afterwards():
+def test_mc_dropout_on_a_single_example_and_mode_afterward():
     model = trained_model(p=0.3)
     x, _ = m.make_blobs(5, seed=10)
     probs = m.mc_dropout_predict(model, x[:1], n_samples=5)

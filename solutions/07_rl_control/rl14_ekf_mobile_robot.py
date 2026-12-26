@@ -1,8 +1,8 @@
 """rl14 · Extended Kalman Filter for a Mobile Robot  (hard · 40 min)
 
-Skills: EKF localisation, analytic Jacobians, angle wrapping     Similar: Probabilistic Robotics ch. 7 (EKF localisation)
+Skills: EKF localization, analytic Jacobians, angle wrapping     Similar: Probabilistic Robotics ch. 7 (EKF localization)
 Why it matters: "filtering" is one of the topics of the robotics quiz reported for a Google DeepMind
-robotics research-engineer loop (Glassdoor candidate report), and EKF localisation against known
+robotics research-engineer loop (Glassdoor candidate report), and EKF localization against known
 landmarks is the canonical way to probe it; it is equally fair game for other
 robotics roles. Interviewers check that you can derive the
 Jacobians, use them in the right place, and handle angles (the classic bug that makes a real robot
@@ -10,7 +10,7 @@ spin when a landmark crosses +-180 deg behind it). Builds on rl09 (linear Kalman
 
 Problem
 -------
-State s = (x, y, theta): position in metres and heading in radians (0 = facing +x, counter-clockwise
+State s = (x, y, theta): position in meters and heading in radians (0 = facing +x, counterclockwise
 positive). Control u = (v, w): forward speed (m/s) and turn rate (rad/s), held for dt seconds.
 Landmarks are known points, an array of shape (K, 2), K >= 1. Every angle you return (theta,
 bearings, wrapped innovations) lies in [-pi, pi]. NumPy only.
@@ -37,7 +37,7 @@ bearings, wrapped innovations) lies in [-pi, pi]. NumPy only.
    - `predict(u, dt) -> x`:  F = motion_jacobian at the CURRENT estimate (before moving it), then
          x <- motion_model(x, u, dt),   P <- F P F^T + Q
    - `update(z) -> x`, with z (K, 2) the measured (range, bearing) of every landmark. Do ONE batch
-     update of all K landmarks, linearised at the current (predicted) x:
+     update of all K landmarks, linearized at the current (predicted) x:
          y = z.ravel() - measurement_model(x, landmarks).ravel(),  then wrap every bearing entry of y
          H = measurement_jacobian(x, landmarks),   R_all = block-diag(R, R, ..., R)   (2K, 2K)
          S = H P H^T + R_all,   K = P H^T S^-1   (use np.linalg.solve, not inv)
@@ -60,7 +60,7 @@ Shapes
 
 Aim for
 -------
-Closed-form Jacobians, vectorised over landmarks (no Python loop over K). Say out loud where each
+Closed-form Jacobians, vectorized over landmarks (no Python loop over K). Say out loud where each
 Jacobian is evaluated and why every angle difference is wrapped. Cost per update is O(K^3) for the
 solve with S; fine for a handful of landmarks.
 """
@@ -81,7 +81,7 @@ HINTS = [
     "(the bearing innovations) before K @ y: otherwise a landmark almost straight behind the robot yields a "
     "2 pi 'error' and the estimate jumps. In predict, compute F BEFORE overwriting self.x.",
     "update: R_all = np.kron(np.eye(K), R) (block-diagonal, matching the interleaved order); "
-    "K = np.linalg.solve(S, H @ P).T; A = I - K H; P = A P A^T + K R_all K^T, then symmetrise.",
+    "K = np.linalg.solve(S, H @ P).T; A = I - K H; P = A P A^T + K R_all K^T, then symmetrize.",
 ]
 # <<< HIDE
 
@@ -133,7 +133,7 @@ def measurement_jacobian(s, landmarks) -> np.ndarray:
     q = dx**2 + dy**2
     r = np.sqrt(q)
     H = np.zeros((len(d), 2, 3))  # (landmark, [range, bearing], [x, y, theta])
-    H[:, 0, 0], H[:, 0, 1] = -dx / r, -dy / r  # moving the robot towards the landmark shortens the range
+    H[:, 0, 0], H[:, 0, 1] = -dx / r, -dy / r  # moving the robot toward the landmark shortens the range
     H[:, 1, 0], H[:, 1, 1] = dy / q, -dx / q  # bearing sensitivity ~ 1 / range: near landmarks = strong nonlinearity
     H[:, 1, 2] = -1.0  # turning left by d(theta) moves every landmark right by d(theta)
     return H.reshape(-1, 3)  # rows: range_0, bearing_0, range_1, bearing_1, ...
@@ -158,7 +158,7 @@ class EKF:
 
     def predict(self, u, dt: float) -> np.ndarray:
         # >>> SOLUTION
-        F = motion_jacobian(self.x, u, dt)  # linearise at the current estimate, BEFORE moving it
+        F = motion_jacobian(self.x, u, dt)  # linearize at the current estimate, BEFORE moving it
         self.x = motion_model(self.x, u, dt)  # the mean goes through the exact nonlinear model
         P = F @ self.P @ F.T + self.Q
         self.P = 0.5 * (P + P.T)
@@ -190,7 +190,7 @@ class EKF:
 # -----
 # * Cost: predict O(1) (3x3 matrices); update O(K) to build H plus O(K^3) for the solve with the
 #   (2K, 2K) matrix S. With many landmarks, process them sequentially (K updates with 2x2 S) or use
-#   the information form; sequential updates re-linearise at each intermediate estimate, so they
+#   the information form; sequential updates re-linearize at each intermediate estimate, so they
 #   give slightly different (usually slightly better) results than the batch update here.
 # * The EKF recipe: push the MEAN through the exact nonlinear f and h, push the COVARIANCE through
 #   their Jacobians evaluated at the current estimate (F at the posterior before predict, H at the
@@ -201,21 +201,21 @@ class EKF:
 #   (4) atan instead of atan2; (5) forgetting the -1 in the bearing row (the bearing depends on
 #   theta directly); (6) stacking all ranges then all bearings in H while z.ravel() interleaves them,
 #   or building R_all with np.kron(R, I) instead of np.kron(I, R): H, y and R_all must use ONE order.
-# * Linearisation error: the EKF is exact only if f and h are linear over the spread of the belief.
+# * Linearization error: the EKF is exact only if f and h are linear over the spread of the belief.
 #   Bearings to NEAR landmarks (|dH| ~ 1 / range^2) and large heading uncertainty (the "banana"-shaped
 #   true posterior of dead reckoning) break this: the EKF becomes overconfident (P too small),
-#   rejects good measurements and can diverge. Remedies: iterated EKF (re-linearise the update at the
+#   rejects good measurements and can diverge. Remedies: iterated EKF (re-linearize the update at the
 #   new estimate: Gauss-Newton on the MAP objective), inflate Q, or a better approximation.
 # * UKF alternative: 2n + 1 sigma points matched to (x, P), pushed through the exact f and h, then
 #   refit mean and covariance. Second-order accurate, no Jacobians, similar cost for n = 3. With
 #   angles, the weighted mean of sigma points must be a CIRCULAR mean (atan2 of weighted sin and cos)
-#   and residuals must be wrapped. Particle filters handle multimodal beliefs (global localisation,
+#   and residuals must be wrapped. Particle filters handle multimodal beliefs (global localization,
 #   kidnapped robot) at a much higher cost.
 # * Consistency checks (interview follow-up "how do you know your filter is right?"):
 #   NEES = e^T P^-1 e with e = x_true - x (wrap the angle) is chi^2(3) if the filter is consistent;
 #   average it over time / Monte Carlo runs in simulation (the tests require mean NEES < 3 x 3).
 #   Online, with no ground truth: NIS = y^T S^-1 y ~ chi^2(2K). Mean NIS >> 2K: overconfident (Q or R
-#   too small, linearisation error, bad model). Mean NIS << 2K: too conservative. Also check that
+#   too small, linearization error, bad model). Mean NIS << 2K: too conservative. Also check that
 #   innovations are white (no autocorrelation).
 # * Runtime monitoring: NIS is the Mahalanobis distance of the new
 #   observation under the filter's own predictive distribution N(h(x), S): exactly the Mahalanobis
@@ -230,7 +230,7 @@ class EKF:
 #   rank-2 and state-dependent. A constant diagonal Q (as in the tests) is a slightly conservative
 #   approximation.
 # * Follow-ups: EKF-SLAM (append landmark positions to the state: P becomes (3 + 2K)^2 and each update
-#   costs O(K^2)); unknown data association (nearest neighbour in Mahalanobis distance with gating);
+#   costs O(K^2)); unknown data association (nearest neighbor in Mahalanobis distance with gating);
 #   why not just triangulate each step (no prior, no fusion with odometry, degenerate geometry).
 # * Related: rl09 (linear KF, Joseph form), rl11 (rotations and frames), rl10 (LQR, the dual problem).
 # <<< HIDE

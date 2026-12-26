@@ -32,7 +32,7 @@ def test_examples():
 
 
 def test_streets_are_one_way():
-    # from 2 nothing can be reached: both streets lead towards it
+    # from 2 nothing can be reached: both streets lead toward it
     check(3, [(0, 1), (1, 2)], 2)
     check(3, [(0, 1), (1, 2)], 1)
     check(5, [(4, 3), (3, 2), (2, 1), (1, 0)], 2)
@@ -73,6 +73,6 @@ def test_large_ring_with_shortcuts():
     streets = [(i, (i + 1) % n) for i in range(n)] + [(i, (i * 7) % n) for i in range(n)]
     got = m.one_way_reach(n, streets, 123)
     assert got == list(range(n)), f"a ring of {n} junctions: all of them can be reached, got {len(got)} junctions"
-    streets = [(i + 1, i) for i in range(n - 1)]  # every street leads towards junction 0
+    streets = [(i + 1, i) for i in range(n - 1)]  # every street leads toward junction 0
     got = m.one_way_reach(n, streets, 0)
-    assert got == [0], f"every street leads towards 0, so from 0 only [0] can be reached; got {len(got)} junctions"
+    assert got == [0], f"every street leads toward 0, so from 0 only [0] can be reached; got {len(got)} junctions"

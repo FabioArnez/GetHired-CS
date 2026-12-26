@@ -3,7 +3,7 @@
 Skills: Bellman backups as array ops, exact policy evaluation, contraction       Similar: Sutton & Barto ch. 4
 Why it matters: dynamic programming is the backbone of every RL derivation (Q-learning, DQN, actor-
 critic all approximate a Bellman backup). Writing both algorithms on (S, A, S') arrays checks that
-you can move between the maths and vectorised code, and explain why they converge.
+you can move between the math and vectorized code, and explain why they converge.
 
 Problem
 -------

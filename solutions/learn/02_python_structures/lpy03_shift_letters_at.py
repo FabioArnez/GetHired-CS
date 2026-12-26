@@ -7,7 +7,7 @@ Problem
 -------
 `text` contains only the lowercase letters a to z. `moves` is a list of tuples `(position, shift)`. Each move
 replaces the letter at `position` by the letter `shift` places further on in the alphabet. After z comes a
-again. A negative shift goes backwards, and before a comes z.
+again. A negative shift goes backward, and before a comes z.
 
 The moves are applied in order. The same position may appear in several moves; a later move starts from the
 letter that the earlier moves left there.
@@ -63,7 +63,7 @@ def shift_at(text: str, moves: list[tuple[int, int]]) -> str:
 # Complexity: O(n + m) time, O(n) extra space for the list of letters.
 # The twist: a string cannot be changed, so the tempting line is
 #   `text = text[:position] + new_letter + text[position + 1:]`. It is correct, and it copies the whole text
-#   for every move: O(n * m). On 400 000 letters and 400 000 moves that is many seconds against a small
+#   for every move: O(n * m). On 400,000 letters and 400,000 moves that is many seconds against a small
 #   fraction of a second.
 #   The list is the workbench: split once, change slots in O(1), join once.
 # `% 26` handles both directions. Python's `%` takes the sign of the right-hand side, so `-1 % 26` is 25

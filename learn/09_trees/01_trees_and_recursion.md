@@ -292,7 +292,7 @@ def all_even(node):
 - [ ] `False`, because an empty tree holds no even value :: Follow a leaf that holds 4: its two subtrees are empty and would both answer `False`, so `and` makes the leaf answer `False` too. Every tree would fail.
 - [x] `True`, because an empty tree holds no odd value :: Yes. An empty tree holds no value that breaks the rule, and `True and x` is `x`: the answer of an empty subtree leaves the combine step unchanged.
 - [ ] `0`, as in a function that counts :: In a test 0 counts as false, and `0 and ...` gives 0. A leaf would hand 0 up to its parent, and no tree could ever answer `True`.
-- [ ] `None`, because there is nothing to check :: `None and ...` gives `None`, which counts as false. The leaves would pass `None` upwards and the root would return `None` for every tree.
+- [ ] `None`, because there is nothing to check :: `None and ...` gives `None`, which counts as false. The leaves would pass `None` upward and the root would return `None` for every tree.
 :::
 
 ## A yes-or-no answer can stop early
@@ -368,8 +368,8 @@ bushy: 7 nodes, height 2             a path: 7 nodes, height 6
 | nodes | height of the bushiest tree | height of a path |
 |---|---|---|
 | 7 | 2 | 6 |
-| 1 000 | 9 | 999 |
-| 1 000 000 | 19 | 999 999 |
+| 1,000 | 9 | 999 |
+| 1,000,000 | 19 | 999,999 |
 
 In the bushiest tree every level is full before the next one starts, and each level has twice as many places as
 the one above it. So its height is about log₂ n. A tree whose height stays close to log₂ n is called
@@ -443,7 +443,7 @@ def total(node):
     total(node.left) + total(node.right) + node.val
 ```
 
-- [ ] `16` :: The last line does work out 3 + 8 + 5. Look at what happens to that number afterwards.
+- [ ] `16` :: The last line does work out 3 + 8 + 5. Look at what happens to that number afterward.
 - [x] `None` :: Right. The last line computes 16 and throws it away, because it has no `return`. A function that reaches its end returns `None`.
 - [ ] It raises a `TypeError` :: That is what a taller tree would do: a call would get `None` back from a child that is not a leaf and try to add to it. Here both children are leaves and return numbers, so the addition works. Then ask what the call on the root hands back.
 :::
@@ -499,7 +499,7 @@ The empty tree must answer with something that leaves the combine step unchanged
 infinity, `float("-inf")`.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for the three steps when a problem hands you the root of a tree and wants one answer about the whole
 tree: a count, a sum, a largest or smallest value, a yes or a no. The test is one question: "if I already had

@@ -7,7 +7,7 @@ always returns a plan, just a bad one, and it is easy to blame the world model i
 
 The situation
 -------------
-`cem_plan(cost_fn, horizon, action_dim, ...)` minimises `cost_fn` over action sequences of shape
+`cem_plan(cost_fn, horizon, action_dim, ...)` minimizes `cost_fn` over action sequences of shape
 (H, A) = (horizon, action_dim) with the cross-entropy method:
 
   1. Start from a diagonal Gaussian: mean 0 and std init_std for every time step and action dim (H, A).
@@ -121,7 +121,7 @@ def waypoint_problem(horizon: int = 5, action_dim: int = 2, seed: int = 0):
 #    (or costs.argsort()[:n_elites]).
 # 2. mean = samples.mean(dim=0): the mean of ALL samples is just the old mean plus noise of size
 #    std / sqrt(S). The elites are computed and then ignored, so the mean random-walks ("changes with
-#    the seed") instead of moving towards low cost. Find it: recompute one refit by hand from recorded
+#    the seed") instead of moving toward low cost. Find it: recompute one refit by hand from recorded
 #    samples and costs; or check that the new mean's cost is below the median sample cost.
 #    Fix: elites.mean(dim=0).
 # 3. torch.randn(S, 1, A): one noise vector per sample, broadcast over the H time steps, so every
@@ -147,9 +147,9 @@ def waypoint_problem(horizon: int = 5, action_dim: int = 2, seed: int = 0):
 # * CEM vs MPPI: MPPI replaces the hard elite set by softmax(-cost / temperature) weights over all
 #   samples; CEM is the limit of a hard threshold. MPPI is smoother, CEM more robust to cost scale.
 # * Warm-starting in MPC: execute the first action, shift the mean by one step for the next call
-#   (receding horizon), re-initialise the last step.
+#   (receding horizon), re-initialize the last step.
 # * Why diagonal Gaussians struggle here: the cumulative-sum dynamics couple the time steps
-#   (ill-conditioned cost), so CEM needs more iterations than on a separable cost; iCEM uses coloured
+#   (ill-conditioned cost), so CEM needs more iterations than on a separable cost; iCEM uses colored
 #   noise and elite reuse for exactly this.
 # * Action bounds: clamp samples to the valid range BEFORE evaluating costs, and refit on the clamped
 #   samples.

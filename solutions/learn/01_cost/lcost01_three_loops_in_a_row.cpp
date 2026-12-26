@@ -27,7 +27,7 @@ long long count_steps(long long n) {
 // Complexity: O(1) time for the formulas. The program that they describe is O(n^2).
 // * The product is computed before the division, so n * (n - 1) must fit. For n = 3 * 10^9 it is just below the limit
 //   of 9.2 * 10^18. To go further, halve the even one of the two factors before you multiply.
-// * With `int n` the product already overflows at n = 46 342, whatever the type of the variable that receives it.
+// * With `int n` the product already overflows at n = 46,342, whatever the type of the variable that receives it.
 // * `/` on two integers cuts off the fraction. One of n and n - 1 is even, so nothing is lost here.
-// * A compiler that optimises may turn the loops of the program into this formula by itself. Do not count on it.
+// * A compiler that optimizes may turn the loops of the program into this formula by itself. Do not count on it.
 // <<< HIDE

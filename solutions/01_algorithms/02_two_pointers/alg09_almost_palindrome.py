@@ -80,5 +80,5 @@ def almost_palindrome(s: str) -> bool:
 #     pointer loop.
 #   * Return which index to delete: return lo or hi from the successful branch.
 # Related: py07 (is_palindrome), alg10-alg13 (more opposite-end pointers), alg90 (count and
-# longest palindromic substrings: pointers that expand outwards from a centre).
+# longest palindromic substrings: pointers that expand outward from a center).
 # <<< HIDE

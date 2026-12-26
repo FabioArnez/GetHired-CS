@@ -96,7 +96,7 @@ The rule from the last lesson applies: every dot needs a node on its left. `a.ne
 `a.next` is a node, which means: when there is something to delete.
 
 Insertion and deletion have one thing in common. Both change the `next` of the node **before** the place where
-something happens. A singly linked list cannot be walked backwards, so you must already be standing there. The
+something happens. A singly linked list cannot be walked backward, so you must already be standing there. The
 loops of this lesson therefore **stand one node early**: they hold a name `prev` and look at `prev.next`.
 
 Step through two insertions and two deletions. An inserted node is drawn a row lower, under the gap it goes
@@ -244,7 +244,7 @@ def remove_above(head, limit):
 
 Here it is on 8 → 3 → 9 → 7 → 4 with `limit = 5`, one row per round. The dummy is written as 0.
 
-| round | `prev` | `prev.next` | what happens | the list afterwards |
+| round | `prev` | `prev.next` | what happens | the list afterward |
 |---|---|---|---|---|
 | 1 | 0 | 8 | rewire | 0 → 3 → 9 → 7 → 4 |
 | 2 | 0 | 3 | step | 0 → 3 → 9 → 7 → 4 |
@@ -397,7 +397,7 @@ for _ in range(10):                       # at most 10 values, in case the links
 
 On 3 → 2 → 5 → 4, one row per round (each group is written without its dummy):
 
-| `cur` | even group afterwards | odd group afterwards |
+| `cur` | even group afterward | odd group afterward |
 |---|---|---|
 | 3 | (empty) | 3 |
 | 2 | 2 | 3 |
@@ -537,7 +537,7 @@ it, and the same line deletes the first node as any other. The result is `dummy.
 may have changed: `head` can still be tied to a node that was deleted.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for rewiring when a problem says "in place", "do not create new nodes" or "O(1) extra space" and asks
 you to remove, insert or reorder nodes. Use a dummy in front whenever the first node of the result may be a

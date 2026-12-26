@@ -24,6 +24,6 @@ vector<int> finish_order(const vector<int>& work, int turn) {
 //   destroyed.
 // * queue is a thin cover over deque with front, back, push and pop only. A deque does the same with push_back and
 //   pop_front, and you can also loop over it and use an index.
-// * front() and pop() on an empty queue are undefined behaviour. The loop condition is the check.
+// * front() and pop() on an empty queue are undefined behavior. The loop condition is the check.
 // * vector has no pop_front, because it would be O(n). v.erase(v.begin()) is that slow operation.
 // <<< HIDE

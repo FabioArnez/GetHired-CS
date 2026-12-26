@@ -4,7 +4,7 @@ Skills: broadcasting comparisons of index tensors, bool algebra     Similar: Mis
 Why it matters: most attention variants differ only in their mask. Building masks from
 `arange` comparisons (no loops) and getting their shapes to broadcast against (B, H, T, S) is
 routine in LLM and video world-model code, and mask bugs (off-by-one windows, leaking the
-future, blocking the wrong axis) are a favourite interview follow-up.
+future, blocking the wrong axis) are a favorite interview follow-up.
 
 Problem
 -------

@@ -75,7 +75,7 @@ def rollout_cost(dynamics: Dynamics, z0: torch.Tensor, z_goal: torch.Tensor, can
 def mppi_weights(costs: torch.Tensor, temperature: float) -> torch.Tensor:
     # >>> SOLUTION
     shifted = costs - costs.min(dim=1, keepdim=True).values  # best sample -> 0, others > 0
-    return torch.softmax(-shifted / temperature, dim=1)  # exp(-cost / T), normalised per row
+    return torch.softmax(-shifted / temperature, dim=1)  # exp(-cost / T), normalized per row
     # <<< SOLUTION
 
 
@@ -123,32 +123,32 @@ def mppi_plan(
 # >>> HIDE
 # Notes
 # -----
-# * Where the weights come from: MPPI solves a KL-regularised control problem. The optimal
+# * Where the weights come from: MPPI solves a KL-regularized control problem. The optimal
 #   distribution over trajectories is q*(tau) proportional to p(tau) exp(-C(tau) / lambda),
 #   where p is the sampling distribution; the new mean is the q*-expectation of the actions,
-#   estimated by self-normalised importance sampling - exactly softmax(-C / lambda) weights.
+#   estimated by self-normalized importance sampling - exactly softmax(-C / lambda) weights.
 #   lambda (the temperature) trades exploitation (small: trust the best sample) against
-#   averaging (large: smooth, but biased towards the sampling mean).
+#   averaging (large: smooth, but biased toward the sampling mean).
 # * CEM vs MPPI: CEM uses hard 0/1 weights on the top-k and refits mean AND std; MPPI uses soft
 #   weights on all samples (the stable-worldmodel MPPI solver can also restrict to the top-k first)
 #   and usually keeps the std fixed. Both are zeroth-order and need no model gradients.
 # * Effective sample size: ESS = 1 / sum(w^2). If ESS ~ 1 the temperature is too low for the cost
-#   scale (MPPI degenerates to "pick the best sample"); normalising costs per iteration, or
+#   scale (MPPI degenerates to "pick the best sample"); normalizing costs per iteration, or
 #   adapting the temperature to hit a target ESS, makes the planner scale-free.
 # * Numerical stability: exp(-cost / T) with cost = 1000, T = 0.01 underflows to 0 for every
-#   sample and the normalisation gives 0 / 0 = NaN; subtracting the minimum (softmax does it too,
+#   sample and the normalization gives 0 / 0 = NaN; subtracting the minimum (softmax does it too,
 #   internally) keeps the best weight at exp(0) = 1.
 # * Warm start: after executing a_0, the remaining plan [a_1, ..., a_{H-1}] is still a good guess
 #   for the next step (exactly optimal if the model is right and the goal was reachable), so
 #   shifting it saves iterations: candidate 0 already has a low cost at iteration 0. Some
 #   implementations repeat the last action instead of appending zeros; zeros match the
-#   stable-worldmodel initialisation. Warm starting does not cure the terminal-cost degeneracy
-#   of wm11 by itself: with a fixed noise std, each replan still re-randomises the directions
+#   stable-worldmodel initialization. Warm starting does not cure the terminal-cost degeneracy
+#   of wm11 by itself: with a fixed noise std, each replan still re-randomizes the directions
 #   the cost cannot see, so executing only a_0 of an under-determined plan still wanders.
-# * Pitfalls: weighting with +cost (maximises cost); normalising over the wrong axis (over
+# * Pitfalls: weighting with +cost (maximizes cost); normalizing over the wrong axis (over
 #   environments instead of samples); forgetting candidate 0 = mean (the current plan may be
 #   lost to noise); the weights should not carry gradients (the planner runs under no_grad).
-# * Follow-ups: "Smoother actions?" (coloured / low-pass noise, or filter the mean); "Where does
+# * Follow-ups: "Smoother actions?" (colored / low-pass noise, or filter the mean); "Where does
 #   the planner exploit the model?" (it happily finds action sequences where the world model is
-#   wrong but optimistic - penalise epistemic uncertainty, wm14); "Constraints?" (wm13).
+#   wrong but optimistic - penalize epistemic uncertainty, wm14); "Constraints?" (wm13).
 # <<< HIDE

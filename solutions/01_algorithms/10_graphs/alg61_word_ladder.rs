@@ -12,7 +12,7 @@ pub fn ladder_length(begin_word: &str, end_word: &str, word_list: &[String]) -> 
         if word == end_word.as_bytes() {
             return length; // never true if end_word is not in the list
         }
-        // The neighbours: every letter at every position, if the result is a word nobody has reached.
+        // The neighbors: every letter at every position, if the result is a word nobody has reached.
         let mut candidate = word.to_vec();
         for i in 0..word.len() {
             for letter in b'a'..=b'z' {

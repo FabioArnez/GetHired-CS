@@ -1,9 +1,9 @@
 """ar14 · Variational Autoencoder and the ELBO  (medium · 35 min)
 
-Skills: reparameterisation trick, analytic Gaussian KL, Bernoulli likelihood    Similar: Kingma & Welling (2014)
+Skills: reparameterization trick, analytic Gaussian KL, Bernoulli likelihood    Similar: Kingma & Welling (2014)
 Why it matters: the VAE is the "V" of Ha & Schmidhuber's World Models, and the ELBO is the variational
 free energy that links latent-variable models to Active Inference. Expect to derive the KL term on a
-whiteboard, explain why the sample must be reparameterised, and get the reductions right in code.
+whiteboard, explain why the sample must be reparameterized, and get the reductions right in code.
 
 Problem
 -------
@@ -25,7 +25,7 @@ Data x: (B, x_dim) with entries in [0, 1] (binary pixels). Latent z: (B, z_dim).
 4. `negative_elbo(x, logits, mu, logvar) -> scalar`: the training loss, -ELBO,
 
        -ELBO(x) = sum_pixels BCE(logits, x)  +  KL(q(z|x) || N(0, I))
-                  (reconstruction: -log p(x|z))   (regulariser)
+                  (reconstruction: -log p(x|z))   (regularizer)
 
    Sum over pixels and over latent dimensions, then MEAN over the batch. Use a numerically stable
    BCE on logits (F.binary_cross_entropy_with_logits).
@@ -58,7 +58,7 @@ import torch.nn.functional as F
 HINTS = [
     "KL between two Gaussians, per dimension: log(s2/s1) + (s1^2 + (m1 - m2)^2) / (2 s2^2) - 1/2. "
     "With m2 = 0, s2 = 1 and s1^2 = exp(logvar) it becomes 0.5 * (exp(logvar) + mu^2 - 1 - logvar).",
-    "Reparameterise: std = torch.exp(0.5 * logvar); eps = torch.randn_like(std); z = mu + std * eps. "
+    "Reparameterize: std = torch.exp(0.5 * logvar); eps = torch.randn_like(std); z = mu + std * eps. "
     "The randomness is in eps, which does not depend on the parameters, so autograd sees a plain function.",
     "Loss: F.binary_cross_entropy_with_logits(logits, x, reduction='none').sum(-1) gives (B,); add "
     "gaussian_kl(mu, logvar) (B,) and take .mean(). reduction='mean' would average over pixels too and "
@@ -130,12 +130,12 @@ def negative_elbo(x: torch.Tensor, logits: torch.Tensor, mu: torch.Tensor, logva
 #   encoder q matches the true posterior. The reconstruction term is estimated with ONE sample of z per
 #   data point (unbiased); the KL term is exact because both distributions are Gaussian.
 # * -ELBO IS the variational free energy: F(q) = E_q[-log p(x, z)] - H[q] = complexity (KL to the prior)
-#   - accuracy (expected log-likelihood). This is the same F that Active Inference minimises for
-#   perception. A useful identity when relating it to SIGReg-style regularisers ("ELBO surgery",
+#   - accuracy (expected log-likelihood). This is the same F that Active Inference minimizes for
+#   perception. A useful identity when relating it to SIGReg-style regularizers ("ELBO surgery",
 #   Hoffman & Johnson 2016): averaged over the data, E_x KL(q(z|x) || p(z)) = I_q(x; z) + KL(q(z) || p(z)).
-#   A regulariser that pushes the AGGREGATE embedding distribution q(z) towards an isotropic Gaussian
+#   A regularizer that pushes the AGGREGATE embedding distribution q(z) toward an isotropic Gaussian
 #   only targets the second term, not the per-sample posteriors.
-# * Why reparameterise: the loss depends on z ~ q_phi(z|x). Writing z = mu + sigma * eps moves the
+# * Why reparameterize: the loss depends on z ~ q_phi(z|x). Writing z = mu + sigma * eps moves the
 #   randomness into eps, so d loss / d phi is an ordinary backprop through a deterministic function
 #   (the pathwise gradient). The alternative, the score-function / REINFORCE estimator
 #   E[loss * grad log q], is unbiased but has much higher variance; it is what you use for discrete z.
@@ -147,7 +147,7 @@ def negative_elbo(x: torch.Tensor, logits: torch.Tensor, mu: torch.Tensor, logva
 #   z (32-d); M is an MDN-RNN (an LSTM, see ar17) predicting p(z_{t+1} | z_t, a_t, h_t) as a mixture of
 #   Gaussians; C is a tiny linear controller on [z_t, h_t], trained with CMA-ES, even inside M's "dream".
 #   JEPA-style world models drop the decoder: they predict in latent space and need a different
-#   anti-collapse mechanism (EMA teacher, VICReg / SIGReg regularisers) instead of the reconstruction term.
+#   anti-collapse mechanism (EMA teacher, VICReg / SIGReg regularizers) instead of the reconstruction term.
 # * Follow-ups an interviewer may ask:
 #   - Gaussian likelihood instead of Bernoulli? -log p(x|z) = ||x - x_hat||^2 / (2 sigma^2) + const; the
 #     fixed sigma sets the reconstruction-vs-KL trade-off, like beta in a beta-VAE.

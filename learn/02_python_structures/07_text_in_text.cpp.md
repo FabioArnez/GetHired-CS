@@ -30,7 +30,7 @@ flat.insert(flat.end(), group.begin(), group.end());
 Three things to know:
 
 - A Python slice that goes past the end is just shorter. In C++ `flat.begin() + end` past the end is undefined
-  behaviour, so one wrong count reads memory that is not yours. If the data comes from a file or a network, check
+  behavior, so one wrong count reads memory that is not yours. If the data comes from a file or a network, check
   `0 <= count && count <= ssize(flat) - start` before you use it. Many real security holes are this missing check.
 - `size()` is unsigned. `flat.size() - start` never becomes negative: it wraps round to a huge number, and the check
   passes. Compare signed numbers, with `ssize`.

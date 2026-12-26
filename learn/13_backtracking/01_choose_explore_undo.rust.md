@@ -51,5 +51,5 @@ Three things to know:
 - `result.push(path)` does not compile: the function has only borrowed the path and cannot give it away. So the bug of
   the lesson, a result full of empty lists, is found by the compiler.
 - Inside `extend`, `path` is a `&mut Vec<i32>` already. Hand it on as `path`, without another `&mut`. The call borrows
-  it for a moment, and afterwards you can use it again.
+  it for a moment, and afterward you can use it again.
 - `path.pop()` returns the removed value as an `Option`. You may ignore it here.

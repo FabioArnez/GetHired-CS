@@ -21,7 +21,7 @@ int min_meeting_rooms(const vector<vector<int>>& intervals) {
 // -----
 // Complexity: O(n log n) time (the sort and n heap operations), O(n) space.
 // * vector has operator<, which compares element by element: sort needs no comparator for "by start, then by end".
-// * && protects top(): on an empty priority_queue it is undefined behaviour.
+// * && protects top(): on an empty priority_queue it is undefined behavior.
 // * Without a heap: copy the starts and the ends into two vector<int>, sort both, and walk them with two indices. Two
 //   flat vectors of numbers sort much faster than a vector of vectors.
 // * A map<int, int> of changes (++changes[start], --changes[end]) with a running sum is short to write. At equal

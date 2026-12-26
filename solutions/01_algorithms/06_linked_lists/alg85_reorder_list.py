@@ -79,7 +79,7 @@ def to_list(head: ListNode | None) -> list[int]:
 HINTS = [
     "With O(n) memory this is easy: put the nodes in {{a Python list :: a vector :: a Vec}} and "
     "relink them with two indices, one from each end. Without it, the trouble is that you cannot "
-    "walk backwards from the tail. Which part of the list do you need to visit backwards?",
+    "walk backward from the tail. Which part of the list do you need to visit backward?",
     "Only the second half is visited back to front. So: (1) find the middle with slow/fast pointers, "
     "(2) cut the list there and reverse the second half, (3) merge the two halves by alternating nodes.",
     "slow = fast = head; while fast.next and fast.next.next: slow, fast = slow.next, fast.next.next. "
@@ -150,7 +150,7 @@ def reorder(head: ListNode | None) -> None:
 #   L(mid+1), which after the reversal is the TAIL of the reversed half - the result loops forever.
 #   The tests check that the last node's next is None.
 #
-# O(n)-space alternative (a fine first answer, then optimise):
+# O(n)-space alternative (a fine first answer, then optimize):
 #     nodes = []
 #     while head: nodes.append(head); head = head.next
 #     i, j = 0, len(nodes) - 1

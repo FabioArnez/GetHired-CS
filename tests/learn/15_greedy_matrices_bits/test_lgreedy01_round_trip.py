@@ -83,7 +83,7 @@ def test_random_with_a_balanced_ring():
 
 def test_large_ring_in_one_pass():
     n = 100_000
-    # every station gives 1 litre and every leg burns 2, except the last station, which makes up for all of it
+    # every station gives 1 liter and every leg burns 2, except the last station, which makes up for all of it
     fuel = [1] * (n - 1) + [n + 1]
     cost = [2] * n
     got = m.round_trip_start(fuel, cost)
@@ -93,4 +93,4 @@ def test_large_ring_in_one_pass():
         # an answer that starts again at each station needs about n * n / 2 steps.
         n = 30_000
         got = m.round_trip_start([1] * n, [1] * (n - 1) + [2])
-        assert got is None, f"{n} litres on offer on a ring that needs {n + 1}: expected None, got {got!r}"
+        assert got is None, f"{n} liters on offer on a ring that needs {n + 1}: expected None, got {got!r}"

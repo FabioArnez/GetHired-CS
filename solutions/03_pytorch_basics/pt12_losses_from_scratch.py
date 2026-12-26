@@ -5,7 +5,7 @@ Similar: "implement cross-entropy", "why is BCEWithLogits stable?", distillation
 Why it matters: losses are where numerical stability, masking and conventions bite. You will
 be asked to write cross-entropy with label smoothing, explain BCE-with-logits' stable form,
 implement focal loss for imbalanced detection, and use KL divergence for distillation or
-calibration without getting the argument order of F.kl_div backwards. For uncertainty work
+calibration without getting the argument order of F.kl_div backward. For uncertainty work
 (calibration, OoD), knowing exactly what these losses compute is part of the job.
 
 Problem
@@ -24,7 +24,7 @@ and must be differentiable.
     (as PyTorch does).
   * `bce_with_logits(logits, targets)`: any shape, targets in [0, 1] (soft labels allowed),
     mean over all elements. Value AND gradient must be finite and correct for logits like
-    +-1e4, and the gradient must also be right at logits exactly 0 (zero-initialised heads
+    +-1e4, and the gradient must also be right at logits exactly 0 (zero-initialized heads
     produce them; formulas built from max(x, 0) and |x| get a wrong subgradient there).
   * `focal_loss(logits, targets, gamma=2.0, alpha=0.25)`: binary focal loss (Lin et al. 2017),
     mean over all elements. With p = sigmoid(logits) and y = targets in {0, 1}:
@@ -139,11 +139,11 @@ def kl_div_logits(p_logits: torch.Tensor, q_logits: torch.Tensor) -> torch.Tenso
 # * The kink trap: the textbook stable form max(x, 0) - x*y + log1p(exp(-|x|)) has the right
 #   VALUE everywhere, but autograd differentiates max and |x| separately; at x == 0 exactly
 #   their subgradients (0 and 0) do not add up to the true derivative sigmoid(0) - y = 0.5 - y.
-#   With y = 1 you get -1 instead of -0.5. Zero-initialised output layers hit x == 0 exactly
+#   With y = 1 you get -1 instead of -0.5. Zero-initialized output layers hit x == 0 exactly
 #   on the first step. PyTorch avoids it with a hand-written backward: (sigmoid(x) - y) * grad.
 # * Focal loss: (1 - p_t)^gamma kills the loss of easy, well-classified examples, so the many
 #   easy negatives (background anchors in detection) stop dominating. alpha = 0.25 on
-#   positives looks backwards but it compensates for gamma already down-weighting negatives.
+#   positives looks backward but it compensates for gamma already down-weighting negatives.
 #   It also changes calibration: focal-trained models are often better calibrated than CE
 #   (Mukhoti et al. 2020), a relevant talking point for uncertainty research.
 # * KL argument-order trap: F.kl_div(input, target) computes KL(target || input) and expects

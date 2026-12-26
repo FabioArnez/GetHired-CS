@@ -4,7 +4,7 @@ Skills: cosine-similarity logits, cross-entropy with arange labels   Similar: CL
 Why it matters: the contrastive baseline every SSL / world-model interviewer expects you to
 write in a few lines and then discuss: what the positive and negative terms do, why the
 temperature matters, and why contrastive methods need large batches (the thing JEPA-style
-regularisers such as VICReg and SIGReg try to avoid).
+regularizers such as VICReg and SIGReg try to avoid).
 
 Problem
 -------
@@ -13,7 +13,7 @@ Implement `info_nce(z_a, z_b, temperature=0.1) -> (loss, acc)`.
   * z_a, z_b: (B, D) float tensors. Row i of z_a and row i of z_b are a positive pair
     (two views / two modalities of the same item); every other row of the other tensor is
     a negative.
-  * L2-normalise each row of both inputs (the loss must not depend on their norms).
+  * L2-normalize each row of both inputs (the loss must not depend on their norms).
   * logits = z_a_n @ z_b_n.T / temperature, shape (B, B); logits[i, j] = cos(a_i, b_j) / tau.
   * The correct "class" of row i is i, so labels = arange(B).
   * loss = mean of the two cross-entropies: rows (retrieve b from a) and columns
@@ -48,7 +48,7 @@ import torch.nn.functional as F
 # >>> HIDE
 HINTS = [
     "InfoNCE is a B-way classification problem: for query a_i, which of the B keys b_j is its partner?",
-    "Normalise with F.normalize(z, dim=-1). Then logits = za @ zb.T / temperature; labels = torch.arange(B).",
+    "Normalize with F.normalize(z, dim=-1). Then logits = za @ zb.T / temperature; labels = torch.arange(B).",
     "loss = 0.5 * (F.cross_entropy(logits, labels) + F.cross_entropy(logits.T, labels)); "
     "acc = (logits.argmax(dim=1) == labels).float().mean(), computed under torch.no_grad().",
 ]
@@ -82,7 +82,7 @@ def info_nce(
 #   The first term is ALIGNMENT (pull positives together); the second is UNIFORMITY (push all
 #   pairs apart). The log-sum-exp is a kernel density estimate of the embedding density at
 #   a_i (a von Mises-Fisher kernel on the sphere), so the uniformity term is (minus) a
-#   resubstitution entropy estimate: minimising it maximises the entropy of the embeddings on
+#   resubstitution entropy estimate: minimizing it maximizes the entropy of the embeddings on
 #   the hypersphere. This is how contrastive learning prevents collapse.
 # * Mutual information view: I(a; b) >= log(B) - L_InfoNCE. The bound saturates at log B,
 #   so more negatives = a tighter bound and a better estimator of the uniformity term; this is
@@ -93,13 +93,13 @@ def info_nce(
 # * Temperature: small tau sharpens the softmax (focus on hard negatives, can be unstable);
 #   large tau -> every pair looks similar and the loss tends to log B. CLIP learns
 #   logit_scale = log(1 / tau), clamped so 1 / tau <= 100.
-# * Common bugs: forgetting to normalise (the loss then rewards large norms); using
+# * Common bugs: forgetting to normalize (the loss then rewards large norms); using
 #   labels = ones or a one-hot matrix; only one direction when the task is symmetric;
-#   computing acc with grad or on the wrong axis; dividing by tau before normalising.
+#   computing acc with grad or on the wrong axis; dividing by tau before normalizing.
 # * Where it shows up in this track: VL-JEPA uses a bidirectional InfoNCE to align predicted
 #   embeddings with text embeddings; JEPA world models (LeWM, V-JEPA) avoid negatives and use a
-#   regulariser (VICReg wm02, SIGReg wm03) or an EMA target (wm04, wm07) instead.
-# * Follow-ups: "Why not just maximise cosine similarity of positives?" (complete collapse:
-#   map everything to one point). "What does the loss look like at initialisation?" (about
+#   regularizer (VICReg wm02, SIGReg wm03) or an EMA target (wm04, wm07) instead.
+# * Follow-ups: "Why not just maximize cosine similarity of positives?" (complete collapse:
+#   map everything to one point). "What does the loss look like at initialization?" (about
 #   log B for random embeddings). "Hard-negative mining?" (lower tau, or reweight negatives).
 # <<< HIDE

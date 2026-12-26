@@ -61,7 +61,7 @@ def to_binary(n: int) -> str:
 #   here, but the same hidden cost as the slice in the lesson.)
 # The twist was the order. The calls meet the digits last digit first (n % 2 is the LAST digit), but each call
 #   adds its digit after its smaller call has returned, on the way back, so the digits come out first to last.
-#   A loop that collects n % 2 while halving n gets them backwards and has to reverse them at the end.
+#   A loop that collects n % 2 while halving n gets them backward and has to reverse them at the end.
 # Why `n < 2` and not `n == 0`: with only 0 as the base case, 1 becomes to_binary(0) + "1" = "01", and every
 #   answer starts with a zero that should not be there.
 # Python's own version is format(n, "b") or bin(n)[2:].

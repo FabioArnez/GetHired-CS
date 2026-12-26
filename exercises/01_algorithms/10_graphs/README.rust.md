@@ -9,7 +9,7 @@ pub fn build_graph(n: usize, edges: &[(usize, usize)]) -> Vec<Vec<usize>> { // n
 }
 
 
-pub fn neighbours(r: usize, c: usize, rows: usize, cols: usize) -> Vec<(usize, usize)> { // grid cells
+pub fn neighbors(r: usize, c: usize, rows: usize, cols: usize) -> Vec<(usize, usize)> { // grid cells
     [(1, 0), (-1, 0), (0, 1), (0, -1)]
         .into_iter()
         .filter_map(|(dr, dc)| Some((r.checked_add_signed(dr)?, c.checked_add_signed(dc)?)))  // None below 0

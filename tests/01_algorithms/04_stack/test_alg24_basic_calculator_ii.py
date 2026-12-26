@@ -16,7 +16,7 @@ def reference(expr):
 
 
 def reference_by_terms(expr):
-    """Same semantics without eval (Python's compiler cannot handle 80 000-operator expressions)."""
+    """Same semantics without eval (Python's compiler cannot handle 80,000-operator expressions)."""
     tokens = re.findall(r"\d+|[-+*/]", expr)
     total, sign, term = 0, 1, int(tokens[0])
     for op, num in zip(tokens[1::2], tokens[2::2]):

@@ -26,5 +26,5 @@ int rob(const vector<int>& nums) {
 // * max takes two arguments of the same type. max(best, 0LL) does not compile when best is an int.
 // * The stack of the main thread is often 8 MB (1 MB on Windows), and a recursive call takes some dozens of bytes or
 //   more. 10^5 levels may work on one computer and crash on another.
-// * With a dp table, dp[1] = nums[0] reads outside an empty vector: undefined behaviour. Two variables avoid the case.
+// * With a dp table, dp[1] = nums[0] reads outside an empty vector: undefined behavior. Two variables avoid the case.
 // <<< HIDE

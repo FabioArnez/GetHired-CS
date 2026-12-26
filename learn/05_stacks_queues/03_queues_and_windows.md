@@ -77,7 +77,7 @@ def accepted_times(times, limit, period):
 
 With `limit = 2` and `period = 10`, on the times `[0, 1, 2, 3, 10, 11, 12, 20]`:
 
-| `t` | dropped from the front | `recent` at the decision | accepted? | `recent` afterwards |
+| `t` | dropped from the front | `recent` at the decision | accepted? | `recent` afterward |
 |---|---|---|---|---|
 | 0 | | empty | yes | 0 |
 | 1 | | 0 | yes | 0 1 |
@@ -162,8 +162,8 @@ Looking at the window again means `min` of k values at every step. That is about
 
 | n values | window size k | comparisons with `min` of every window |
 |---|---|---|
-| 100 000 | 100 | about 10 000 000 |
-| 100 000 | 50 000 | about 2 500 000 000 |
+| 100,000 | 100 | about 10,000,000 |
+| 100,000 | 50,000 | about 2,500,000,000 |
 
 ## The idea: keep only the values that can still win
 
@@ -181,7 +181,7 @@ it stays the answer until it slides out of the window. Then the next candidate t
 
 Candidates leave at both ends: beaten ones at the back, where the new value arrives, and the one that has
 become too old at the front. That needs a deque. Interviewers call it a **monotonic deque**: its values only
-ever go one way, here upwards from the front to the back.
+ever go one way, here upward from the front to the back.
 
 The steps, for each new item:
 
@@ -220,7 +220,7 @@ because the window moves by one place per round, so at most one position leaves.
 
 On `[4, 9, 6, 7, 3, 8, 5]` with `k = 3`:
 
-| `j` | `x` | dropped from the back | dropped from the front | `window` afterwards | prices there | lowest of the window |
+| `j` | `x` | dropped from the back | dropped from the front | `window` afterward | prices there | lowest of the window |
 |---|---|---|---|---|---|---|
 | 0 | 4 | | | [0] | 4 | window not full |
 | 1 | 9 | | | [0, 1] | 4 9 | window not full |
@@ -330,7 +330,7 @@ is to keep the 2 for too long: it is the smallest of three windows only.
 
 **Cost.** The count is the one from the stack kept in order. Each position is appended exactly once and
 removed at most once, either from the back or from the front. So n values cost at most 2n deque operations:
-O(n) time in total, O(1) amortised per step, whatever k is. The deque never holds more than k positions, so
+O(n) time in total, O(1) amortized per step, whatever k is. The deque never holds more than k positions, so
 the extra space is O(k).
 
 For the **largest** value of the window, turn the comparison of step 1 round: drop from the back what is
@@ -361,10 +361,10 @@ O(n log n). The deque kept in order is shorter and faster.
 ## Your turn
 
 ::: arrange
-One till serves customers in the order in which they arrive. Each pair is (arrival time, minutes of service).
-`free_at` is the time at which the till will have finished everyone who has arrived so far, and the deque
+One register serves customers in the order in which they arrive. Each pair is (arrival time, minutes of service).
+`free_at` is the time at which the register will have finished everyone who has arrived so far, and the deque
 holds, for each customer still in the shop, the time at which that customer will be finished. Build the
-program that prints how many customers are in the shop straight after each arrival.
+program that prints how many customers are in the shop right after each arrival.
 
 ```python
 from collections import deque
@@ -399,7 +399,7 @@ is no larger, so the older one can never be the smallest again, or at best ties 
 loses nothing, and it keeps the values in the deque rising, which is what puts the smallest at the front.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a plain queue when items must be handled or forgotten in the order in which they arrived: "first
 come, first served", "the requests of the last 60 seconds", "expires after". The pattern is append on the
@@ -409,7 +409,7 @@ Reach for a deque kept in order when a problem needs the **smallest or largest**
 "the lowest price of any k days in a row", "the highest reading of the last minute". The slow solution calls
 `min` or `max` on almost the same k items again and again.
 
-It does not apply in three neighbouring cases. If the window needs a sum or a count, update it as in the
+It does not apply in three neighboring cases. If the window needs a sum or a count, update it as in the
 lesson on windows of fixed size: no deque. If nothing ever leaves ("the lowest price so far"), one variable is
 enough. And if the question is whether every value of a stretch passes a test ("k days in a row above 20
 degrees"), count how long the current run of passing values is: one counter.

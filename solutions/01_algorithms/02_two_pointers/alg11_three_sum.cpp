@@ -40,6 +40,6 @@ vector<vector<int>> three_sum(const vector<int>& nums) {
 // * With a parameter `vector<int> nums` (by value) the copy happens in the call, and a caller who no longer needs the
 //   vector can std::move it in and save the copy.
 // * Every triplet is a vector with its own allocation. array<int, 3> would store them next to each other.
-// * A set<vector<int>> also removes duplicates, but it compares and allocates a lot. Skipping equal neighbours is
+// * A set<vector<int>> also removes duplicates, but it compares and allocates a lot. Skipping equal neighbors is
 //   free.
 // <<< HIDE

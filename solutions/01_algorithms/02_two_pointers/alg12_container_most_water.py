@@ -68,7 +68,7 @@ def max_area(heights: list[int]) -> int:
 # Ties (equal heights): moving either pointer is safe by the same argument.
 # Common confusion: this is NOT trapping rain water (alg13). Here only two lines matter and
 #   the lines in between do not block anything.
-# Micro-optimisation (optional): after moving, skip lines not taller than the one you just
+# Micro-optimization (optional): after moving, skip lines not taller than the one you just
 #   left; they can only give smaller areas.
 # Follow-ups: return the pair of indices. A related but different problem: largest rectangle
 #   in a histogram, where the bars in between DO limit the height (monotonic stack, 04_stack).

@@ -1,6 +1,6 @@
 +++
 id = "cpp2"
-title = "Pointers, numbers and undefined behaviour"
+title = "Pointers, numbers and undefined behavior"
 minutes = 40
 tier = "core"
 requires = ["cpp1"]
@@ -28,7 +28,7 @@ int main() {
 ```
 
 There is one first node, and both pointers hold its address. `b = a` copies the address, not the node. So `b` sees the
-new value and the new neighbour.
+new value and the new neighbor.
 :::
 
 ## Pointers
@@ -89,7 +89,7 @@ needs `long long`, although every value fits in an `int`.
 The type of the **operands** decides how a calculation is done, not the variable that receives the result:
 
 ```cpp part
-long long area = width * height;        // int * int: overflows first, is widened afterwards
+long long area = width * height;        // int * int: overflows first, is widened afterward
 long long area = 1LL * width * height;  // computed in 64 bits
 ```
 
@@ -130,12 +130,12 @@ int main() {
 }
 ```
 
-C++ cuts off the fraction, so it rounds towards zero, and the remainder has the sign of the left number. Python rounds
+C++ cuts off the fraction, so it rounds toward zero, and the remainder has the sign of the left number. Python rounds
 down instead: there `-7 // 2` is -4 and `-7 % 2` is 1. When you need a remainder from 0 to m - 1, write
 `((x % m) + m) % m`.
 :::
 
-## Undefined behaviour
+## Undefined behavior
 
 For some mistakes the C++ standard promises nothing: an index outside a vector (`v[i]`), a null or stale pointer, an
 overflow of a signed integer, a variable that was never set, a function that ends without its `return`. The program
@@ -162,7 +162,7 @@ Walk along a list and add up its values. Look at the constraints before you choo
 :::
 
 ::: exercise lcpp04 write
-Compare neighbours in a vector that may be empty. This is where the trap of `size()` waits.
+Compare neighbors in a vector that may be empty. This is where the trap of `size()` waits.
 :::
 
 ::: explain

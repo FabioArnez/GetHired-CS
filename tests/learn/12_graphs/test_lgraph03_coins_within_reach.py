@@ -41,7 +41,7 @@ def test_coin_on_the_start_cell():
     check(["$#$"], 0, 2)
 
 
-def test_diagonal_cells_are_not_neighbours():
+def test_diagonal_cells_are_not_neighbors():
     check([".#", "#$"], 0, 0)
     check(["$#$", "#.#", "$#$"], 1, 1)
 

@@ -4,7 +4,7 @@ Pattern: union-find with path compression and union by rank    Similar: LeetCode
 Why it matters: union-find answers "are these two already connected?" in near-constant
 time while edges keep arriving: Kruskal's minimum spanning tree, clustering, connected
 components of a streaming graph, merging duplicate records. It is short enough to write
-from memory, and interviewers expect both optimisations.
+from memory, and interviewers expect both optimizations.
 
 Problem
 -------

@@ -56,36 +56,36 @@ def test_backbone_unchanged_after_training_steps():
             assert changed, f"trainable parameter {n} did not change"
 
 
-# ---------------------------------------------------------------- l2_normalise
+# ---------------------------------------------------------------- l2_normalize
 
 
-def test_l2_normalise_values():
+def test_l2_normalize_values():
     v = torch.randn(5, 3, generator=gen(4)) * 4.0
-    torch.testing.assert_close(m.l2_normalise(v), F.normalize(v, dim=-1))
+    torch.testing.assert_close(m.l2_normalize(v), F.normalize(v, dim=-1))
 
 
-def test_l2_normalise_does_not_modify_its_input():
+def test_l2_normalize_does_not_modify_its_input():
     v = torch.randn(4, 6, generator=gen(5)) * 3.0
     v0 = v.clone()
-    m.l2_normalise(v)
-    assert torch.equal(v, v0), "l2_normalise modified its input in place"
+    m.l2_normalize(v)
+    assert torch.equal(v, v0), "l2_normalize modified its input in place"
 
 
-def test_l2_normalise_gradient():
+def test_l2_normalize_gradient():
     v = (torch.randn(4, 5, generator=gen(6), dtype=torch.float64) * 2.0).requires_grad_()
     w = torch.randn(4, 5, generator=gen(7), dtype=torch.float64)
-    (m.l2_normalise(v) * w).sum().backward()
+    (m.l2_normalize(v) * w).sum().backward()
     ref = v.detach().clone().requires_grad_()
     (F.normalize(ref, dim=-1) * w).sum().backward()
-    torch.testing.assert_close(v.grad, ref.grad, msg="l2_normalise must be differentiable like F.normalize")
+    torch.testing.assert_close(v.grad, ref.grad, msg="l2_normalize must be differentiable like F.normalize")
     # the gradient of a scale-invariant function is orthogonal to its input
     radial = (v.grad * v.detach()).sum(-1)
     torch.testing.assert_close(radial, torch.zeros(4, dtype=torch.float64), atol=1e-10, rtol=0)
 
 
-def test_l2_normalise_gradcheck():
+def test_l2_normalize_gradcheck():
     v = torch.randn(3, 4, generator=gen(8), dtype=torch.float64).requires_grad_()
-    assert torch.autograd.gradcheck(m.l2_normalise, (v,), raise_exception=False), "gradcheck failed"
+    assert torch.autograd.gradcheck(m.l2_normalize, (v,), raise_exception=False), "gradcheck failed"
 
 
 # ---------------------------------------------------------------- the loss

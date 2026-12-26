@@ -17,7 +17,7 @@ pub fn knight_moves(n: i32, start: (i32, i32), goal: (i32, i32)) -> i32 {
         if square == goal {
             break; // the first time the goal leaves the queue, its distance is final
         }
-        // The rule that makes the neighbours.
+        // The rule that makes the neighbors.
         for (dr, dc) in JUMPS {
             let next = (square.0 + dr, square.1 + dc);
             let on_board = (0..n).contains(&next.0) && (0..n).contains(&next.1);

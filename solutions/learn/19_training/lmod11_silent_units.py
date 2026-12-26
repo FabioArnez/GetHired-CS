@@ -14,7 +14,7 @@ exactly 0, counted over all batches together. The batches may have different siz
 
   * A ReLU that runs several times in one forward pass counts every time.
   * A ReLU that never runs is left out of the dict.
-  * Afterwards the model carries no hook of yours, also when one of the batches made the model raise an error (the error
+  * Afterward the model carries no hook of yours, also when one of the batches made the model raise an error (the error
     goes on to the caller). Hooks that somebody else registered stay.
   * The mode of the model (train or eval) is the caller's choice: leave it alone.
 

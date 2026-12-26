@@ -93,7 +93,7 @@ def test_build_param_groups_structure():
         want_wd = 0.1 if name in decay_names else 0.0
         assert abs(g["lr"] - want_lr) < 1e-15, f"{name}: lr {g['lr']}, expected {want_lr}"
         assert g["weight_decay"] == want_wd, f"{name}: weight_decay {g['weight_decay']}, expected {want_wd}"
-    torch.optim.AdamW(groups)  # must be accepted by a real optimiser
+    torch.optim.AdamW(groups)  # must be accepted by a real optimizer
 
 
 def test_groups_behave_in_adamw():

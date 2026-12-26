@@ -4,7 +4,7 @@
 
 pub fn widest_spacing(spots: &[i32], k: usize) -> i32 {
     let can_place = |gap: i32| {
-        // 2. feasible: can k stalls stand so that every two neighbours are at least `gap` apart?
+        // 2. feasible: can k stalls stand so that every two neighbors are at least `gap` apart?
         let mut placed = 1; // the first stall goes on the first spot
         let mut last = spots[0]; // the position of the stall placed most recently
         for &s in &spots[1..] {

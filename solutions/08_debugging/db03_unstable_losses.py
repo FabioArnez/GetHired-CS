@@ -111,7 +111,7 @@ def bce_with_logits(logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor
 # 2. cross_entropy as -log(softmax(z)[y]). The softmax IS max-shifted, so it never overflows, but the
 #    probability of a confidently wrong class underflows to exactly 0 and log(0) = -inf: loss inf,
 #    gradient nan (0 * inf in the backward of log), and one nan step poisons every weight through the
-#    optimiser. Find it: the first inf appears exactly when some logit gap exceeds ~100; print the
+#    optimizer. Find it: the first inf appears exactly when some logit gap exceeds ~100; print the
 #    minimum picked probability. Fix: log_softmax = z - logsumexp(z) (or F.log_softmax / F.cross_entropy,
 #    which also have a fused, stable backward: softmax(z) - onehot(y)).
 # 3. BCE through sigmoid then log. sigmoid(z) rounds to exactly 1.0 in float32 for z > ~17, so

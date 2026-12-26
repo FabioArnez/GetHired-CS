@@ -7,7 +7,7 @@ m = load_for(__file__)
 
 
 def expected(nums):
-    """All subsets via itertools, normalised (each subset sorted, list sorted)."""
+    """All subsets via itertools, normalized (each subset sorted, list sorted)."""
     return sorted(tuple(sorted(c)) for r in range(len(nums) + 1) for c in itertools.combinations(nums, r))
 
 

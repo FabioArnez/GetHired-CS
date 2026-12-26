@@ -17,7 +17,7 @@ Examples
 --------
     count_drops(from_list([5, 3, 4, 1]))   ->  2     (3 comes after 5, and 1 comes after 4)
     count_drops(from_list([1, 2, 2, 7]))   ->  0     (equal values are not a drop)
-    count_drops(from_list([9]))            ->  0     (one node has no neighbour)
+    count_drops(from_list([9]))            ->  0     (one node has no neighbor)
     count_drops(None)                      ->  0
 
 Aim for

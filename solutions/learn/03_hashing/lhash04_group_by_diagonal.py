@@ -7,7 +7,7 @@ Problem
 -------
 Each point is a tuple `(row, col)` of integers on a grid. Two points share a diagonal when you can get from
 one to the other by repeating the step "one row down and one column to the right" (or by repeating that step
-backwards). So (0, 0), (2, 2) and (5, 5) share a diagonal, and so do (0, 2) and (1, 3). The other slanting
+backward). So (0, 0), (2, 2) and (5, 5) share a diagonal, and so do (0, 2) and (1, 3). The other slanting
 direction does not count: (2, 0) and (0, 2) are on different diagonals.
 
 Return the points split into groups: a list with one list for every diagonal that holds at least one point.

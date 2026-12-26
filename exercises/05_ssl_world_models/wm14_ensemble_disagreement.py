@@ -2,8 +2,8 @@
 
 Skills: torch.func (stack_module_state, functional_call, vmap), variance across members     Similar: PETS, MOPO, Plan2Explore
 Why it matters: planners exploit world-model errors - they find action sequences where the
-model is wrong in their favour. The standard fix is to measure epistemic uncertainty with an
-ensemble and add it to the planning cost. Evaluating K models in one vectorised call (instead
+model is wrong in their favor. The standard fix is to measure epistemic uncertainty with an
+ensemble and add it to the planning cost. Evaluating K models in one vectorized call (instead
 of a Python loop) is the modern PyTorch idiom, and the uncertainty term is where planning meets
 active inference: the "epistemic value" of expected free energy.
 

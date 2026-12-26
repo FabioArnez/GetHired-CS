@@ -2,7 +2,7 @@
 
 Skills: nn.Module composition, residual wiring, fused QKV projection    Similar: GPT-2 / nanoGPT Block
 Why it matters: "write a transformer block" is the standard next step after attention in LLM
-and world-model interviews. The attention maths is assumed; what is being checked is the
+and world-model interviews. The attention math is assumed; what is being checked is the
 wiring (where the norms and residuals go), parameter bookkeeping, and whether you can explain
 why modern models put the LayerNorm before each sub-layer.
 
@@ -50,7 +50,7 @@ import torch.nn.functional as F
 # >>> HIDE
 HINTS = [
     "Hint 1: write Block.forward first: two lines, each 'x = x + sublayer(norm(x))'. The residual "
-    "stream x itself is never normalised inside the block.",
+    "stream x itself is never normalized inside the block.",
     "Hint 2: q, k, v = self.qkv(x).split(D, dim=-1); then each .view(B, T, H, Dh).transpose(1, 2) "
     "to get (B, H, T, Dh).",
     "Hint 3: out = F.scaled_dot_product_attention(q, k, v, is_causal=self.causal); merge heads with "
@@ -118,7 +118,7 @@ class Block(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         # >>> SOLUTION
-        x = x + self.attn(self.ln1(x))  # the residual stream is never normalised in place
+        x = x + self.attn(self.ln1(x))  # the residual stream is never normalized in place
         x = x + self.mlp(self.ln2(x))
         return x
         # <<< SOLUTION
@@ -134,20 +134,20 @@ class Block(nn.Module):
 #   (the attention part dominates only when T > ~6 d).
 # * Pre-LN vs post-LN. The original Transformer is post-LN: x = LN(x + sublayer(x)). Every
 #   residual path then goes through a LayerNorm, so the gradient reaching early layers is
-#   repeatedly rescaled; at initialisation the gradients near the output are large and training
+#   repeatedly rescaled; at initialization the gradients near the output are large and training
 #   needs a careful learning-rate warm-up or it diverges (Xiong et al., 2020, "On Layer
-#   Normalization in the Transformer Architecture"). Pre-LN keeps an un-normalised identity
+#   Normalization in the Transformer Architecture"). Pre-LN keeps an un-normalized identity
 #   path from input to output (x + f(LN(x))), so gradients flow straight through the residual
 #   stream, deep stacks train with little or no warm-up, and a final LayerNorm is needed before
 #   the LM head (ar05). Costs of pre-LN: the residual stream's norm grows with depth and later
 #   layers contribute relatively less; post-LN can reach slightly better quality when it
-#   trains. Variants: DeepNorm (scaled residual for post-LN), sandwich-LN, QK-norm (normalise
+#   trains. Variants: DeepNorm (scaled residual for post-LN), sandwich-LN, QK-norm (normalize
 #   q and k to stop attention logits exploding), RMSNorm instead of LayerNorm (ar07).
 # * The "zero the output projections -> identity" test is a useful debugging trick and also
-#   an init strategy: zero- or small-initialising the last layer of each residual branch
+#   an init strategy: zero- or small-initializing the last layer of each residual branch
 #   (AdaLN-Zero in DiT, ar16; GPT-2's init std 0.02 / sqrt(2 * n_layers) for out_proj and fc2)
 #   makes a deep network start close to the identity.
-# * Common bugs: normalising the residual stream (x = ln1(x); x = x + attn(x)) which silently
+# * Common bugs: normalizing the residual stream (x = ln1(x); x = x + attn(x)) which silently
 #   gives a different model; using one LayerNorm for both sub-layers; splitting qkv per head
 #   in the wrong order (the (3, H, Dh) vs (H, 3, Dh) layout: loading weights from another
 #   codebase fails silently); view instead of reshape after transpose.

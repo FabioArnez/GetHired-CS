@@ -39,11 +39,11 @@ def is_sorted(nums):
 :::
 
 ::: quiz
-A problem statement says `1 <= n <= 2 000`. Your solution will be written in Python and should finish within a
+A problem statement says `1 <= n <= 2,000`. Your solution will be written in Python and should finish within a
 second or two. Which of these costs is the most expensive one that is still fast enough?
 
 - [ ] O(2ⁿ): n is small, so trying every subset is fine :: 2²⁰⁰⁰ is a number with more than 600 digits. Trying every subset stops being possible at about n = 25.
-- [ ] O(n³) :: 2 000³ is 8 × 10⁹ steps. At the 10⁷ to 10⁸ simple steps per second that Python manages, that takes minutes.
-- [x] O(n²) :: Right. 2 000² is 4 × 10⁶ steps, well under what Python does in a second. A limit of a few thousand often means that a quadratic solution is what the author had in mind.
-- [ ] O(n log n): anything above that is too slow :: Whether a cost is too slow depends on n. Work out n² for n = 2 000 and compare it with the 10⁷ to 10⁸ simple steps that Python manages per second.
+- [ ] O(n³) :: 2,000³ is 8 × 10⁹ steps. At the 10⁷ to 10⁸ simple steps per second that Python manages, that takes minutes.
+- [x] O(n²) :: Right. 2,000² is 4 × 10⁶ steps, well under what Python does in a second. A limit of a few thousand often means that a quadratic solution is what the author had in mind.
+- [ ] O(n log n): anything above that is too slow :: Whether a cost is too slow depends on n. Work out n² for n = 2,000 and compare it with the 10⁷ to 10⁸ simple steps that Python manages per second.
 :::

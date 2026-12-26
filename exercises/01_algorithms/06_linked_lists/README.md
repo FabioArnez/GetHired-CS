@@ -22,7 +22,7 @@ In alg33 `from_list(values, pos)` also links the tail back to index `pos` to bui
 (LRU cache) uses its own doubly linked `Node(key, val)` instead. Tests usually check that you rewired
 the **original nodes** rather than building new ones.
 
-## Recognise it
+## Recognize it
 
 - "In place", "O(1) extra space", "reverse", "merge", "reorder", "k-th from the end", "cycle",
   "middle": pointer manipulation.

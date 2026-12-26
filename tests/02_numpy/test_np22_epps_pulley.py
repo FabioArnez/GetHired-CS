@@ -152,7 +152,7 @@ def test_sliced_in_one_dimension_equals_the_1d_statistic():
     x = np.random.default_rng(9).uniform(-2, 2, size=300)
     want = m.epps_pulley(x)
     got = m.sliced_epps_pulley(x[:, None], 8, np.random.default_rng(3))
-    assert abs(got - want) < 1e-9 * want, f"D = 1: sliced {got:.6f} vs 1-D {want:.6f} (normalise the directions)"
+    assert abs(got - want) < 1e-9 * want, f"D = 1: sliced {got:.6f} vs 1-D {want:.6f} (normalize the directions)"
 
 
 def test_sliced_uses_the_given_rng():

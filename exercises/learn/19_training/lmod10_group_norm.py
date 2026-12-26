@@ -1,12 +1,12 @@
-"""lmod10 · Normalise in Groups of Channels  (medium · 15 min)
+"""lmod10 · Normalize in Groups of Channels  (medium · 15 min)
 
-Lesson: Losses and normalisation from the formula (learn/19_training)
+Lesson: Losses and normalization from the formula (learn/19_training)
 Kind: write it yourself.
 
 Problem
 -------
-`x` has shape (batch, channels, length). Group normalisation splits the channels of every example into `groups` groups
-of neighbouring channels, all of the same size: with 6 channels and 2 groups, channels 0, 1, 2 form one group and
+`x` has shape (batch, channels, length). Group normalization splits the channels of every example into `groups` groups
+of neighboring channels, all of the same size: with 6 channels and 2 groups, channels 0, 1, 2 form one group and
 channels 3, 4, 5 the other. All cells of one example that belong to the same group, over all its channels and all
 positions, share one mean and one variance:
 
@@ -17,7 +17,7 @@ no learned shift.
 
 Return a tensor of the shape of `x`. Do not change `x`.
 
-Do not call torch.nn.functional.group_norm or another ready-made normalisation; the tests compare with it.
+Do not call torch.nn.functional.group_norm or another ready-made normalization; the tests compare with it.
 
 Examples
 --------

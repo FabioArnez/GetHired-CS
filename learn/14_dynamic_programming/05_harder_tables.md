@@ -8,7 +8,7 @@ leads_to = ["alg74", "alg90"]
 summary = "Fill a table for two words when every cell has a choice, fill a table over the stretches of one word, and walk back through a table to read off which choices were made."
 +++
 
-**After this lesson you can** fill a table for two words in which every cell chooses between its neighbours,
+**After this lesson you can** fill a table for two words in which every cell chooses between its neighbors,
 fill a table whose cells stand for the stretches of one word, and walk back from the answer cell to say which
 choices produced the answer.
 
@@ -47,7 +47,7 @@ Start at the end of the words, as a recursion would, and look at the last letter
 Written as a function that calls itself, the second case makes two calls on inputs that are one letter
 shorter. The lesson on recursion that branches showed where that leads: a tree of calls that asks the same
 questions again and again. For two words of 15 letters with no letter in common, the plain recursion makes
-310 235 039 calls. Yet a question is only a pair "the first `i` letters of `a`, the first `j` letters of
+310,235,039 calls. Yet a question is only a pair "the first `i` letters of `a`, the first `j` letters of
 `b`", and there are 16 × 16 = 256 such pairs. So give every question one cell and work each out once. The five
 questions of the lesson "From recursion to a table" turn the two cases into a table:
 
@@ -62,7 +62,7 @@ questions of the lesson "From recursion to a table" turn the two cases into a ta
 5. **Where is the answer?** In the bottom-right corner, `dp[len(a)][len(b)]`: both whole words.
 
 Question 2 is where this table differs from the ones before. A cell has three ways to go on, and **each way
-lands in a neighbouring cell**:
+lands in a neighboring cell**:
 
 | way to go on | allowed | costs | lands in |
 |---|---|---|---|
@@ -112,7 +112,7 @@ into the table already, so that every step goes to a cell with a choice.
 
 ::: trace table=dp labels=dp[a,b] hide=a,b
 The letters of `a` stand beside the rows and the letters of `b` above the columns. Before a cell is written,
-look at which cells are ringed: one diagonal neighbour when the letter of the row and the letter of the column
+look at which cells are ringed: one diagonal neighbor when the letter of the row and the letter of the column
 are equal, the cell above and the cell to the left when they differ.
 
 ```python
@@ -185,7 +185,7 @@ for i in range(1, len(a) + 1):
 :::
 
 **What it costs.** The table has (n + 1) × (m + 1) cells for words of n and m letters, and a cell is worked
-out from at most three neighbours. In an interview you would say: "one cell for each pair of prefixes, so
+out from at most three neighbors. In an interview you would say: "one cell for each pair of prefixes, so
 **O(n × m) time and space**; a row reads only itself and the row above, so two rows are enough if only the
 number is wanted". The next section needs the whole table.
 
@@ -193,7 +193,7 @@ number is wanted". The next section needs the whole table.
 
 The answer cell says *how many*. Often the next question is *which ones*. Nothing more has to be stored for
 that: the numbers in the table still show every choice. Walk from the answer cell back to the corner where the
-table started, and at each cell ask which neighbour its value came from. That is the recurrence run backwards.
+table started, and at each cell ask which neighbor its value came from. That is the recurrence run backward.
 
 1. **Start at the answer cell**, the bottom-right corner.
 2. **Find where the value came from.** Equal letters: from the diagonal cell, and both letters were kept.
@@ -373,13 +373,13 @@ dot is a cell of the unused half:
      s      .   .   .   .   1
 ```
 
-The table fills in diagonals, from the main diagonal towards the top-right corner. Row `e`, column `e` is the
+The table fills in diagonals, from the main diagonal toward the top-right corner. Row `e`, column `e` is the
 stretch `ee`: equal ends around an empty inside, 0 + 2 = 2. The top-right cell is the whole word: `s` and `s`
 are equal, and the inside `eed` holds 2, so the answer is 2 + 2 = 4.
 
 **The other order.** A cell reads the row below it and the cell to its left. So the rows can also be filled
 from the *last* row up to row 0, each row from the diagonal to the right. That is two plain loops, `i` running
-downwards and `j` running upwards from `i + 1`, and you will build it in the arrange exercise below.
+downward and `j` running upward from `i + 1`, and you will build it in the arrange exercise below.
 
 ::: trace table=dp labels=dp[s,s]
 The diagonal, the stretches of one letter, is filled in already. Watch the ringed cells before each write:
@@ -405,7 +405,7 @@ print(dp[0][n - 1])
 
 The answer is 4, for `amma`. The stretch `mm` in row 2, column 3 read a cell below the diagonal, its empty
 inside, and got 0 + 2. The last cell, the whole word, has two different ends and took the larger of its two
-neighbours: 4, from the stretch without the first letter.
+neighbors: 4, from the stretch without the first letter.
 :::
 
 ::: quiz
@@ -455,7 +455,7 @@ value. It stops at a stretch of one letter, the middle of the palindrome, or at 
 
 ::: note Names you will hear
 What is left of a word after deleting letters is called a **subsequence**: the letters keep their order but
-need not be neighbours. A **substring** is a stretch of neighbours, with nothing deleted inside. Problem
+need not be neighbors. A **substring** is a stretch of neighbors, with nothing deleted inside. Problem
 statements use the two words precisely. A table over stretches is called **interval DP** or **range DP**, and
 reading the answer back is called **reconstruction**.
 :::
@@ -483,7 +483,7 @@ print(dp[0][n - 1])
 
 ::: exercise ldp09 complete
 The table for two words again, but a deletion now has a price that depends on the word it is made in. Fill in
-the base cases and the choice. You will need to know which neighbour stands for which word.
+the base cases and the choice. You will need to know which neighbor stands for which word.
 :::
 
 ::: exercise ldp10 write
@@ -499,26 +499,26 @@ when the table is full. Why is the second way better, and how does the walk know
 ---
 A list in every cell has to be copied and extended for each of the n × m cells, and a list can hold up to
 n + m letters, so time and memory both grow by that factor, for lists that are thrown away in all cells but
-one. The numbers already hold the choices: at each cell the recurrence, read backwards, tells which neighbour
+one. The numbers already hold the choices: at each cell the recurrence, read backward, tells which neighbor
 the value came from (the diagonal one when the two letters are equal, otherwise the one that holds one less).
 One walk of at most n + m moves collects one best answer.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - **Two sequences, and a question about what they share or how to turn one into the other.** The cell is a pair
   of prefixes. For every way to go on from the last two items, ask which prefix gets shorter: that names the
-  neighbouring cell it lands in. Row 0 and column 0 are the answers when one sequence is empty.
+  neighboring cell it lands in. Row 0 and column 0 are the answers when one sequence is empty.
 - **One sequence, and a question that is decided at the two ends of a stretch**: palindromes, or taking items
   from either end. The cell is a stretch from `i` to `j`, it needs shorter stretches, the fill goes by length,
   and the answer is in the top-right corner.
 - **"Which one?" after "how many?"** Keep the whole table and walk back from the answer cell.
 
 It does not apply when one pass is enough: whether a word is a palindrome as it stands needs two pointers that
-close in from both ends, not a table. And look at the limits. A table for two words of 100 000 letters would
+close in from both ends, not a table. And look at the limits. A table for two words of 100,000 letters would
 have 10¹⁰ cells, so limits like that ask for another idea.
 
 Next, in the gym: alg74 is a table for two sequences in which a cell chooses between three operations: for
-each one, work out which neighbouring cell it lands in. alg90 asks about the stretches of a word that are
+each one, work out which neighboring cell it lands in. alg90 asks about the stretches of a word that are
 palindromes as they stand, with nothing deleted: a table over stretches fits, and its statement names a second
 way that needs no table.

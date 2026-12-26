@@ -13,7 +13,7 @@ pub fn can_partition(nums: &[usize]) -> bool {
     reach[0] = true; // the empty subset
     for &x in nums {
         for s in (x..=target).rev() {
-            reach[s] |= reach[s - x]; // downwards: reach[s - x] is still the value from before x
+            reach[s] |= reach[s - x]; // downward: reach[s - x] is still the value from before x
         }
     }
     reach[target]

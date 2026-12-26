@@ -1,8 +1,8 @@
 """np22 · The Epps–Pulley Normality Statistic  (hard · 35 min)
 
 Skills: empirical characteristic functions, quadrature, 3-axis broadcasting    Similar: LeJEPA / LeWorldModel SIGReg
-Why it matters: this statistic is the core of SIGReg, the regulariser of LeJEPA and LeWorldModel:
-embeddings are pushed towards an isotropic Gaussian by testing random 1-D projections against
+Why it matters: this statistic is the core of SIGReg, the regularizer of LeJEPA and LeWorldModel:
+embeddings are pushed toward an isotropic Gaussian by testing random 1-D projections against
 N(0, 1). Coding it from scratch, and explaining why it works (characteristic functions,
 Cramér–Wold, minibatch bias, quadrature error), is exactly the kind of depth a world-model lab
 expects from someone who works on JEPA theory.
@@ -31,7 +31,7 @@ The integrand is even in t, so it is computed on [0, t_max] and doubled (LeWorld
         statistic = N * sum_k err(t_k) * weights[k].
   * sliced_epps_pulley(z, n_directions, rng, t_max=3.0, n_points=17) -> float
         z (N, D). Draw a (D, M) matrix of standard normal directions (M = n_directions) with
-        `rng`, normalise each column to unit length, project: z @ A is (N, M). Compute the 1-D
+        `rng`, normalize each column to unit length, project: z @ A is (N, M). Compute the 1-D
         statistic of every column at once (no Python loop over directions) and return their mean.
 
 Examples
@@ -49,7 +49,7 @@ Shapes
 
 Aim for
 -------
-O(N M K) time, fully vectorised. Be ready to explain every factor: the 2 (symmetry), the halved
+O(N M K) time, fully vectorized. Be ready to explain every factor: the 2 (symmetry), the halved
 endpoints (trapezoid), the extra exp(-t^2/2) (the weight w), and the leading N.
 """
 

@@ -1,8 +1,8 @@
 """alg61 · Word Ladder  (hard · 35 min)
 
-Pattern: BFS on an implicit graph, neighbours via wildcard buckets   Similar: LeetCode 127
+Pattern: BFS on an implicit graph, neighbors via wildcard buckets   Similar: LeetCode 127
 Why it matters: the graph is never given; you must decide what the nodes and edges are and
-how to generate neighbours cheaply. That modelling step (states + transitions, then BFS)
+how to generate neighbors cheaply. That modeling step (states + transitions, then BFS)
 is the core of search and planning questions, from puzzles to discrete planners.
 
 Problem

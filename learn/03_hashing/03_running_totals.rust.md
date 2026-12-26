@@ -39,7 +39,7 @@ fn build_prefix(nums: &[i32]) -> Vec<i64> {
 
 Three things to know:
 
-- A sum needs more room than its values: 100 000 values of 10^9 add up to 10^14, far more than an `i32` holds. A debug
+- A sum needs more room than its values: 100,000 values of 10^9 add up to 10^14, far more than an `i32` holds. A debug
   build panics when a sum overflows. A release build wraps around and goes on with a wrong total.
 - There is no index `-1`. The last entry is `prefix[prefix.len() - 1]`, or `prefix.last()`, which gives an `Option`.
 - `i..j` leaves `j` out, like a Python slice, so the stretch `nums[i..j]` and the subtraction use the same two numbers.

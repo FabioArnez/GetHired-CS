@@ -24,7 +24,7 @@ Implement
         ece = mean_j |observed_j - p_j|, a Python float (the "mean absolute calibration error").
         levels and observed are (n_levels,) tensors.
   * ence(mu, sigma, y, n_bins=10) -> (rmv, rmse, ence)
-        Expected normalised calibration error, a variance-based check. Sort the samples by sigma,
+        Expected normalized calibration error, a variance-based check. Sort the samples by sigma,
         ascending, with a stable sort, and split the sorted indices into n_bins contiguous groups
         with torch.tensor_split (equal-mass bins; sizes differ by at most one, larger groups first).
         For each bin b:
@@ -71,7 +71,7 @@ HINTS = [
 
 def pit(mu: torch.Tensor, sigma: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     # >>> SOLUTION
-    return torch.special.ndtr((y - mu) / sigma)  # standard normal CDF of the standardised residual
+    return torch.special.ndtr((y - mu) / sigma)  # standard normal CDF of the standardized residual
     # <<< SOLUTION
 
 
@@ -105,7 +105,7 @@ def ence(
 # -----
 # * Complexity: pit O(n); quantile_calibration O(n log n + M log n) with sort + searchsorted
 #   (the broadcast (M, n) comparison is O(n M) time and memory); ence O(n log n) for the sort.
-#   Fully vectorised ENCE: bin ids = torch.repeat_interleave(torch.arange(B), sizes), then
+#   Fully vectorized ENCE: bin ids = torch.repeat_interleave(torch.arange(B), sizes), then
 #   index_add_ / bincount of sigma^2 and squared errors in sorted order.
 # * Two definitions of "calibrated" for regression, and neither implies the other:
 #     - Quantile (probabilistic) calibration, Kuleshov et al. 2018: P(Y <= F_x^{-1}(p)) = p for
@@ -113,7 +113,7 @@ def ence(
 #       quantile ECE ~0.02 although each sigma says nothing about its own error (Levi et al. 2019).
 #     - Variance calibration, Levi et al. 2019: E[(Y - mu)^2 | sigma] = sigma^2, checked per
 #       sigma-bin by ENCE. It sees only second moments: Student-t noise with the right variance
-#       has small ENCE but a non-uniform PIT (Gaussian too wide in the centre, too narrow in the
+#       has small ENCE but a non-uniform PIT (Gaussian too wide in the center, too narrow in the
 #       tails), which quantile ECE catches.
 #   Say which one you report; ideally report both, plus a proper score (NLL or CRPS).
 # * Reading the curve observed_j vs p_j (and the PIT histogram):
@@ -122,15 +122,15 @@ def ence(
 #     - under-confident: the opposite S-shape, a hump-shaped PIT histogram.
 #     - biased mean: the whole curve shifts above or below the diagonal; the PIT histogram is skewed.
 # * Variants you will meet: Kuleshov's sum_j w_j (p_j - observed_j)^2; the miscalibration area
-#   (area between the curve and the diagonal, ~ quantile ECE on a fine grid); centred-interval
+#   (area between the curve and the diagonal, ~ quantile ECE on a fine grid); centered-interval
 #   coverage, where level p means the central interval [Q(0.5 - p/2), Q(0.5 + p/2)] and
 #   observed = fraction inside (Uncertainty Toolbox defaults to this). State the convention.
 # * Pitfalls:
 #     - calibration is not quality: predicting the marginal distribution of y for every x is
-#       perfectly calibrated and useless. Gneiting: maximise sharpness (small sigma) subject to
+#       perfectly calibrated and useless. Gneiting: maximize sharpness (small sigma) subject to
 #       calibration; report mean sigma next to the calibration error.
 #     - ENCE divides by RMV, so bins with tiny sigma dominate; with few samples per bin RMSE_b is
-#       noisy and ENCE is biased upwards (like ECE in un01). Report n per bin; keep n / n_bins
+#       noisy and ENCE is biased upward (like ECE in un01). Report n per bin; keep n / n_bins
 #       in the hundreds.
 #     - ensembles (un06): the predictive is a mixture, so PIT = mean_m Phi((y - mu_m) / sigma_m).
 #       A Gaussian with the mixture's mean and total variance gives a different (wrong) PIT.

@@ -21,7 +21,7 @@ Shapes: X (N, D), weights (K,), means (K, D), covs (K, D, D), resp (N, K).
         covs[k] = sum_n resp[n, k] (x_n - means[k])(x_n - means[k])^T / N_k + reg * I.
         (You may assume N_k > 0 for every k.)
   * farthest_point_init(X, n_components, rng) -> (K, D)
-        Greedy farthest-point initialisation: the first mean is X[i] for a random i; each next
+        Greedy farthest-point initialization: the first mean is X[i] for a random i; each next
         mean is the data point with the largest distance to its nearest already-chosen mean.
   * fit_gmm(X, n_components, rng, n_iter=200, tol=1e-8, reg=1e-6, init_means=None)
         -> (weights, means, covs, log_likelihoods)
@@ -45,7 +45,7 @@ Shapes
 
 Aim for
 -------
-Vectorised over N. A loop over the K components is fine. Assert (or at least check) that the
+Vectorized over N. A loop over the K components is fine. Assert (or at least check) that the
 log-likelihood never decreases: it is the best EM debugging tool.
 """
 
@@ -150,7 +150,7 @@ def fit_gmm(
 #   Cholesky factors. Memory O(N K) for the responsibilities.
 # * Why the log-likelihood never decreases: for any q(z), log p(x) >= E_q[log p(x, z)] - E_q[log q(z)]
 #   (the ELBO / negative free energy). The E-step sets q = p(z | x), making the bound tight; the
-#   M-step maximises the bound over the parameters. So log p(x) can only go up. A decrease means a
+#   M-step maximizes the bound over the parameters. So log p(x) can only go up. A decrease means a
 #   bug (typically in the M-step or in the log-sum-exp). The reg * I ridge changes the M-step
 #   slightly, so tiny decreases of order reg are possible in principle; they are far below the
 #   tolerance used in the tests.
@@ -158,9 +158,9 @@ def fit_gmm(
 #   component and resp = 0 / 0 = nan. Shifting by the row max keeps the largest term at exp(0) = 1.
 # * Singularities: the likelihood is unbounded -- a component can shrink onto a single point
 #   (variance -> 0, density -> infinity). The ridge reg * I (sklearn's reg_covar) prevents this.
-#   A "dead" component (N_k -> 0) gives 0/0 in the M-step; practical fixes are re-initialising it
+#   A "dead" component (N_k -> 0) gives 0/0 in the M-step; practical fixes are re-initializing it
 #   or adding a tiny constant to N_k.
-# * Local optima: EM only finds a local maximum. Initialisation matters: k-means++ / farthest point,
+# * Local optima: EM only finds a local maximum. Initialization matters: k-means++ / farthest point,
 #   several restarts keeping the best log-likelihood. Farthest-point is sensitive to outliers
 #   (k-means++ samples proportionally to d^2 instead of taking the argmax).
 # * The fitted components come back in an arbitrary order (label switching): compare up to

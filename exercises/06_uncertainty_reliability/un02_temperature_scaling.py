@@ -1,8 +1,8 @@
 """un02 · Temperature Scaling  (medium · 25 min)
 
-Skills: one-parameter fitting in PyTorch, log-parametrisation, LBFGS closures     Similar: Guo et al. 2017
+Skills: one-parameter fitting in PyTorch, log-parametrization, LBFGS closures     Similar: Guo et al. 2017
 Why it matters: the default post-hoc calibration baseline, and a compact test of PyTorch
-fluency (detach the inputs, optimise an unconstrained parameter, write an LBFGS closure).
+fluency (detach the inputs, optimize an unconstrained parameter, write an LBFGS closure).
 Expect the follow-ups: why it cannot change accuracy, why fit on held-out data, and when a
 single scalar is not enough (dataset shift, class-dependent miscalibration).
 
@@ -13,12 +13,12 @@ PyTorch.
 Temperature scaling divides the logits of a trained classifier by one scalar T > 0,
 p = softmax(z / T). T > 1 softens over-confident predictions, T < 1 sharpens under-confident
 ones; the argmax, hence the accuracy, never changes. T is fitted on a held-out validation set by
-minimising the mean negative log-likelihood (cross-entropy) of the labels.
+minimizing the mean negative log-likelihood (cross-entropy) of the labels.
 
 Implement
 
   * fit_temperature(logits, labels, max_iter=100) -> float
-        logits (N, C) float tensor, labels (N,) int64 tensor. Optimise t = log T (T = exp(t)
+        logits (N, C) float tensor, labels (N,) int64 tensor. Optimize t = log T (T = exp(t)
         is then positive without any constraint), starting from T = 1, and return T as a Python
         float. Use torch.optim.LBFGS (recommended, with line_search_fn="strong_wolfe"; LBFGS
         needs a closure that recomputes the loss) or Adam with a few hundred steps.
@@ -37,7 +37,7 @@ Shapes
 
 Aim for
 -------
-A dozen lines. Say why you optimise log T, and why the fit must use held-out data.
+A dozen lines. Say why you optimize log T, and why the fit must use held-out data.
 """
 
 from __future__ import annotations

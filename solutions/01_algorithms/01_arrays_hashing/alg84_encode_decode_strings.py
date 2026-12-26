@@ -22,7 +22,7 @@ Rules:
   * `encode` must return a str and must not modify its input list.
   * The encoded string must carry all the information: no globals or caches that remember
     lists between calls (decode may be called much later, on a different machine).
-  * Design the format yourself: do not use json, pickle, repr/eval or similar serialisers.
+  * Design the format yourself: do not use json, pickle, repr/eval or similar serializers.
 
 Examples
 --------
@@ -105,7 +105,7 @@ def decode(s: str) -> list[str]:
 #   * Searching for '#' from the start of the string, or splitting on '#': payloads may contain it.
 #   * Slicing s = s[j + 1 + n:] in the loop: each slice copies the rest of the string, O(N^2).
 #   * Forgetting the empty list / empty strings: [] -> "" and [""] -> "0#" must differ.
-#   * Building the result with += in a loop (O(N^2) in general; CPython sometimes optimises it,
+#   * Building the result with += in a loop (O(N^2) in general; CPython sometimes optimizes it,
 #     but do not rely on it). Collect the pieces and join once.
 #
 # Real analogues (worth naming in the interview): HTTP's Content-Length header and chunked
@@ -127,6 +127,6 @@ def decode(s: str) -> list[str]:
 #     classic interoperability bug.
 #   * Corrupted input?  Validate: the length field must be all digits, and start + length must
 #     not exceed len(s); raise a clear error instead of returning garbage.
-# Related: alg46 (serialising a tree: the same "make the format unambiguous" argument),
-#   alg86 (why serialised subtrees need a delimiter before every value).
+# Related: alg46 (serializing a tree: the same "make the format unambiguous" argument),
+#   alg86 (why serialized subtrees need a delimiter before every value).
 # <<< HIDE

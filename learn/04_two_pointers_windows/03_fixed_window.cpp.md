@@ -28,7 +28,7 @@ if (--counts[leaving] == 0) counts.erase(leaving);  // counts.size() = different
 
 Three things to know:
 
-- `nums.begin() + k` with `k` larger than the vector is undefined behaviour. A Python slice would just be shorter. If the
+- `nums.begin() + k` with `k` larger than the vector is undefined behavior. A Python slice would just be shorter. If the
   problem does not promise `k <= n`, test it first.
 - `accumulate(.., 0)` adds in `int`, because the type of the last argument decides. For a `long long` total write `0LL`.
 - `vector<int>(nums.begin() + i, nums.begin() + i + k)` copies k values, and a `span` over the same place copies nothing.

@@ -81,7 +81,7 @@ def vote(
 #   chances: every entry is a sum of shares, and all entries together add up to 1, because the shares do.
 # The same sum without the rows of 0 and 1: torch.zeros(n_classes).index_add_(0, labels, shares), a sum per group. It
 #   needs O(n) time and is the better choice for thousands of classes.
-# Nothing is trained here, and still it classifies: a soft version of "ask the nearest neighbours". What can be trained is
+# Nothing is trained here, and still it classifies: a soft version of "ask the nearest neighbors". What can be trained is
 #   the map that turns raw inputs into the vectors, so that examples of one class get large dot products.
 # With n = 1 the single example gets the share 1, however badly it fits: softmax sees differences only.
 # <<< HIDE

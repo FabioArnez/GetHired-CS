@@ -33,5 +33,5 @@ vector<string> call_order(const vector<optional<pair<int, string>>>& events) {
 // * top() returns a const reference, so the name has to be copied out of it. A heap of (severity, -arrival) pairs, with
 //   the names in a vector at index arrival, moves fewer bytes per step.
 // * An optional counts as true when it holds a value, and event->first reads from the pair inside. Reading an empty one
-//   with * or -> is undefined behaviour; value() throws.
+//   with * or -> is undefined behavior; value() throws.
 // <<< HIDE

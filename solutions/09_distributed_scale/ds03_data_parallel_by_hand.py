@@ -7,7 +7,7 @@ when you go from 1 to 64 GPUs, and why the loss printed by rank 0 is not the tra
 
 Problem
 -------
-Each function is called on every rank of an initialised process group (torch.distributed as `dist`). Every
+Each function is called on every rank of an initialized process group (torch.distributed as `dist`). Every
 rank builds the same architecture and holds its own shard of the batch.
 
 1. `broadcast_parameters(model)`: overwrite every parameter AND buffer of `model`, in place, with rank 0's
@@ -118,12 +118,12 @@ def data_parallel_step(
 #   (linear scaling rule for SGD, roughly sqrt for Adam, plus warmup), or keep the global batch
 #   fixed and shrink the per-GPU batch (watch BatchNorm, ds06).
 # * Replicas stay identical because they start identical (broadcast) and apply identical updates
-#   (same averaged gradients, deterministic optimiser). Anything rank-dependent in the update
+#   (same averaged gradients, deterministic optimizer). Anything rank-dependent in the update
 #   (different random projections, a per-rank EMA, a local gradient clip norm) breaks this.
 #   Clip AFTER the all-reduce, using the global norm.
 # * Cost: ring all-reduce sends and receives ~2 (W-1)/W times the gradient size per rank per step,
 #   independent of W: a 7B model in bf16 moves ~28 GB per rank per step.
-# * Follow-ups: ZeRO-1/2 (reduce-scatter gradients, each rank updates its shard of the optimiser
+# * Follow-ups: ZeRO-1/2 (reduce-scatter gradients, each rank updates its shard of the optimizer
 #   state, all-gather the parameters) cost the same bandwidth as DDP; FSDP (ZeRO-3) ~1.5x.
 #   Related: ds02 collectives, ds04 gradients through gathers, ds06 SyncBatchNorm.
 # <<< HIDE

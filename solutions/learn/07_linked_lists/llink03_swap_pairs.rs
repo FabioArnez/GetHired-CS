@@ -1,4 +1,4 @@
-// llink03 · Swap Neighbours in Pairs
+// llink03 · Swap Neighbors in Pairs
 //
 // Given by gym: `pub struct ListNode { pub val: i32, pub next: Option<Box<ListNode>> }` with `ListNode::new(val)`.
 // `None` is the empty list. `first` and `second` are taken out of the list, so you own both boxes. A box can be in

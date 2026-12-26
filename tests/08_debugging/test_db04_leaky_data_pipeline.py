@@ -137,4 +137,4 @@ def test_end_to_end_values():
         np.testing.assert_allclose(u[-1], a[-1, -K - 1 : -1], rtol=1e-12, err_msg=f"{split} last action window")
         np.testing.assert_allclose(y[-1], z[-1, -1], rtol=1e-8, atol=1e-8, err_msg=f"{split} last target")
     x_tr = d["train"][0]
-    assert abs(x_tr.mean()) < 0.5, "normalised training observations should be roughly centred"
+    assert abs(x_tr.mean()) < 0.5, "normalized training observations should be roughly centered"

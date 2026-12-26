@@ -41,12 +41,12 @@ from collections import deque
 # >>> HIDE
 HINTS = [
     "Simulating minute by minute works but rescans the whole grid every minute. Which cells can "
-    "change in the next minute? Only the neighbours of the oranges that rotted in this minute.",
+    "change in the next minute? Only the neighbors of the oranges that rotted in this minute.",
     "Put EVERY initially rotten orange in one queue (a multi-source BFS). Process the queue level "
     "by level: one level = one minute. Count the fresh oranges so you know when to stop and "
     "whether some were never reached.",
     "fresh = count of 1s; queue = all 2s; minutes = 0; while queue and fresh: minutes += 1; "
-    "for _ in range(len(queue)): pop, rot each fresh neighbour (set it to 2, fresh -= 1, push it). "
+    "for _ in range(len(queue)): pop, rot each fresh neighbor (set it to 2, fresh -= 1, push it). "
     "Return minutes if fresh == 0 else -1.",
 ]
 # <<< HIDE
@@ -94,7 +94,7 @@ def oranges_rotting(grid: list[list[int]]) -> int:
 #   * Off-by-one on minutes: `while queue:` with minutes += 1 per level counts one extra (empty)
 #     minute after the last orange rots. Stop when fresh == 0, or return max(0, levels - 1).
 #   * Rotting an orange when it is POPPED instead of when it is pushed: the same orange can be
-#     queued by two neighbours in the same minute.
+#     queued by two neighbors in the same minute.
 #   * Forgetting the "no fresh oranges at all" case (answer 0 even if there is no rotten orange).
 #
 # Follow-ups interviewers like:

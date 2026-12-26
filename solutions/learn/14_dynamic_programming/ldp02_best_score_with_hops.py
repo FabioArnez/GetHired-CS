@@ -26,7 +26,7 @@ Constraints
 
 Aim for
 -------
-O(n) time with a loop that fills a list. The tests use a row of 100 000 cells: a recursion with a memory would
+O(n) time with a loop that fills a list. The tests use a row of 100,000 cells: a recursion with a memory would
 need a chain of calls far deeper than Python allows.
 """
 
@@ -40,7 +40,7 @@ HINTS = [
     "before you read best[i - 3]: for i = 2 it would be best[-1], the last cell, and Python would not complain.",
     "Cell 1 can never be reached. Give a cell without a trip the value float('-inf'): it loses every max, and "
     "a number added to it leaves it at minus infinity, so cells that depend only on it stay unreachable too.",
-    "Start with best[0] = cells[0] and every other cell at minus infinity, fill from i = 2 upwards, and at the "
+    "Start with best[0] = cells[0] and every other cell at minus infinity, fill from i = 2 upward, and at the "
     "end return None if the last cell is still minus infinity.",
 ]
 # <<< HIDE
@@ -74,6 +74,6 @@ def best_hop_score(cells: list[int]) -> int | None:
 # The other trap is `best[i - 3]` for i = 2: Python reads best[-1], the last cell, without an error.
 # With plain numbers in every reachable cell the result stays an int: minus infinity is a float, but it is
 #   only ever returned as None.
-# Why not always take the larger neighbour and hop there (greedy)? A good cell now can force a bad one later;
+# Why not always take the larger neighbor and hop there (greedy)? A good cell now can force a bad one later;
 #   the table keeps the best score for every cell, so no choice is made too early.
 # <<< HIDE

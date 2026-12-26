@@ -11,7 +11,7 @@ the keys and values of these tokens and never grows, however many tokens arrive.
 `WindowCache(window, key_size, value_size)` has two methods:
 
   * `append(key, value)`: a new token arrives. `key` has shape (key_size,), `value` has shape (value_size,). If the cache is
-    full, the oldest token is forgotten. Returns nothing. The caller may overwrite `key` and `value` afterwards, and the
+    full, the oldest token is forgotten. Returns nothing. The caller may overwrite `key` and `value` afterward, and the
     cache must not notice.
   * `lookup(query)`: `query` has shape (key_size,). Every token in the cache gets the score `key . query`, softmax over the
     tokens in the cache turns the scores into shares, and the mixture of the values in these shares is returned, shape

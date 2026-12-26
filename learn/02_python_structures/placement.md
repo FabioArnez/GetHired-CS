@@ -22,17 +22,17 @@ in the input: 1.
 :::
 
 ::: quiz
-`names` is a list of 200 000 strings, and `known` is a set that holds the same strings. Which of these lines
+`names` is a list of 200,000 strings, and `known` is a set that holds the same strings. Which of these lines
 takes longer the more strings there are?
 
 - [ ] `names.append("new")` :: Appending fills a spare slot at the end of the list. Nothing that is already there has to move.
 - [ ] `"new" in known` :: A set computes from the string itself where to look, so it checks one slot, or a few, however many strings it holds.
-- [x] `names.pop(0)` :: Right. Once the first slot is empty, every other item moves one slot to the left: 199 999 moves here. A deque does the same job in one step with `popleft()`.
+- [x] `names.pop(0)` :: Right. Once the first slot is empty, every other item moves one slot to the left: 199,999 moves here. A deque does the same job in one step with `popleft()`.
 - [ ] `names[-1]` :: A list stores its length, so the place of the last slot is computed, not searched for. One step.
 :::
 
 ::: quiz
-A list holds a million numbers in ascending order and never changes. A program must answer 100 000 questions of
+A list holds a million numbers in ascending order and never changes. A program must answer 100,000 questions of
 the form "how many of the numbers are smaller than x?". What should it do for each question?
 
 - [ ] Loop over the list and count the numbers that are smaller than x :: Correct, and up to a million steps for one question: about 10¹¹ steps for all of them.

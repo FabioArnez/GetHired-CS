@@ -5,7 +5,7 @@ choice at a time, recurse, and **undo the choice** before trying the next one. I
 enumerate subsets, permutations and combinations, and how you search for a path or placement
 that satisfies constraints (word search, N-queens, sudoku).
 
-## Recognise it
+## Recognize it
 
 Reach for backtracking when:
 
@@ -17,8 +17,8 @@ Reach for backtracking when:
   exhaustive search is expected.
 
 If the question asks for a **count**, a **best value** or a **yes/no** instead of the solutions
-themselves, and the same sub-question is asked again and again, memoise it: that is dynamic
-programming (group 12). Combination Sum (alg64) enumerates; Coin Change (alg69) optimises over
+themselves, and the same sub-question is asked again and again, memoize it: that is dynamic
+programming (group 12). Combination Sum (alg64) enumerates; Coin Change (alg69) optimizes over
 the same choices.
 
 ## The template: choose, explore, un-choose
@@ -62,7 +62,7 @@ later element to add next, and every node is a subset:
 | Combinations with reuse | `start`, remaining target | `range(start, n)`, recurse with `i` (same element again) | alg64 |
 | Permutations | `used` flags | every `i` with `not used[i]` | alg63 |
 | Cartesian product | position `k` | the options for position `k` | alg66 |
-| Grid path search | cell `(r, c)`, index into the word | the 4 neighbours, not yet on the path | alg65 |
+| Grid path search | cell `(r, c)`, index into the word | the 4 neighbors, not yet on the path | alg65 |
 
 The `start` index is what prevents duplicates: a combination is always built in increasing index
 order, so {1, 2} is never also built as {2, 1}.
@@ -71,7 +71,7 @@ order, so {1, 2} is never also built as {2, 1}.
 one at the **same level**: `if i > start and nums[i] == nums[i - 1]: continue`.
 
 **Grids**: mark the current cell (overwrite it with `'#'`, or add it to a `visited` set), explore the
-neighbours, then **restore it on every exit path**, including the one that returns True.
+neighbors, then **restore it on every exit path**, including the one that returns True.
 
 ## Pruning
 

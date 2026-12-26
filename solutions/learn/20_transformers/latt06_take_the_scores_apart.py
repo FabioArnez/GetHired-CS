@@ -77,7 +77,7 @@ def score_pieces(
 # Complexity: the model itself, plus O(len(parts) * time * dim * vocab) for the projections and the memory for the pieces.
 # Why it works: a matrix product distributes over a sum, (a + b) @ W = a @ W + b @ W. Without the residual paths there would
 #   be no sum to take apart.
-# The twist is the last normalisation, which is not linear. Once the model has run, though, its divisor is a fixed number per
+# The twist is the last normalization, which is not linear. Once the model has run, though, its divisor is a fixed number per
 #   position. Treat it as a constant and the pieces add up again. (With a layer norm there is also a mean to subtract; that
 #   can be done for each piece on its own, because the mean of a sum is the sum of the means.)
 # Pitfalls: `stream += added` changes the caller's x, and pieces[0] with it; dividing each piece by its own length destroys

@@ -154,7 +154,7 @@ def test_p_sample_adds_noise_except_at_t0():
     torch.testing.assert_close(got[t == 0], mean[t == 0], atol=1e-5, rtol=1e-4, msg="no noise at t = 0")
 
 
-def test_sample_loop_runs_backwards_and_is_finite():
+def test_sample_loop_runs_backward_and_is_finite():
     ddpm = m.DDPM(T=50)
     steps = []
 

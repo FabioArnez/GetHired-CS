@@ -1,10 +1,10 @@
 """pt06 · Writing nn.Modules: Linear and MLP  (easy · 20 min)
 
-Skills: nn.Parameter, register_buffer, nn.Sequential / nn.ModuleList, default initialisation
+Skills: nn.Parameter, register_buffer, nn.Sequential / nn.ModuleList, default initialization
 Similar: "implement nn.Linear" warm-ups
 Why it matters: every architecture question starts with "write the module". Interviewers look
-for correctly registered parameters (so optimisers and .to(device) see them), buffers for
-non-trainable state, and knowing what PyTorch's default initialisation actually is.
+for correctly registered parameters (so optimizers and .to(device) see them), buffers for
+non-trainable state, and knowing what PyTorch's default initialization actually is.
 
 Background
 ----------
@@ -12,7 +12,7 @@ Background
     it shows up in .parameters(), .state_dict(), and moves with .to(). A plain tensor
     attribute, or modules kept in a plain Python list, are invisible to all of that.
   * register_buffer(name, tensor): state that is saved and moved with the module but is not
-    trained (running statistics, normalisation constants, masks).
+    trained (running statistics, normalization constants, masks).
   * Optional parameters: register_parameter("bias", None) keeps `self.bias` defined (as None).
   * nn.Linear's default init (reset_parameters): kaiming_uniform_(weight, a=sqrt(5)), which is
     U(-1/sqrt(fan_in), 1/sqrt(fan_in)), then bias ~ U(-1/sqrt(fan_in), 1/sqrt(fan_in)).
@@ -22,7 +22,7 @@ Problem
   1. `MyLinear(in_features, out_features, bias=True)`, a drop-in nn.Linear:
        - `self.weight`: Parameter (out_features, in_features); `self.bias`: Parameter
          (out_features,) or None when bias=False (registered, so state_dict has no "bias").
-       - `reset_parameters()`: the same initialisation as nn.Linear, drawing random numbers in
+       - `reset_parameters()`: the same initialization as nn.Linear, drawing random numbers in
          the same order (weight first, then bias), so that after torch.manual_seed(s) your
          layer and nn.Linear get IDENTICAL values. __init__ calls it.
        - `forward(x)`: x (..., in_features) -> (..., out_features), y = x W^T + b.

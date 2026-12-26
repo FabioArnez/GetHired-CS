@@ -62,7 +62,7 @@ public:
         auto& bucket = buckets[index_of(key)];
         for (auto it = bucket.begin(); it != bucket.end(); ++it) {
             if (it->first == key) {
-                int value = it->second;  // read it before erase: afterwards the iterator is not valid
+                int value = it->second;  // read it before erase: afterward the iterator is not valid
                 bucket.erase(it);        // the chain is short, so this shift is cheap
                 --pairs;
                 return value;
@@ -114,7 +114,7 @@ private:
 // >>> HIDE
 // Notes
 // -----
-// Complexity: put, get, contains and remove are O(1) on average and O(n) if all keys share a bucket. put is amortised:
+// Complexity: put, get, contains and remove are O(1) on average and O(n) if all keys share a bucket. put is amortized:
 //   growing costs O(n), after 6, 12, 24, ... pairs. Memory: O(n).
 // * hash<long long>{}(key) returns a size_t, which is never negative, so % gives a valid index for negative keys too.
 //   key % 8 on a signed number does not: -7 % 8 is -7 in C++.

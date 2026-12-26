@@ -133,7 +133,7 @@ def fill_nan_with_row_mean(X: np.ndarray) -> np.ndarray:
 #     np.bincount).
 #   * Faster ranks: r = np.empty_like(order); np.put_along_axis(r, order, np.arange(C), axis=-1)
 #     inverts the permutation in O(C) instead of a second O(C log C) sort.
-#   * Top-k / nucleus sampling for LLM decoding: topk, renormalise, sample (np18).
+#   * Top-k / nucleus sampling for LLM decoding: topk, renormalize, sample (np18).
 #   * AUROC for OoD detection = probability that a random positive scores above a random
 #     negative = (sum of positive ranks - n_pos (n_pos - 1) / 2) / (n_pos n_neg), with 0-based ranks
 #     computed over the pooled scores (ties averaged).

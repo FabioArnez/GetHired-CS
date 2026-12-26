@@ -12,23 +12,23 @@ A grid is a list of rows, each row a list; grid[r][c] is row r, column c. Cells 
   * make_grid(rows: int, cols: int, fill) -> list[list]
       A rows x cols grid filled with `fill`, whose rows are independent lists (changing one
       cell changes only that cell).
-  * neighbours4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
+  * neighbors4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
       The cells directly above, below, left and right of (r, c) that lie inside the grid.
-  * neighbours8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
+  * neighbors8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
       The same, plus the four diagonal cells. Never include (r, c) itself.
   * transpose(grid: list[list]) -> list[list]
       Rows become columns (works for non-square grids; transpose([]) == []).
   * rotate_clockwise(grid: list[list]) -> list[list]
       Rotate 90 degrees clockwise: a rows x cols grid becomes cols x rows.
 
-The order of the neighbour lists does not matter. transpose and rotate_clockwise return new
+The order of the neighbor lists does not matter. transpose and rotate_clockwise return new
 lists of lists (not tuples) and leave the input unchanged.
 
 Examples
 --------
     make_grid(2, 3, 0)               ->  [[0, 0, 0], [0, 0, 0]]
-    neighbours4(0, 0, 3, 3)          ->  [(1, 0), (0, 1)]              (any order)
-    len(neighbours8(1, 1, 3, 3))     ->  8
+    neighbors4(0, 0, 3, 3)           ->  [(1, 0), (0, 1)]              (any order)
+    len(neighbors8(1, 1, 3, 3))      ->  8
     transpose([[1, 2, 3],
                [4, 5, 6]])           ->  [[1, 4], [2, 5], [3, 6]]
     rotate_clockwise([[1, 2, 3],
@@ -51,12 +51,12 @@ def make_grid(rows: int, cols: int, fill) -> list[list]:
     raise NotImplementedError
 
 
-def neighbours4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
+def neighbors4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
     # TODO: your code here
     raise NotImplementedError
 
 
-def neighbours8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
+def neighbors8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
     # TODO: your code here
     raise NotImplementedError
 

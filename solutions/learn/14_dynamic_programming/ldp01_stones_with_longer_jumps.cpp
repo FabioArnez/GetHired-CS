@@ -27,7 +27,7 @@ int cheapest_crossing(const vector<int>& heights, int k) {
 // * vector<int> dp(n) starts with zeros. A cell that must not count until it is filled needs INT_MAX.
 // * INT_MAX is only compared here. dp[i - j] always holds a real cost, so the addition cannot overflow. In a table
 //   where some cells stay at INT_MAX, INT_MAX + 1 would.
-// * Without min(k, i), dp[i - j] would read in front of the vector. That is undefined behaviour: often a wrong
+// * Without min(k, i), dp[i - j] would read in front of the vector. That is undefined behavior: often a wrong
 //   number, and no error.
 // * min needs two values of the same type. With size_t i and int k it does not compile, one more reason for int n =
 //   ssize(heights).

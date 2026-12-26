@@ -14,7 +14,7 @@ O(1), and take out a node from the middle in O(1) when you hold that node.
 
 ## What you will build, and why
 
-The lists of this module had one link per node, pointing forwards. That makes the front cheap and the back
+The lists of this module had one link per node, pointing forward. That makes the front cheap and the back
 awkward: to remove the last node you need the node before it, and the only way there is a walk from the head.
 
 In this lab every node gets a second link, `prev`, that points to the node before it. Such a list is **doubly
@@ -110,10 +110,10 @@ directions after every operation for that reason.
 
 Every method of the class, apart from the walk in `to_list`, is one of two small operations.
 
-**Link a node in between two neighbours.** Four links have to be set:
+**Link a node in between two neighbors.** Four links have to be set:
 
 ```text
-link the new node X in between the neighbours A and B
+link the new node X in between the neighbors A and B
 
 before:      A ---> B                     X is new: its prev and next are None
              A <--- B
@@ -129,10 +129,10 @@ the four links:     1. the prev of X is now A
 
 The order matters, for the reason you met in the lesson on rewiring: save what you are about to cut off. Links
 1 and 2 belong to the new node, which is not part of the chain yet, so they can do no harm. Links 3 and 4 change
-the chain. Before you change either of them, have a name of its own for each neighbour. If your only way to B
+the chain. Before you change either of them, have a name of its own for each neighbor. If your only way to B
 is "the `next` of A", that way leads to X once link 3 is set, and link 4 then makes X its own `prev`.
 
-**Unlink a node.** Two links have to be set, and the node itself leads to both neighbours:
+**Unlink a node.** Two links have to be set, and the node itself leads to both neighbors:
 
 ```text
 unlink the node X                         A is the prev of X, and B is the next of X
@@ -148,7 +148,7 @@ the two links:      1. the next of A is now B        (it was X)
 ```
 
 Nothing in this operation asks where X is in the chain, or walks anywhere. That is the whole point of the
-second link. It is tidy to set the two links of X itself to `None` afterwards, so that a removed node cannot
+second link. It is tidy to set the two links of X itself to `None` afterward, so that a removed node cannot
 lead anyone back into the chain.
 
 The methods are these two operations at different places:
@@ -231,7 +231,7 @@ in a Python list and the program knows the index of the item. In version B they 
 and the program holds the node of the item. What does one removal cost?
 
 - [ ] O(1) in both versions: in each one the program knows where the item is :: Knowing the index finds the slot in one step. But a list must not have a gap. What happens to every value behind the removed one?
-- [x] O(n) in version A and O(1) in version B :: Right. The list closes the gap by moving every later value one slot to the left, which is up to n moves. The linked list makes the two neighbours of the node point at each other: two link changes, however long the list is.
+- [x] O(n) in version A and O(1) in version B :: Right. The list closes the gap by moving every later value one slot to the left, which is up to n moves. The linked list makes the two neighbors of the node point at each other: two link changes, however long the list is.
 - [ ] O(1) in version A and O(n) in version B: a linked list has to be walked to reach a node :: A walk is needed to find a node by its position or its value. Here the program already holds the node, and the node's own `prev` and `next` lead to the only two nodes that have to change.
 - [ ] O(n) in both versions: removing from the middle always means moving the rest :: In a row of slots the rest has to move. In a linked list no node moves: the order is in the links, and two links are all that changes.
 :::
@@ -243,7 +243,7 @@ linked list, and what the second link costs.
 ---
 To take a node out, the node before it has to be made to point past it. A node of a singly linked list cannot
 say which node is before it, so the program must walk from the head until it finds it: O(n). With `prev`, the
-node leads straight to both of its neighbours, and making them point at each other is two link changes: O(1).
+node leads straight to both of its neighbors, and making them point at each other is two link changes: O(1).
 The price is one more reference in every node, and twice as many links to keep right: every insertion sets
 four links, not two, and each arrow needs its return arrow.
 :::

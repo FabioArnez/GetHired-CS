@@ -155,7 +155,7 @@ def dqn_loss(q_values: torch.Tensor, actions: torch.Tensor, targets: torch.Tenso
 #   boundaries and at the write pointer), and images as uint8.
 # * Why a replay buffer: consecutive transitions are strongly correlated; uniform sampling from a
 #   large buffer decorrelates minibatches and reuses data (off-policy learning makes this legal).
-#   Prioritised replay samples by |TD error| and corrects with importance weights.
+#   Prioritized replay samples by |TD error| and corrects with importance weights.
 # * Target network: a copy of the online network used for the bootstrap target, synced every C
 #   steps (hard update: target.load_state_dict(online.state_dict()), e.g. C = 10k env steps) or
 #   softly every step: theta_target <- tau * theta + (1 - tau) * theta_target with tau ~ 0.005 (the
@@ -172,5 +172,5 @@ def dqn_loss(q_values: torch.Tensor, actions: torch.Tensor, targets: torch.Tenso
 #   q_values[:, actions] (gives a (B, B) matrix!) instead of gather; letting gradient flow into the
 #   target; bool dones in arithmetic; treating time-limit truncation as terminal (rl01 Notes).
 # * Follow-ups: n-step returns, dueling heads (V + A - mean A), distributional RL (C51, QR-DQN),
-#   continuous actions -> DDPG/TD3/SAC (rl07) because the max over a becomes an optimisation.
+#   continuous actions -> DDPG/TD3/SAC (rl07) because the max over a becomes an optimization.
 # <<< HIDE

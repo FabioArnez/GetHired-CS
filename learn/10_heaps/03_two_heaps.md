@@ -146,7 +146,7 @@ known place.
 
 ::: trace
 The border lies between the first cell of `rest` (read it without its minus sign) and the first cell of `prize`.
-Each time an item is about to cross, say which score will be on top of `prize` afterwards.
+Each time an item is about to cross, say which score will be on top of `prize` afterward.
 
 ```python
 import heapq
@@ -301,7 +301,7 @@ holds 70, 50 and 60, and `prize` is empty. The fourth score is a 10. The program
 and pushes the 10 straight into `prize`, without comparing it with anything. What follows?
 
 - [ ] Nothing bad: `prize` holds one score and `rest` three, as it should be :: The sizes are right. Now read the lowest winning score, and compare it with what is in `rest`.
-- [ ] The next score that arrives repairs it, because that one is compared with the border :: The border it is compared with is now the 10. Let a 20 arrive, which is worse than everything in `rest`, and see who holds the prize afterwards.
+- [ ] The next score that arrives repairs it, because that one is compared with the border :: The border it is compared with is now the 10. Let a 20 arrive, which is worse than everything in `rest`, and see who holds the prize afterward.
 - [x] The 10 is reported as the lowest winning score, while a 70 goes without a prize :: Right. "Every score in `rest` is at most as high as every score in `prize`" is broken, and no later step looks for the mistake. The 10 has to enter `rest`, and then the highest score of `rest`, the 70, crosses.
 - [ ] The heaps repair it themselves, because a heap always keeps its items in order :: Each heap keeps its own smallest entry on top. Neither of them knows that the other one exists.
 :::
@@ -406,7 +406,7 @@ print(high[0], -low[0])
 :::
 
 ::: exercise lheap05 complete
-The same border, but now the organisers change the number of places while the scores come in. The loop is
+The same border, but now the organizers change the number of places while the scores come in. The loop is
 written for you. Fill in where a new score enters, and the two crossings.
 :::
 
@@ -427,7 +427,7 @@ far end from the border. Finding the item that has to cross would then mean look
 which is O(n) for each arrival.
 :::
 
-## How to recognise it
+## How to recognize it
 
 The signals: values keep arriving, a question is asked after every arrival, and the question is about a
 **position in the sorted order that moves** as the collection grows: the best tenth, the cheapest third, the

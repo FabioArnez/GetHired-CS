@@ -97,7 +97,7 @@ def merge_and_count(left: list[int], right: list[int]) -> tuple[list[int], int]:
 # The tie rule matters twice here. It keeps the sort stable, and it keeps the count right: with `<` a value of
 #   `right` would be moved ahead of an equal value of `left`, and that pair would be counted.
 # The number has a name: the pairs are called inversions. It measures how far a list is from sorted, and it is
-#   the number of swaps of neighbours that a sort would need if swapping neighbours were its only move.
+#   the number of swaps of neighbors that a sort would need if swapping neighbors were its only move.
 # The same shape answers other questions about pairs with i < j: sort the halves, and let the merge answer
 #   for the pairs across the cut.
 # <<< HIDE

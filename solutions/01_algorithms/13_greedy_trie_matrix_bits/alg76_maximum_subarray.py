@@ -34,7 +34,7 @@ HINTS = [
     "a subarray that ENDS at index j?",
     "best_ending_at(j) = max(nums[j], best_ending_at(j - 1) + nums[j]): either extend the previous run "
     "or start fresh, whichever is larger.",
-    "Keep two variables, cur (best ending here) and best (best seen anywhere). Initialise BOTH with "
+    "Keep two variables, cur (best ending here) and best (best seen anywhere). Initialize BOTH with "
     "nums[0], not 0, or an all-negative list returns 0.",
 ]
 # <<< HIDE
@@ -71,7 +71,7 @@ def max_subarray(nums: list[int]) -> int:
 #   * Prefix sums: sum(nums[i:j]) = P[j] - P[i]. The answer is max over j of P[j] - min(P[i], i < j):
 #     the "best time to buy and sell stock" scan on the prefix sums.
 #   * Divide and conquer, O(n log n): best of left half, right half, and the best subarray crossing
-#     the middle. Worse here, but it parallelises and it is a classic follow-up question.
+#     the middle. Worse here, but it parallelizes and it is a classic follow-up question.
 #
 # Follow-ups interviewers ask:
 #   * Return the indices?  Remember where the current run started; record (start, i) when best

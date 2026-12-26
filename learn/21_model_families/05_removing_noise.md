@@ -179,12 +179,12 @@ width). Shapes are aligned from the right, so the factors have to become (batch,
 pictures.
 
 ::: quiz
-`x` holds 32 colour pictures and has shape (32, 3, 32, 32). `factor` has shape (32,), one number for each picture. What does
+`x` holds 32 color pictures and has shape (32, 3, 32, 32). `factor` has shape (32,), one number for each picture. What does
 `factor * x` do?
 
 - [ ] It multiplies every picture by its own number :: That is what was wanted. Write (32,) under (32, 3, 32, 32), aligned from the right. Which axis does it meet?
 - [ ] It raises an error, because the shapes have different numbers of axes :: Missing axes are filled in on the left. An error needs two lengths that do not match.
-- [ ] It multiplies every colour channel by its own number :: The channels have length 3, and `factor` holds 32 numbers.
+- [ ] It multiplies every color channel by its own number :: The channels have length 3, and `factor` holds 32 numbers.
 - [x] It multiplies every column of pixels by its own number, the same in all pictures :: The 32 meets the last axis, the width, and happens to fit. No error. `factor[:, None, None, None]` puts the numbers on the axis of the batch.
 :::
 
@@ -308,7 +308,7 @@ one random possibility among many, and overwrites earlier mistakes. After the la
 would stay in the picture as grain.
 :::
 
-## How to recognise it
+## How to recognize it
 
 "Generate from noise", "denoise" and "undo a known corruption" point here. The model of the lesson "Models that invent: latent
 variables" generates in a single pass and tends to blur; this one is slower and sharper. When speed matters more than detail,

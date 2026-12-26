@@ -12,7 +12,7 @@ pub fn reverse_in_place(nums: &mut [i32]) {
         // >>> SOLUTION
         nums.swap(i, j);
         // <<< SOLUTION
-        // 4. move both indices one place towards the middle.
+        // 4. move both indices one place toward the middle.
         // >>> SOLUTION
         i += 1;
         j -= 1;

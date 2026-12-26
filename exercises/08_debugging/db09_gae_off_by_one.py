@@ -1,6 +1,6 @@
 """db09 · GAE Off by One (3 bugs)  (medium · 25 min)
 
-Skills: generalised advantage estimation, episode boundaries, indexing      Similar: GAE (Schulman et al., 2016), PPO
+Skills: generalized advantage estimation, episode boundaries, indexing      Similar: GAE (Schulman et al., 2016), PPO
 Why it matters: GAE is ten lines that every PPO implementation gets wrong at least once, and the bugs
 do not crash: PPO still "learns", just worse. RL and robotics interviews use it because it tests
 careful indexing and whether you know what the value targets should be.
@@ -15,16 +15,16 @@ length T (float tensors of shape (T,)):
     so nothing may be bootstrapped across that boundary.
   * delta_t = r_t + gamma * V(s_{t+1}) * (1 - done_t) - V(s_t), where V(s_{t+1}) = values[t + 1] for
     t < T - 1 and last_value for t = T - 1.
-  * A_t = delta_t + gamma * lam * (1 - done_t) * A_{t+1}, computed backwards from t = T - 1 (A_T = 0).
+  * A_t = delta_t + gamma * lam * (1 - done_t) * A_{t+1}, computed backward from t = T - 1 (A_T = 0).
   * returns = A + values: the targets for the value function, always from the RAW advantages.
-  * If normalize, the returned advantages are standardised: (A - mean) / (std + 1e-8)
+  * If normalize, the returned advantages are standardized: (A - mean) / (std + 1e-8)
     (torch.std, unbiased). The returns are not affected by this option.
 
 Returns (advantages, returns), both (T,).
 
-Observed in a PPO run: switching on advantage normalisation makes the value function much WORSE (its
+Observed in a PPO run: switching on advantage normalization makes the value function much WORSE (its
 loss plateaus high and its explained variance stays near zero); the first step of every rollout gets
-an advantage of exactly 0; and the value estimates for the last step of each episode are pulled towards
+an advantage of exactly 0; and the value estimates for the last step of each episode are pulled toward
 the value of the NEXT episode's first state, as if the episode had not ended. There are exactly 3 bugs.
 
 What the tests check
@@ -33,7 +33,7 @@ What the tests check
   * Special cases: T = 1, lam = 0 (A = delta), lam = 1 (discounted return minus value).
   * No bootstrapping across dones: the value of the next episode's first state cannot affect the
     previous episode's advantages.
-  * returns == raw advantages + values, whether or not the advantages are normalised.
+  * returns == raw advantages + values, whether or not the advantages are normalized.
 """
 
 from __future__ import annotations

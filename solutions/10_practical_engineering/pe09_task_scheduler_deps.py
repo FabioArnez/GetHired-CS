@@ -3,7 +3,7 @@
 Skills: topological sort, cycle reporting, ThreadPoolExecutor, event loop over futures, failure propagation    Similar: LeetCode 210
 Why it matters: "run these jobs in dependency order, in parallel" is the core of pipeline orchestrators (Airflow DAGs,
 Slurm `--dependency=afterok`, Makefiles, ML data/eval pipelines). Graph questions (topological sort) are reported as
-a popular coding topic in Google DeepMind loops, and concurrency-flavoured practical-engineering rounds
+a popular coding topic in Google DeepMind loops, and concurrency-flavored practical-engineering rounds
 (Google DeepMind, Anthropic-style live coding, CodeSignal-style assessments as used by Mistral) grow this kind of
 task level by level. This exact task is illustrative, not a confirmed question.
 
@@ -90,28 +90,28 @@ def topo_order(tasks: dict[str, tuple[Callable[[], Any], list[str]]]) -> list[st
                 raise KeyError(f"task {name!r} depends on unknown task {d!r}")
 
     # Iterative DFS, post-order: a node is emitted after all its dependencies.
-    # colour: absent = unvisited, 1 = on the current path, 2 = done.
-    colour: dict[str, int] = {}
+    # color: absent = unvisited, 1 = on the current path, 2 = done.
+    color: dict[str, int] = {}
     order: list[str] = []
     for root in tasks:
-        if root in colour:
+        if root in color:
             continue
         path = [root]
-        colour[root] = 1
+        color[root] = 1
         stack = [iter(tasks[root][1])]
         while stack:
             for d in stack[-1]:
-                if colour.get(d) == 1:  # back edge: d is on the path, so the path from d closes a cycle
+                if color.get(d) == 1:  # back edge: d is on the path, so the path from d closes a cycle
                     raise CycleError(path[path.index(d):])
-                if d not in colour:
-                    colour[d] = 1
+                if d not in color:
+                    color[d] = 1
                     path.append(d)
                     stack.append(iter(tasks[d][1]))
                     break
             else:  # all deps of path[-1] explored
                 node = path.pop()
                 stack.pop()
-                colour[node] = 2
+                color[node] = 2
                 order.append(node)
     return order
     # <<< SOLUTION
@@ -177,7 +177,7 @@ def run_tasks(tasks: dict[str, tuple[Callable[[], Any], list[str]]], max_workers
 #   * Pass dependency outputs into `fn`? Call `fn(**{d: results[d] for d in deps})` at submit time.
 #   * Retries with backoff, per-task timeouts, cancellation (Future.cancel only works before start)?
 #   * Threads vs processes: threads for I/O (GIL released); ProcessPoolExecutor needs picklable callables for CPU work.
-#   * How does this map to Airflow / Slurm? Airflow trigger rules (all_success is our behaviour; all_done would run
+#   * How does this map to Airflow / Slurm? Airflow trigger rules (all_success is our behavior; all_done would run
 #     dependents after failures), Slurm `afterok` vs `afterany`. Priority: run the critical path first.
 #   * Cycle detection when the graph is edited incrementally: rerun the DFS from the changed nodes only.
 # Related: pe07 (concurrent crawler), pe05 (bounded queue).

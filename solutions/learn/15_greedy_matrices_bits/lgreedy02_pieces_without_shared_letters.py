@@ -6,7 +6,7 @@ Kind: write it yourself.
 Problem
 -------
 Cut the string `s` into as many pieces as possible so that no character appears in two different pieces. A
-piece is a run of neighbouring characters, the pieces follow each other without gaps, and together they make
+piece is a run of neighboring characters, the pieces follow each other without gaps, and together they make
 up the whole string. Return the lengths of the pieces, from left to right.
 
 An empty string has no pieces: return `[]`.

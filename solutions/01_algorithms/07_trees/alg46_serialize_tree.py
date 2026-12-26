@@ -1,4 +1,4 @@
-"""alg46 · Serialise and Deserialise a Binary Tree  (hard · 35 min)
+"""alg46 · Serialize and Deserialize a Binary Tree  (hard · 35 min)
 
 Pattern: pre-order DFS with null markers + a token iterator      Similar: LeetCode 297
 Why it matters: a design question in miniature. You choose a format, argue why it is
@@ -172,7 +172,7 @@ def deserialize(data: str) -> TreeNode | None:
 #     (next(tokens)) avoids the bookkeeping.
 #   * Recursion depth: fine for depth <= 500. For degenerate trees, use the level-order format
 #     (BFS with a queue on both sides, like the given helpers) or an explicit stack.
-#   * s += piece in a loop can be O(n^2) in general (CPython sometimes optimises it); collect
+#   * s += piece in a loop can be O(n^2) in general (CPython sometimes optimizes it); collect
 #     pieces in a list and join once.
 #
 # Follow-ups interviewers like:
@@ -181,7 +181,7 @@ def deserialize(data: str) -> TreeNode | None:
 #     you where the left subtree ends (values below the current upper bound).
 #   * N-ary tree? Write the child count after each value ("val,count,children...").
 #   * Level-order format instead? Identical to the LeetCode lists: BFS emitting '#' for missing
-#     children; deserialise by attaching two tokens per dequeued node. Iterative both ways.
+#     children; deserialize by attaching two tokens per dequeued node. Iterative both ways.
 # Related: alg40 (BFS by level), alg55 (copying a graph, which also needs a node -> copy map),
-# alg84 (length-prefixed framing for a list of strings), alg86 (serialisation to test subtrees).
+# alg84 (length-prefixed framing for a list of strings), alg86 (serialization to test subtrees).
 # <<< HIDE

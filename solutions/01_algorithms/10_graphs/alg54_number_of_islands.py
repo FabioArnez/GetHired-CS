@@ -78,7 +78,7 @@ def num_islands(grid: list[list[str]]) -> int:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(R * C) time (each cell is pushed at most once, and has 4 neighbours),
+# Complexity: O(R * C) time (each cell is pushed at most once, and has 4 neighbors),
 #   O(R * C) extra space for `seen` and the stack in the worst case (all land).
 #
 # Pitfalls:
@@ -93,7 +93,7 @@ def num_islands(grid: list[list[str]]) -> int:
 #   * Bounds: check 0 <= ni < rows and 0 <= nj < cols BEFORE indexing (negative indices wrap
 #     around in Python instead of raising!).
 #
-# Union-find alternative: one set per land cell, union with the right and down land neighbours,
+# Union-find alternative: one set per land cell, union with the right and down land neighbors,
 # count the roots. Same complexity, and it supports adding land incrementally (LeetCode 305,
 # Number of Islands II) where a flood fill would restart every time.
 #

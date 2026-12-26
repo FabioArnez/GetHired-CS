@@ -30,7 +30,7 @@ vector<int> negatives_in_ranges(const vector<int>& nums, const vector<pair<int, 
 // Complexity: O(n) to build the table, O(1) per question, O(n) extra space.
 // * The brackets around (x < 0 ? 1 : 0) are needed: + binds more tightly than ?:, so without them the sum becomes the
 //   condition. prefix.back() + (x < 0) also works, because a bool counts as 0 or 1.
-// * prefix[lo - 1] with lo = 0 is prefix[-1]: outside the vector, which is undefined behaviour. The leading 0 of the
+// * prefix[lo - 1] with lo = 0 is prefix[-1]: outside the vector, which is undefined behavior. The leading 0 of the
 //   table is what makes that index unnecessary.
 // * A count never exceeds nums.size(), so int is enough. Prefix sums of the values themselves often need long long.
 // <<< HIDE

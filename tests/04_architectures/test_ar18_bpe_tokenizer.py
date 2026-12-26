@@ -8,7 +8,7 @@ m = load_for(__file__)
 
 CORPUS = (
     "the cat sat on the mat. the cat ate the rat. "
-    "a tokeniser merges the most frequent pairs of bytes, then merges the merges. "
+    "a tokenizer merges the most frequent pairs of bytes, then merges the merges. "
 ) * 8 + "Unicode too: café, naïve, 東京, 🙂🙂."
 
 

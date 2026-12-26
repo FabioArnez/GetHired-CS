@@ -39,4 +39,4 @@ Three things to know:
 - `map<int, int> change;` with `change[board] += people; change[leave] -= people;` is the short form: the keys come
   out sorted. All changes at one moment are added up before you look, so this fits only when a touch is no overlap.
 - With two sorted lists, check both positions before you read: `while (i < a.size() && j < b.size())`. Reading `a[i]`
-  past the end is undefined behaviour, and often it seems to work.
+  past the end is undefined behavior, and often it seems to work.

@@ -19,10 +19,10 @@ Two building blocks of a half-precision training setup, each with a symptom:
   * `train_step(model, opt, x, y, scale, max_norm=1.0)`: one step with STATIC loss scaling (the way
     `GradScaler` works, minus the growth schedule). Scale the loss by `scale` before backward so small
     float16 gradients do not underflow, then recover the true gradients, clip their global L2 norm to
-    `max_norm`, and take the optimiser step. If any gradient is inf/nan (scale too large, bad batch) the
+    `max_norm`, and take the optimizer step. If any gradient is inf/nan (scale too large, bad batch) the
     step must be SKIPPED (no parameter change, no polluted gradients left behind) and the scale halved.
     Returns `(loss, new_scale, stepped)`: `loss` is the ordinary (unscaled) cross-entropy as a float,
-    `new_scale` is `scale` (or `scale / 2` after a skip), `stepped` says whether the optimiser stepped.
+    `new_scale` is `scale` (or `scale / 2` after a skip), `stepped` says whether the optimizer stepped.
     Observed: training with clipping barely moves the weights, and one bad batch turns every parameter
     into nan for the rest of the run.
 
@@ -63,7 +63,7 @@ HINTS = [
 
 def rms_norm(x: torch.Tensor, weight: torch.Tensor, eps: float = 1e-6) -> torch.Tensor:
     # >>> SOLUTION
-    # Squares and means are range-sensitive: do the maths in float32, return the caller's dtype.
+    # Squares and means are range-sensitive: do the math in float32, return the caller's dtype.
     xf = x.float()
     y = xf * torch.rsqrt(xf.pow(2).mean(dim=-1, keepdim=True) + eps) * weight.float()
     return y.to(x.dtype)
@@ -135,10 +135,10 @@ def train(steps: int = 60, seed: int = 0, bad_step: int = 5) -> tuple[nn.Module,
 #    almost always, to a norm of max_norm, then the unscale divides it again: the real update is
 #    max_norm/scale in size. Order: backward -> unscale -> (check finite) -> clip -> step.
 # 3. no finite check: one inf/nan gradient (scale too high, a corrupted batch) writes nan into the
-#    weights (and into optimiser state such as Adam moments), permanently. GradScaler skips the
+#    weights (and into optimizer state such as Adam moments), permanently. GradScaler skips the
 #    step and halves the scale; it also grows the scale x2 after N clean steps (growth_interval).
 # Follow-ups: why is bf16 usually run without loss scaling (same exponent range as fp32, ~1e38)?
-# Why do master weights and optimiser state stay in fp32 (updates of 1e-4 * w vanish below fp16
+# Why do master weights and optimizer state stay in fp32 (updates of 1e-4 * w vanish below fp16
 # resolution 2^-11 relative)? What does dynamic scaling cost (a host sync to read found_inf)?
 # Why is the finite check placed before clipping? clip_grad_norm_ with a nan/inf norm would spread nan
 # to every parameter's gradient.

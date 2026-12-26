@@ -112,7 +112,7 @@ it, which keep the same promise.
 
 Here is `sums(3)`, one row for every change of `path`:
 
-| step | `path` afterwards | what happens next |
+| step | `path` afterward | what happens next |
 |---|---|---|
 | choose 1 | `[1]` | |
 | choose 1 | `[1, 1]` | |
@@ -352,9 +352,9 @@ n − 2 and so on: n × (n − 1) × … × 1, written **n!** and read "n factor
 
 | what is listed | number of results | n = 10 | n = 15 | n = 20 |
 |---|---|---|---|---|
-| the teams of 3 out of n people | n × (n − 1) × (n − 2) / 6 | 120 | 455 | 1 140 |
-| every way to say "in" or "out" for n items | 2ⁿ | 1 024 | 32 768 | 1 048 576 |
-| every order of n different items | n! | 3 628 800 | about 1.3 million million | about 2.4 million million million |
+| the teams of 3 out of n people | n × (n − 1) × (n − 2) / 6 | 120 | 455 | 1,140 |
+| every way to say "in" or "out" for n items | 2ⁿ | 1,024 | 32,768 | 1,048,576 |
+| every order of n different items | n! | 3,628,800 | about 1.3 million million | about 2.4 million million million |
 
 Python manages roughly 10⁷ to 10⁸ simple steps in a second. A million results of length 20 are within reach,
 so a search over "in or out" works up to about n = 20. A search over orders works up to about n = 10 and is
@@ -370,7 +370,7 @@ A correct backtracking search lists every order in which 12 different parcels ca
 right thing to say about its running time?
 
 - [ ] It is fast: the path is 12 long and the loop has 12 rounds, about 144 steps :: That is the work of one call on one level. Count the leaves of the tree: 12 choices for the first parcel, 11 for the second, and so on.
-- [ ] 2¹² = 4 096 orders, so it finishes at once :: 2ⁿ counts the ways to say "in" or "out" for n items. An order is something else: how many choices are there for the first parcel, and how many are left for the second?
+- [ ] 2¹² = 4,096 orders, so it finishes at once :: 2ⁿ counts the ways to say "in" or "out" for n items. An order is something else: how many choices are there for the first parcel, and how many are left for the second?
 - [x] 12! is about 479 million orders, each 12 long: far too slow :: Right. That is thousands of millions of steps, and the search cannot beat the size of its own output. The honest answer names that number and asks whether every order is needed, or only the best one or the number of them.
 - [ ] The `used` flags make every test one step, so the search is O(n) :: The flags make one test cheap. They do not make the tree smaller: every order is still a leaf, and every leaf is reached and copied.
 :::
@@ -404,7 +404,7 @@ rising(0, [])
 :::
 
 ::: exercise lback01 complete
-A search for sequences with a rule between neighbours. The loop is written for you. Fill in the record step,
+A search for sequences with a rule between neighbors. The loop is written for you. Fill in the record step,
 the rule, and choose, explore, undo.
 :::
 
@@ -426,7 +426,7 @@ undone, all of them are empty. The pop keeps the shared list right for the next 
 a finished result from the rest of the search.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for this pattern when a problem asks for **all** of something that is built from a series of choices:
 "list every", "print all", "generate all", "return all possible". The limits are small, about 20 items for

@@ -33,7 +33,7 @@ vector<string> letter_combinations(const string& digits) {
 // * std::string can be changed, so it is the path itself: no list of characters and no join.
 // * digits[k] is a character code. Without - '0' the index would be 50 for '2', far outside the array.
 // * If KEYPAD were a map, KEYPAD[x] would not compile on a const map, because operator[] may insert. Use at() or find.
-// * Short strings are stored inside the string object itself (small string optimisation), so the 11664 results of
+// * Short strings are stored inside the string object itself (small string optimization), so the 11664 results of
 //   eight digits need no allocation of their own in the common libraries.
 // * A global string object may need code that runs before main starts. constexpr array<string_view, 10> never does.
 // <<< HIDE

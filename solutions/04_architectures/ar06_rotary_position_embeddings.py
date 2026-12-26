@@ -24,7 +24,7 @@ Implement:
   * `rotate_half(x) -> tensor`: (..., Dh) -> (..., Dh), [x1, x2] -> [-x2, x1] where x1, x2
     are the first and second halves of the last dim.
   * `apply_rope(x, cos, sin) -> tensor`: x is (B, H, T, Dh), cos/sin are (T, Dh); return
-    x * cos + rotate_half(x) * sin (the formula above, vectorised). Same shape and dtype as x.
+    x * cos + rotate_half(x) * sin (the formula above, vectorized). Same shape and dtype as x.
 
 RoPE is applied to queries and keys (not values), per head, after the q/k projections.
 
@@ -104,10 +104,10 @@ def apply_rope(x: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor) -> torch.T
 #   for base 10000 and Dh = 128.
 # * Two conventions: rotate-half pairs (i, i + Dh/2) (GPT-NeoX, HF Llama); interleaved pairs
 #   (2i, 2i + 1) (the original RoFormer/GPT-J and Meta's reference Llama code, via
-#   torch.view_as_complex). They are the same maths up to a fixed permutation of the q/k
+#   torch.view_as_complex). They are the same math up to a fixed permutation of the q/k
 #   projection rows, which is why HF's Llama conversion script permutes the weights. Mixing
 #   them silently destroys a pretrained model.
-# * Does RoPE extrapolate? Only partly. Relative scores generalise across positions, but
+# * Does RoPE extrapolate? Only partly. Relative scores generalize across positions, but
 #   beyond the training length the slow pairs reach angles never seen in training and quality
 #   drops. Context-extension tricks all rescale the angles: position interpolation (divide
 #   positions by the extension factor s, then fine-tune briefly), NTK-aware scaling (raise the

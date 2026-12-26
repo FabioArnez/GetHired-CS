@@ -125,7 +125,7 @@ class Answer:
         return result
 
     def _numbers(self, t: tuple, v, body: list, call: Call) -> None:
-        """A long list that comes again and again (searching the same 500 000 numbers) is sent once."""
+        """A long list that comes again and again (searching the same 500,000 numbers) is sent once."""
         w = self.worker
         if not isinstance(v, list) or len(v) < wire.KEEP_FROM:
             body.append(b"\0")

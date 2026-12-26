@@ -14,7 +14,7 @@ def make():
     return m.AdaLNZeroBlock(D, NH, C)
 
 
-def randomise_modulation(block, std=0.5, seed=1):
+def randomize_modulation(block, std=0.5, seed=1):
     g = torch.Generator().manual_seed(seed)
     with torch.no_grad():
         block.modulation.weight.copy_(std * torch.randn(block.modulation.weight.shape, generator=g))
@@ -49,7 +49,7 @@ def test_structure():
     assert isinstance(block.attn, nn.MultiheadAttention) and block.attn.batch_first
     assert isinstance(block.modulation, nn.Linear) and block.modulation.weight.shape == (6 * D, C)
     assert torch.count_nonzero(block.modulation.weight) == 0 and torch.count_nonzero(block.modulation.bias) == 0, (
-        "the modulation Linear must be zero-initialised (weight and bias)"
+        "the modulation Linear must be zero-initialized (weight and bias)"
     )
     assert isinstance(block.mlp[0], nn.Linear) and block.mlp[0].out_features == 4 * D
 
@@ -68,7 +68,7 @@ def test_gradients_at_init_reach_the_modulation_only():
     target = torch.randn(2, 5, D)
     (block(x, c) * target).sum().backward()
     assert block.modulation.weight.grad is not None and block.modulation.weight.grad.abs().sum() > 0, (
-        "the zero-initialised modulation must still receive a gradient (d out / d gate = branch output)"
+        "the zero-initialized modulation must still receive a gradient (d out / d gate = branch output)"
     )
     for name, p in list(block.attn.named_parameters()) + list(block.mlp.named_parameters()):
         assert p.grad is None or p.grad.abs().sum() == 0, (
@@ -76,9 +76,9 @@ def test_gradients_at_init_reach_the_modulation_only():
         )
 
 
-def test_matches_reference_after_randomising_the_modulation():
+def test_matches_reference_after_randomizing_the_modulation():
     block = make()
-    randomise_modulation(block)
+    randomize_modulation(block)
     x, c = torch.randn(3, 4, D), torch.randn(3, C)
     torch.testing.assert_close(block(x, c), reference(block, x, c), atol=1e-4, rtol=1e-4)
 
@@ -96,7 +96,7 @@ def test_chunk_order_gate1_is_the_third_chunk():
 
 def test_conditioning_is_per_sample():
     block = make()
-    randomise_modulation(block)
+    randomize_modulation(block)
     x = torch.randn(1, 5, D).expand(2, 5, D).contiguous()  # the same tokens twice
     c = torch.randn(2, C)
     out = block(x, c)

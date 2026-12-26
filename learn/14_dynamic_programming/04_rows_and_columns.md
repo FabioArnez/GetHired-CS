@@ -42,9 +42,9 @@ Three tools from earlier lessons come to mind, and none of them fits.
   Here every cell can be reached, the goal too, and by many ways. The question is which way is the cheapest,
   and a fill does not compare ways.
 - **Every way, one by one.** Each way makes the same steps in another order: rows − 1 steps down and cols − 1
-  steps to the right. The 3 by 3 field has 6 ways. A field of 10 by 10 has 48 620, and a field of 20 by 20 has
-  more than 35 000 million.
-- **The cheaper neighbour at every step.** That is the 19 of the question above. A rule that looks one step
+  steps to the right. The 3 by 3 field has 6 ways. A field of 10 by 10 has 48,620, and a field of 20 by 20 has
+  more than 35,000 million.
+- **The cheaper neighbor at every step.** That is the 19 of the question above. A rule that looks one step
   ahead is called **greedy**, and here it fails because a step is paid for by everything that comes after it.
 
 What helps is something the many ways have in common: thousands of them run through the same cell, and from
@@ -98,7 +98,7 @@ The middle cell is 9 + min(3, 5) = 12: its own cost and the cheaper of the cell 
 The bottom row grows by 1 per cell, and the corner holds the answer, 8.
 
 Now step through a field of three rows and four columns. In this version the `min` is written out as an `if`,
-so that the drawing can show which of the two neighbours a value came from.
+so that the drawing can show which of the two neighbors a value came from.
 
 ::: trace grid=field table=dp
 First the base cases: the first row, then the first column. After that every cell compares the cell above it
@@ -125,7 +125,7 @@ print(dp[-1][-1])
 ```
 
 The cheapest crossing costs 21. Every cell was written once, from cells that were finished. A walker who
-takes the cheaper neighbour at every step pays 26 on this field.
+takes the cheaper neighbor at every step pays 26 on this field.
 :::
 
 ::: predict
@@ -151,33 +151,33 @@ print(crossing_table([[3, 1, 4, 1], [2, 7, 1, 8]])[-1])
 
 The first row is a running total: 3, 4, 8, 9. The second row starts with 3 + 2 = 5. Then 7 + min(4, 5) = 11,
 then 1 + min(8, 11) = 9, then 8 + min(9, 9) = 17. If you got 12 for the second cell, you added the 7 to the 5
-on its left without looking at the 4 above it: a cell takes the cheaper of its two neighbours.
+on its left without looking at the 4 above it: a cell takes the cheaper of its two neighbors.
 :::
 
 **What it costs.** One cell for every cell of the field, and a fixed amount of work for each: **O(rows × cols)
-time and space**. For the field of 20 by 20 that is 400 cells in place of 35 000 million ways.
+time and space**. For the field of 20 by 20 that is 400 cells in place of 35,000 million ways.
 
 ## Reading the way back from the table
 
 The corner holds what the cheapest way costs. The way itself can be read from the finished table, without
-storing anything more: walk **backwards** from the corner, and at every cell ask where its value came from.
+storing anything more: walk **backward** from the corner, and at every cell ask where its value came from.
 
 1. **Start in the bottom-right cell.**
-2. **Go to the cheaper neighbour**: the cell above or the cell on the left, whichever holds the smaller number.
-   That is the neighbour the `min` chose. In the first row only the left is there, in the first column only
+2. **Go to the cheaper neighbor**: the cell above or the cell on the left, whichever holds the smaller number.
+   That is the neighbor the `min` chose. In the first row only the left is there, in the first column only
    the cell above.
 3. **Stop in the top-left cell.** The cells you passed, read in the other direction, are the way.
 
-If both neighbours hold the same number, both lie on a cheapest way, and either may be taken. In the table of
+If both neighbors hold the same number, both lie on a cheapest way, and either may be taken. In the table of
 the opening question the walk goes 8, 7, 6, 5, 1: along the bottom row and up the first column.
 
 ::: hand show=field,dp,path grid=field table=dp
 `field` holds the cost of every cell. The table `dp` is filled in: `dp[r][c]` is the cost of the cheapest way
 from the top-left cell to the cell in row r and column c, in steps to the right or down, every cell on the way
-counted. Click the cells of `dp` that lie on the cheapest way to the bottom-right cell, backwards: first the
+counted. Click the cells of `dp` that lie on the cheapest way to the bottom-right cell, backward: first the
 bottom-right cell, last the top-left cell. From a cell go to the cell above it or to the cell on its left,
 whichever holds the smaller number. In row 0 only the cell on the left is there, in column 0 only the cell
-above. No two such neighbours hold the same number in this table. `path` collects the cells. Press Done when
+above. No two such neighbors hold the same number in this table. `path` collects the cells. Press Done when
 you have clicked the top-left cell.
 
 ```python
@@ -231,7 +231,7 @@ many letters of a word are a **prefix** of it, so a cell stands for a pair of pr
    0.
 2. **Which earlier cells does it need?** The last letters of the two prefixes are `a[i - 1]` and `b[j - 1]`.
    If they differ, the cell is 0. If they are equal, the shared ending is one letter longer than the shared
-   ending of the two prefixes without their last letters: `dp[i - 1][j - 1] + 1`. That cell is the neighbour on
+   ending of the two prefixes without their last letters: `dp[i - 1][j - 1] + 1`. That cell is the neighbor on
    the diagonal, up and to the left.
 3. **Where does it start?** With the empty prefix. The table gets one row and one column more than there are
    letters: row 0 means "no letters of `a` yet" and column 0 means "no letters of `b` yet", and all their cells
@@ -274,7 +274,7 @@ and `s` differ.
 
 ::: trace table=dp labels=dp[a,b] hide=a,b
 The letters of `a` stand beside the rows and the letters of `b` above the columns. When two letters are equal,
-watch which cell is marked "read next": the diagonal neighbour.
+watch which cell is marked "read next": the diagonal neighbor.
 
 ```python
 a = "tan"
@@ -365,7 +365,7 @@ table is set up in the same way, the rule for a cell is not the same.
 ::: arrange
 Build a function for a walker who collects coins on the way from the top-left to the bottom-right cell of a
 grid, in steps to the right or down. It returns the most coins one way can collect. The table has a row and a
-column of zeros in front, so no cell needs a special case. Zeros are safe here because the larger neighbour is
+column of zeros in front, so no cell needs a special case. Zeros are safe here because the larger neighbor is
 taken and no cell holds fewer than 0 coins. Under a `min` they would win where they must not.
 
 ```python
@@ -404,9 +404,9 @@ letters", which is a narrower question than the one asked. The longest shared ru
 letters, so every cell is a candidate and the largest one wins.
 :::
 
-## How to recognise it
+## How to recognize it
 
-- **A grid, and moves that never come back**: only to the right and down, or only downwards. The question is
+- **A grid, and moves that never come back**: only to the right and down, or only downward. The question is
   about the best way or about the number of ways. A cell of the table stands for a cell of the grid, it reads
   the cells a move can come from, and the edges, where one of those cells is missing, are the base cases.
 - **Two sequences**, most often two strings, and a question about what they share or how one relates to the

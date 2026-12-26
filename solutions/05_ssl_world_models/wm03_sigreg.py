@@ -1,4 +1,4 @@
-"""wm03 · SIGReg: The Sliced Epps–Pulley Regulariser  (hard · 35 min)
+"""wm03 · SIGReg: The Sliced Epps–Pulley Regularizer  (hard · 35 min)
 
 Skills: random projections, empirical characteristic functions, quadrature, broadcasting   Similar: LeJEPA, LeWM
 Why it matters: SIGReg is the anti-collapse term of LeJEPA and LeWorldModel (LeWM): it lets a
@@ -104,14 +104,14 @@ def sigreg(
 # * Why "x B": under H0 (Gaussian samples) E|ECF(t) - phi(t)|^2 = (1 - phi(t)^2) / B, so B * EP
 #   is O(1) regardless of batch size (about 1 here) - it is a test statistic. Collapsed or
 #   mis-scaled inputs make |ECF - phi|^2 = O(1), so the statistic grows like B. Practical
-#   consequence: the regulariser's scale, and hence the best lambda, depends on B.
+#   consequence: the regularizer's scale, and hence the best lambda, depends on B.
 # * Why characteristic functions instead of moments: bounded integrands (cos, sin) give bounded,
 #   smooth gradients even for heavy-tailed or collapsed embeddings, and the statistic sees ALL
 #   moments, not only the first two (compare VICReg, wm02).
 # * Cost: O(T B D M) for the projection plus O(T B M K) for the cos/sin; memory O(T B M K)
 #   (M = 1024, K = 17 is about 17k floats per sample per time step). Chunk over directions if
 #   memory is tight; fewer directions = noisier but unbiased gradient.
-# * Pitfalls: normalising rows of A instead of columns; averaging over the wrong axis (the mean
+# * Pitfalls: normalizing rows of A instead of columns; averaging over the wrong axis (the mean
 #   must be over the SAMPLES, dim -3, not over directions); forgetting the endpoint halving or
 #   the phi factor in the weights; reusing one fixed A (the model can hide collapse in the
 #   directions it never sees); forgetting x B.
@@ -129,7 +129,7 @@ def sigreg(
 #   Drill it in ds05 (DDP-Correct SIGReg).
 # * A variational view: SIGReg is a sliced divergence between the embedding marginal
 #   and an isotropic Gaussian - structurally the role of the complexity (prior-matching) term in
-#   a variational free energy; the per-time-step version regularises each frame's marginal.
+#   a variational free energy; the per-time-step version regularizes each frame's marginal.
 # * Follow-ups: "Why t in [0, 3]?" (phi(3) ~ 0.011: the weighted integrand is negligible beyond);
 #   "Which inputs give a small value?" (any batch whose projections look N(0, 1), e.g. whitened
 #   embeddings); "Per time step or flattened over B*T?" -> wm08.

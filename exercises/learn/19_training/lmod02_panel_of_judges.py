@@ -13,7 +13,7 @@ beforehand and is never trained.
   * `judges` holds k layers `nn.Linear(features, 1)`, with the starting values that the library gives them. Their weights
     are called `judges.0.weight`, `judges.1.weight` and so on.
   * `trust` is a tensor of shape (k,) and dtype float32: the given numbers divided by their sum. It must be saved with the
-    model and must follow `.to(...)` and `.double()`, but no optimiser may ever change it.
+    model and must follow `.to(...)` and `.double()`, but no optimizer may ever change it.
   * `forward(x)` takes x of shape (n, features) and returns two tensors of shape (n,):
       - the verdict: the average of the k scores of each example, weighted by `trust`;
       - the spread: the largest minus the smallest of the k scores of each example.

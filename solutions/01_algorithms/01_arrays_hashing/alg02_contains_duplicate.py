@@ -53,19 +53,19 @@ def contains_duplicate(nums: list[int]) -> bool:
 # -----
 # Three answers, in the order to say them:
 #   1. Nested loops over pairs: O(n^2) time, O(1) space. Correct, too slow for 10^5.
-#   2. Sort a copy, then compare neighbours: O(n log n) time; O(1) extra if you may sort in
+#   2. Sort a copy, then compare neighbors: O(n log n) time; O(1) extra if you may sort in
 #      place (you may not here: sorted(nums) makes a copy; nums.sort() would mutate the caller's list).
 #   3. Hash set: O(n) average time, O(n) space, early exit on the first repeat.
 # One-liner: len(set(nums)) != len(nums). Same big-O, but always builds the whole set (no early
 #   exit). Fine to mention; interviewers usually want the loop to see you reason.
 # Worst case of hashing: adversarial inputs can make a hash table degrade to O(n) per lookup;
-#   Python randomises str hashes for this reason (ints are not randomised). Rarely asked,
+#   Python randomizes str hashes for this reason (ints are not randomized). Rarely asked,
 #   good to know.
 # Follow-ups:
 #   * Duplicate within distance k (|i - j| <= k, LeetCode 219): keep a dict value -> last
 #     index, or a set of the last k values (sliding window, 03_sliding_window).
 #   * Values within t and indices within k (LeetCode 220): bucket values by width t + 1; only
-#     the same and the two neighbouring buckets can match. O(n).
+#     the same and the two neighboring buckets can match. O(n).
 #   * Data too big for memory: external sort then scan, or a Bloom filter for a probabilistic
 #     "maybe seen" (false positives, no false negatives) followed by an exact check.
 #   * Values in 1..n with one duplicate and O(1) space: Floyd's cycle detection on i -> nums[i]

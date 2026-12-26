@@ -223,7 +223,7 @@ example is shown with each rule.
 
 ### What it costs
 
-`pack` writes every value once. `unpack` copies every value once and moves `i` forwards only: **O(n)** time for a
+`pack` writes every value once. `unpack` copies every value once and moves `i` forward only: **O(n)** time for a
 line of n numbers, in both directions. Keep the position in a variable. A reader that cuts off what it has read,
 with `flat = flat[end:]`, copies the whole rest of the line in every round, and with many small groups that is
 O(n²).
@@ -304,7 +304,7 @@ asking what they are. Whether a number is a count or a value depends only on whe
 always knows where that is.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of this lesson when many pieces must go into **one** string, list or file and come back unchanged: "save",
 "send", "store as one line", "pack and unpack". Ask one question first: **can a piece contain my separator?**

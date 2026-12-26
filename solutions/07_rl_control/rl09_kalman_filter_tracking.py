@@ -54,7 +54,7 @@ HINTS = [
     "update: S is (m, m) and symmetric, so K = P H^T S^{-1} = np.linalg.solve(S, H @ P).T (solve for "
     "S K^T = H P^T and transpose; P is symmetric).",
     "Joseph form: A = I - K H; P = A @ P @ A.T + K @ R @ K.T. It is algebraically equal to (I - K H) P for "
-    "the optimal K but stays symmetric PSD under rounding. Symmetrise with 0.5 * (P + P.T) for good measure.",
+    "the optimal K but stays symmetric PSD under rounding. Symmetrize with 0.5 * (P + P.T) for good measure.",
 ]
 # <<< HIDE
 
@@ -132,15 +132,15 @@ class KalmanFilter:
 #   estimator. With F = I and Q = 0 it reproduces the batch Gaussian posterior (the tests check this).
 #   The innovation y is a prediction error weighted by the precision via K: the same structure as
 #   predictive coding, where top-down predictions are corrected by precision-weighted errors, and
-#   the state-estimation half of active inference (minimising variational free energy over states is
+#   the state-estimation half of active inference (minimizing variational free energy over states is
 #   exactly Kalman filtering in the linear-Gaussian case). A JEPA-style world model plays the role of
 #   F, but learned and in a latent space.
 # * Why Joseph form: P <- (I - K H) P is correct only for the optimal K and in exact arithmetic; with
 #   rounding it can lose symmetry and positive definiteness (then the filter diverges, e.g. negative
 #   variances). The Joseph form is a sum of PSD terms. Square-root / UD filters go further.
 # * Tuning intuition: K -> 0 when R >> P (trust the model), K -> H^+ when R << P (trust the sensor).
-#   q too small -> the filter lags manoeuvres; q too large -> noisy estimates. Check consistency with
-#   the normalised innovation squared y^T S^{-1} y ~ chi^2(m).
+#   q too small -> the filter lags maneuvers; q too large -> noisy estimates. Check consistency with
+#   the normalized innovation squared y^T S^{-1} y ~ chi^2(m).
 # * EKF in one paragraph: for nonlinear x' = f(x), z = h(x), propagate the mean through f and h and
 #   the covariance through their Jacobians F = df/dx, H = dh/dx evaluated at the current estimate.
 #   Cheap and standard (PX4's EKF2, visual-inertial odometry), but a first-order approximation: it can

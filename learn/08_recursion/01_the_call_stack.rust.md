@@ -42,7 +42,7 @@ Four things to know:
 
 - A recursion that goes too deep ends the program: `thread 'main' has overflowed its stack`. This is not a panic, and
   nothing can catch it. The main thread usually has 8 MB, a thread that you start yourself has 2 MB. That is enough
-  for about 100 000 frames of a small function, not for a million.
+  for about 100,000 frames of a small function, not for a million.
 - `&nums[1..]` is a pointer and a length, not a copy. The recursion on "the rest of the slice", which is slow in
   Python, costs O(1) for each call here. The depth stays n, so for a long list a loop is still the right choice.
 - A type that contains itself directly has no finite size (E0072). Put a `Vec` or a `Box` in between.

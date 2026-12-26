@@ -51,6 +51,6 @@ private:
 //   it safe to keep iterators in the map. With a vector or deque they would become invalid.
 // * In an interview, ask whether std::list is allowed. If not, write a Node { key, value, prev, next } with two
 //   sentinels; who frees the nodes is then a question you should answer before it is asked.
-// * Erase from the map before pop_back: afterwards order.back() is another entry.
+// * Erase from the map before pop_back: afterward order.back() is another entry.
 // * Thread safety: even get changes the order, so a shared (reader) lock is not enough.
 // <<< HIDE

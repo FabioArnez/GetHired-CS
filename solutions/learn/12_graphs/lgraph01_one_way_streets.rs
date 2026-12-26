@@ -15,7 +15,7 @@ pub fn one_way_reach(n: usize, streets: &[(usize, usize)], start: usize) -> Vec<
     while let Some(node) = stack.pop() {
         // 2. a node was taken
         for &nb in &adj[node] {
-            // 3. look at each neighbour: one that has not been seen is marked and put on the stack
+            // 3. look at each neighbor: one that has not been seen is marked and put on the stack
             // >>> SOLUTION
             if !seen[nb] {
                 seen[nb] = true;

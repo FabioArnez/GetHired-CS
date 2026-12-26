@@ -3,14 +3,14 @@
 Pattern: BFS shortest path on an unweighted grid (8 directions)   Similar: LeetCode 1091
 Why it matters: BFS is THE shortest-path algorithm when every move costs the same. Grid
 path planning (occupancy grids for robots and drones) is a natural setting, and the
-interview checks the details: 8 neighbours, blocked start/goal, counting cells vs moves,
+interview checks the details: 8 neighbors, blocked start/goal, counting cells vs moves,
 and marking cells as visited at the right moment.
 
 Problem
 -------
 Implement `shortest_path_binary_matrix(grid: list[list[int]]) -> int` for an n x n grid of
 0s (free) and 1s (blocked). A path goes from the top-left cell (0, 0) to the bottom-right
-cell (n - 1, n - 1) through free cells only, moving to any of the 8 neighbouring cells
+cell (n - 1, n - 1) through free cells only, moving to any of the 8 neighboring cells
 (horizontal, vertical or diagonal) at each step.
 
 Return the LENGTH of the shortest such path, measured as the number of cells it visits,

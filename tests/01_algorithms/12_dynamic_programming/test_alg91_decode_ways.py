@@ -89,7 +89,7 @@ def test_answers_up_to_64_bits():
 
 @pytest.mark.not_for("cpp", "rust", reason="the answers have thousands of digits")
 def test_long_strings_need_linear_dp():
-    # Plain recursion explores ~phi^n cuts here, and a memoised recursion is 10^4 calls deep.
+    # Plain recursion explores ~phi^n cuts here, and a memoized recursion is 10^4 calls deep.
     rng = random.Random(92)
     built = "".join(rng.choice(CODES) for _ in range(6000))[:10_000]  # glued codes: answer > 0
     cases = [

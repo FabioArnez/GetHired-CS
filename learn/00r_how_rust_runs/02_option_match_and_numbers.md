@@ -104,7 +104,7 @@ always panics. When you expect overflow, say what you want: `checked_add` gives 
 overflow".
 
 ::: quiz
-`nums: &[i32]` may be empty. Which loop visits every pair of neighbours and never panics?
+`nums: &[i32]` may be empty. Which loop visits every pair of neighbors and never panics?
 
 - [ ] `for i in 0..nums.len() - 1 { ... nums[i], nums[i + 1] ... }` :: What is `nums.len() - 1` for an empty slice?
 - [ ] `for i in 0..=nums.len() { ... nums[i], nums[i + 1] ... }` :: Look at the last two values of `i`.
@@ -115,7 +115,7 @@ overflow".
 Other safe forms: `for i in 1..nums.len()` with `nums[i - 1]`, or `nums.len().saturating_sub(1)`, which stops at 0. For an
 index that moves to the left and may leave the array, use `i32` or `i64` and convert when you access: `nums[i as usize]`.
 
-Division cuts towards zero: `-7 / 2` is -3 and `-7 % 2` is -1. For a remainder that is never negative, use
+Division cuts toward zero: `-7 / 2` is -3 and `-7 % 2` is -1. For a remainder that is never negative, use
 `x.rem_euclid(m)`.
 
 ## Text
@@ -144,7 +144,7 @@ fn main() {
 }
 ```
 
-No two neighbours of `banana` are equal. A byte is a number, so `b'a' - b'a'` is 0, and two letters after `a` comes `c`.
+No two neighbors of `banana` are equal. A byte is a number, so `b'a' - b'a'` is 0, and two letters after `a` comes `c`.
 :::
 
 ## Your turn
@@ -154,7 +154,7 @@ Return an `Option`, and let the caller decide what "nothing" means.
 :::
 
 ::: exercise lrust04 write
-Neighbours again, in a list that may be too short to have any.
+Neighbors again, in a list that may be too short to have any.
 :::
 
 ::: explain

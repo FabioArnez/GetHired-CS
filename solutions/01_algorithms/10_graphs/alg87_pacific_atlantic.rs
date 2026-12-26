@@ -16,7 +16,7 @@ pub fn pacific_atlantic(heights: &[Vec<i32>]) -> Vec<[usize; 2]> {
         while let Some((r, c)) = stack.pop() {
             // wrapping_sub turns 0 - 1 into a huge number, which the bounds check refuses.
             for (nr, nc) in [(r + 1, c), (r.wrapping_sub(1), c), (r, c + 1), (r, c.wrapping_sub(1))] {
-                // Water flows from (nr, nc) to (r, c) if the neighbour is at least as high.
+                // Water flows from (nr, nc) to (r, c) if the neighbor is at least as high.
                 if nr < rows && nc < cols && !seen[nr][nc] && heights[nr][nc] >= heights[r][c] {
                     seen[nr][nc] = true; // mark on push: each cell enters the stack at most once
                     stack.push((nr, nc));

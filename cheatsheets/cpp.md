@@ -39,7 +39,7 @@ using namespace std;
 | `bisect_left(nums, x)` | `lower_bound(nums.begin(), nums.end(), x) - nums.begin()` |
 | `a, b = b, a` | `swap(a, b);` |
 | `float("inf")` | `INT_MAX`, `LLONG_MAX`, or `numeric_limits<double>::infinity()` |
-| `x // 2` for a negative `x` | `/` rounds towards zero, Python rounds down |
+| `x // 2` for a negative `x` | `/` rounds toward zero, Python rounds down |
 
 ## Parameters and loops
 
@@ -141,7 +141,7 @@ bag;                                       // -> {5, 7}
 
 ## Stack, queue, deque
 
-`pop()` returns nothing: read first, then pop. On an empty container both are undefined behaviour.
+`pop()` returns nothing: read first, then pop. On an empty container both are undefined behavior.
 
 ```cpp
 stack<int> st;
@@ -268,7 +268,7 @@ depth(depth, 4);                                             // -> 4  faster tha
 
 ```cpp
 7 / 2;                                          // -> 3
--7 / 2;                                         // -> -3  towards zero
+-7 / 2;                                         // -> -3  toward zero
 -7 % 3;                                         // -> -1  the sign of the left number
 ((-7 % 3) + 3) % 3;                             // -> 2  never negative
 1LL * 100000 * 100000;                          // -> 10000000000  1LL makes the product 64 bits wide
@@ -411,7 +411,7 @@ vector<int> next_greater(const vector<int>& nums) {
 ## Traps
 
 - `v[i]` outside the vector, `top()` or `pop()` on an empty container, a null pointer, signed overflow, a missing
-  `return`: undefined behaviour. The gym stops the program there, other compilers may not.
+  `return`: undefined behavior. The gym stops the program there, other compilers may not.
 - `int` times `int` overflows before it is stored in a `long long`. Write `1LL * a * b`.
 - `i < v.size() - 1` never ends for an empty `v`. Write `i + 1 < v.size()`.
 - Comparing `int` with `size_t`: a negative `int` becomes a huge number.

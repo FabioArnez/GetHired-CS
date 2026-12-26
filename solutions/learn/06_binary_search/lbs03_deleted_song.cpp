@@ -28,7 +28,7 @@ int deleted_position(const vector<int>& before, const vector<int>& after) {
 // -----
 // Complexity: O(log n) time, O(1) space.
 // * hi = after.size() is also before.size() - 1. Because mid < hi, after[mid] is always a valid read. Reading one
-//   past the end of a vector is not an exception in C++: it is undefined behaviour, and often returns some number.
+//   past the end of a vector is not an exception in C++: it is undefined behavior, and often returns some number.
 // * The parameters are const references. With `vector<int> before` every call would copy the list, which is O(n) and
 //   makes the binary search pointless.
 // * The O(n) version is one library call: mismatch(after.begin(), after.end(), before.begin()) returns the first pair

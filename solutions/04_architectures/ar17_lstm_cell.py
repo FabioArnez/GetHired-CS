@@ -11,7 +11,7 @@ Problem
    weights into nn.LSTMCell / nn.LSTM):
      * `weight_ih`: (4H, input_size), `weight_hh`: (4H, H), `bias_ih`: (4H,), `bias_hh`: (4H,)
      * the 4H rows are stacked in gate order i, f, g, o (input, forget, cell candidate, output)
-     * initialise every parameter uniformly in [-1/sqrt(H), 1/sqrt(H)] (PyTorch's default)
+     * initialize every parameter uniformly in [-1/sqrt(H), 1/sqrt(H)] (PyTorch's default)
    `forward(x, state=None) -> (h, c)` for one time step, x: (B, input_size), state = (h, c), each
    (B, H), zeros when None:
 
@@ -76,7 +76,7 @@ class LSTMCell(nn.Module):
         # === STUB
         # # TODO: store self.hidden_size; create nn.Parameter tensors
         # #   self.weight_ih (4H, input_size), self.weight_hh (4H, H), self.bias_ih (4H,), self.bias_hh (4H,)
-        # # and initialise them uniformly in [-1/sqrt(H), 1/sqrt(H)].
+        # # and initialize them uniformly in [-1/sqrt(H), 1/sqrt(H)].
         # raise NotImplementedError
         # <<< SOLUTION
 
@@ -130,7 +130,7 @@ class LSTM(nn.Module):
 #   Schmidhuber's "constant error carousel" (the 1997 LSTM had no forget gate, i.e. f = 1; Gers et al.
 #   2000 added it so the cell can reset). The tests check the carousel: with f = 1 and i = 0,
 #   c_T = c_0 and dc_T / dc_0 = I after 50 steps.
-# * Practical tip: initialise the forget-gate bias to 1 (Jozefowicz et al., 2015) so memories persist
+# * Practical tip: initialize the forget-gate bias to 1 (Jozefowicz et al., 2015) so memories persist
 #   early in training; PyTorch does NOT do this by default.
 # * Cost: O(T * B * 4H * (I + H)) FLOPs. Speed-up: compute x W_ih^T + b_ih for all T steps in one big
 #   matmul before the loop; only the h W_hh^T part is truly sequential. That sequential dependency is why

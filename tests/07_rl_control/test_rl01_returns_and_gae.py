@@ -103,7 +103,7 @@ def test_gae_lambda_zero_is_td_error():
     np.testing.assert_allclose(adv, r + 0.99 * v_next - v, rtol=1e-12, atol=1e-12)
 
 
-def test_vectorised_over_environments():
+def test_vectorized_over_environments():
     rng = np.random.default_rng(4)
     T, N = 12, 5
     r, v = rng.normal(size=(T, N)), rng.normal(size=(T, N))

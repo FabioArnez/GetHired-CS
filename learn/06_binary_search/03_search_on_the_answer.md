@@ -8,7 +8,7 @@ leads_to = ["alg29", "alg30"]
 summary = "When the answer is a number and one candidate is easy to check, binary-search the candidates."
 +++
 
-**After this lesson you can** recognise a problem that asks for "the smallest value that is enough" or "the
+**After this lesson you can** recognize a problem that asks for "the smallest value that is enough" or "the
 largest value that still works", write a function `feasible(x)` that answers yes or no for one candidate, check
 that its answers switch only once as x grows, and binary-search the candidates in O(cost of `feasible` × log of
 their range).
@@ -51,7 +51,7 @@ def shortest_time_slow(per_job, jobs):
 
 Its cost depends on the size of the **answer**, not on the size of the input. For machines of 2, 3 and 7
 minutes and 10 jobs the answer is 12, and the loop makes 13 checks. For the same three machines and a billion
-jobs the answer is 1 024 390 245 minutes, so the loop makes more than a billion checks, although the input is
+jobs the answer is 1,024,390,245 minutes, so the loop makes more than a billion checks, although the input is
 four numbers.
 
 ## The idea: binary-search the candidates
@@ -179,9 +179,9 @@ space.
 
 | R, the number of candidates | calls of `feasible`, at most |
 |---|---|
-| 1 000 | 10 |
-| 1 000 000 | 20 |
-| 1 000 000 000 | 30 |
+| 1,000 | 10 |
+| 1,000,000 | 20 |
+| 1,000,000,000 | 30 |
 
 Run both versions. Then change `300_000` to `3_000_000` and run again: the slow way takes ten times as long, and
 the halving makes three more checks.
@@ -220,14 +220,14 @@ for search in (by_trying_every_time, by_halving):
 ```
 
 ::: quiz
-A function `feasible(x)` makes one pass over a list of 100 000 items. The candidates are the whole numbers from
-1 to 1 000 000 000, and the answers of `feasible` switch once, from no to yes. A binary search on the
+A function `feasible(x)` makes one pass over a list of 100,000 items. The candidates are the whole numbers from
+1 to 1,000,000,000, and the answers of `feasible` switch once, from no to yes. A binary search on the
 candidates finds the smallest x that passes. About how many items does it visit in total?
 
 - [ ] About 30 :: That is the number of calls of `feasible`. Each call is a whole pass over the list, and that work counts too.
-- [ ] About 100 000 :: That is one call of `feasible`. One call tells you about one candidate only, and the search needs one call per halving.
-- [x] About 3 000 000 :: Right. A billion candidates can be halved about 30 times, and each of the 30 calls visits 100 000 items: O(n log R).
-- [ ] About 100 000 000 000 000 :: That is a pass for every one of the billion candidates, the cost of trying them one by one. Halving the range needs far fewer calls.
+- [ ] About 100,000 :: That is one call of `feasible`. One call tells you about one candidate only, and the search needs one call per halving.
+- [x] About 3,000,000 :: Right. A billion candidates can be halved about 30 times, and each of the 30 calls visits 100,000 items: O(n log R).
+- [ ] About 100,000,000,000,000 :: That is a pass for every one of the billion candidates, the cost of trying them one by one. Halving the range needs far fewer calls.
 :::
 
 ## When it fails: answers that switch more than once
@@ -386,9 +386,9 @@ weights are `[4, 5, 10]`. Ticket number 4 is drawn. Which index owns it, and whi
 
 ::: note Coming from Java or C++
 Three things differ. Python's integers do not overflow, so `mid * mid`, `lo + hi` and an upper end such as
-`10**18` are all safe. In Java or C++ a product like `mid * mid` overflows a 32-bit `int` from 46 341 upwards,
+`10**18` are all safe. In Java or C++ a product like `mid * mid` overflows a 32-bit `int` from 46,341 upward,
 and you would use `long`. Second, `//` rounds down for negative numbers too: `-5 // 2` is -3, where Java and
-C++ give -2 because they round towards zero. If a range of candidates includes negative numbers, the Java form
+C++ give -2 because they round toward zero. If a range of candidates includes negative numbers, the Java form
 `(lo + hi) / 2` can therefore be equal to `hi`, and the loop never ends. The form `lo + (hi - lo) / 2` is safe
 there. Third, a function defined inside another function, as `feasible` is, can read the variables of the
 outer function without any extra syntax.
@@ -434,7 +434,7 @@ the boundary loop, and the result.
 
 ::: explain
 A function must return the smallest number of minutes in which some machines finish a number of jobs. Each
-machine needs at most 1 000 000 minutes per job, and there are at most 1 000 000 jobs. One colleague starts the
+machine needs at most 1,000,000 minutes per job, and there are at most 1,000,000 jobs. One colleague starts the
 binary search with `hi = min(per_job) * jobs`, another with `hi = 10**18` "to be safe". Is the second bound
 wrong? Compare what the two cost, and say what `hi` has to guarantee.
 ---
@@ -444,7 +444,7 @@ enough. It costs more rounds: about 60 calls of `feasible` where the tight bound
 less than twice the work, which is why a generous bound is acceptable and a bound that is too small is not.
 :::
 
-## How to recognise it
+## How to recognize it
 
 The problem asks for a number, not for a position: "the smallest capacity that is enough", "the shortest time
 in which", "the largest distance such that it still", "make the largest share as small as possible". Three

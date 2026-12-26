@@ -74,7 +74,7 @@ def price_changes(
 # The twist: one structure is not enough. The sets answer "which names?" (difference and intersection), the
 #   dicts answer "what price?" for a name. Deciding which question goes to which structure is the exercise.
 # The slow version loops over `new` and searches `old` for each name. It is correct, and on two lists of
-#   60 000 entries it can make 3 600 000 000 comparisons.
+#   60,000 entries it can make 3,600,000,000 comparisons.
 # Shorter spellings worth knowing: `after.keys() - before.keys()` works without `set(...)`, because the keys
 #   of a dict already behave like a set. A version without any set also works:
 #   `sorted(name for name in after if name not in before)`; `in` on a dict is O(1) on average.

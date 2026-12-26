@@ -117,7 +117,7 @@ def multi_head_attention(
 # -----
 # * Cost: O(B H T S Dh) time for the two matmuls, O(B H T S) memory for the weights. Quadratic
 #   memory in sequence length is what FlashAttention removes (tiling + online softmax, never
-#   materialising the T x S matrix).
+#   materializing the T x S matrix).
 # * Why 1/sqrt(d): if q and k entries are i.i.d. with unit variance, q.k has variance d. Without the
 #   scale, logits grow like sqrt(d), the softmax saturates to one-hot, and its gradients vanish.
 #   With heads, the scale uses the head size Dh, not D.

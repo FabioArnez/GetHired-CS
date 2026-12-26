@@ -73,7 +73,7 @@ def edit_distance(a: Sequence, b: Sequence) -> int:
 # Notes
 # -----
 # Complexity: O(n * m) time, O(n * m) space for the table. Every cell reads its left, upper
-#   and upper-left neighbours, so two rows suffice (O(min(n, m)) space after swapping so that
+#   and upper-left neighbors, so two rows suffice (O(min(n, m)) space after swapping so that
 #   b is the shorter one; the distance is symmetric):
 #     prev = list(range(m + 1))
 #     for i in range(1, n + 1):
@@ -92,7 +92,7 @@ def edit_distance(a: Sequence, b: Sequence) -> int:
 # Common bugs:
 #   * Base cases left at 0: then "" vs "abc" returns 0.
 #   * Adding 1 when the elements match.
-#   * Mislabelling insert/delete: harmless for the number (both cost 1) but wrong for the
+#   * Mislabeling insert/delete: harmless for the number (both cost 1) but wrong for the
 #     S/D/I breakdown of WER.
 #
 # Follow-ups interviewers ask:

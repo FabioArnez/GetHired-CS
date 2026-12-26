@@ -5,7 +5,7 @@ Similar: "implement cross-entropy", "why is BCEWithLogits stable?", distillation
 Why it matters: losses are where numerical stability, masking and conventions bite. You will
 be asked to write cross-entropy with label smoothing, explain BCE-with-logits' stable form,
 implement focal loss for imbalanced detection, and use KL divergence for distillation or
-calibration without getting the argument order of F.kl_div backwards. For uncertainty work
+calibration without getting the argument order of F.kl_div backward. For uncertainty work
 (calibration, OoD), knowing exactly what these losses compute is part of the job.
 
 Problem
@@ -24,7 +24,7 @@ and must be differentiable.
     (as PyTorch does).
   * `bce_with_logits(logits, targets)`: any shape, targets in [0, 1] (soft labels allowed),
     mean over all elements. Value AND gradient must be finite and correct for logits like
-    +-1e4, and the gradient must also be right at logits exactly 0 (zero-initialised heads
+    +-1e4, and the gradient must also be right at logits exactly 0 (zero-initialized heads
     produce them; formulas built from max(x, 0) and |x| get a wrong subgradient there).
   * `focal_loss(logits, targets, gamma=2.0, alpha=0.25)`: binary focal loss (Lin et al. 2017),
     mean over all elements. With p = sigmoid(logits) and y = targets in {0, 1}:

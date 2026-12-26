@@ -61,7 +61,7 @@ bucket 2:   []
 bucket 3:   [ [11, "green"] ]                11 % 8 = 3
 bucket 4:   []
 bucket 5:   []
-bucket 6:   [ [22, "grey"] ]                 22 % 8 = 6
+bucket 6:   [ [22, "gray"] ]                 22 % 8 = 6
 bucket 7:   []
 ```
 
@@ -189,7 +189,7 @@ number. What does one `get(key)` cost now?
 - [ ] O(1): the bucket is found with one calculation, as always :: Finding the bucket is one step, true. But `get` must then find the key inside the bucket. How many pairs does that bucket hold here?
 - [x] O(n): all n pairs are in one chain, and `get` compares the keys one after another :: Right. The map has turned into a plain list with extra work. "O(1) on average" rests on the hash function spreading the keys over the buckets. Nothing in the map itself can make up for a hash function that does not.
 - [ ] O(log n): the map doubles its buckets as it fills, so the chain is halved again and again :: Doubling splits a chain only when its keys have different hashes. Here every key has the same hash, so all of them land in one bucket of the larger table again.
-- [ ] O(1) amortised: a slow lookup is rare, as a growing step is :: Growing is rare because it happens once per doubling. Here every single lookup scans the full chain, so there are no cheap lookups to average with.
+- [ ] O(1) amortized: a slow lookup is rare, as a growing step is :: Growing is rare because it happens once per doubling. Here every single lookup scans the full chain, so there are no cheap lookups to average with.
 :::
 
 ::: quiz

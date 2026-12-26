@@ -112,12 +112,12 @@ def fpr_at_tpr(scores: np.ndarray, labels: np.ndarray, tpr_level: float = 0.95) 
 # >>> HIDE
 # Notes
 # -----
-# * Complexity: O(n log n) for the sort, O(n) afterwards. The brute-force Mann-Whitney AUROC is
+# * Complexity: O(n log n) for the sort, O(n) afterward. The brute-force Mann-Whitney AUROC is
 #   O(n_pos * n_neg); a rank-based O(n log n) alternative is
 #   AUROC = (sum of positive ranks - n_pos (n_pos + 1) / 2) / (n_pos n_neg) with average ranks for ties.
 # * Ties are the classic bug: sorting and stepping one sample at a time makes the curve depend on
 #   the arbitrary order within a tie group (a constant score can give AUROC 0 or 1 instead of 0.5).
-#   Quantised or verbalised confidences (LLMs saying "80%") have huge tie groups.
+#   Quantized or verbalized confidences (LLMs saying "80%") have huge tie groups.
 # * AUPR definitions differ: average precision (step-wise, used here and by sklearn) vs trapezoidal
 #   area under the PR curve (optimistic: linear interpolation in PR space is not achievable, Davis &
 #   Goadrich 2006). Say which one you report.

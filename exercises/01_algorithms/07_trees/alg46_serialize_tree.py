@@ -1,4 +1,4 @@
-"""alg46 · Serialise and Deserialise a Binary Tree  (hard · 35 min)
+"""alg46 · Serialize and Deserialize a Binary Tree  (hard · 35 min)
 
 Pattern: pre-order DFS with null markers + a token iterator      Similar: LeetCode 297
 Why it matters: a design question in miniature. You choose a format, argue why it is

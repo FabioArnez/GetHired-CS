@@ -1,6 +1,6 @@
 // llab03 · Build a Linked Deque
 //
-// All values are `i32`. Two neighbours lead to every node, and a `Box` has only one owner. So the usual way in safe
+// All values are `i32`. Two neighbors lead to every node, and a `Box` has only one owner. So the usual way in safe
 // Rust is this: all nodes live in one vector, and `prev` and `next` are positions in that vector. The two sentinels
 // are the nodes at the positions `HEAD` and `TAIL`. A push returns the position of its new node, and `remove` and
 // `move_to_front` receive one. The nodes of removed values may stay in the vector. `len(d)` is `len()`. A pop from an
@@ -114,7 +114,7 @@ impl LinkedDeque {
         self.nodes.len() - 1
     }
 
-    /// Put `node` between two neighbours: four links. The neighbours arrive as arguments, so they were read before any
+    /// Put `node` between two neighbors: four links. The neighbors arrive as arguments, so they were read before any
     /// link changed.
     fn link_between(&mut self, node: usize, before: usize, after: usize) {
         self.nodes[node].prev = before;
@@ -123,7 +123,7 @@ impl LinkedDeque {
         self.nodes[after].prev = node;
     }
 
-    /// Take `node` out: its two neighbours point at each other. The sentinels guarantee that both exist.
+    /// Take `node` out: its two neighbors point at each other. The sentinels guarantee that both exist.
     fn unlink(&mut self, node: usize) {
         let Node { prev, next, .. } = self.nodes[node];
         self.nodes[prev].next = next;
@@ -141,7 +141,7 @@ impl LinkedDeque {
 // * A list of free positions lets a push use the place of a removed node again. Then an old position may mean another
 //   node. Libraries solve this with a counter in every place (a "generation"): the crates slab and slotmap.
 // * The other design is Option<Rc<RefCell<Node>>> for next and Weak for prev. With Rc in both directions, two
-//   neighbours keep each other alive and are never freed. Every access needs a borrow(), checked while the program
+//   neighbors keep each other alive and are never freed. Every access needs a borrow(), checked while the program
 //   runs.
 // * `let Node { prev, next, .. } = self.nodes[node];` copies the two numbers out, so the following lines may change
 //   the vector.

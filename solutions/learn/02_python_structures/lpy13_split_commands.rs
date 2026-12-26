@@ -24,7 +24,7 @@ pub fn split_commands(stream: &[i32], sizes: &HashMap<i32, usize>) -> Vec<Vec<i3
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forwards.
+// Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forward.
 // * stream[i..end] is a view and copies nothing; to_vec makes the copy. A function that returns Vec<&[i32]> would need
 //   no copy at all: the commands are then loans from the stream.
 // * In a damaged stream `end` may lie behind the end of the slice. Python's slice is then too short, and here the

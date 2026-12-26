@@ -78,12 +78,12 @@ function md(text) {
 
 // Markdown with LaTeX: protect $...$ and $$...$$ from the Markdown parser, then let KaTeX render them.
 function mdMath(text) {
-  const maths = [];
+  const math = [];
   const src = (text || "").replace(/\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g, (m) => {
-    maths.push(m);
-    return `@@MATH${maths.length - 1}@@`;
+    math.push(m);
+    return `@@MATH${math.length - 1}@@`;
   });
-  return md(src).replace(/@@MATH(\d+)@@/g, (_, i) => esc(maths[Number(i)]));
+  return md(src).replace(/@@MATH(\d+)@@/g, (_, i) => esc(math[Number(i)]));
 }
 function renderMath(el) {
   if (window.renderMathInElement) {
@@ -97,11 +97,11 @@ function renderMath(el) {
   }
 }
 
-// ----------------------------------------------------------------------------- syntax colours in rendered Markdown
+// ----------------------------------------------------------------------------- syntax colors in rendered Markdown
 
-// Code in Markdown (problem statements, hints, guides, cheat sheets, Notes, flashcards) is coloured with the editor's
+// Code in Markdown (problem statements, hints, guides, cheat sheets, Notes, flashcards) is colored with the editor's
 // own tokenizers, run over plain text (no editor needed); ```bash blocks and shell commands get a small shell
-// colouring. Colours are the --tk-* tokens in style.css, for light and dark themes.
+// coloring. Colors are the --tk-* tokens in style.css, for light and dark themes.
 const LANGS = {
   python: { name: "Python", mode: { name: "python", version: 3 } },
   cpp: { name: "C++", mode: "text/x-c++src" },
@@ -248,7 +248,7 @@ function colorCode(root, home = "python") {
   });
 }
 
-// Markdown just rendered into `root`: colour its code, then link exercise ids.
+// Markdown just rendered into `root`: color its code, then link exercise ids.
 function enhance(root, home) {
   if (root.closest("#guide")) codeTabs(root); // lessons may put two languages side by side on purpose
   colorCode(root, home);
@@ -1290,12 +1290,12 @@ function failedCall(c) {
   const x = c.call;
   if (!x) return "";
   const lang = S.detail ? S.detail.lang : "python";
-  const colour = (code) => (window.CodeMirror ? codeHtml(code, lang) : esc(code));
+  const color = (code) => (window.CodeMirror ? codeHtml(code, lang) : esc(code));
   const row = (label, html) => `<span class="fc-label">${label}</span><code class="hl">${html}</code>`;
-  let rows = row("Call", colour(nativeCall(x.code, lang)));
+  let rows = row("Call", color(nativeCall(x.code, lang)));
   if (x.raised) rows += row("Stopped with", esc(x.raised));
-  else if (x.changed) rows += row("Left behind", colour(nativeCall(x.changed, lang)));
-  else rows += row("Returned", colour(nativeCall(x.returned, lang)));
+  else if (x.changed) rows += row("Left behind", color(nativeCall(x.changed, lang)));
+  else rows += row("Returned", color(nativeCall(x.returned, lang)));
   return `<div class="failed-call">${rows}</div>
     ${x.tripped ? `<p class="small">The test could not go on with what came back (${esc(x.tripped)}). Look at the type and the shape of your result first.</p>` : ""}
     ${x.tryable ? `<button class="to-try">Open this call in Try it</button>` : ""}`;
@@ -1649,7 +1649,7 @@ async function showToday() {
   const cards = Math.min(t.cards.done, t.cards.target);
   let html = `<h1>Today · ${esc(when)}</h1>`;
   if (t.mock) html += `<div class="banner warn">A mock round is running. <a href="#mock">Go to the round</a></div>`;
-  html += `<p class="muted">Your daily session from PLAN.md, about 90 minutes. Items tick off as you complete them.</p>`;
+  html += `<p class="muted">Your daily session from PLAN.md, about 90 minutes. Items get checked off as you complete them.</p>`;
   const ln = t.learn;
   if (ln && ln.total && !t.mock && (ln.next || ln.reviews_due)) {
     const rows = [];
@@ -1800,7 +1800,7 @@ function renderMockSetup(summary) {
   const tracks = S.list ? S.list.tracks : [];
   $("#mock").innerHTML = `${summary ? renderMockSummary(summary) : ""}
     <h1>Mock interview</h1>
-    <p>Practise under interview conditions: random problems, fresh stubs and one shared countdown. <b>Hints, the reference solution, the pattern guide, the cheat sheets and the lessons are locked</b> until you finish the round; <b>Try it</b> and <b>Run tests</b> stay available, as in most real interviews.</p>
+    <p>Practice under interview conditions: random problems, fresh stubs and one shared countdown. <b>Hints, the reference solution, the pattern guide, the cheat sheets and the lessons are locked</b> until you finish the round; <b>Try it</b> and <b>Run tests</b> stay available, as in most real interviews.</p>
     <section class="card form">
       <label>Track <select id="mk-track"><option value="">Any track</option>${tracks
         .map((t) => `<option value="${t.id}"${t.id === "01_algorithms" ? " selected" : ""}>${esc(t.name)}</option>`)

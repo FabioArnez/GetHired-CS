@@ -1,6 +1,6 @@
 ## In C++
 
-The steps are the same. A `map` from a node to a `vector` of neighbours is the adjacency list, a `set` holds the marks,
+The steps are the same. A `map` from a node to a `vector` of neighbors is the adjacency list, a `set` holds the marks,
 and a `vector` is the stack.
 
 ```cpp run like=trace1
@@ -14,7 +14,7 @@ int main() {
     while (!stack.empty()) {     // 4. repeat until nothing waits
         char node = stack.back();  // 2. take a node
         stack.pop_back();
-        for (char nb : adj[node]) {  // 3. look at each neighbour
+        for (char nb : adj[node]) {  // 3. look at each neighbor
             if (!seen.contains(nb)) {
                 seen.insert(nb);
                 stack.push_back(nb);
@@ -29,7 +29,7 @@ In most interview problems the nodes are the numbers 0 to n - 1. Then no hashing
 
 ```cpp
 int n = 5;
-vector<vector<int>> adj(n);  // adj[u]: the neighbours of u
+vector<vector<int>> adj(n);  // adj[u]: the neighbors of u
 vector<bool> seen(n);        // seen[u]: has u been marked?
 adj[3].push_back(4);
 adj[4].push_back(3);
@@ -40,6 +40,6 @@ Three things to know:
 - `adj[node]` on a map inserts an empty list for a name that is missing. The walk then goes on without a complaint. With
   `adj.at(node)` a wrong name raises an error, and `at` also works on a `const` map.
 - A recursive walk needs a call for every node of the path. The stack of a program is usually about 8 MB, and when it is
-  full the program stops without an exception. For a chain of 100 000 nodes, use a stack of your own.
+  full the program stops without an exception. For a chain of 100,000 nodes, use a stack of your own.
 - A recursive walk inside a function is written `function<void(int)> visit = [&](int node) { ... };`. With `auto` in
   place of the type, the lambda cannot use its own name.

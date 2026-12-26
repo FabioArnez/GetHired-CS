@@ -94,7 +94,7 @@ def middle_value(head):             # head must be a node
 
 The lessons on two pointers (two1) used the same word for something else: there a pointer was an index into a
 Python list, and the two started at opposite ends and closed in. A singly linked list can only be walked
-forwards from the head, so here both pointers start at the head. What keeps them apart is speed, or, later in
+forward from the head, so here both pointers start at the head. What keeps them apart is speed, or, later in
 this lesson, a head start.
 
 Here is the loop on the list 10 → 20 → 30 → 40 → 50, which has five nodes, and on the same list with a sixth
@@ -483,7 +483,7 @@ pointer ends on the last node, where `fast.next` is `None`. With an even number 
 test has to catch both.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for two pointers on a linked list when a problem asks for a place that you would compute from the length:
 "the middle", "the second half", "the k-th from the end", "the last k nodes". The words "one pass" and "O(1)

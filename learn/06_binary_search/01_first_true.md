@@ -136,7 +136,7 @@ A reminder: `lambda i: nums[i] >= 7` is a small function without a name. It take
 An **invariant** is a statement that is true every time the loop comes back to its `while` line. This loop has
 one, and it is worth knowing by heart:
 
-**Every position to the left of `lo` fails the test. Every position from `hi` onwards passes it.**
+**Every position to the left of `lo` fails the test. Every position from `hi` onward passes it.**
 
 ```text
 position     0  ...  lo-1 | lo  ...  hi-1 | hi  ...  n-1
@@ -147,7 +147,7 @@ test         no  no   no  |   not known   | yes  yes  yes
 - **`hi = mid`** runs only when `mid` passes. The answers switch once, so everything right of `mid` passes too.
 - **`lo = mid + 1`** runs only when `mid` fails. Then everything left of `mid` fails too.
 - **At the end** `lo == hi`, so the part that is not known is empty: everything left of `lo` fails and
-  everything from `lo` onwards passes. That makes `lo` the first position that passes. If `lo` is `n`, no
+  everything from `lo` onward passes. That makes `lo` the first position that passes. If `lo` is `n`, no
   position passes.
 
 Here is the loop on that list with the test `nums[i] > 7`, one row per round:
@@ -287,11 +287,11 @@ times n can be halved before nothing is left:
 
 | n positions | rounds, at most |
 |---|---|
-| 1 000 | 10 |
-| 1 000 000 | 20 |
-| 1 000 000 000 | 30 |
+| 1,000 | 10 |
+| 1,000,000 | 20 |
+| 1,000,000,000 | 30 |
 
-For a million positions the loop runs 19 or 20 times, wherever the boundary is: 2²⁰ = 1 048 576 is the first
+For a million positions the loop runs 19 or 20 times, wherever the boundary is: 2²⁰ = 1,048,576 is the first
 power of two above a million. In an interview say "**O(log n) calls of the test, O(1) extra space**". If one
 call of the test costs more than O(1), multiply: the total is O(log n) times the cost of one call.
 
@@ -329,7 +329,7 @@ for search in (first_true_scan, first_true):
 ```
 
 ::: quiz
-A test answers no, ..., no, yes, ..., yes along 1 000 000 positions, and one call of it takes a full second,
+A test answers no, ..., no, yes, ..., yes along 1,000,000 positions, and one call of it takes a full second,
 because it starts a slow machine. In the worst case, about how long does a binary search for the first yes need?
 
 - [ ] About 12 days: every position has to be tested once :: That is a scan from the left when the boundary is at the far end: a million seconds. Halving does not test every position.
@@ -379,7 +379,7 @@ The two library functions of the sorting lesson are `first_true` with a fixed te
 | `bisect.bisect_right(nums, x)` | `nums[i] > x` | the first position whose value is greater than `x` |
 
 For a plain sorted list, call the library: it is tested and fast. Write the template yourself when the test is
-anything else: a call to a function, a comparison with a neighbour, a calculation on `mid`. The next two lessons
+anything else: a call to a function, a comparison with a neighbor, a calculation on `mid`. The next two lessons
 are about such tests. Many interviewers also ask for the loop itself, which is one more reason to be able to
 write it without hesitation.
 
@@ -444,17 +444,17 @@ Now the whole loop on your own. Find a boundary first, then work out what it tel
 ::: explain
 A binary search for the first position that passes a test keeps a range from `lo` to `hi` and starts with
 `hi = n`, although `n` is not a valid position. Say what the loop knows, at the start of every round, about the
-positions to the left of `lo` and about the positions from `hi` onwards. Then use that to explain why starting
+positions to the left of `lo` and about the positions from `hi` onward. Then use that to explain why starting
 with `hi = n` is right, and why the test is never called with `n`.
 ---
-Every position to the left of `lo` fails the test, and every position from `hi` onwards passes it. Starting with
-`hi = n` claims nothing, because there is no position from `n` onwards, and it keeps `n` in the range as the
+Every position to the left of `lo` fails the test, and every position from `hi` onward passes it. Starting with
+`hi = n` claims nothing, because there is no position from `n` onward, and it keeps `n` in the range as the
 answer "no position passes". The test is only called with `mid`, which is rounded down and so always smaller
 than `hi`: it never reaches `n`. When `lo` meets `hi`, everything to the left fails and everything from there on
 passes, so `lo` is the first position that passes, or `n` if there is none.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for the boundary template when the data is sorted and the question is about a place, not about a value:
 "the first position where", "the last one before", "how many are smaller than", "how many lie between", "where

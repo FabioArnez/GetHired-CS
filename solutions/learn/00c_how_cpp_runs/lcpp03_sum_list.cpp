@@ -19,6 +19,6 @@ long long sum_list(ListNode* head) {
 // -----
 // Complexity: O(n) time, O(1) extra space.
 // * `head` is the function's own copy of a pointer. Moving it along changes nothing for the caller.
-// * With `int total` the additions overflow. That is undefined behaviour, and the gym stops the program there.
+// * With `int total` the additions overflow. That is undefined behavior, and the gym stops the program there.
 // * A for loop does the same: for (ListNode* p = head; p; p = p->next) total += p->val;
 // <<< HIDE

@@ -2,7 +2,7 @@
 
 Pattern: 1-D DP, "look at the last step"                         Similar: LeetCode 70
 Why it matters: the hello-world of dynamic programming. It is small enough to show the whole
-path (recursion -> memoisation -> bottom-up -> two variables) in a few minutes, which is
+path (recursion -> memoization -> bottom-up -> two variables) in a few minutes, which is
 exactly what an interviewer wants to hear before a harder DP.
 
 Problem

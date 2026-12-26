@@ -39,7 +39,7 @@ use std::collections::{BTreeMap, BTreeSet, BinaryHeap, HashMap, HashSet, VecDequ
 | `bisect_left(nums, x)` | `nums.partition_point(\|&y\| y < x)` |
 | `a[i], a[j] = a[j], a[i]` | `a.swap(i, j);` |
 | `float("inf")` | `i32::MAX`, `i64::MAX`, `f64::INFINITY` |
-| `x // 2` for a negative `x` | `/` rounds towards zero, `div_euclid` rounds down here |
+| `x // 2` for a negative `x` | `/` rounds toward zero, `div_euclid` rounds down here |
 
 ## Parameters and loops
 
@@ -198,7 +198,7 @@ let mut f: Vec<f64> = vec![2.5, -1.0];
 f.sort_by(|a, b| a.total_cmp(b));
 f;                                                              // -> [-1.0, 2.5]
 v.sort_unstable();                                              // a little faster, no extra memory
-v.dedup();                                                      // removes equal neighbours
+v.dedup();                                                      // removes equal neighbors
 v.iter().rev().take(2).collect::<Vec<_>>();                     // -> [3, 2]
 ```
 
@@ -279,7 +279,7 @@ v.iter().take_while(|&&x| x < 3).count();                               // -> 2
 
 ```rust
 7 / 2;                                 // -> 3
--7 / 2;                                // -> -3  towards zero
+-7 / 2;                                // -> -3  toward zero
 -7 % 3;                                // -> -1  the sign of the left number
 (-7i32).rem_euclid(3);                 // -> 2  never negative
 100_000i64 * 100_000;                  // -> 10000000000
@@ -470,7 +470,7 @@ pub fn next_greater(nums: &[i32]) -> Vec<i32> {
 }
 ```
 
-A table for memoised recursion: pass `memo: &mut HashMap<(usize, usize), i64>` along, or write the loop from the bottom up.
+A table for memoized recursion: pass `memo: &mut HashMap<(usize, usize), i64>` along, or write the loop from the bottom up.
 
 ## Traps and compiler errors
 

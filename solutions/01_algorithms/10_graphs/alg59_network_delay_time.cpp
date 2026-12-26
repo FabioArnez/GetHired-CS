@@ -5,7 +5,7 @@
 
 int network_delay_time(const vector<vector<int>>& times, int n, int k) {
     // >>> SOLUTION
-    vector<vector<pair<int, int>>> graph(n + 1);  // node -> (neighbour, weight); nodes start at 1
+    vector<vector<pair<int, int>>> graph(n + 1);  // node -> (neighbor, weight); nodes start at 1
     for (const auto& edge : times) graph[edge[0]].emplace_back(edge[1], edge[2]);
 
     vector<int> dist(n + 1, INT_MAX);  // the best time found so far

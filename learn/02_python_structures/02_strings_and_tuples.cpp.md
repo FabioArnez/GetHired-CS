@@ -26,7 +26,7 @@ bool first = job < pair<int, string>{2, "wait"};  // true: 2 == 2, then "send" <
 
 | Python | C++ | cost |
 |---|---|---|
-| `s += c` | `s += c` | O(1), amortised |
+| `s += c` | `s += c` | O(1), amortized |
 | `s[a:b]` | `s.substr(a, b - a)`: a start and a **length** | O(b - a) |
 | `s.find(t)`, -1 if absent | `s.find(t)`, `string::npos` if absent | O(n * m) at worst |
 | `int(s)`, `str(n)` | `stoi(s)`, `to_string(n)` | O(length) |

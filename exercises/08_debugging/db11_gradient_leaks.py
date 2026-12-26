@@ -15,23 +15,23 @@ A SimSiam-style head is trained on top of a PRETRAINED backbone that must stay f
 
   * `make_optimizer(model, lr=0.05)`: freezes `model.backbone` (its parameters must not require grad)
     and returns SGD (momentum 0.9, weight decay 1e-4) over the parameters that are still trainable.
-  * `l2_normalise(v, eps=1e-8)`: v / max(||v||, eps) along the last dim. Differentiable, and it must not
+  * `l2_normalize(v, eps=1e-8)`: v / max(||v||, eps) along the last dim. Differentiable, and it must not
     modify its input.
   * `simsiam_loss(model, x1, x2)`: the loss above; the stop-gradient means the target branch z is
     treated as a constant, so gradients reach the projector only through p.
-  * `train_step(model, opt, x1, x2)` (given): one optimiser step, returns the loss.
+  * `train_step(model, opt, x1, x2)` (given): one optimizer step, returns the loss.
 
 Observed: within about 50 steps the projector outputs blow up to inf (the logged loss reads -0.0 or
 nan), and the weights of the "frozen" backbone have changed by orders of magnitude.
-torch.autograd.gradcheck fails on l2_normalise. A colleague who patched the normalisation reports the
-next layer of symptoms: the loss now drops to -1 within 50 steps while all normalised outputs become
+torch.autograd.gradcheck fails on l2_normalize. A colleague who patched the normalization reports the
+next layer of symptoms: the loss now drops to -1 within 50 steps while all normalized outputs become
 the same vector (collapse), and the backbone still drifts. There are exactly 3 bugs.
 
 What the tests check
 --------------------
   * After make_optimizer and a few training steps: backbone parameters unchanged and without
     gradients, projector and predictor parameters changed.
-  * l2_normalise: values and gradients equal those of F.normalize; the input is left untouched.
+  * l2_normalize: values and gradients equal those of F.normalize; the input is left untouched.
   * simsiam_loss: value and parameter gradients equal a reference with an explicit stop-gradient.
 """
 
@@ -55,7 +55,7 @@ def make_optimizer(model: SiameseNet, lr: float = 0.05) -> torch.optim.Optimizer
     return torch.optim.SGD(params, lr=lr, momentum=0.9, weight_decay=1e-4)
 
 
-def l2_normalise(v: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
+def l2_normalize(v: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
     v.data /= v.data.norm(dim=-1, keepdim=True).clamp_min(eps)
     return v
 
@@ -66,7 +66,7 @@ def simsiam_loss(model: SiameseNet, x1: torch.Tensor, x2: torch.Tensor) -> torch
     p1, p2 = model.predictor(z1), model.predictor(z2)
 
     def neg_cos(p: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
-        return -(l2_normalise(p) * l2_normalise(z)).sum(dim=-1).mean()
+        return -(l2_normalize(p) * l2_normalize(z)).sum(dim=-1).mean()
 
     return 0.5 * (neg_cos(p1, z2) + neg_cos(p2, z1))
 

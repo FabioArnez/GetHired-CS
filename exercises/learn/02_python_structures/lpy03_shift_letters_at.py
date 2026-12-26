@@ -7,7 +7,7 @@ Problem
 -------
 `text` contains only the lowercase letters a to z. `moves` is a list of tuples `(position, shift)`. Each move
 replaces the letter at `position` by the letter `shift` places further on in the alphabet. After z comes a
-again. A negative shift goes backwards, and before a comes z.
+again. A negative shift goes backward, and before a comes z.
 
 The moves are applied in order. The same position may appear in several moves; a later move starts from the
 letter that the earlier moves left there.

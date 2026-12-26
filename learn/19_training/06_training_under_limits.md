@@ -75,7 +75,7 @@ second.backward()  #? w.grad.item()
 ```
 
 After the first part `.grad` is unfinished: a third of the batch is still missing. Only after the last part is it the
-gradient of the whole batch, and only then may the optimiser use it.
+gradient of the whole batch, and only then may the optimizer use it.
 :::
 
 Share means share of whatever the loss averages over. In a language model that is tokens without padding, so two parts with
@@ -109,7 +109,7 @@ parameters of a module at once.
 
 What you save depends on where the frozen part stands. If it comes **first**, nothing inside it requires a gradient, so
 nothing is recorded there and its inner outputs are not kept. If it comes **last**, its own parameters get no gradient, but
-the way back to the trainable part leads through it and must be recorded. In both cases the optimiser keeps no averages for
+the way back to the trainable part leads through it and must be recorded. In both cases the optimizer keeps no averages for
 the frozen parameters, because it skips every parameter whose `.grad` is `None`.
 
 ::: quiz
@@ -127,7 +127,7 @@ Freezing covers parameters only. Batch norm also keeps **running statistics**, a
 seen. They are buffers, and in training mode every forward pass changes them, without any gradient:
 
 ::: predict
-In training mode, `nn.BatchNorm1d` moves its running mean by one tenth of the way towards the mean of the batch. It starts
+In training mode, `nn.BatchNorm1d` moves its running mean by one tenth of the way toward the mean of the batch. It starts
 at 0. What does this print?
 
 ```python
@@ -219,13 +219,13 @@ has to be in it, and that is more than the weights:
 | what | where it is | what happens without it |
 |---|---|---|
 | parameters and buffers | `state_dict()` of the model | you start again; without the buffers, evaluation is wrong |
-| the optimiser's state | its own `state_dict()` | its averages start again at 0, and the loss jumps |
+| the optimizer's state | its own `state_dict()` | its averages start again at 0, and the loss jumps |
 | the schedule's state | its own `state_dict()` | the learning rate starts its warm-up again |
 | step and epoch | two whole numbers | the run stops at the wrong time |
 | random generators | a state you can read and set | other dropout masks: as good, but not the same run |
 | the place in the data | epoch and batches done | some examples come twice, others not at all |
 
-The optimiser is the one that people forget. This is what Adam holds for one parameter of shape (2, 3). Before the first step,
+The optimizer is the one that people forget. This is what Adam holds for one parameter of shape (2, 3). Before the first step,
 `state` is empty.
 
 ```text
@@ -277,7 +277,7 @@ before the stop. Then the loss jumps up and needs dozens of steps to recover. Wh
 - [ ] The running statistics of batch norm :: They are used in eval mode. If they are missing, the evaluation is wrong at first. The loss in training mode does not read them.
 - [ ] The state of the random generator :: Then the run sees other dropout masks and perhaps other batches. That changes the noise in the loss, and it does not make it jump.
 - [ ] The step number :: With a schedule, a wrong step would mean a wrong learning rate. Here the learning rate is constant.
-- [x] The state of the optimiser :: The weights are right, so the first loss is. But the running averages are empty, and the first steps have the full length of `lr` for every parameter.
+- [x] The state of the optimizer :: The weights are right, so the first loss is. But the running averages are empty, and the first steps have the full length of `lr` for every parameter.
 :::
 
 **Random generators.** A generator is a long, fixed sequence of numbers and a position in it. Its state can be read and put
@@ -291,7 +291,7 @@ on nothing but the seed and the epoch number. The number of batches done says th
 ## What it costs
 
 - **Accumulation with k parts**: the same computing, about 1/k of the memory for layer outputs, and as much as before for
-  parameters, gradients and optimiser.
+  parameters, gradients and optimizer.
 - **A checkpoint with Adam**: three times the size of the parameters. For a billion parameters in `float32` that is 12 GB.
 
 ## Your turn
@@ -330,16 +330,16 @@ mode, whose means come from 8 examples and not from 32. It differs if the parts 
 part, or with different numbers of tokens in a loss per token. Clipping each part on its own would change it too.
 :::
 
-## How to recognise it
+## How to recognize it
 
-The signals: "out of memory", "only the head should learn", "what does layer 3 put out?", "the job was killed at step 40 000".
+The signals: "out of memory", "only the head should learn", "what does layer 3 put out?", "the job was killed at step 40,000".
 Ask, in this order, what the loss averages over, whether the frozen part has buffers, who removes the hook, and which numbers
 the next step reads.
 
-Accumulation does not help when the parameters and the optimiser's state fill the memory on their own, or when a single
+Accumulation does not help when the parameters and the optimizer's state fill the memory on their own, or when a single
 example is too large.
 
 In the gym, "Gradient Accumulation, Checkpoints and Reproducibility" (pt15) asks for a step in parts and for a resume that is
 exact to the last bit. "Forward Hooks: Capturing Intermediate Features" (pt14) turns the three habits into a tool for any
 layer. "Parameter Groups: No-Decay Sets, LR Multipliers, Freezing" (pt11) freezes parameters by name and keeps them out of
-the optimiser.
+the optimizer.

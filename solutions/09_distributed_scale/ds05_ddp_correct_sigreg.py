@@ -3,7 +3,7 @@
 Skills: sufficient statistics across ranks, differentiable all_reduce, shared randomness     Similar: wm03, LeJEPA
 Why it matters: SIGReg (LeJEPA, LeWorldModel) compares the empirical characteristic function of projected
 embeddings with the Gaussian one. It is a BATCH statistic, so under DDP each GPU sees only B/W samples and
-the naive port silently changes the regulariser: wrong batch size N, statistics averaged after a nonlinearity,
+the naive port silently changes the regularizer: wrong batch size N, statistics averaged after a nonlinearity,
 different random projections per GPU, a gradient scale that shrinks with the GPU count. "Make your SIGReg
 correct on 64 GPUs" is a natural follow-up to implementing it.
 
@@ -141,7 +141,7 @@ def sigreg_ddp(proj_local: torch.Tensor, A: torch.Tensor) -> torch.Tensor:
 #       Write err ~ delta^2 + noise/B, with delta the population deviation from the Gaussian ECF.
 #       Then S = N * err ~ N delta^2 + O(1), but mean_r S_r ~ (N / W) delta^2 + O(1): the part
 #       that measures non-Gaussianity is diluted W times while the noise floor stays, so the
-#       regulariser quietly weakens as you add GPUs (and it is a different function to optimise).
+#       regularizer quietly weakens as you add GPUs (and it is a different function to optimize).
 #   (2) N = local batch size: the statistic is scaled by B_r instead of N, i.e. by 1/W on average.
 #   (3) different A on each rank (torch.randn with the global RNG, seeded per rank for augmentation):
 #       the sums being added then belong to different directions, which is meaningless. Seeding

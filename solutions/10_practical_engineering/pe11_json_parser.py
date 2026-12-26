@@ -267,7 +267,7 @@ def parse(text: str):
 # -----
 # Complexity: O(n) time; O(depth) stack plus the output.
 # Scannerless vs tokenizer: here each rule reads characters directly (scannerless). The classic alternative is
-#   a lexer producing tokens ('{', ',', STRING, NUMBER, ...) and a parser consuming them. Tokenising is cleaner
+#   a lexer producing tokens ('{', ',', STRING, NUMBER, ...) and a parser consuming them. Tokenizing is cleaner
 #   for big grammars and gives good error positions per token; for JSON, whose tokens are unambiguous from the
 #   first character, scannerless is shorter. Say which you chose and why.
 # Grammar to code: one function per rule, decide with ONE character of lookahead (LL(1)). JSON needs no backtracking;
@@ -282,7 +282,7 @@ def parse(text: str):
 #   explicit stack of containers - a state machine that pushes on '[' / '{' and pops on the closer.
 # Other follow-ups: streaming / incremental parse of huge files (generator of events, like SAX vs DOM); pretty
 #   error messages with line and column (count '\n' before the position); parse_float/parse_int hooks; big ints
-#   (Python ints are unbounded, JSON in JavaScript is not); serialisation (`dumps`) with proper escaping and
+#   (Python ints are unbounded, JSON in JavaScript is not); serialization (`dumps`) with proper escaping and
 #   round-trip property tests (parse(dumps(x)) == x), which is exactly how the tests here check you.
 # Related: pe01 (class design with edge cases), alg for stack-based parsing (balanced brackets).
 # <<< HIDE

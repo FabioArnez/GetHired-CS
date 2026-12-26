@@ -31,7 +31,7 @@ pub fn longest_few_zeros(nums: &[i32], k: usize) -> usize {
 // -----
 // Complexity: O(n) time, because left only moves forward. O(1) extra space.
 // * With k = 0 the window can be empty: left is right + 1. Then right - left + 1 panics on the subtraction, while
-//   right + 1 - left is 0. With usize, add first and subtract afterwards.
+//   right + 1 - left is 0. With usize, add first and subtract afterward.
 // * nums[left..=right] includes both ends. For an empty window, left == right + 1, that slice is allowed and empty.
 // * The type of zeros comes from the comparison with k: the compiler makes it a usize.
 // <<< HIDE

@@ -5,7 +5,7 @@ Kind: complete the missing lines. The loop is given.
 
 Problem
 -------
-`roads` is a weighted graph: a dict from every node to a list of `(neighbour, cost)` pairs, one for each road
+`roads` is a weighted graph: a dict from every node to a list of `(neighbor, cost)` pairs, one for each road
 that leaves the node. Roads are one-way, costs are never negative, and every node is a key of the dict.
 
 Return the nodes whose cheapest route from `start` costs at most `budget`, in sorted order. `start` itself

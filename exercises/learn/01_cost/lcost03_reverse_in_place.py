@@ -30,6 +30,6 @@ def reverse_in_place(nums: list[int]) -> None:
         # 3. swap the items at i and j. No new list: two items change places.
         # TODO: your code here
         raise NotImplementedError
-        # 4. move both indices one place towards the middle.
+        # 4. move both indices one place toward the middle.
         # TODO: your code here
         raise NotImplementedError

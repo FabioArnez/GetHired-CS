@@ -86,7 +86,7 @@ def ceil_value(sorted_nums: list[int], x: int) -> int | None:
 # >>> HIDE
 # Notes
 # -----
-# The one fact to memorise: for sorted a,
+# The one fact to memorize: for sorted a,
 #     bisect_left(a, x)  == number of elements <  x  (first index with a[i] >= x)
 #     bisect_right(a, x) == number of elements <= x  (first index with a[i] >  x)
 #   Everything else follows. For a missing x the two are equal; for present x they bracket

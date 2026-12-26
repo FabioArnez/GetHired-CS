@@ -39,10 +39,10 @@ def test_single_characters_and_spaces():
     check("a b")  # the space is a character like any other
 
 
-def test_left_edge_never_moves_backwards():
+def test_left_edge_never_moves_backward():
     # At the final "a", the earlier "a" (index 0) is already outside the window [2, 3].
     got = m.length_of_longest_substring("abba")
-    assert got == 2, f'length_of_longest_substring("abba") = {got}, expected 2 (did left move backwards?)'
+    assert got == 2, f'length_of_longest_substring("abba") = {got}, expected 2 (did left move backward?)'
     check("tmmzuxt")
     check("dvdf")
 

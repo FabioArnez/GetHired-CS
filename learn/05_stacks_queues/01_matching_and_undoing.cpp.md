@@ -36,6 +36,6 @@ Three things to know:
 
 - `pop()` and `pop_back()` return nothing. Read the top first, **as a copy**: `auto x = st.top(); st.pop();`. With
   `auto& x` the name refers to an element that no longer exists.
-- `top()`, `back()` and `pop()` on an empty stack are undefined behaviour. No exception tells you about a closer without an
+- `top()`, `back()` and `pop()` on an empty stack are undefined behavior. No exception tells you about a closer without an
   opener, so test `empty()` whenever the input may be wrong.
 - `'3'` is the number 51. `ch - '0'` gives 3. There is no `times * text` for strings either, hence the loop.

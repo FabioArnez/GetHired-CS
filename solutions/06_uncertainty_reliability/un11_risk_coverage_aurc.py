@@ -3,8 +3,8 @@
 Skills: sorting, cumulative sums, tie groups with np.unique (NumPy)     Similar: Geifman et al. 2019 (AURC)
 Why it matters: "let the model abstain when unsure" is the most deployable use of uncertainty,
 and the risk-coverage curve is how safety teams evaluate it. The exercise trains the sorting +
-cumsum pattern and a principled treatment of ties, which matter a lot for quantised or
-verbalised (LLM) confidences.
+cumsum pattern and a principled treatment of ties, which matter a lot for quantized or
+verbalized (LLM) confidences.
 
 Problem
 -------
@@ -91,7 +91,7 @@ def aurc(confidence: np.ndarray, loss: np.ndarray) -> float:
 #   rise from ~0 at low coverage. Report an operating point too: "risk at 80% coverage" or "coverage at
 #   2% risk" is what a deployment decision needs.
 # * Ties: a stable sort silently breaks ties by input order, so the curve (and AURC) changes if you
-#   shuffle the data: a real bug with quantised confidences, few-bit models, or LLMs that say "90%".
+#   shuffle the data: a real bug with quantized confidences, few-bit models, or LLMs that say "90%".
 #   Expected risk under random tie-breaking (equivalently: linear interpolation of the cumulative loss
 #   inside each group) is order-free. Pessimistic/optimistic tie-breaking bound it.
 # * AURC is the mean over k of risk_k (the discrete version; a trapezoid over coverage differs only

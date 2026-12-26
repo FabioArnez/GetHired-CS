@@ -120,7 +120,7 @@ def flow_matching_loss(
     x0 = torch.randn(actions.shape, generator=generator, dtype=actions.dtype)  # noise end of the path
     t = torch.rand(B, generator=generator, dtype=actions.dtype)  # one time per chunk
     x_t, u = linear_path(x0, actions, t)
-    # Conditional FM: regress onto the per-pair velocity. Its minimiser is the MARGINAL field
+    # Conditional FM: regress onto the per-pair velocity. Its minimizer is the MARGINAL field
     # v*(x, t, obs) = E[x1 - x0 | x_t = x, obs], which transports N(0, I) to p(actions | obs).
     return F.mse_loss(model(x_t, t, obs), u)
     # <<< SOLUTION
@@ -168,7 +168,7 @@ def train_flow_policy(
 #   regression returns E[a | o], the average of the modes, which can be an invalid action (straight into
 #   the obstacle). A generative head samples ONE mode per chunk, and chunking (rl12) keeps it committed.
 # * Why the conditional loss works (Lipman et al., 2023; Liu et al., 2022): we regress onto u = x1 - x0 of
-#   a single random (noise, data) pair, but the MSE minimiser is the conditional mean
+#   a single random (noise, data) pair, but the MSE minimizer is the conditional mean
 #   v*(x, t, o) = E[x1 - x0 | x_t = x, o], the marginal velocity field whose ODE maps N(0, I) at t = 0 to
 #   the data distribution at t = 1 (same marginals as the random straight lines). The gradients of the
 #   conditional and marginal losses are equal, so the conditional one is all you need. Consequence: the
@@ -178,7 +178,7 @@ def train_flow_policy(
 #       sampling; Diffusion Policy trains with 100 DDPM steps and samples with ~10 DDIM steps on the real
 #       robot, predicting 16 actions and executing 8 before replanning.
 #     - FM: continuous t, a straight (linear) path, velocity prediction, deterministic ODE sampling. With a
-#       Gaussian x0 it is a diffusion model under a particular schedule and parameterisation: from x_t and
+#       Gaussian x0 it is a diffusion model under a particular schedule and parameterization: from x_t and
 #       v you get x1_hat = x_t + (1 - t) v and eps_hat = x_t - t v. Its appeal is simplicity (no schedule
 #       tables, no posterior variances) and fairly straight trajectories, so few Euler steps suffice.
 #     - For a single target point a (a Dirac), v*(x, t) = (a - x) / (1 - t) and ONE Euler step from t = 0
@@ -210,9 +210,9 @@ def train_flow_policy(
 #       (mostly aleatoric) signal, and disagreement across modes is the multimodality itself; the ODE also
 #       gives exact log-likelihoods via the instantaneous change of variables (trace of dv/dx), usable as
 #       an OoD score (with the usual caveats of likelihood-based OoD detection).
-#     - "Why not a Gaussian mixture or discretised tokens?" GMMs need the number of modes and are hard to
-#       train in high dimensions; tokenised actions (RT-2, OpenVLA, FAST) handle multimodality through the
-#       categorical distribution but pay in autoregressive decoding latency and quantisation.
+#     - "Why not a Gaussian mixture or discretized tokens?" GMMs need the number of modes and are hard to
+#       train in high dimensions; tokenized actions (RT-2, OpenVLA, FAST) handle multimodality through the
+#       categorical distribution but pay in autoregressive decoding latency and quantization.
 #     - "What about classifier-free guidance?" Drop the condition some of the time during training and mix
 #       conditional / unconditional velocities at sampling, as in ar15.
 # * Related: rl12 (action chunking, temporal ensembling), ar15 (DDPM), ar16 (AdaLN-Zero conditioning),

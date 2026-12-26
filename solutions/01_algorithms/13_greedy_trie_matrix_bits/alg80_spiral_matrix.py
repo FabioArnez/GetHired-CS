@@ -38,7 +38,7 @@ from __future__ import annotations
 # >>> HIDE
 HINTS = [
     "Keep four boundaries: top, bottom, left, right (inclusive). One lap = top row, right column, "
-    "bottom row reversed, left column upwards; after each side, move that boundary inwards.",
+    "bottom row reversed, left column upward; after each side, move that boundary inward.",
     "Loop while top <= bottom and left <= right. After walking the top row, top += 1; after the "
     "right column, right -= 1; and so on.",
     "The bug to avoid: when only one row (or one column) is left, the bottom-row (left-column) pass "
@@ -90,14 +90,14 @@ def spiral_order(matrix: list[list[int]]) -> list[int]:
 #     out = []
 #     while matrix:
 #         out += matrix[0]                              # take the top row
-#         matrix = [list(r) for r in zip(*matrix[1:])][::-1]   # rotate the rest counter-clockwise
+#         matrix = [list(r) for r in zip(*matrix[1:])][::-1]   # rotate the rest counterclockwise
 #   Neat to mention; the tests use it as the reference.
 #
 # Follow-ups interviewers ask:
 #   * Fill an n x n matrix with 1..n^2 in spiral order (LeetCode 59)?  Same boundaries, write
 #     instead of read.
-#   * Counter-clockwise, or starting from another corner?  Change the order of the four passes.
-#   * Spiral from the centre outwards (LeetCode 885)?  Step lengths 1, 1, 2, 2, 3, 3, ... with
+#   * Counterclockwise, or starting from another corner?  Change the order of the four passes.
+#   * Spiral from the center outward (LeetCode 885)?  Step lengths 1, 1, 2, 2, 3, 3, ... with
 #     direction vectors, skipping cells outside the grid.
 # Related: alg79 (rotate an image), alg65 (grid DFS).
 # <<< HIDE

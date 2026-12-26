@@ -5,7 +5,7 @@ Similar: Tensor Puzzles 12 to 21 (srush/Tensor-Puzzles)
 Why it matters: masks, scatter-adds and bucketing are the loop-free forms of "if", "add each
 item into its group" and "which bin is this in?". They run through ML code: padding masks for
 variable-length sequences, token or action histograms, segment sums in graph networks and
-object-centric world models, discretising continuous actions, depths or returns into bins.
+object-centric world models, discretizing continuous actions, depths or returns into bins.
 Building them from nothing but tables and matmuls makes you see the one-hot matrix hidden inside
 each library call, which is exactly what "how would you do this without a loop?" probes.
 
@@ -203,7 +203,7 @@ def bucketize(v: torch.Tensor, boundaries: torch.Tensor) -> torch.Tensor:
 #   and c + 1 == cumsum[k]. Each column has at most one 1, so v @ table puts v[k] into slot c and
 #   leaves 0 where nothing lands." That is stable stream compaction, and "a prefix sum gives every
 #   survivor its output address" is the standard parallel algorithm behind boolean masking.
-# * Cost: compress, pad_to, bincount, scatter_add and bucketize all materialise an O(n * j) table
+# * Cost: compress, pad_to, bincount, scatter_add and bucketize all materialize an O(n * j) table
 #   (n inputs times j slots or boundaries), and the @ does O(n * j) work, where the real
 #   operations need O(n) (plus O(n log m) for bucketize's binary search). With a 50k-token
 #   vocabulary and a 4k-token batch, the one-hot table for bincount is 2 * 10^8 int64 entries,
@@ -222,7 +222,7 @@ def bucketize(v: torch.Tensor, boundaries: torch.Tensor) -> torch.Tensor:
 # * Follow-ups: "bucketize with right=False?" -> count boundaries strictly below v: use >.
 #   "Batched sequence_mask for attention?" -> keep = arange(T)[None, :] < lengths[:, None], then
 #   keep[:, None, None, :] for (B, H, Tq, Tk) scores. "Differentiable histogram?" -> replace the
-#   hard one-hot with a soft assignment (softmax over negative distances to bin centres).
+#   hard one-hot with a soft assignment (softmax over negative distances to bin centers).
 #   "Inverse of flatten?" -> unflatten: out[r, c] = a[r * j + c], index with outer-style tables.
 # * Related: pt17 (part I, do it first), pt03 (bincount via scatter_add_, segment_mean via
 #   index_add_), np04 (indexing drills), np05 (einsum: a one-hot table times values is

@@ -27,7 +27,7 @@ Examples
 
 Aim for
 -------
-Vectorised code, no Python loops. Write logsumexp first and reuse it.
+Vectorized code, no Python loops. Write logsumexp first and reuse it.
 """
 
 from __future__ import annotations

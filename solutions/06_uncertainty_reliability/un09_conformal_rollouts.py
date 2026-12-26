@@ -110,7 +110,7 @@ def coverage(errors: np.ndarray, radii: np.ndarray) -> tuple[np.ndarray, float]:
 #   the state distribution (you calibrated on a data-collection policy but act with the planner), under
 #   sim-to-real shift, or if you calibrate on overlapping windows of one long trajectory.
 # * Why this matters for world models (calibrated imagination): model-based planning (MPC/MPPI over a
-#   JEPA-style latent world model) optimises through imagined rollouts; compounding error makes step h
+#   JEPA-style latent world model) optimizes through imagined rollouts; compounding error makes step h
 #   increasingly unreliable. Horizon-wise conformal radii turn "the model might be wrong" into a
 #   calibrated tube around every imagined state: use it to truncate the planning horizon where the radius
 #   exceeds a task tolerance, to constrain plans so that the tube avoids unsafe regions (a
@@ -120,7 +120,7 @@ def coverage(errors: np.ndarray, radii: np.ndarray) -> tuple[np.ndarray, float]:
 # * Follow-ups:
 #     - "Shift between calibration and deployment?" Weighted conformal with density-ratio weights, or
 #       online adaptive conformal (ACI) that updates alpha_t from the observed miscoverage.
-#     - "Per-dimension intervals instead of a ball?" Use a max-over-dimensions normalised score, or a
+#     - "Per-dimension intervals instead of a ball?" Use a max-over-dimensions normalized score, or a
 #       Bonferroni over H * D coordinates (wide), or ellipsoids with a learned covariance.
 #     - "How many calibration trajectories?" Conditional on one calibration draw, coverage is
 #       Beta(k, n + 1 - k) distributed (continuous scores): at alpha = 0.1 its sd is about 1% for

@@ -14,12 +14,12 @@ summary = "Build numbers that remember how they were made, and a `backward` that
 
 ## What you will build, and why
 
-In the lesson "A gradient by hand, and how to check it" you went backwards through a loss on paper: multiply along a
+In the lesson "A gradient by hand, and how to check it" you went backward through a loss on paper: multiply along a
 path, add where paths meet. In "What autograd records" PyTorch did it for you, from the record it had written, which is
 also called the **graph**. In this lab you write that machine yourself, for single numbers. It is about eighty lines long.
 
 There are two reasons to do this once. Interviewers like the task ("write a minimal autograd"), because it shows in half
-an hour whether someone understands the chain rule, graphs and classes. And afterwards `backward()` holds no secrets: why
+an hour whether someone understands the chain rule, graphs and classes. And afterward `backward()` holds no secrets: why
 gradients add up, why training needs so much memory, why a gradient has to be set to zero.
 
 This is how the finished class is used:
@@ -178,7 +178,7 @@ from c too and still owes it 7. Had c gone early, a and b would have been told a
 One more thing to plan for. A mean over 5000 examples is a chain of 5000 additions, and the graph is as deep as the chain is
 long. A `backward` that calls itself for each parent goes one call deeper with every operation, and Python stops at about
 1000 calls inside each other. Write it with a loop and a list of numbers to visit. A test of the last step goes back over
-20 000 operations.
+20,000 operations.
 
 ## Build it
 

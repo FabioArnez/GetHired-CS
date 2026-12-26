@@ -1,6 +1,6 @@
 """ar19 · Beam Search Decoding  (medium · 35 min)
 
-Skills: top-k over a flattened (beam x vocab) grid, length normalisation     Similar: HF generate(num_beams=k), GNMT
+Skills: top-k over a flattened (beam x vocab) grid, length normalization     Similar: HF generate(num_beams=k), GNMT
 Why it matters: "write beam search" is prep-book canon for LLM coding rounds (your interview bank lists
 it under ML coding as generic canon, not as a reported company question) and the natural follow-up to
 sampling (ar10). It tests index bookkeeping, finished-hypothesis handling and a stopping rule you can justify.
@@ -33,7 +33,7 @@ tokens and raw score 0, and an empty `finished` list. For t = 1, 2, ..., max_len
   1. Call step_logprobs ONCE, on every live prefix [bos] + tokens stacked into an (N, t) LongTensor.
   2. Candidates: every live hypothesis extended by every token id, N * V of them, with
      raw score = parent raw score + log-prob of the new token. Rank them by raw score, best first.
-     (They all have length t, so this is also the ranking by normalised score.)
+     (They all have length t, so this is also the ranking by normalized score.)
   3. A candidate ending in eos goes to `finished` (with score raw / lp(t)) if it ranks among the first
      beam_size candidates, and is dropped otherwise. The new live beam is made of the beam_size best
      candidates that do NOT end in eos (fewer if there are not that many), so the beam stays full even
@@ -95,11 +95,11 @@ import torch
 
 # >>> HIDE
 HINTS = [
-    "Keep two lists: live hypotheses (tokens, raw score) and finished ones (tokens, normalised score). At step t "
+    "Keep two lists: live hypotheses (tokens, raw score) and finished ones (tokens, normalized score). At step t "
     "build torch.tensor([[bos] + toks for toks in live_tokens]) -> (N, t) and call step_logprobs once.",
     "Score every extension at once: cand = live_scores[:, None] + logp, shape (N, V). Flatten it and take a top-k; "
     "flat index i came from parent i // V and token i % V. All candidates have length t, so raw scores rank them "
-    "exactly like normalised scores.",
+    "exactly like normalized scores.",
     "Walk the top candidates best first, with their rank. At most N <= beam_size of them end in eos (one per "
     "parent), so the top 2 * beam_size always contain enough non-eos ones. eos with rank < beam_size -> finished "
     "with score raw / lp(t); non-eos -> the next beam, until it holds beam_size hypotheses.",
@@ -188,9 +188,9 @@ def beam_search(
 #   must REORDER it every step: cache = cache[parent_idx], because the new beam's rows descend from arbitrary
 #   old rows (and a parent can have several children). Forgetting this reorder is the classic beam-search bug.
 # * Why rank by raw score inside a step: every candidate has the same length t, so lp(t) is a common positive
-#   factor. Normalisation only matters when comparing hypotheses of DIFFERENT lengths: finished ones against
+#   factor. Normalization only matters when comparing hypotheses of DIFFERENT lengths: finished ones against
 #   each other and against what the live ones might still reach.
-# * Why the length penalty exists: every token adds a log-prob <= 0, so raw scores favour short outputs. With
+# * Why the length penalty exists: every token adds a log-prob <= 0, so raw scores favor short outputs. With
 #   big beams, exact-ish search often returns very short or even empty translations ("beam search curse";
 #   Koehn & Knowles 2017; Stahlberg & Byrne 2019 found the empty string is often the model's mode). GNMT's lp
 #   (alpha = 0.6 is a common default) divides that bias away. HF's `length_penalty` uses score / len**alpha, and

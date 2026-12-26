@@ -1,8 +1,8 @@
 """np22 · The Epps–Pulley Normality Statistic  (hard · 35 min)
 
 Skills: empirical characteristic functions, quadrature, 3-axis broadcasting    Similar: LeJEPA / LeWorldModel SIGReg
-Why it matters: this statistic is the core of SIGReg, the regulariser of LeJEPA and LeWorldModel:
-embeddings are pushed towards an isotropic Gaussian by testing random 1-D projections against
+Why it matters: this statistic is the core of SIGReg, the regularizer of LeJEPA and LeWorldModel:
+embeddings are pushed toward an isotropic Gaussian by testing random 1-D projections against
 N(0, 1). Coding it from scratch, and explaining why it works (characteristic functions,
 Cramér–Wold, minibatch bias, quadrature error), is exactly the kind of depth a world-model lab
 expects from someone who works on JEPA theory.
@@ -31,7 +31,7 @@ The integrand is even in t, so it is computed on [0, t_max] and doubled (LeWorld
         statistic = N * sum_k err(t_k) * weights[k].
   * sliced_epps_pulley(z, n_directions, rng, t_max=3.0, n_points=17) -> float
         z (N, D). Draw a (D, M) matrix of standard normal directions (M = n_directions) with
-        `rng`, normalise each column to unit length, project: z @ A is (N, M). Compute the 1-D
+        `rng`, normalize each column to unit length, project: z @ A is (N, M). Compute the 1-D
         statistic of every column at once (no Python loop over directions) and return their mean.
 
 Examples
@@ -49,7 +49,7 @@ Shapes
 
 Aim for
 -------
-O(N M K) time, fully vectorised. Be ready to explain every factor: the 2 (symmetry), the halved
+O(N M K) time, fully vectorized. Be ready to explain every factor: the 2 (symmetry), the halved
 endpoints (trapezoid), the extra exp(-t^2/2) (the weight w), and the leading N.
 """
 
@@ -125,13 +125,13 @@ def sliced_epps_pulley(
 # * Cramér–Wold: the law of a random vector Z in R^D is determined by the laws of all 1-D projections
 #   a^T Z, because psi_Z(s a) = psi_{a^T Z}(s). So "every unit projection is N(0, 1)" <=> Z ~ N(0, I).
 #   SIGReg tests only M random directions per step, but resamples them every step, so over
-#   training every direction gets tested. Normalising the directions matters: for unit a and
-#   Z ~ N(0, I), a^T Z is exactly N(0, 1); unnormalised Gaussian directions have |a|^2 ~ D.
+#   training every direction gets tested. Normalizing the directions matters: for unit a and
+#   Z ~ N(0, I), a^T Z is exactly N(0, 1); unnormalized Gaussian directions have |a|^2 ~ D.
 # * The O(1/N) minibatch bias: E|psi_N(t) - phi(t)|^2 = |psi(t) - phi(t)|^2 + (1 - |psi(t)|^2) / N
 #   (expand |psi_N|^2 = (1/N^2) sum_{j,k} cos(t (x_j - x_k)); the N diagonal terms contribute 1/N).
 #   So EP / N over-estimates the population distance by an O(1/N) amount, and even perfectly Gaussian
 #   data has E[EP] = integral (1 - e^{-t^2}) e^{-t^2/2} dt ~ 1.05 (t_max = 3): a noise floor, not
-#   zero. The bias term favours large |psi| (concentrated data), but its weight relative to the
+#   zero. The bias term favors large |psi| (concentrated data), but its weight relative to the
 #   population term vanishes as N grows. Dropping the diagonal (a U-statistic) removes it.
 # * Quadrature bias. Truncation to [-t_max, t_max]: the integrand is >= 0, so cutting the tails can
 #   only UNDER-estimate, by at most 4 N * integral_{|t|>t_max} w (about 0.027 N for t_max = 3);

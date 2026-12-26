@@ -41,7 +41,7 @@ from datetime import datetime, timedelta
 from pathlib import Path
 
 from gymlib import state as st
-from gymlib.catalog import EXERCISES, TESTS, Exercise, find, gym_catalog, load_catalog, localise, matches_track, track_name
+from gymlib.catalog import EXERCISES, TESTS, Exercise, find, gym_catalog, load_catalog, localize, matches_track, track_name
 from gymlib import service as svc
 from gymlib.langs import LANGS, PYTHON
 from gymlib.langs import parse as parse_lang
@@ -105,7 +105,7 @@ def get(ex_id: str, lang: str | None = None) -> Exercise:
 def selected(track: str | None) -> list[Exercise]:
     """Exercises that match the filter. Without a filter: the practice exercises, not the ones inside lessons."""
     lang = st.lang(st.load())
-    exs = [localise(e, lang) for e in (load_catalog()[0] if track else gym_catalog()) if matches_track(e, track)]
+    exs = [localize(e, lang) for e in (load_catalog()[0] if track else gym_catalog()) if matches_track(e, track)]
     if not exs:
         die(f"No exercises match {track!r}. Try: python gym.py list")
     return exs
@@ -418,7 +418,7 @@ def cmd_mock(args) -> None:
         if ex.id in result["backups"]:
             print(dim(f"         previous attempt saved to {result['backups'][ex.id]}"))
     print(dim("\n  Rules: hints, solutions and pattern guides are locked until you finish the round."))
-    print(dim("  Clarify → examples → brute force → optimise → code → test by hand → complexity."))
+    print(dim("  Clarify → examples → brute force → optimize → code → test by hand → complexity."))
     print(dim("  Check each one with: python gym.py test ID    Finish with: python gym.py mock --end"))
 
 
@@ -586,7 +586,7 @@ def cmd_cheat(args) -> None:
 
 
 def _render_block(block: str) -> str:
-    """Markdown block for the terminal: code without its fences, indented and coloured; inline code coloured too."""
+    """Markdown block for the terminal: code without its fences, indented and colored; inline code colored too."""
     if block.startswith("```"):
         lang = block.splitlines()[0][3:].strip()
         code = "\n".join(block.splitlines()[1:-1])
@@ -596,7 +596,7 @@ def _render_block(block: str) -> str:
 
 
 def _color_python(code: str) -> str:
-    """ANSI colours for a Python snippet, from the stdlib tokenizer; plain text if it does not tokenize."""
+    """ANSI colors for a Python snippet, from the stdlib tokenizer; plain text if it does not tokenize."""
     import builtins
     import io
     import keyword
@@ -802,7 +802,7 @@ def _inline(text: str) -> str:
 
 
 def _print_md(text: str, indent: str = "  ") -> None:
-    """Lesson prose for the terminal: headings in bold, code blocks coloured, the rest as written."""
+    """Lesson prose for the terminal: headings in bold, code blocks colored, the rest as written."""
     code: list[str] | None = None
     for line in text.split("\n"):
         if line.lstrip().startswith("```"):

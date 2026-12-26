@@ -50,5 +50,5 @@ int ladder_length(const string& begin_word, const string& end_word, const vector
 //   invalid, but not references. A reference into a vector does not survive a push_back that makes it grow.
 // * The other standard solution: an unordered_set of the unvisited words, and for each position all 26 letters. It is
 //   shorter, and erase(word) returns 1 if the word was there: test and mark in one step.
-// * Words this short fit into the string object itself (small string optimisation), so copies need no allocation.
+// * Words this short fit into the string object itself (small string optimization), so copies need no allocation.
 // <<< HIDE

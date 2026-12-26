@@ -1,18 +1,18 @@
 # 03 · Sliding window
 
 Turn an O(n²) scan over all subarrays `(i, j)` into O(n) by moving two indices, `left` and `right`,
-only forwards, and keeping a small summary of the current window (a count, a sum, a dict of counts,
+only forward, and keeping a small summary of the current window (a count, a sum, a dict of counts,
 a deque).
 
-## Recognise it
+## Recognize it
 
 - The input is a **sequence** (array or string) and the question is about a **contiguous** piece of it:
   "longest / shortest substring such that…", "maximum of every window of size k", "best time to…".
 - There is a validity condition on the window, and it is **monotone**: if a window is valid, every
   smaller window inside it is valid too (or, for "shortest" problems, every larger window is valid).
-  That monotonicity is what lets `left` move forwards only.
+  That monotonicity is what lets `left` move forward only.
 - The brute force would be "for every start i, for every end j…" and you can already see that most of
-  the work is repeated between neighbouring windows.
+  the work is repeated between neighboring windows.
 
 When it does **not** work: sums with negative numbers ("subarray sum equals k" with negatives) break
 monotonicity. Use prefix sums + a hash map there instead (alg08).
@@ -68,7 +68,7 @@ for i, x in enumerate(nums):
 ## Why it is O(n) (say this out loud)
 
 `right` advances n times. `left` also only advances, and never past `right`, so the inner `while`
-runs at most n times **in total** over the whole loop, not n times per step. Amortised O(1) per step.
+runs at most n times **in total** over the whole loop, not n times per step. Amortized O(1) per step.
 The same argument covers the deque: each index is appended once and popped at most once.
 
 ## Common bugs
@@ -76,7 +76,7 @@ The same argument covers the deque: each index is appended once and popped at mo
 - Window length off by one: it is `right - left + 1`.
 - Forgetting to update the state when `left` moves (decrement the count of `s[left]` **before**
   `left += 1`).
-- Moving `left` backwards when jumping with a "last seen" index (`"abba"` in alg15): only jump if the
+- Moving `left` backward when jumping with a "last seen" index (`"abba"` in alg15): only jump if the
   previous occurrence is inside the window.
 - Recording the answer at the wrong moment (after shrinking in a "shortest" problem records an
   invalid window).

@@ -64,7 +64,7 @@ def test_sigma_scale_recovers_known_factor(factor):
     )
 
 
-def test_sigma_scale_minimises_nll_compared_with_a_grid():
+def test_sigma_scale_minimizes_nll_compared_with_a_grid():
     (mu, sigma, y), _ = split(2000, 0, seed=2, sigma_factor=0.6, noise="t3")
     s = m.fit_sigma_scale(mu, sigma, y)
     grid = np.exp(np.linspace(np.log(0.2), np.log(10.0), 2000))

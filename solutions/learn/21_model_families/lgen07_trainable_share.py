@@ -70,13 +70,13 @@ def expected_miss(log_a: torch.Tensor, u: torch.Tensor, seen: torch.Tensor) -> t
 # Notes
 # -----
 # Complexity: O(batch * draws).
-# The twist: there is no centre and no width. What makes the gradient pass is not the form "centre + width * noise", it
+# The twist: there is no center and no width. What makes the gradient pass is not the form "center + width * noise", it
 #   is that the draw is a smooth function of the parameter while the noise is held fixed. Reading a cumulative curve
-#   backwards gives such a function for many distributions.
+#   backward gives such a function for many distributions.
 # With many draws the result approaches the exact expectation: E[x] = a / (a + 1) and E[x^2] = a / (a + 2), so the
 #   expected miss is a / (a + 2) - 2 * seen * a / (a + 1) + seen^2. The tests use this. In a real model there is no such
 #   formula, because a network stands between the draw and the loss, and often a single draw per example has to do.
-# exp keeps the parameter positive for every output of the network. Its price: a step of the optimiser changes `a` by a
+# exp keeps the parameter positive for every output of the network. Its price: a step of the optimizer changes `a` by a
 #   factor and not by an amount.
 # Pitfall: u ** (1 / a) with `a` of shape (batch,) stretches along the draws. That is an error for most shapes, and a
 #   wrong result without an error when batch equals draws.

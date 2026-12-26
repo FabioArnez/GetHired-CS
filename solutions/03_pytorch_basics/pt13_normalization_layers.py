@@ -1,8 +1,8 @@
-"""pt13 · Normalisation Layers: LayerNorm, RMSNorm, BatchNorm1d  (medium · 30 min)
+"""pt13 · Normalization Layers: LayerNorm, RMSNorm, BatchNorm1d  (medium · 30 min)
 
-Skills: reductions with keepdim, biased vs unbiased variance, buffers, train/eval behaviour
+Skills: reductions with keepdim, biased vs unbiased variance, buffers, train/eval behavior
 Similar: "implement LayerNorm / BatchNorm" (classic ML coding question)
-Why it matters: normalisation layers are small enough to write in an interview and full of
+Why it matters: normalization layers are small enough to write in an interview and full of
 details interviewers check: which axes are reduced, biased variance in the forward pass but
 unbiased in BatchNorm's running estimate, eps inside the square root, running statistics as
 buffers updated without gradients, and the train/eval switch. RMSNorm is what modern LLMs use.
@@ -12,23 +12,23 @@ Problem
 Write three modules that match PyTorch exactly (the tests load PyTorch's state_dict into
 yours and compare outputs and gradients). Keep these parameter/buffer names.
 
-  * `MyLayerNorm(normalized_shape: int, eps=1e-5, elementwise_affine=True)`: normalise over
+  * `MyLayerNorm(normalized_shape: int, eps=1e-5, elementwise_affine=True)`: normalize over
     the LAST dimension: y = (x - mean) / sqrt(var + eps) * weight + bias, with the biased
     variance (divide by D). weight = ones(D), bias = zeros(D); with elementwise_affine=False
     no parameters at all.
-  * `MyRMSNorm(normalized_shape: int, eps=None, elementwise_affine=True)`: no centring, no bias:
+  * `MyRMSNorm(normalized_shape: int, eps=None, elementwise_affine=True)`: no centering, no bias:
     y = x / sqrt(mean(x^2 over last dim) + eps) * weight, weight = ones(D). eps=None means
     torch.finfo(x.dtype).eps (so it depends on the input dtype), like nn.RMSNorm.
   * `MyBatchNorm1d(num_features: int, eps=1e-5, momentum=0.1)`: input (N, C) or (N, C, L);
     statistics per channel C over all other axes. Parameters weight = ones(C), bias = zeros(C);
     buffers running_mean = zeros(C), running_var = ones(C), num_batches_tracked = tensor(0)
     (int64).
-      - training mode: normalise with the batch mean and BIASED batch variance; then update
+      - training mode: normalize with the batch mean and BIASED batch variance; then update
             running_mean = (1 - momentum) * running_mean + momentum * batch_mean
             running_var  = (1 - momentum) * running_var  + momentum * batch_var_UNBIASED
         (unbiased: divide by n - 1, n = number of values per channel) and add 1 to
         num_batches_tracked. The buffer updates must not be tracked by autograd.
-      - eval mode: normalise with running_mean / running_var; update nothing.
+      - eval mode: normalize with running_mean / running_var; update nothing.
 
 Examples
 --------
@@ -137,7 +137,7 @@ class MyBatchNorm1d(nn.Module):
         shape = (1, C) if x.dim() == 2 else (1, C, 1)
         if self.training:
             mean = x.mean(dim=dims)  # (C,)
-            var = x.var(dim=dims, unbiased=False)  # biased: used to normalise this batch
+            var = x.var(dim=dims, unbiased=False)  # biased: used to normalize this batch
             n = x.numel() // C  # values per channel
             with torch.no_grad():  # buffers are statistics, not part of the graph
                 m = self.momentum
@@ -154,9 +154,9 @@ class MyBatchNorm1d(nn.Module):
 # >>> HIDE
 # Notes
 # -----
-# * Which axes: LayerNorm/RMSNorm normalise each token over its features (independent of the
+# * Which axes: LayerNorm/RMSNorm normalize each token over its features (independent of the
 #   batch: identical in train and eval, fine with batch size 1 and variable lengths: the
-#   default in transformers). BatchNorm normalises each channel over the batch (and length):
+#   default in transformers). BatchNorm normalizes each channel over the batch (and length):
 #   it couples samples, needs running statistics for inference, and breaks with tiny batches.
 # * Biased vs unbiased: the forward pass uses the biased batch variance (what the batch
 #   actually has). The running estimate is meant to estimate the population variance, hence
@@ -177,7 +177,7 @@ class MyBatchNorm1d(nn.Module):
 #   fine-tuning a frozen backbone whose BN stats still update; batch size 1 in training
 #   ("Expected more than 1 value per channel when training"); distributed training needs
 #   SyncBatchNorm for correct statistics.
-# * Follow-ups: "GroupNorm?" (normalise over groups of channels per sample, batch-independent);
+# * Follow-ups: "GroupNorm?" (normalize over groups of channels per sample, batch-independent);
 #   "why does pre-LN train more stably than post-LN?" (identity path through the residual
 #   stream); "what is QK-norm?" (RMSNorm on queries and keys to stop attention logit growth).
 # * Related: pt06 (buffers), pt07 (train/eval), pt11 (no decay on norm weights), 04_architectures.

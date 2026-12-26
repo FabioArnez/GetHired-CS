@@ -26,6 +26,6 @@ int character_replacement(const string& s, int k) {
 //   array of 26 is never empty.
 // * Keep the window arithmetic in int. With size_t, a difference that should be negative becomes a huge number, and
 //   the comparison with k is wrong without any warning at run time.
-// * `array<int, 26> count;` without the {} starts with whatever was in memory: undefined behaviour when read.
+// * `array<int, 26> count;` without the {} starts with whatever was in memory: undefined behavior when read.
 // * An unordered_map<char, int> does the same job many times slower: for a small, known alphabet use an array.
 // <<< HIDE

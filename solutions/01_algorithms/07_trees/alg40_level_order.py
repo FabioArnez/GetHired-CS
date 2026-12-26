@@ -147,7 +147,7 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
 #     deque for odd levels).
 #   * Bottom-up order (LeetCode 107)? Reverse the result at the end.
 #   * Average / max of each level (LeetCode 637 / 515)? Reduce `level` instead of storing it.
-#   * Connect each node to its right neighbour (LeetCode 116)? Same loop; link consecutive pops.
+#   * Connect each node to its right neighbor (LeetCode 116)? Same loop; link consecutive pops.
 # Related: alg41 (last element of each level), alg37 (count the levels), alg57 (multi-source
 # BFS by level on a grid).
 # <<< HIDE

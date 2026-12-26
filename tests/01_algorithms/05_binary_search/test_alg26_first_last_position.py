@@ -56,7 +56,7 @@ def test_all_equal_is_logarithmic():
         if time.perf_counter() - start > 1.0:
             raise AssertionError(
                 f"too slow: {k + 1} calls on [7] * {n} took over 1 s; expected O(log n) per call "
-                "(search for the boundaries instead of walking outwards)"
+                "(search for the boundaries instead of walking outward)"
             )
 
 
@@ -72,6 +72,6 @@ def test_large_random_queries():
         q = rng.randrange(-5, 1_005)
         got = m.search_range(nums, q)
         want = [first_seen[q], last_seen[q]] if q in first_seen else [-1, -1]
-        assert got == want, f"search_range(<100 000 sorted values>, {q}) = {got}, expected {want}"
+        assert got == want, f"search_range(<100,000 sorted values>, {q}) = {got}, expected {want}"
         if time.perf_counter() - start > 1.0:
             raise AssertionError(f"too slow: {k + 1} queries took over 1 s; expected O(log n) per call")

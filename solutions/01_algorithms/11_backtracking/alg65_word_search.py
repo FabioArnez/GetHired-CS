@@ -41,11 +41,11 @@ from __future__ import annotations
 # >>> HIDE
 HINTS = [
     "Try every cell as a starting point. From a cell whose letter matches word[k], try to match "
-    "word[k + 1] in each of the 4 neighbours.",
+    "word[k + 1] in each of the 4 neighbors.",
     "A path may not reuse a cell: temporarily overwrite board[r][c] with a marker such as '#' "
     "while you explore from it, then put the letter back.",
     "dfs(r, c, k): return False if out of bounds or board[r][c] != word[k]; return True if "
-    "k == len(word) - 1; otherwise mark, OR over the 4 neighbours with k + 1, restore, return.",
+    "k == len(word) - 1; otherwise mark, OR over the 4 neighbors with k + 1, restore, return.",
 ]
 # <<< HIDE
 
@@ -97,6 +97,6 @@ def exist(board: list[list[str]], word: str) -> bool:
 #     do ONE DFS per cell that walks the trie alongside the grid; prune when the prefix is not
 #     in the trie. Much faster than one search per word.
 #   * Diagonal moves allowed?  8 directions; the 3^L bound becomes 7^L.
-#   * Count the paths instead of a yes/no?  Do not short-circuit; sum over neighbours.
+#   * Count the paths instead of a yes/no?  Do not short-circuit; sum over neighbors.
 # Related: alg62 (backtracking template), alg78 (trie).
 # <<< HIDE

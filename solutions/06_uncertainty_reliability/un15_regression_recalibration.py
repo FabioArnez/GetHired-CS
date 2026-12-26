@@ -17,9 +17,9 @@ applied to new predictions. Do not modify the inputs and do not let gradients fl
 Implement
 
   * fit_sigma_scale(mu, sigma, y) -> float
-        Sigma scaling: the s > 0 that minimises the mean Gaussian NLL of y under N(mu, (s * sigma)^2).
+        Sigma scaling: the s > 0 that minimizes the mean Gaussian NLL of y under N(mu, (s * sigma)^2).
         The recalibrated prediction is N(mu, (s * sigma)^2). There is a closed form (derive it);
-        optimising log s with LBFGS as in un02 is also accepted.
+        optimizing log s with LBFGS as in un02 is also accepted.
   * class QuantileRecalibrator
         Learns a monotone map R: [0, 1] -> [0, 1] such that R(F_i(y)) is calibrated, where
         F_i(y) = Phi((y - mu_i) / sigma_i) is the base model's predicted CDF.
@@ -67,7 +67,7 @@ import torch
 HINTS = [
     "fit_sigma_scale: with r = (y - mu) / sigma, the NLL is mean(log s + log sigma + r^2 / (2 s^2)) + const. "
     "Set its derivative in s to zero.",
-    "s = sqrt(mean(r^2)), the root mean square of the standardised residuals. Detach first and return a float.",
+    "s = sqrt(mean(r^2)), the root mean square of the standardized residuals. Detach first and return a float.",
     "fit: self.pits = torch.sort(torch.special.ndtr((y - mu) / sigma).detach()).values. cdf: "
     "torch.searchsorted(self.pits, p, right=True) is the number of PITs <= p; divide by n.",
     "quantile: q = torch.quantile(self.pits, tau); return mu + sigma * torch.special.ndtri(q).",
@@ -140,11 +140,11 @@ class QuantileRecalibrator:
 # * The view that makes it click: for a location-scale model, Phi^{-1}(u_i) = z_i =
 #   (y_i - mu_i) / sigma_i, so quantile(tau) ~ mu + sigma * (tau-quantile of the calibration z's).
 #   The recalibrated predictive replaces the Gaussian noise by the empirical distribution of
-#   standardised calibration residuals. That is normalised split conformal with one-sided scores
+#   standardized calibration residuals. That is normalized split conformal with one-sided scores
 #   (un08/un09): use the conformal order statistic k = ceil((n + 1)(1 - alpha/2)) on each side
 #   instead of torch.quantile's interpolation and you get a finite-sample coverage guarantee.
 # * Marginal, not conditional: R is a single map shared by every x, so it fixes the average
-#   behaviour only. With shuffled sigmas the test shows 90% marginal coverage, ~100% on the
+#   behavior only. With shuffled sigmas the test shows 90% marginal coverage, ~100% on the
 #   quietest points and far less on the noisiest. Recalibration cannot add information that sigma
 #   lacks: improve sigma (un06 ensembles, heteroscedastic heads), or recalibrate locally (per
 #   sigma-bin or per slice, Mondrian-style; distribution calibration, Song et al. 2019).
@@ -155,7 +155,7 @@ class QuantileRecalibrator:
 #     - the recalibrated distribution is no longer Gaussian: report its quantiles/intervals, and
 #       compute its NLL from the recalibrated density, not from N(mu, sigma^2);
 #     - both maps assume the calibration and deployment distributions match (no guarantee under
-#       shift; refit after fine-tuning or quantisation).
+#       shift; refit after fine-tuning or quantization).
 # * Follow-ups:
 #     - "Which would you use?" Few calibration points or a Gaussian consumer: sigma scaling (one
 #       parameter). Hundreds of points and a wrong noise shape: quantile recalibration. Need a

@@ -4,7 +4,7 @@ Pattern: 0/1 knapsack, boolean DP over reachable sums             Similar: LeetC
 Why it matters: the entry point to the knapsack family. The key moves are reducing the
 question to "is there a subset summing to total / 2?", and the loop direction that makes
 each item usable at most once. The follow-up (a bitset in one big integer) is a nice
-systems-flavoured trick.
+systems-flavored trick.
 
 Problem
 -------

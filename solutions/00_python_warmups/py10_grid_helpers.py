@@ -12,23 +12,23 @@ A grid is a list of rows, each row a list; grid[r][c] is row r, column c. Cells 
   * make_grid(rows: int, cols: int, fill) -> list[list]
       A rows x cols grid filled with `fill`, whose rows are independent lists (changing one
       cell changes only that cell).
-  * neighbours4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
+  * neighbors4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
       The cells directly above, below, left and right of (r, c) that lie inside the grid.
-  * neighbours8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
+  * neighbors8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]
       The same, plus the four diagonal cells. Never include (r, c) itself.
   * transpose(grid: list[list]) -> list[list]
       Rows become columns (works for non-square grids; transpose([]) == []).
   * rotate_clockwise(grid: list[list]) -> list[list]
       Rotate 90 degrees clockwise: a rows x cols grid becomes cols x rows.
 
-The order of the neighbour lists does not matter. transpose and rotate_clockwise return new
+The order of the neighbor lists does not matter. transpose and rotate_clockwise return new
 lists of lists (not tuples) and leave the input unchanged.
 
 Examples
 --------
     make_grid(2, 3, 0)               ->  [[0, 0, 0], [0, 0, 0]]
-    neighbours4(0, 0, 3, 3)          ->  [(1, 0), (0, 1)]              (any order)
-    len(neighbours8(1, 1, 3, 3))     ->  8
+    neighbors4(0, 0, 3, 3)           ->  [(1, 0), (0, 1)]              (any order)
+    len(neighbors8(1, 1, 3, 3))      ->  8
     transpose([[1, 2, 3],
                [4, 5, 6]])           ->  [[1, 4], [2, 5], [3, 6]]
     rotate_clockwise([[1, 2, 3],
@@ -49,7 +49,7 @@ from __future__ import annotations
 HINTS = [
     "make_grid: [[fill] * cols for _ in range(rows)] builds a NEW row each time; [[fill] * cols] * rows "
     "repeats one row object.",
-    "Neighbours: loop over a tuple of (dr, dc) offsets and keep (r + dr, c + dc) when "
+    "Neighbors: loop over a tuple of (dr, dc) offsets and keep (r + dr, c + dc) when "
     "0 <= r + dr < rows and 0 <= c + dc < cols.",
     "zip(*grid) yields the columns as tuples. Clockwise rotation = transpose of the upside-down grid: "
     "[list(row) for row in zip(*grid[::-1])].",
@@ -64,14 +64,14 @@ def make_grid(rows: int, cols: int, fill) -> list[list]:
     # <<< SOLUTION
 
 
-def neighbours4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
+def neighbors4(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
     # >>> SOLUTION
     dirs = ((-1, 0), (1, 0), (0, -1), (0, 1))  # up, down, left, right
     return [(r + dr, c + dc) for dr, dc in dirs if 0 <= r + dr < rows and 0 <= c + dc < cols]
     # <<< SOLUTION
 
 
-def neighbours8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
+def neighbors8(r: int, c: int, rows: int, cols: int) -> list[tuple[int, int]]:
     # >>> SOLUTION
     return [
         (r + dr, c + dc)
@@ -106,12 +106,12 @@ def rotate_clockwise(grid: list[list]) -> list[list]:
 #   bounds check does not crash: it silently reads the wrong cell. Always check 0 <= r < rows.
 # Rotations with zip:
 #   clockwise:         zip(*grid[::-1])
-#   counter-clockwise: zip(*grid) then reverse the rows: [list(r) for r in zip(*grid)][::-1]
+#   counterclockwise: zip(*grid) then reverse the rows: [list(r) for r in zip(*grid)][::-1]
 #   180 degrees:       [row[::-1] for row in grid[::-1]]
 # In-place rotation of an n x n matrix in O(1) extra space (LeetCode 48): transpose in place
 #   (swap g[i][j] and g[j][i] for j > i), then reverse each row.
-# Complexity: O(rows * cols) for make_grid / transpose / rotate; O(1) for the neighbour lists.
-# Follow-ups: BFS shortest path on a grid (10_graphs group) uses exactly neighbours4;
+# Complexity: O(rows * cols) for make_grid / transpose / rotate; O(1) for the neighbor lists.
+# Follow-ups: BFS shortest path on a grid (10_graphs group) uses exactly neighbors4;
 #   "number of islands" is a flood fill using it; diagonal moves change BFS distances to
 #   Chebyshev distance. numpy equivalents: np.full, arr.T, np.rot90(arr, k=-1).
 # <<< HIDE

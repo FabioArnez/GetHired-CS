@@ -66,7 +66,7 @@ own next lesson and its own placement check, and a plan may cover one of them. S
 part stand together in the course.
 
 Libraries: the standard library only in `algorithms`; NumPy only in the NumPy modules (`16_arrays`,
-`17_vectorising`); PyTorch from `18_tensors` on, where NumPy may appear for comparison. A complete example of a lesson
+`17_vectorizing`); PyTorch from `18_tensors` on, where NumPy may appear for comparison. A complete example of a lesson
 on arrays, with its two exercises: `learn/16_arrays/01_block_and_shape.md`.
 
 ## The lesson file
@@ -98,7 +98,7 @@ weeks. It plans the `core` lessons, and the `deep` ones only when the learner as
 After the header comes Markdown, with these blocks. A block opens with `::: kind` on its own line and closes with
 `:::` on its own line. Blocks cannot be nested.
 
-| block | what the learner does | counts towards finishing |
+| block | what the learner does | counts toward finishing |
 |---|---|---|
 | ```` ```python run ```` | edits and runs a snippet | no |
 | `::: predict` | types what a program prints | yes |
@@ -225,7 +225,7 @@ What to notice, shown when the learner reaches the last step.
 ````
 
 The gym runs the program and records every step: the line about to run, every variable of every function that
-is running, and what has been printed. The learner moves forwards and backwards through the steps. Lists, tuples,
+is running, and what has been printed. The learner moves forward and backward through the steps. Lists, tuples,
 strings and deques are drawn as rows of cells, dicts as key and value pairs, sets as a bag of values; two names
 for one list are drawn as one object; every running function gets its own frame. Each step also has a sentence
 ("Line 6 ran: `lo` changed from 0 to 3."), which is what the terminal version and a screen reader use.
@@ -265,7 +265,7 @@ Rules:
   labels in the drawing of the calls.
 - Write the program so that its state shows: plain loops and named variables. A comprehension, a `lambda` or a
   call into a library runs as a single step.
-- A trace does not count towards finishing the lesson and is left out of the check-first view and of reviews.
+- A trace does not count toward finishing the lesson and is left out of the check-first view and of reviews.
   So it may use the lesson's own worked example. Use one or two per lesson, where a structure changes step by
   step; keep a short trace table in the prose as well when it helps to see all rounds at once.
 
@@ -298,7 +298,7 @@ ListNode(2) changed from ListNode(3) to ListNode(9)", "nothing refers to ListNod
   without scrolling next to 64-character code) and at most 7 tree nodes, three levels deep.
 - **Recursion**: every running call has its own frame; the calls that wait are shown as one line each ("waiting
   at line 4") under the running one. Add `calls=<function>` to see the tree of calls grow and the return values
-  come back; keep it to about 15 calls (`selfcheck` refuses more than 40). A call is labelled with its
+  come back; keep it to about 15 calls (`selfcheck` refuses more than 40). A call is labeled with its
   arguments, a list or dict by the name of its parameter (`largest(nums, 0, 3)`). In a tree, the node of the
   running call is ringed and the nodes of the waiting calls are dashed.
 - A `#?` question works as before. Good ones here: the value a call returns (`return left + right + 1  #? left +
@@ -312,8 +312,8 @@ variable keeps its ordinary Python form in the code: these options change the dr
 | option | the variable is | drawn as |
 |---|---|---|
 | `grid=g` | a list of rows: lists, tuples or strings (one cell per character) | a grid with row and column numbers; a changed cell is highlighted |
-| `table=dp` | a list of values, or a list of rows | the list (or grid) of a dynamic programme: before a line runs, the cells it **reads** are ringed and the cell it **writes** has a marked corner; after it ran, the cells the new value **came from** are underlined |
-| `graph=adj` | a dict from a node to its neighbours, or a list of lists in which the index is the node | nodes and edges; the nodes keep their places for the whole run |
+| `table=dp` | a list of values, or a list of rows | the list (or grid) of a dynamic program: before a line runs, the cells it **reads** are ringed and the cell it **writes** has a marked corner; after it ran, the cells the new value **came from** are underlined |
+| `graph=adj` | a dict from a node to its neighbors, or a list of lists in which the index is the node | nodes and edges; the nodes keep their places for the whole run |
 | `forest=parent` | a list in which cell i holds the parent of i (a root holds itself) | the list, and under it the trees it stands for, every node with an arrow to its parent |
 | `intervals=xs` | a list of `[start, end]` pairs of numbers | one bar per pair over a shared scale, with the pair's index and its ends as numbers |
 
@@ -339,11 +339,11 @@ How each is laid out, and what to write so that it reads well:
   left out (the line most likely guards against it with `and`). A whole row (`dp[i]`) is not a cell.
   `python gym.py learn <lesson> --steps` prints, for every step, the cells that will be marked: check them.
 - **Graph**: at most 10 nodes, each a short string or a whole number; in a dict, every node needs its own
-  entry (an empty list if nothing leaves it). A neighbour may carry a weight: `("B", 4)` in a list, or a dict
-  of neighbours `{"B": 4}`; the weight is written on the edge. If every edge is listed in both directions the
+  entry (an empty list if nothing leaves it). A neighbor may carry a weight: `("B", 4)` in a list, or a dict
+  of neighbors `{"B": 4}`; the weight is written on the edge. If every edge is listed in both directions the
   graph is drawn without arrowheads. The layout is automatic. A directed graph without a cycle is drawn in
   columns, every arrow pointing right. Any other graph is drawn in rows by distance from **the first node**
-  of each connected part, so write the start node first and its neighbours in the order you want them side by
+  of each connected part, so write the start node first and its neighbors in the order you want them side by
   side. Name nodes with letters when a collection holds pairs such as `(distance, node)`: `shade=` takes the
   first part of a pair that is a node, and whole numbers would be ambiguous.
 - **Forest**: at most 10 cells for a readable drawing. A root is a cell that holds its own index (or a
@@ -375,7 +375,7 @@ Options that say more, with an array `x`:
 
 | option | effect |
 |---|---|
-| `table=x` | before a line runs, rings the cells of `x` it reads and marks those it writes, for **any** index: slices, index arrays, masks, `None`; afterwards the cells the new value came from are underlined. Use it when the lesson is about indexing, on one or two arrays |
+| `table=x` | before a line runs, rings the cells of `x` it reads and marks those it writes, for **any** index: slices, index arrays, masks, `None`; afterward the cells the new value came from are underlined. Use it when the lesson is about indexing, on one or two arrays |
 | `shade=x[mask]` | fills the cells where `mask`, an array of booleans of the same shape, is true |
 | `labels=x[rows,cols]` | names beside the rows and above the columns, from two lists of short strings: the way to say what each axis means |
 | `cell=x[r][c]`, `mark=x[i]`, `span=x[lo:hi]` | as for lists; positions that the code writes as `x[r, c]` or `x[i]` are marked without an option |
@@ -463,7 +463,7 @@ Options: `show=a,b` (required: the variables that are drawn, in this order), `ke
 nodes it reaches stay in the drawing), and from `trace`: `heap=h`, `mark=h[i]`, `span=`, `stack=`, `queue=`,
 `grid=`, `table=` (drawn as a grid; reads and writes are not shown, the learner works them out), `graph=`,
 `forest=`, `intervals=`, `cell=`, `shade=`, `values=`, `labels=`. A collection that `shade=` or `values=` reads
-need not be in `show=`: it colours the drawing without being drawn itself.
+need not be in `show=`: it colors the drawing without being drawn itself.
 
 Rules:
 
@@ -476,7 +476,7 @@ Rules:
 - Show the result as it grows where it helps: `show=root,order` draws the list `order` under the tree.
 - Marker options show the learner where the algorithm is (`mark=h[i]`). Leave them out when finding that
   position is the point of the exercise.
-- A by-hand exercise counts towards finishing the lesson and appears in the check-first view, but not in
+- A by-hand exercise counts toward finishing the lesson and appears in the check-first view, but not in
   reviews. It may be repeated; only the first run decides "right first time".
 - It may perform a technique that a gym exercise asks the learner to **code** (walking a tree in order, reversing
   a list): doing it by hand is not the solution. Never show the code of such a technique in the lesson.
@@ -663,11 +663,11 @@ take on first use. The file holds `::: quiz` and `::: predict` blocks, written a
   technique for a small task (`quiz`).
 - Each must take under a minute for someone who knows the module, and must be self-contained.
 - Do not copy lesson questions: use other code and other numbers, so the lesson stays fresh.
-- The learner has one try and may answer "I do not know yet". Wrong-option feedback is shown afterwards.
+- The learner has one try and may answer "I do not know yet". Wrong-option feedback is shown afterward.
 
 ### patterns.md
 
-Recognising which technique a problem needs is a skill of its own, and it only grows when the problems are mixed.
+Recognizing which technique a problem needs is a skill of its own, and it only grows when the problems are mixed.
 `patterns.md` holds the items for that practice. An item is a `quiz` with a lesson id:
 
 ```text
@@ -676,7 +676,7 @@ A turnstile logs the card number of everyone who enters, in order of arrival. Re
 enters for a second time.
 
 - [x] One pass with a set of the numbers seen so far :: Each arrival asks "seen before?" ...
-- [ ] Sort the log, then compare neighbours :: Sorting destroys the order of arrival, so ...
+- [ ] Sort the log, then compare neighbors :: Sorting destroys the order of arrival, so ...
 - [ ] Count every number in a dict, then take the largest count :: A count says how often, not which ...
 - [ ] Keep the numbers in a heap :: A heap hands you the smallest item. Nothing here asks for ...
 :::
@@ -687,7 +687,7 @@ enters for a second time.
 - Three or four options, each a technique from this module or an earlier one, phrased as a short plan. The
   feedback of a wrong option says why that technique does not fit **this** problem; the feedback of the right one
   names the signal in the problem that points to it.
-- Write two items for every lesson that teaches a technique one can recognise (not for lessons on mechanics such
+- Write two items for every lesson that teaches a technique one can recognize (not for lessons on mechanics such
   as names and objects). An item unlocks when its lesson is finished, and is then mixed with all the others.
 - An item is never a gym exercise in disguise, and never the lesson's own worked example.
 
@@ -713,7 +713,7 @@ Use this order. It is the gold lesson's order.
 8. **A second, harder variation** of the idea with its own worked example and question.
 9. **Your turn**: `arrange`, then the `complete` exercise, then the `write` exercise.
 10. **`explain`**: one why-question.
-11. **How to recognise it**: the signals in a problem statement, one case where the idea does not apply, and a
+11. **How to recognize it**: the signals in a problem statement, one case where the idea does not apply, and a
     closing line that names the gym exercises in `leads_to`.
 
 Sizes: 30 to 45 minutes; 5 to 7 questions (at least two `predict`, at least two `quiz`, one `explain`); one or two
@@ -726,7 +726,7 @@ trace that draws three structures at once shows none of them.
 
 ## Writing
 
-- British spelling. Second person. Short sentences. Plain words: "use", not "leverage"; "costs", not "incurs".
+- American spelling. Second person. Short sentences. Plain words: "use", not "leverage"; "costs", not "incurs".
 - Define each term in the sentence where it first appears.
 - One idea per section, with a heading that says what the section shows.
 - Show state, do not describe it: trace tables, before and after, the dict after each round.

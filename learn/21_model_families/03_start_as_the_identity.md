@@ -48,11 +48,11 @@ tall (3, 2)     wide (2, 4)          tall @ wide (3, 4)
 The smallest number of rows from which a table can be mixed in this way is its **rank**. The product of shapes (n, r) and
 (r, m) has rank r at most, and it takes `r * (n + m)` numbers in place of `n * m`. For a table of 4000 by 1000:
 
-| r | numbers in the two factors | share of the 4 000 000 |
+| r | numbers in the two factors | share of the 4,000,000 |
 |---|---|---|
-| 1 | 5 000 | 0.1 % |
-| 8 | 40 000 | 1 % |
-| 800 | 4 000 000 | 100 %: nothing is saved |
+| 1 | 5,000 | 0.1 % |
+| 8 | 40,000 | 1 % |
+| 800 | 4,000,000 | 100 %: nothing is saved |
 
 **Low rank** means that r is much smaller than n and m. The price is that not every table can be written like this: a table
 of unrelated numbers has the rank of its shorter side, here 1000.
@@ -185,7 +185,7 @@ subtract the correction again, you get the old table back only up to rounding.
 A network sees an image and should also obey a **condition**: an action, a class, the time step of a process. How does a short
 vector `c` steer a large network? You could glue `c` to the input. A common alternative lets it turn two dials per feature:
 
-1. **Normalise** the features `h` of a layer, *without* a learned scale and shift: those would be the same for every input.
+1. **Normalize** the features `h` of a layer, *without* a learned scale and shift: those would be the same for every input.
 2. **Compute** a scale and a shift per feature from `c`, by a linear layer.
 3. **Apply** them: `y = h * (1 + scale) + shift`.
 
@@ -241,7 +241,7 @@ zero. What is wrong with this start?
 ## What is frozen, and what that saves
 
 `layer.requires_grad_(False)` freezes all parameters of a layer. Autograd then computes no gradient for them, but gradients
-still pass *through* the layer to what stands before it; running it under `torch.no_grad()` would cut that path. The optimiser
+still pass *through* the layer to what stands before it; running it under `torch.no_grad()` would cut that path. The optimizer
 is given the new parameters only: `Adam([tall, wide])`. Take a model of 1 billion parameters in `float32`, 4 bytes each, and
 corrections with 10 million:
 
@@ -260,7 +260,7 @@ A model with 2 billion parameters is trained with Adam. Now all of them are froz
 million numbers in total, are trained. The batch stays the same. Which part of the memory hardly shrinks?
 
 - [ ] The gradients of the parameters :: A frozen parameter needs no gradient, so there are 10 million of them in place of 2 billion.
-- [ ] The running averages of the optimiser :: Adam keeps two numbers for each parameter it trains, and it trains 10 million now.
+- [ ] The running averages of the optimizer :: Adam keeps two numbers for each parameter it trains, and it trains 10 million now.
 - [ ] None, everything shrinks to about half a percent :: That is the share of the trained parameters. Is there something in memory whose size depends on the examples in the batch?
 - [x] The layer outputs that the backward pass needs :: The gradient still travels through every frozen layer on its way to the corrections before it.
 :::
@@ -339,7 +339,7 @@ the old model, and the zero factor still gets a gradient through the random one.
 second step on the other one learns too.
 :::
 
-## How to recognise it
+## How to recognize it
 
 The signals: "adapt this model, but we cannot afford to train all of it", "one model for many customers", "the network should
 also know the time step". Then ask: does the new part change nothing at the start, and can its zeros still learn? It is the

@@ -23,7 +23,7 @@ let first = job < (2, "wait");  // true: 2 == 2, then "send" < "wait"
 
 | Python | Rust | cost |
 |---|---|---|
-| `s += c`, `s += t` | `s.push(c)`, `s.push_str(t)` | O(1) per byte, amortised |
+| `s += c`, `s += t` | `s.push(c)`, `s.push_str(t)` | O(1) per byte, amortized |
 | `s[a:b]` | `&s[a..b]`: positions in **bytes**, a view | O(1) |
 | `s.split(",")`, `",".join(parts)` | `s.split(',')`, an iterator; `parts.join(",")` | O(n) |
 | `int(s)`, `str(n)` | `s.parse::<i32>()`, a `Result`; `n.to_string()` | O(length) |
@@ -33,5 +33,5 @@ Three things to know:
 - `s[i]` does not compile. Use `s.as_bytes()[i]` for plain letters, or make a `Vec<char>` first. `s.chars().nth(i)`
   walks from the start: O(i).
 - `s.len()` counts bytes, not characters. `&s[a..b]` panics if a cut falls inside a character.
-- `a + &b` takes over the `String` a and appends to it. Afterwards `a` cannot be used. `format!("{a}{b}")` leaves both
+- `a + &b` takes over the `String` a and appends to it. Afterward `a` cannot be used. `format!("{a}{b}")` leaves both
   as they are.

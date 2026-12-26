@@ -1,6 +1,6 @@
 """wm07 · EMA-JEPA Training Step (V-JEPA Style)  (hard · 40 min)
 
-Skills: masked latent prediction, no_grad targets, gather, optimiser step ordering, EMA     Similar: I-JEPA, V-JEPA 2
+Skills: masked latent prediction, no_grad targets, gather, optimizer step ordering, EMA     Similar: I-JEPA, V-JEPA 2
 Why it matters: this is the training step of the V-JEPA lineage in about 15 lines: a context
 encoder sees only the visible tokens, a predictor guesses the representations of the hidden
 ones, and an EMA copy of the encoder provides the targets. Getting every detail right

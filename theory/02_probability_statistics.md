@@ -49,7 +49,7 @@ The general lesson: conditioning depends on how the information was obtained; al
 
 </details>
 
-### Q5. What is Simpson's paradox? Give an ML-flavoured example. `[core]`
+### Q5. What is Simpson's paradox? Give an ML-flavored example. `[core]`
 
 <details><summary>Answer</summary>
 
@@ -80,7 +80,7 @@ $\mathbb E[Y] = \mathbb E\big[\mathbb E[Y\mid X]\big]$ and $\operatorname{Var}(Y
 Interpretation: total variance = average within-group variance + variance between group means.
 In deep ensembles for regression, condition on the ensemble member $m$: predictive variance $= \frac1M\sum_m \sigma_m^2(x)$ (aleatoric) $+ \operatorname{Var}_m[\mu_m(x)]$ (epistemic, disagreement).
 
-*Practise: un06*
+*Practice: un06*
 
 </details>
 
@@ -166,7 +166,7 @@ Sample $z\sim\mathcal N(0,I)$ and set $x = \mu + Lz$ with $LL^\top = \Sigma$ (Ch
 In general, if $x\sim\mathcal N(\mu,\Sigma)$ then $Ax + b \sim \mathcal N(A\mu + b, A\Sigma A^\top)$; check: $\operatorname{Cov}(Lz) = LL^\top$.
 Any square root works (e.g. $Q\Lambda^{1/2}$ from the eigendecomposition); Cholesky is cheapest and stable for positive-definite $\Sigma$. Add a small jitter to the diagonal if $\Sigma$ is near-singular. Whitening is the inverse map $L^{-1}(x-\mu)$.
 
-*Practise: np18, np19*
+*Practice: np18, np19*
 
 </details>
 
@@ -181,7 +181,7 @@ $$\mathrm{KL}(\mathcal N_1\Vert\mathcal N_2) = \frac12\Big[\operatorname{tr}(\Si
 
 VAE special case: $\mathrm{KL}\big(\mathcal N(\mu,\operatorname{diag}\sigma^2)\Vert\mathcal N(0,I)\big) = \frac12\sum_j(\mu_j^2 + \sigma_j^2 - 1 - \log\sigma_j^2)$.
 
-*Practise: np19, ar14*
+*Practice: np19, ar14*
 
 </details>
 
@@ -194,8 +194,8 @@ VAE special case: $\mathrm{KL}\big(\mathcal N(\mu,\operatorname{diag}\sigma^2)\V
 A density $p$ is a non-negative function whose integral over a set is the probability of that set, $P(X\in A) = \int_Ap(x)\,dx$ with $\int p = 1$: probability per unit volume, not a probability.
 - A density can exceed 1 (Uniform(0, 0.5) has density 2; $\mathcal N(0,\sigma^2)$ peaks at $1/(\sigma\sqrt{2\pi})$), and every single point of a continuous variable has probability zero.
 - The CDF is $F(x) = P(X\le x)$ and the pdf is its derivative where it exists; a pmf gives actual probabilities for discrete variables; mixed variables (a ReLU output, zero-inflated data) have neither alone.
-- Densities carry units (inverse units of $x$) and change under reparameterisation by the Jacobian factor, so density values and the mode are not invariant; probabilities of events are.
-- Consequences in ML: continuous log-likelihoods can be positive and even unbounded (a GMM component collapsing onto one point), and comparing density values across parameterisations or dimensions, for example as OoD scores, needs care.
+- Densities carry units (inverse units of $x$) and change under reparameterization by the Jacobian factor, so density values and the mode are not invariant; probabilities of events are.
+- Consequences in ML: continuous log-likelihoods can be positive and even unbounded (a GMM component collapsing onto one point), and comparing density values across parameterizations or dimensions, for example as OoD scores, needs care.
 
 </details>
 
@@ -253,7 +253,7 @@ $P(\bigcup_i A_i) \le \sum_i P(A_i)$, with no independence required.
 - Multiple testing: Bonferroni is the union bound.
 - Joint coverage over a horizon: calibrating each of $H$ steps at level $\alpha/H$ gives joint miscoverage at most $\alpha$ (conformal rollouts).
 
-*Practise: un09*
+*Practice: un09*
 
 </details>
 
@@ -317,7 +317,7 @@ The same principle underlies ridge regression, weight decay and empirical-Bayes 
 <details><summary>Answer</summary>
 
 The MLE is $M = \max_i x_i$; an unbiased estimator is $\frac{n+1}{n}M$.
-The likelihood $\theta^{-n}\mathbb 1[\theta \ge M]$ is decreasing in $\theta$, so it is maximised at $M$. $P(M \le m) = (m/\theta)^n$ gives $\mathbb E[M] = \frac{n}{n+1}\theta$, so the MLE is biased low.
+The likelihood $\theta^{-n}\mathbb 1[\theta \ge M]$ is decreasing in $\theta$, so it is maximized at $M$. $P(M \le m) = (m/\theta)^n$ gives $\mathbb E[M] = \frac{n}{n+1}\theta$, so the MLE is biased low.
 This is the continuous version of the German tank problem; it is also a case where the MLE is not asymptotically normal (the support depends on $\theta$) and the bootstrap fails.
 
 </details>
@@ -328,9 +328,9 @@ This is the continuous version of the German tank problem; it is also a case whe
 
 *Generic canon.*
 
-MLE maximises $p(D\mid\theta)$; MAP maximises $p(D\mid\theta)p(\theta)$; full Bayesian inference keeps the posterior and predicts with $p(y\mid x,D) = \int p(y\mid x,\theta)\,p(\theta\mid D)\,d\theta$. The first two are point estimates; only the third represents parameter (epistemic) uncertainty.
+MLE maximizes $p(D\mid\theta)$; MAP maximizes $p(D\mid\theta)p(\theta)$; full Bayesian inference keeps the posterior and predicts with $p(y\mid x,D) = \int p(y\mid x,\theta)\,p(\theta\mid D)\,d\theta$. The first two are point estimates; only the third represents parameter (epistemic) uncertainty.
 - MLE fails when data are scarce relative to model size: overfitting and overconfidence (zero-count probabilities; weights diverging on separable logistic regression; a GMM component collapsing onto one point has unbounded likelihood). It is well behaved asymptotically for a correctly specified model.
-- MAP adds the log-prior as a regulariser, which fixes those degenerate cases, but its answer depends on the parameterisation (the mode of a density is not invariant), the mode can be unrepresentative of where posterior mass lies in high dimension, and it still gives no uncertainty, so predictions stay overconfident away from the data.
+- MAP adds the log-prior as a regularizer, which fixes those degenerate cases, but its answer depends on the parameterization (the mode of a density is not invariant), the mode can be unrepresentative of where posterior mass lies in high dimension, and it still gives no uncertainty, so predictions stay overconfident away from the data.
 - Full Bayes fails computationally (intractable integrals, hence VI, MCMC, Laplace or ensembles as approximations) and statistically under a misspecified prior or likelihood: the posterior can concentrate confidently on the wrong answer, and more data then increases confidence without increasing correctness (the cold-posterior effect in BNNs is one symptom).
 - With a well-specified model and $n\to\infty$ the three agree: the posterior becomes Gaussian around the MLE with covariance $I(\theta)^{-1}/n$ (Bernstein–von Mises).
 
@@ -348,7 +348,7 @@ $H(p) = -\sum_x p(x)\log p(x)$, $H(p,q) = -\sum_x p(x)\log q(x)$, $\mathrm{KL}(p
 - $\mathrm{KL} \ge 0$ with equality iff $p = q$ (Gibbs' inequality, via Jensen on $-\log$).
 - Not symmetric and no triangle inequality, so not a metric.
 - Infinite if $q(x) = 0$ where $p(x) > 0$; undefined for distributions without densities on the same support (e.g. a point mass against a Gaussian).
-- Invariant under invertible reparameterisation of $x$, unlike differential entropy.
+- Invariant under invertible reparameterization of $x$, unlike differential entropy.
 
 </details>
 
@@ -356,7 +356,7 @@ $H(p) = -\sum_x p(x)\log p(x)$, $H(p,q) = -\sum_x p(x)\log q(x)$, $\mathrm{KL}(p
 
 <details><summary>Answer</summary>
 
-Minimising forward $\mathrm{KL}(p\Vert q)$ over $q$ is mass-covering; minimising reverse $\mathrm{KL}(q\Vert p)$ is mode-seeking.
+Minimizing forward $\mathrm{KL}(p\Vert q)$ over $q$ is mass-covering; minimizing reverse $\mathrm{KL}(q\Vert p)$ is mode-seeking.
 - Forward: $\mathbb E_p[\log p/q]$ blows up where $p > 0$ and $q \approx 0$, so $q$ spreads to cover all of $p$'s mass (MLE behaves like this).
 - Reverse: $\mathbb E_q[\log q/p]$ blows up where $q > 0$ and $p \approx 0$, so $q$ hides inside one mode (variational inference, which is why VI tends to underestimate posterior variance).
 Fitting a single Gaussian to a bimodal $p$: forward gives a wide Gaussian between the modes, reverse picks one mode.
@@ -372,7 +372,7 @@ $I(X;Y) = \mathrm{KL}\big(p(x,y)\Vert p(x)p(y)\big) = H(X) - H(X\mid Y)$: the re
 - Epistemic uncertainty: BALD is $I(y;\theta\mid x, D) = H\big[\mathbb E_\theta p(y\mid x,\theta)\big] - \mathbb E_\theta H\big[p(y\mid x,\theta)\big]$.
 - Also: information bottleneck, feature selection, the epistemic term in expected free energy.
 
-*Practise: wm01, un04*
+*Practice: wm01, un04*
 
 </details>
 
@@ -394,7 +394,7 @@ For convex $f$, $f(\mathbb E[X]) \le \mathbb E[f(X)]$ (reversed for concave).
 
 $h(\mathcal N(\mu,\Sigma)) = \frac12\log\big((2\pi e)^d\det\Sigma\big)$; among all densities with a given covariance, the Gaussian has the largest differential entropy.
 Proof sketch: for any $p$ with covariance $\Sigma$ and Gaussian $g$ with the same covariance, $0 \le \mathrm{KL}(p\Vert g) = -h(p) - \mathbb E_p[\log g] = -h(p) + h(g)$, because $\log g$ is quadratic and so its expectation depends only on the first two moments.
-Relevance: pushing embeddings towards an isotropic Gaussian (VICReg-style variance/covariance terms, SIGReg) maximises entropy at fixed scale, a way to prevent collapse.
+Relevance: pushing embeddings toward an isotropic Gaussian (VICReg-style variance/covariance terms, SIGReg) maximizes entropy at fixed scale, a way to prevent collapse.
 
 </details>
 
@@ -407,11 +407,11 @@ Relevance: pushing embeddings towards an isotropic Gaussian (VICReg-style varian
 $\mathrm{KL}(p\Vert q) = \int p(x)\log\frac{p(x)}{q(x)}dx$: the expected extra nats needed to encode samples from $p$ with a code built for $q$; non-negative, asymmetric, infinite if $q = 0$ where $p>0$.
 - Low dimension, both densities known: quadrature on a grid that covers $p$'s mass, computed from log-densities ($\log p-\log q$) to avoid underflow in the tails, weighted by $p$, trapezoid rule, with $0\log0 = 0$; refine the grid until the value stops changing.
 - Any dimension, sampling from $p$ and evaluating both log-densities: Monte Carlo $\frac1N\sum_i\big(\log p(x_i)-\log q(x_i)\big)$ with $x_i\sim p$. Unbiased with $O(1/\sqrt N)$ error, but high variance when $q$ has lighter tails than $p$. With $r = q/p$, the per-sample estimator $(r-1)-\log r$ has the same mean and is always non-negative, which lowers the variance.
-- Samples only, no densities: $k$-nearest-neighbour estimators or variational lower bounds with a trained critic (Donsker–Varadhan); both are biased in high dimension.
+- Samples only, no densities: $k$-nearest-neighbor estimators or variational lower bounds with a trained critic (Donsker–Varadhan); both are biased in high dimension.
 - Unit-test the code against the closed-form KL between two Gaussians.
 Pitfalls: support mismatch (an infinite answer is correct, not a bug), heavy tails that fall outside the grid, and comparing KL values across dimensions.
 
-*Practise: np19, np21*
+*Practice: np19, np21*
 
 </details>
 
@@ -437,7 +437,7 @@ Proof idea: $\varphi_X(tu) = \varphi_{u^\top X}(t)$, so knowing every projection
 Consequence: to test $X \sim \mathcal N(0, I)$ you can test $u^\top X \sim \mathcal N(0,1)$ over directions; this is the basis of sliced Wasserstein distances and of SIGReg.
 Caveat: the theorem needs all directions; with $M$ random directions per step the test only sees those, so an alternative that differs along few directions can be missed at any one step. Resampling directions every step spreads coverage over training.
 
-*Practise: wm03*
+*Practice: wm03*
 
 </details>
 
@@ -449,12 +449,12 @@ A univariate goodness-of-fit statistic: the weighted $L^2$ distance between the 
 
 $$T_n = n\int_{-\infty}^{\infty}\big\lvert\hat\varphi_n(t) - \varphi_0(t)\big\rvert^2 w(t) dt, \qquad \varphi_0(t) = e^{-t^2/2}\ \text{for}\ \mathcal N(0,1),$$
 
-with a Gaussian weight $w$ that emphasises low frequencies.
+with a Gaussian weight $w$ that emphasizes low frequencies.
 - It equals $n$ times a squared MMD between the empirical distribution and the target, with the translation-invariant kernel $k(x,y) = \int e^{it(x-y)}w(t) dt$ (the Fourier transform of $w$); a Gaussian weight gives a Gaussian kernel. Expand $\lvert\hat\varphi-\varphi_0\rvert^2$ and swap the integral and the expectations to see it.
 - It is bounded, differentiable in the samples with bounded gradients (each $\cos(tx)$, $\sin(tx)$ has derivative at most $\lvert t\rvert$ in magnitude, damped by $w$), and needs no density estimation or sorting.
 - Computation: a closed form that is $O(n^2)$, or quadrature over a grid of $t$ values, which is $O(n\cdot K)$ for $K$ nodes.
 
-*Practise: np22, wm03*
+*Practice: np22, wm03*
 
 </details>
 
@@ -497,7 +497,7 @@ Scale check: accuracy near 90% on 1,000 examples has a standard error of about $
 
 <details><summary>Answer</summary>
 
-The procedure produces intervals that contain the true parameter in 95% of repeated experiments; any single realised interval either contains it or not.
+The procedure produces intervals that contain the true parameter in 95% of repeated experiments; any single realized interval either contains it or not.
 It is not "95% probability the parameter lies in this interval"; that is a Bayesian credible interval, which requires a prior.
 For a proportion near 0 or 1 with small $n$, use Wilson or Clopper–Pearson intervals rather than the normal approximation.
 
@@ -514,7 +514,7 @@ It fails or needs modification when:
 - $n$ is very small or tails are very heavy;
 - the parameter lies on a boundary.
 
-*Practise: un10*
+*Practice: un10*
 
 </details>
 
@@ -528,22 +528,22 @@ The standard error is $\sigma_f/\sqrt n$, with $\sigma_f^2 = \operatorname{Var}_
 Dimension does not appear explicitly (unlike grid quadrature, whose cost is exponential in $d$), but it hides in $\sigma_f$ and in how hard it is to sample from $p$.
 Variance reduction: control variates, antithetic samples, stratification, importance sampling, quasi-Monte Carlo.
 
-*Practise: np21*
+*Practice: np21*
 
 </details>
 
-### Q44. Explain importance sampling: estimator, optimal proposal, self-normalisation, and diagnostics. `[core]`
+### Q44. Explain importance sampling: estimator, optimal proposal, self-normalization, and diagnostics. `[core]`
 
 <details><summary>Answer</summary>
 
 Estimate $\mathbb E_p[f]$ with samples from $q$: $\mathbb E_p[f] = \mathbb E_q\big[f(x)\frac{p(x)}{q(x)}\big] \approx \frac1n\sum_i w_i f(x_i)$, $w_i = p(x_i)/q(x_i)$.
-- Unbiased if $q > 0$ wherever $pf \ne 0$. The variance-minimising proposal is $q^\star \propto \lvert f\rvert p$ (zero variance when $f \ge 0$).
+- Unbiased if $q > 0$ wherever $pf \ne 0$. The variance-minimizing proposal is $q^\star \propto \lvert f\rvert p$ (zero variance when $f \ge 0$).
 - If $q$ has lighter tails than $p$, the weights have huge or infinite variance.
-- Self-normalised IS, $\sum_i w_i f(x_i)/\sum_i w_i$, works with unnormalised $p$; it is biased but consistent.
+- Self-normalized IS, $\sum_i w_i f(x_i)/\sum_i w_i$, works with unnormalized $p$; it is biased but consistent.
 - Diagnostic: effective sample size $\text{ESS} = (\sum_i w_i)^2/\sum_i w_i^2$.
 Uses: off-policy evaluation, PPO's ratio, rare-event estimation for safety validation, covariate-shift weighting.
 
-*Practise: np21*
+*Practice: np21*
 
 </details>
 
@@ -552,23 +552,23 @@ Uses: off-policy evaluation, PPO's ratio, rare-event estimation for safety valid
 <details><summary>Answer</summary>
 
 - Inverse transform: if $U\sim\text{Uniform}(0,1)$ then $F^{-1}(U)$ has CDF $F$. Exponential: $X = -\ln(1-U)/\lambda$.
-- Rejection: with $p(x) \le Mq(x)$, draw $x\sim q$ and accept with probability $p(x)/(Mq(x))$; accepted samples are exactly from $p$, and the acceptance rate is $1/M$ (for normalised densities). It degrades exponentially with dimension because $M$ grows.
+- Rejection: with $p(x) \le Mq(x)$, draw $x\sim q$ and accept with probability $p(x)/(Mq(x))$; accepted samples are exactly from $p$, and the acceptance rate is $1/M$ (for normalized densities). It degrades exponentially with dimension because $M$ grows.
 - Gaussians: Box–Muller, $\sqrt{-2\ln U_1}\cos(2\pi U_2)$.
 
-*Practise: np18*
+*Practice: np18*
 
 </details>
 
-### Q46. Reparameterisation trick versus score-function estimator: how do you differentiate an expectation with respect to a distribution's parameters? `[core]`
+### Q46. Reparameterization trick versus score-function estimator: how do you differentiate an expectation with respect to a distribution's parameters? `[core]`
 
 <details><summary>Answer</summary>
 
-Both estimate $\nabla_\phi\mathbb E_{q_\phi}[f(z)]$; reparameterisation has much lower variance but needs a differentiable $f$ and a reparameterisable $q$.
+Both estimate $\nabla_\phi\mathbb E_{q_\phi}[f(z)]$; reparameterization has much lower variance but needs a differentiable $f$ and a reparameterizable $q$.
 - Score function (REINFORCE): $\nabla_\phi\mathbb E_q[f] = \mathbb E_q[f(z)\nabla_\phi\log q_\phi(z)]$. Works for discrete $z$ and black-box $f$; high variance, reduced with baselines.
-- Reparameterisation: write $z = g_\phi(\epsilon)$ with $\epsilon\sim p(\epsilon)$, e.g. $z = \mu + \sigma\epsilon$; then $\nabla_\phi\mathbb E[f] = \mathbb E_\epsilon[\nabla_\phi f(g_\phi(\epsilon))]$.
-VAEs and SAC use reparameterisation; policy gradients use the score function because the environment is not differentiable.
+- Reparameterization: write $z = g_\phi(\epsilon)$ with $\epsilon\sim p(\epsilon)$, e.g. $z = \mu + \sigma\epsilon$; then $\nabla_\phi\mathbb E[f] = \mathbb E_\epsilon[\nabla_\phi f(g_\phi(\epsilon))]$.
+VAEs and SAC use reparameterization; policy gradients use the score function because the environment is not differentiable.
 
-*Practise: ar14, rl04, rl07*
+*Practice: ar14, rl04, rl07*
 
 </details>
 

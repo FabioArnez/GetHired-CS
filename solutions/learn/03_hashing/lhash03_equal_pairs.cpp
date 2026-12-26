@@ -25,7 +25,7 @@ long long equal_pairs(const vector<int>& nums) {
 // Complexity: O(n) time on average, O(m) space for m distinct values.
 // * counts[x] inserts a missing key with the value 0. That is a trap in a search, and exactly right in a count: no
 //   test for a missing key is needed. pairs += counts[x]++; does both steps with one lookup.
-// * 100 000 equal values make about 5 * 10^9 pairs, more than twice what an int holds. Each count fits in an int; only
+// * 100,000 equal values make about 5 * 10^9 pairs, more than twice what an int holds. Each count fits in an int; only
 //   the sum of the counts does not.
 // * With the formula c * (c - 1) / 2 per count, the product is computed in the type of c. Write 1LL * c * (c - 1) / 2
 //   when c is an int, or it overflows before the result is widened.

@@ -78,13 +78,13 @@ def nestings(n: int) -> list[str]:
 # Complexity: the numbers of results are 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862 for n = 0 to 9 (the Catalan
 #   numbers, which grow by a factor of nearly 4 for each further pair). Each result has 2n characters, so the
 #   time is the number of results times 2n. Besides the output: the path and 2n + 1 frames, O(n) space.
-# The twist: the rule is not about the neighbour of a character but about two counts, and the two choices at
+# The twist: the rule is not about the neighbor of a character but about two counts, and the two choices at
 #   a position are not a loop over a list but two `if`s with different tests.
 # Two kinds of state. `path` is shared by all calls, so every change to it is undone. `opened` and `closed`
 #   are arguments: each call has its own, so there is nothing to undo for them.
 # No dead ends: a path that obeys the two tests can always be completed, by closing what is open. So every
 #   call leads to a result, and the search does no more work than its output needs.
 # The other way: build all 2^(2n) strings of brackets and test each one with a counter or a stack. For n = 9
-#   that builds 262 144 strings to keep 4 862.
+#   that builds 262,144 strings to keep 4,862.
 # Related: alg19 checks whether one given string of brackets is valid. This exercise builds all valid ones.
 # <<< HIDE

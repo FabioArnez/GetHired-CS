@@ -22,7 +22,7 @@ bool is_valid(const string& s) {
 // Notes
 // -----
 // Complexity: O(n) time, O(n) space.
-// * back() and pop_back() on an empty vector are undefined behaviour: the program may go on with a wrong answer. Test
+// * back() and pop_back() on an empty vector are undefined behavior: the program may go on with a wrong answer. Test
 //   empty() first.
 // * std::stack is only a wrapper (around a deque by default) that hides everything but the top. A vector, or even a
 //   string, does the same and is usually faster.

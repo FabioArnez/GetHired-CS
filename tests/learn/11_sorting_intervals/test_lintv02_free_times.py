@@ -88,7 +88,7 @@ def test_random_against_ticking():
 
 
 def test_large_times_need_a_sweep():
-    # 50 000 bookings in a day of 10^12 units: the answer must come from the bookings, not from the clock
+    # 50,000 bookings in a day of 10^12 units: the answer must come from the bookings, not from the clock
     n = 50_000
     step = 10**7
     bookings = [[k * step + 3, k * step + step] for k in range(n)]  # a gap of 3 units before every booking

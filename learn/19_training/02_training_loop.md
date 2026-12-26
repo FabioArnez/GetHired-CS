@@ -13,7 +13,7 @@ from a symptom, switch correctly between training and evaluation, and report an 
 
 ## Start with a guess
 
-One trainable number, one loss, one backward pass and one step of an optimiser with step size 1. Guess first; a wrong
+One trainable number, one loss, one backward pass and one step of an optimizer with step size 1. Guess first; a wrong
 answer is fine.
 
 ::: predict
@@ -59,7 +59,7 @@ Each line changes one thing, and the next one relies on it:
 | **backward** | the record | **adds** to every `.grad`, then frees what the record had kept |
 | **step** | every `.grad` | the parameters |
 
-The optimiser never sees the loss, and `backward` never sees the optimiser. They meet in one place only: the `.grad` of the
+The optimizer never sees the loss, and `backward` never sees the optimizer. They meet in one place only: the `.grad` of the
 parameters.
 
 ::: trace hide=opt
@@ -100,11 +100,11 @@ line has one place only.
 
 ## From the symptom to the line
 
-A misplaced line rarely raises an error. You have to read the behaviour:
+A misplaced line rarely raises an error. You have to read the behavior:
 
 | what you see | where to look |
 |---|---|
-| the loss of a fixed batch is the same number in every round | nothing moves: no `step`, no gradient left when it runs, or an optimiser that was given other parameters |
+| the loss of a fixed batch is the same number in every round | nothing moves: no `step`, no gradient left when it runs, or an optimizer that was given other parameters |
 | the loss falls, rises, falls again, and never settles | the gradients of all rounds are added up, or the step size is too large |
 | one layer never changes and its `.grad` is `None` | it is not used in `forward`, or a `detach` or `no_grad` cuts it off |
 | "Trying to backward through the graph a second time" | two calls of `backward` for one forward pass, or a tensor from an earlier round that still carries its record |
@@ -128,7 +128,7 @@ opt.step()
 - [ ] It trains as usual, because the gradients are cleared once per round :: Once per round is right. But look at what `step` reads, and at what is left there when it runs.
 - [ ] The gradients of all rounds add up :: They would if nothing cleared them. Here they are cleared in every round.
 - [x] The parameters never change :: The gradients are thrown away before anyone uses them. `step` skips a parameter whose `.grad` is `None`, without an error.
-- [ ] It raises an error, because `step` finds no gradients :: A missing gradient is allowed, for example for a layer that was not used. The optimiser passes over it in silence.
+- [ ] It raises an error, because `step` finds no gradients :: A missing gradient is allowed, for example for a layer that was not used. The optimizer passes over it in silence.
 :::
 
 ## Two switches: the mode and the recording
@@ -141,7 +141,7 @@ that matter most do not:
 | layer | in training mode | in evaluation mode |
 |---|---|---|
 | dropout with chance p | sets each value to 0 with chance p and divides the others by 1 - p | passes everything on unchanged |
-| batch normalisation | uses the mean and variance of **this batch**, and updates its running averages | uses the running averages and leaves them alone |
+| batch normalization | uses the mean and variance of **this batch**, and updates its running averages | uses the running averages and leaves them alone |
 
 **The recording.** `with torch.no_grad():` tells autograd not to write a record. That saves memory and time. It says nothing
 to any layer. In the same way `eval()` says nothing to autograd.
@@ -224,7 +224,7 @@ tensor without a record (on a GPU it does not make the program wait).
 ## Check new code on one tiny batch
 
 Before you train on everything, take about 8 examples and repeat the five lines on them until the loss is close to 0. Even a
-small network can memorise 8 examples, random labels included. If yours cannot, look for the mistake in the code, not in the
+small network can memorize 8 examples, random labels included. If yours cannot, look for the mistake in the code, not in the
 data or in the size of the model. You know it after two seconds.
 
 ```python run
@@ -253,8 +253,8 @@ fresh model should start near that number. Now break one of the five lines and s
 A new network should tell 5 classes apart. As a first test it is trained on the same 8 examples again and again. The loss
 starts at 1.6, and after 500 steps it is still exactly the same number. What do you do next?
 
-- [ ] Collect more examples, because 8 are not enough to learn from :: They are not enough to learn anything general. But this test asks for less: it is enough to memorise them.
-- [ ] Make the network larger :: Even a small network can memorise 8 examples. And one that is a little too small would still get part of the way.
+- [ ] Collect more examples, because 8 are not enough to learn from :: They are not enough to learn anything general. But this test asks for less: it is enough to memorize them.
+- [ ] Make the network larger :: Even a small network can memorize 8 examples. And one that is a little too small would still get part of the way.
 - [ ] Search for a mistake in the loss function, because 1.6 is far too high a start :: Blind guessing among 5 classes costs ln(5), which is 1.6. So the start is as it should be. What is odd about the numbers after it?
 - [x] Print a parameter before and after `step`, and its `.grad` :: A loss that does not change at all means that no parameter moves. One of the five lines is missing, misplaced, or works on other parameters.
 :::
@@ -267,7 +267,7 @@ trained on.
 | the curves | what it usually means |
 |---|---|
 | both fall, then flatten | learning has done what this model, data and step size allow |
-| training falls, validation falls and then rises | **overfitting**: the model starts to memorise; keep the version from the lowest point |
+| training falls, validation falls and then rises | **overfitting**: the model starts to memorize; keep the version from the lowest point |
 | the training loss jumps up and down | a step size that is too large, or very small batches |
 | the loss becomes `nan` ("not a number") | a value overflowed, or 0 / 0; one step later the parameters are `nan` too, so look at the rounds before it |
 
@@ -335,13 +335,13 @@ with two memories.
 ::: explain
 Evaluation code usually calls `model.eval()` and also runs under `torch.no_grad()`. Why is one of them not enough?
 ---
-They switch different things. `eval()` changes how layers behave: dropout stops dropping, and batch normalisation uses its
+They switch different things. `eval()` changes how layers behave: dropout stops dropping, and batch normalization uses its
 running averages and leaves them alone. `no_grad()` stops autograd from recording, which saves memory and time. With
 `no_grad()` alone the results are random and the running averages still move; with `eval()` alone the numbers are right, but a
 record is kept that nobody needs.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Whenever training "does not work", go through the five lines and ask of each what it should have changed: print one
 `.grad` after `backward`, and one parameter before and after `step`. In an interview, say the effect of each line while you

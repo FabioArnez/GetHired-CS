@@ -45,7 +45,7 @@ def test_examples_do_not_influence_each_other():
     x = randn(4, 6, 3, seed=2)
     whole = check(x, 3)
     alone = m.group_norm(x[1:2], 3)
-    assert torch.allclose(whole[1:2], alone), "example 1 is normalised differently when it is alone in the batch"
+    assert torch.allclose(whole[1:2], alone), "example 1 is normalized differently when it is alone in the batch"
 
 
 def test_eps_inside_the_square_root():

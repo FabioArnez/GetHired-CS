@@ -14,7 +14,7 @@ first: **Learn** in the GUI, or `python gym.py learn`. The lessons cover how Pyt
 built-in structures, the first four pattern families (hashing, two pointers and sliding windows, stacks and
 queues, binary search), then linked lists, recursion, trees and heaps, and then sorting and intervals, graphs,
 backtracking, dynamic programming, and greedy passes, matrices and bits. That is the first part: 62 lessons, about
-45 hours. The second part covers NumPy (shapes, broadcasting, selecting, vectorising, gradients), PyTorch (tensors,
+45 hours. The second part covers NumPy (shapes, broadcasting, selecting, vectorizing, gradients), PyTorch (tensors,
 autograd, modules, training) and architectures (transformers, model families): 33 lessons, about 28 hours. The
 parts do not depend on each other. Seven lessons are labs in which you build a structure yourself, and eleven are marked
 as going deeper and can wait: without those the whole course is about 64 hours. To spread the lessons over the
@@ -27,12 +27,12 @@ Lesson questions come back on the same 3 / 7 / 21 / 60-day rhythm as the redos, 
 lessons are behind you, the mixed "which technique fits?" practice (`python gym.py learn --patterns`) trains the
 step that a lesson cannot: choosing the technique when nothing tells you which one it is.
 
-The rules under "How to practise" are for the gym. In a lesson there is no clock, hints are not held back, and
+The rules under "How to practice" are for the gym. In a lesson there is no clock, hints are not held back, and
 guessing before you know the answer is the method, not a failure.
 
 ## 1. The daily session (≈ 90 min, 5 days a week)
 
-In the GUI (`python gym.py gui`), the **Today** page builds this checklist for you and ticks items off as you go.
+In the GUI (`python gym.py gui`), the **Today** page builds this checklist for you and checks items off as you go.
 
 | Block | Time | What |
 |---|---|---|
@@ -44,10 +44,10 @@ In the GUI (`python gym.py gui`), the **Today** page builds this checklist for y
 **Weekend (≈ 2 h, once):** one mock round (`python gym.py mock --n 2 --minutes 45`), one ML mock (pick a solved ★ ML
 exercise, `start ID --fresh`, no hints, target time), and 20 quiz cards.
 
-### How to practise (this matters more than the number of problems)
+### How to practice (this matters more than the number of problems)
 
 1. **Interview conditions.** Plain editor, **AI completion off** (Copilot, Cursor Tab and the like). You will not have it in the room.
-2. **Speak before you type.** Clarify → examples → brute force → optimise → code → trace an example by hand → complexity.
+2. **Speak before you type.** Clarify → examples → brute force → optimize → code → trace an example by hand → complexity.
    `exercises/01_algorithms/README.md` has the script.
 3. **Struggle budget.** Work for the target time before the first hint. After the last hint, 10 more minutes, then read the
    solution — and schedule a redo (the gym does it automatically: a pass that used hints comes back in 2 days).
@@ -60,7 +60,7 @@ exercise, `start ID --fresh`, no hints, target time), and 20 quiz cards.
 
 ---
 
-## 2. Ten-week programme
+## 2. Ten-week program
 
 Algorithm lane on the left, ML lane on the right. Theory: 5 quiz cards a day from the listed banks
 (`python gym.py quiz <topic> --core` first).
@@ -102,19 +102,19 @@ plus theory questions about your own research. LeetCode is insurance only.
 | 3 | **wm11 CEM** · wm12 MPPI · **wm13 constraints (augmented Lagrangian)** · db08 CEM bugs | 05 |
 | 4 | ds01 memory arithmetic · ds02 collectives · ds07 ring all-reduce · ds04 distributed InfoNCE · **ds05 DDP-correct SIGReg** | 08 |
 | 5 | wm05 masking · wm06 multi-block masks · wm07 EMA-JEPA step · ar16 AdaLN-zero · ar02 MHA | 04 |
-| 6 | un08, un09 conformal · un10 bootstrap & seeds · un13 spectral quantisation noise · wm14 ensemble epistemic cost | 06 |
+| 6 | un08, un09 conformal · un10 bootstrap & seeds · un13 spectral quantization noise · wm14 ensemble epistemic cost | 06 |
 | 7 | Mock: wm03, wm11 and ds05 from fresh stubs, 45 min each, no hints, narrating shapes | 05, 06, 08 (20 cards) |
 
 ### Language models and robot policies
 
-LLM and VLA-flavoured implementation plus solid software engineering.
+LLM and VLA-flavored implementation plus solid software engineering.
 
 | Day | Exercises |
 |---|---|
 | 1 | ar01, ar02, ar03 (sliding-window mask), ar07 RMSNorm/SwiGLU |
 | 2 | ar06 RoPE, ar08 GQA, ar09 KV cache |
 | 3 | ar05 tiny GPT, ar10 decoding, ar19 beam search, ar18 BPE |
-| 4 | ar11 MoE (top-2 routing), ar13 LoRA, ar20 speculative decoding, pt09 optimisers, pt10 schedules |
+| 4 | ar11 MoE (top-2 routing), ar13 LoRA, ar20 speculative decoding, pt09 optimizers, pt10 schedules |
 | 5 | rl12 action chunking, **rl15 flow-matching action head** (be ready to explain a diffusion policy), rl05 PPO, rl11 rotations, ar12 ViT |
 | 6 | ds01 memory/FLOPs, pt15 accumulation & checkpoints, db02 broken attention, db11 leaking gradients |
 | 7 | Mock: ar05 + ar09 fresh (45 min each); 09 system design: "VLA training and evaluation pipeline" |
@@ -135,7 +135,7 @@ Evaluation, robustness and uncertainty; production-quality code; control and per
 
 ### Breadth quizzes and research depth
 
-Breadth quizzes (maths, statistics, ML, CS) plus coding; research depth in the talk.
+Breadth quizzes (math, statistics, ML, CS) plus coding; research depth in the talk.
 
 | Day | Exercises | Quiz |
 |---|---|---|
@@ -172,7 +172,7 @@ You are interview-ready for a track when:
   stated before running the tests.
 * **ML coding:** every ★ item in tracks 04–05 (or the sprint's list) passes from a fresh stub within its target time,
   twice, on different days.
-* **Theory:** ≥ 80% "yes" on `quiz <bank> --core` for the banks your target company emphasises.
+* **Theory:** ≥ 80% "yes" on `quiz <bank> --core` for the banks your target company emphasizes.
 * **Talk:** you can present your research in 30 minutes and answer the ten hardest questions about it that you can
   think of.
 

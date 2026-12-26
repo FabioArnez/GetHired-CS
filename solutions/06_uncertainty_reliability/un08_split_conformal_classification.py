@@ -19,7 +19,7 @@ The prediction set of x is {y : s(x, y) <= qhat}.
   * lac_score_matrix(probs) -> (n, C)
         LAC ("least ambiguous" classifier) score: s(x, y) = 1 - p_y(x).
   * aps_score_matrix(probs) -> (n, C)
-        APS (adaptive prediction sets), non-randomised: the probability mass of the classes ranked
+        APS (adaptive prediction sets), non-randomized: the probability mass of the classes ranked
         at or above y, s(x, y) = sum_{j : p_j > p_y} p_j + p_y. A class tied with y does not count as
         ranked above it, so tied classes get equal scores.
   * split_conformal(cal_probs, cal_labels, test_probs, alpha, method="lac") -> (sets, qhat)
@@ -27,7 +27,7 @@ The prediction set of x is {y : s(x, y) <= qhat}.
         matrix entries at the true labels; qhat = conformal_quantile(those, alpha);
         sets = test score matrix <= qhat, a bool array (m, C).
         Do not force non-empty sets: an empty LAC set is legitimate output (it says "this input
-        looks like none of the classes"). Non-randomised APS is empty only if p_max > qhat.
+        looks like none of the classes"). Non-randomized APS is empty only if p_max > qhat.
 
 Guarantee: if calibration and test points are exchangeable, P(y_test in set) >= 1 - alpha,
 marginally (on average over calibration draws and test points), for any model.
@@ -41,7 +41,7 @@ Examples
 
 Aim for
 -------
-Vectorised score matrices; say the quantile formula and why the +1 is there before coding.
+Vectorized score matrices; say the quantile formula and why the +1 is there before coding.
 """
 
 from __future__ import annotations
@@ -131,15 +131,15 @@ def split_conformal(
 #       metric; conditional coverage diagnostics (per class, per set size) are the quality metric.
 # * LAC vs APS: LAC gives the smallest average sets (it is optimal for that objective, Sadinle et al.
 #   2019) but under-covers hard inputs and can return empty sets. APS adapts set size to difficulty
-#   and approximates conditional coverage better, at the cost of bigger sets. Randomised APS
+#   and approximates conditional coverage better, at the cost of bigger sets. Randomized APS
 #   (s = mass above + U * p_y, U ~ U(0, 1)) makes coverage exactly 1 - alpha in expectation and shrinks
 #   sets; RAPS (Angelopoulos et al. 2021) adds a penalty on large ranks to avoid long tails.
 # * Follow-ups:
 #     - "Guarantee for the loss instead of coverage?" Conformal risk control (Angelopoulos et al. 2022)
 #       and Learn-then-Test.
-#     - "Regression?" Absolute-residual score gives mu(x) +- qhat; CQR (Romano et al. 2019) conformalises
+#     - "Regression?" Absolute-residual score gives mu(x) +- qhat; CQR (Romano et al. 2019) conformalizes
 #       quantile regression for adaptive widths; multi-step rollouts are un09.
-#     - "LLMs?" Conformal sets over sampled answers (conformal language modelling), or abstention with
+#     - "LLMs?" Conformal sets over sampled answers (conformal language modeling), or abstention with
 #       a guaranteed error rate via conformal risk control on a confidence score.
 # * Related: un09 (conformal for rollouts), un10 (statistics of evaluation), un11 (selective prediction).
 # <<< HIDE

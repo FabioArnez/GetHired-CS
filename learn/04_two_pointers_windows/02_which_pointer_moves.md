@@ -10,7 +10,7 @@ summary = "Justify every pointer move, handle three values by fixing one and wal
 
 **After this lesson you can** justify each pointer move with one sentence of the form "the position I leave
 behind cannot be part of a better answer", handle three values at once by fixing one with a loop and running
-two pointers on the rest (O(n²) after sorting), and skip equal neighbours so that each answer is reported once.
+two pointers on the rest (O(n²) after sorting), and skip equal neighbors so that each answer is reported once.
 
 ## Start with a guess
 
@@ -108,7 +108,7 @@ no pointer ever moves back.
 
 Here is the loop on `a = [4, 10, 15]` and `b = [9, 12, 20]`, one row per round:
 
-| `i` | `j` | `a[i]` | `b[j]` | difference | who leaves | `best` afterwards |
+| `i` | `j` | `a[i]` | `b[j]` | difference | who leaves | `best` afterward |
 |---|---|---|---|---|---|---|
 | 0 | 0 | 4 | 9 | 5 | 4, the smaller one | 5 |
 | 1 | 0 | 10 | 9 | 1 | 9 | 1 |
@@ -191,9 +191,9 @@ triple takes n × (n − 1) × (n − 2) / 6 looks, which is O(n³):
 
 | n | triples |
 |---|---|
-| 100 | 161 700 |
-| 1 000 | about 166 000 000 |
-| 3 000 | about 4 500 000 000 |
+| 100 | 161,700 |
+| 1,000 | about 166,000,000 |
+| 3,000 | about 4,500,000,000 |
 
 Two pointers handle two values. The third one gets an ordinary loop:
 
@@ -228,7 +228,7 @@ the leftmost of three.
 Inside one round, `nums[i]` is a fixed number that is added to every sum, so the safety check is the one for
 pairs. Here are the rounds on `[9, 1, 6, 3, 4]` with `limit = 15`. Sorted, the list is `[1, 3, 4, 6, 9]`.
 
-| `i` | `lo` | `hi` | sum of the three | decision | `best` afterwards |
+| `i` | `lo` | `hi` | sum of the three | decision | `best` afterward |
 |---|---|---|---|---|---|
 | 0 | 1 | 4 | 1 + 3 + 9 = 13 | fits: `lo` moves | 13 |
 | 0 | 2 | 4 | 1 + 4 + 9 = 14 | fits: `lo` moves | 14 |
@@ -267,7 +267,7 @@ shorter each time. The values to the left of `i` were never touched again.
 **What it costs.** The loop over `i` runs about n times, and each round is one walk of at most n steps:
 O(n²). The sort costs O(n log n), which is less, so the total is **O(n²)**. This time the walks cost more
 than the sort. Extra memory is O(n) for the sorted copy, or O(1) if you are allowed to sort the caller's list
-in place. For n = 3 000 that is about 4.5 million looks, where trying every triple needs 4.5 billion.
+in place. For n = 3,000 that is about 4.5 million looks, where trying every triple needs 4.5 billion.
 
 ::: quiz
 A function sorts a list of n numbers. Then a loop takes every position `i` in turn, and inside that loop two
@@ -280,13 +280,13 @@ whole function?
 - [ ] O(n² log n): the cost of the sort times the cost of the loops :: Costs multiply when one piece of work is repeated inside another. The sort runs once, before the loops, so its cost is added.
 :::
 
-## Each answer once: skip equal neighbours
+## Each answer once: skip equal neighbors
 
 Sorted data may hold equal values, and then the same answer turns up more than once. *Return the values that
 occur in both of two sorted lists, each value once.* On `a = [2, 2, 5]` and `b = [2, 2, 7]`, a loop that
 moves both pointers after a match reports the 2 twice.
 
-Sorting has already done most of the work: in sorted data, all copies of a value are neighbours. So after
+Sorting has already done most of the work: in sorted data, all copies of a value are neighbors. So after
 you have used a value, step past its copies.
 
 ```python
@@ -309,9 +309,9 @@ def common_values(a, b):
 
 Three things about the inner `while`:
 
-- It compares with the **left** neighbour, `a[i - 1]`. That is the position that was used a moment ago.
+- It compares with the **left** neighbor, `a[i - 1]`. That is the position that was used a moment ago.
 - It tests `i < len(a)` first, so the skip cannot run off the end of the list.
-- It only moves `i` forwards, so the whole function is still O(len(a) + len(b)), although one `while`
+- It only moves `i` forward, so the whole function is still O(len(a) + len(b)), although one `while`
   stands inside another.
 
 Skipping in `a` is enough here. Once every copy of the value has left `a`, the copies that remain in `b` are
@@ -332,7 +332,7 @@ copy to its right, so an answer that needs the value twice is still found.
 
 You could also collect the answers in a set and let the set drop the repeats. That works. It costs extra
 memory, and in an interview it leaves the question "where do the repeats come from?" unanswered. Skipping
-neighbours shows that you know.
+neighbors shows that you know.
 
 ::: predict
 Both lists are sorted and hold equal values. What does the program print?
@@ -370,7 +370,7 @@ answer?
 
 - [ ] `if nums[i] == nums[i - 1]: continue` :: Look at the first round. At `i = 0` this reads `nums[-1]`, which is the last item of the list. On `[2, 2, 2]` the first round is skipped, and so is every round after it.
 - [ ] `if i + 1 < len(nums) and nums[i] == nums[i + 1]: continue` :: This keeps the last copy of each value and skips the earlier ones. The last copy has no other copy to its right, so an answer that uses the value twice, such as 1, 1, 5 from `[1, 1, 5]`, is never found.
-- [ ] `if nums[i] in nums[:i]: continue` :: The result is right, but look at the cost: the slice copies up to n items and `in` scans them, in every round. In sorted data an equal value, if there is one, is the left neighbour, so one comparison is enough.
+- [ ] `if nums[i] in nums[:i]: continue` :: The result is right, but look at the cost: the slice copies up to n items and `in` scans them, in every round. In sorted data an equal value, if there is one, is the left neighbor, so one comparison is enough.
 - [x] `if i > 0 and nums[i] == nums[i - 1]: continue` :: Right. The first copy of each value gets its round, and all the other copies lie to its right, where the search for partners can use them.
 :::
 
@@ -422,12 +422,12 @@ may still have a closer partner, because the next values of `a` can lie anywhere
 Moving past `b[j]` would skip that pair, and the loop never comes back.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think "fix one, then two pointers" when a question is about three values together (a sum of three, three
 lengths) and n is a few thousand at most: O(n²) is fine for that size, O(n³) is not. Think "one pointer in
 each list" when two inputs are sorted and the question compares a value of one with a value of the other.
-The words "distinct", "each once" and "no duplicates" next to sorted data mean: skip equal neighbours.
+The words "distinct", "each once" and "no duplicates" next to sorted data mean: skip equal neighbors.
 
 When the data is not sorted and the question is about the best pair of positions, try the safety check
 anyway. Sometimes the thing that is measured makes one of the two ends finished, with no sorted order at all.
@@ -437,5 +437,5 @@ It does not apply to groups of unknown size, such as "some of the values add up 
 fixed number of positions to put pointers on.
 
 Next, use it under the clock in the gym. alg11 combines everything in this lesson: sort, fix one, two
-pointers, skip equal neighbours. In alg12 the data is not sorted, and the work is to find the sentence for
+pointers, skip equal neighbors. In alg12 the data is not sorted, and the work is to find the sentence for
 "why does none of them do better?" yourself. alg13 is hard: do it after alg12.

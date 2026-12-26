@@ -1,9 +1,9 @@
 """ar14 · Variational Autoencoder and the ELBO  (medium · 35 min)
 
-Skills: reparameterisation trick, analytic Gaussian KL, Bernoulli likelihood    Similar: Kingma & Welling (2014)
+Skills: reparameterization trick, analytic Gaussian KL, Bernoulli likelihood    Similar: Kingma & Welling (2014)
 Why it matters: the VAE is the "V" of Ha & Schmidhuber's World Models, and the ELBO is the variational
 free energy that links latent-variable models to Active Inference. Expect to derive the KL term on a
-whiteboard, explain why the sample must be reparameterised, and get the reductions right in code.
+whiteboard, explain why the sample must be reparameterized, and get the reductions right in code.
 
 Problem
 -------
@@ -25,7 +25,7 @@ Data x: (B, x_dim) with entries in [0, 1] (binary pixels). Latent z: (B, z_dim).
 4. `negative_elbo(x, logits, mu, logvar) -> scalar`: the training loss, -ELBO,
 
        -ELBO(x) = sum_pixels BCE(logits, x)  +  KL(q(z|x) || N(0, I))
-                  (reconstruction: -log p(x|z))   (regulariser)
+                  (reconstruction: -log p(x|z))   (regularizer)
 
    Sum over pixels and over latent dimensions, then MEAN over the batch. Use a numerically stable
    BCE on logits (F.binary_cross_entropy_with_logits).

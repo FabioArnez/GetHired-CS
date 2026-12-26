@@ -1,4 +1,4 @@
-"""wm03 · SIGReg: The Sliced Epps–Pulley Regulariser  (hard · 35 min)
+"""wm03 · SIGReg: The Sliced Epps–Pulley Regularizer  (hard · 35 min)
 
 Skills: random projections, empirical characteristic functions, quadrature, broadcasting   Similar: LeJEPA, LeWM
 Why it matters: SIGReg is the anti-collapse term of LeJEPA and LeWorldModel (LeWM): it lets a

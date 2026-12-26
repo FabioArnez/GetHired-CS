@@ -1,6 +1,6 @@
 """ar19 · Beam Search Decoding  (medium · 35 min)
 
-Skills: top-k over a flattened (beam x vocab) grid, length normalisation     Similar: HF generate(num_beams=k), GNMT
+Skills: top-k over a flattened (beam x vocab) grid, length normalization     Similar: HF generate(num_beams=k), GNMT
 Why it matters: "write beam search" is prep-book canon for LLM coding rounds (your interview bank lists
 it under ML coding as generic canon, not as a reported company question) and the natural follow-up to
 sampling (ar10). It tests index bookkeeping, finished-hypothesis handling and a stopping rule you can justify.
@@ -33,7 +33,7 @@ tokens and raw score 0, and an empty `finished` list. For t = 1, 2, ..., max_len
   1. Call step_logprobs ONCE, on every live prefix [bos] + tokens stacked into an (N, t) LongTensor.
   2. Candidates: every live hypothesis extended by every token id, N * V of them, with
      raw score = parent raw score + log-prob of the new token. Rank them by raw score, best first.
-     (They all have length t, so this is also the ranking by normalised score.)
+     (They all have length t, so this is also the ranking by normalized score.)
   3. A candidate ending in eos goes to `finished` (with score raw / lp(t)) if it ranks among the first
      beam_size candidates, and is dropped otherwise. The new live beam is made of the beam_size best
      candidates that do NOT end in eos (fewer if there are not that many), so the beam stays full even

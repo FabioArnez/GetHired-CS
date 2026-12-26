@@ -61,7 +61,7 @@ def is_anagram(s: str, t: str) -> bool:
 # Why the length check matters for the array version: without it, zip stops at the shorter
 #   string and "abc" vs "abcd" would wrongly return True.
 # Follow-ups:
-#   * Unicode input: use a dict/Counter (the alphabet is no longer 26). Mention normalisation
+#   * Unicode input: use a dict/Counter (the alphabet is no longer 26). Mention normalization
 #     ("é" can be one code point or two; unicodedata.normalize("NFC", s)).
 #   * Find all anagrams of p inside s (LeetCode 438): a sliding window of length len(p) with
 #     the same 26-count array, updated in O(1) per step (03_sliding_window).

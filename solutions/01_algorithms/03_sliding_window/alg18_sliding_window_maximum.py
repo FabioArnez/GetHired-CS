@@ -64,7 +64,7 @@ def max_sliding_window(nums: list[int], k: int) -> list[int]:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(n) time - every index is appended once and popped at most once (amortised);
+# Complexity: O(n) time - every index is appended once and popped at most once (amortized);
 #   O(k) space for the deque.
 # Why indices and not values: you need positions to know when the front leaves the window.
 # Why `<=` when popping (not `<`): equal values are redundant too; either choice is correct as
@@ -76,11 +76,11 @@ def max_sliding_window(nums: list[int], k: int) -> list[int]:
 # Alternatives worth naming:
 #   * Max-heap of (-value, index) with lazy deletion of expired tops: O(n log n).
 #   * Block decomposition (prefix max per block of size k + suffix max): O(n), no deque, and
-#     vectorises well - the trick used for fast max-filters in image processing.
+#     vectorizes well - the trick used for fast max-filters in image processing.
 # Follow-ups interviewers ask:
 #   * Minimum instead of maximum?  Flip the comparison (increasing deque).
 #   * Both at once / longest subarray with max - min <= limit (LeetCode 1438)?  Two deques and a
 #     variable-size window.
-#   * Streaming with an unknown end?  The deque is already online: O(1) amortised per element.
+#   * Streaming with an unknown end?  The deque is already online: O(1) amortized per element.
 # Related: alg22 (monotonic stack: the same "discard dominated elements" idea without expiry).
 # <<< HIDE

@@ -729,7 +729,7 @@ pub fn edit_distance(a: &str, b: &str) -> usize {
 pub fn knapsack_01(weights: &[usize], values: &[i32], capacity: usize) -> i32 {
     let mut dp = vec![0; capacity + 1];
     for (&w, &v) in weights.iter().zip(values) {
-        for c in (w..=capacity).rev() {        // BACKWARDS: each item used at most once
+        for c in (w..=capacity).rev() {        // BACKWARD: each item used at most once
             dp[c] = dp[c].max(dp[c - w] + v);
         }
     }
@@ -737,7 +737,7 @@ pub fn knapsack_01(weights: &[usize], values: &[i32], capacity: usize) -> i32 {
 }
 
 
-pub fn min_coins(coins: &[usize], amount: usize) -> Option<usize> { // unbounded: forwards
+pub fn min_coins(coins: &[usize], amount: usize) -> Option<usize> { // unbounded: forward
     let mut dp: Vec<Option<usize>> = vec![None; amount + 1];
     dp[0] = Some(0);
     for c in 1..=amount {
@@ -784,11 +784,11 @@ pub fn word_break(s: &str, words: &[String]) -> bool {
 }
 
 
-pub fn count_palindromic_substrings(s: &str) -> usize { // expand around the 2n - 1 centres: O(n^2) time, O(1) space
+pub fn count_palindromic_substrings(s: &str) -> usize { // expand around the 2n - 1 centers: O(n^2) time, O(1) space
     let s = s.as_bytes();
     let mut count = 0;
-    for centre in 0..(2 * s.len()).saturating_sub(1) {
-        let (mut left, mut hi) = (centre / 2 + 1, centre.div_ceil(2));  // left = lo + 1, so it stops at 0
+    for center in 0..(2 * s.len()).saturating_sub(1) {
+        let (mut left, mut hi) = (center / 2 + 1, center.div_ceil(2));  // left = lo + 1, so it stops at 0
         while left > 0 && hi < s.len() && s[left - 1] == s[hi] {
             count += 1;                        // s[left - 1..=hi] is a palindrome; track the longest here too
             left -= 1;

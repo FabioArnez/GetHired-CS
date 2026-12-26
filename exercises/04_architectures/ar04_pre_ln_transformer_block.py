@@ -2,7 +2,7 @@
 
 Skills: nn.Module composition, residual wiring, fused QKV projection    Similar: GPT-2 / nanoGPT Block
 Why it matters: "write a transformer block" is the standard next step after attention in LLM
-and world-model interviews. The attention maths is assumed; what is being checked is the
+and world-model interviews. The attention math is assumed; what is being checked is the
 wiring (where the norms and residuals go), parameter bookkeeping, and whether you can explain
 why modern models put the LayerNorm before each sub-layer.
 

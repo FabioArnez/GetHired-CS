@@ -33,5 +33,5 @@ Four things to know:
 - `%` keeps the sign of the number on its left: `-7 % 8` is -7, not 1. As an index that is outside the vector. The result
   of `hash` has no sign, so take the remainder of the hash and not of the key.
 - `for (auto pair : bucket)` copies each pair. A new value stored in the copy is lost. Write `auto&` to change a pair.
-- Growing replaces the vector of buckets. A reference to a bucket that you took before is not valid afterwards.
+- Growing replaces the vector of buckets. A reference to a bucket that you took before is not valid afterward.
 - If you know the number of pairs, `m.reserve(n)` on an `unordered_map` makes room once and avoids the growing.

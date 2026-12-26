@@ -25,7 +25,7 @@ int count_drops(ListNode* head) {
 // -----
 // Complexity: O(n) time, O(1) space.
 // * A pointer is true when it is not nullptr, so `cur && cur->next` is the short form. && stops at the first false
-//   part, so cur->next is never read through a null pointer. Reading it would be undefined behaviour, usually a
+//   part, so cur->next is never read through a null pointer. Reading it would be undefined behavior, usually a
 //   crash.
 // * The function only reads. `const ListNode* head` would say so, and the compiler would refuse cur->val = 0.
 // * On a vector the same loop is `for (int i = 1; i < ssize(v); ++i) drops += v[i] < v[i - 1];`. It is also faster in

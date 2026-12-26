@@ -2,12 +2,12 @@
 
 The RL, control and robot-learning pieces that robotics research-engineer loops expect you to write from memory:
 returns and GAE, dynamic programming, Q-learning, policy-gradient and PPO losses, DQN plumbing, SAC's squashed
-Gaussian, PID, Kalman filtering, LQR, rotations and frames, and behaviour cloning with action chunks.
+Gaussian, PID, Kalman filtering, LQR, rotations and frames, and behavior cloning with action chunks.
 
 These questions rarely need a big model or a GPU. What interviewers check is whether your implementation handles the
 details that break real systems: episode boundaries, stop-gradients, terminal versus truncated states, covariance
 symmetry, frame conventions, padding masks. They also check whether you can connect the pieces: LQR is value
-iteration, the Kalman filter is Bayes' rule, and SAC's actor is a reparameterised change of variables.
+iteration, the Kalman filter is Bayes' rule, and SAC's actor is a reparameterized change of variables.
 
 Conventions for the whole track:
 
@@ -53,9 +53,9 @@ A^pi(s,a) = Q^pi(s,a) - V^pi(s)                                                 
 
 **On- vs off-policy.** On-policy methods need data from the *current* policy. PPO reuses a rollout for a few epochs,
 and only because its clipped ratio keeps the policy close to the one that collected it. Off-policy methods learn
-from data collected by any behaviour policy, for example a replay buffer or demonstrations. The Q-learning target
-`max_a' Q(s', a')` evaluates the greedy policy whatever the behaviour was. SARSA's `Q(s', a'_taken)` evaluates the
-behaviour policy itself, which is why it learns the safer path on the cliff (rl03 Notes).
+from data collected by any behavior policy, for example a replay buffer or demonstrations. The Q-learning target
+`max_a' Q(s', a')` evaluates the greedy policy whatever the behavior was. SARSA's `Q(s', a'_taken)` evaluates the
+behavior policy itself, which is why it learns the safer path on the cliff (rl03 Notes).
 
 **The policy-gradient theorem in one line:**
 `grad_theta J = E_{s ~ d^pi, a ~ pi}[ grad_theta log pi_theta(a | s) * A^pi(s, a) ]`.
@@ -83,24 +83,24 @@ parallel simulation (locomotion, drone racing) and for RLHF. Watch the clip frac
 
 **SAC** (Haarnoja et al., 2018). An off-policy actor-critic with a maximum-entropy objective
 `E[sum r + alpha H(pi(. | s))]`. It uses twin Q-networks, takes their min against overestimation (as TD3 does), and
-keeps Polyak target networks. The actor is a tanh-squashed Gaussian trained through the reparameterisation trick,
-and the temperature `alpha` is tuned automatically towards a target entropy. It is sample efficient, which matters
+keeps Polyak target networks. The actor is a tanh-squashed Gaussian trained through the reparameterization trick,
+and the temperature `alpha` is tuned automatically toward a target entropy. It is sample efficient, which matters
 when the data comes from a real robot. The actor's log-density with its tanh Jacobian is rl07.
 
 ## Model-based RL and MPC
 
 Learn or derive a dynamics model `s' = f(s, a)` and use it for one of three things:
 
-- **Planning at every step (MPC).** Optimise an action sequence over a horizon H from the current state, execute the
-  first action (or a few), and re-plan. With linear dynamics and quadratic cost, the optimisation has a closed form
-  (LQR, rl10). iLQR/DDP linearise around a trajectory and iterate. Sampling-based MPC (random shooting, **CEM**,
+- **Planning at every step (MPC).** Optimize an action sequence over a horizon H from the current state, execute the
+  first action (or a few), and re-plan. With linear dynamics and quadratic cost, the optimization has a closed form
+  (LQR, rl10). iLQR/DDP linearize around a trajectory and iterate. Sampling-based MPC (random shooting, **CEM**,
   **MPPI**) works with any learned model and any cost. See `wm11` (CEM planner in latent space) in track 05, which is
   the planner used by latent world models such as PlaNet, TD-MPC and JEPA-style models.
 - **Training in imagination.** Dyna, MBPO and Dreamer roll the model out to generate synthetic experience for a
   model-free learner.
 - **Value expansion.** Use short model rollouts to form better targets.
 
-The central difficulty is **model exploitation**: the optimiser finds actions where the model is wrong and
+The central difficulty is **model exploitation**: the optimizer finds actions where the model is wrong and
 optimistic. The usual fixes are ensembles and uncertainty penalties (PETS, MOPO), short horizons and re-planning.
 Your uncertainty-estimation background is directly relevant here.
 
@@ -113,7 +113,7 @@ Your uncertainty-estimation background is directly relevant here.
   optimal control is `u = -K x`. The backward Riccati recursion is exactly value iteration restricted to quadratics.
 - **Kalman filter** (rl09): the exact Bayesian filter for linear-Gaussian systems. Predict pushes the belief through
   the dynamics (`P <- F P F^T + Q`). Update applies Bayes' rule with the gain `K = P H^T S^-1`. The **EKF**
-  linearises nonlinear models with Jacobians (PX4's EKF2). The **UKF** propagates sigma points instead.
+  linearizes nonlinear models with Jacobians (PX4's EKF2). The **UKF** propagates sigma points instead.
 - **LQG / separation principle**: for linear-Gaussian systems with quadratic cost, the optimal controller is a
   Kalman filter feeding an LQR gain. The two Riccati recursions are duals of each other.
 - **Rigid-body transforms** (rl11): SO(3) as rotation matrices or unit quaternions (with double cover `q ~ -q`),
@@ -122,7 +122,7 @@ Your uncertainty-estimation background is directly relevant here.
 
 ## Imitation learning and sim-to-real
 
-- **Behaviour cloning** is supervised learning on expert `(o, a)` pairs. Its failure mode is *compounding error*:
+- **Behavior cloning** is supervised learning on expert `(o, a)` pairs. Its failure mode is *compounding error*:
   small mistakes take the robot to states the expert never visited. Naive BC's regret grows with `T^2`. **DAgger**
   fixes this by querying the expert on the learner's own states.
 - **Action chunking** (ACT; rl12) predicts H future actions per observation. The policy makes H times fewer
@@ -131,10 +131,10 @@ Your uncertainty-estimation background is directly relevant here.
 - **Diffusion Policy** models `p(action chunk | obs)` with a denoising diffusion model, which captures multimodal
   demonstrations. It executes part of each predicted chunk (receding horizon). Flow matching is the faster cousin
   used by pi0.
-- **VLA models** start from a pretrained vision-language model and output actions. RT-2 and OpenVLA emit discretised
+- **VLA models** start from a pretrained vision-language model and output actions. RT-2 and OpenVLA emit discretized
   action tokens. OpenVLA-OFT and pi0 predict continuous action chunks (L1 regression, or a flow-matching action
   expert). They are pretrained on large cross-embodiment datasets such as Open X-Embodiment and fine-tuned per robot.
-- **Sim-to-real**: domain randomisation (dynamics, visuals, latency, sensor noise); system identification and learned
+- **Sim-to-real**: domain randomization (dynamics, visuals, latency, sensor noise); system identification and learned
   actuator models; teacher-student distillation from a privileged-observation policy to one that sees only onboard
   sensors; adaptation modules (RMA). Agile drone flight and legged locomotion are the canonical successes: policies
   trained with PPO in simulation, sometimes with residual models fitted on a little real data, then deployed on
@@ -151,7 +151,7 @@ Your uncertainty-estimation background is directly relevant here.
 | `q[:, actions]` instead of `gather` | a `(B, B)` matrix, silently wrong loss | `q.gather(1, a[:, None]).squeeze(1)` (rl06) |
 | Sampling unfilled replay slots | training on zeros early on | sample `rng.integers(0, size)` (rl06) |
 | Missing the tanh Jacobian, or `log(1 - tanh^2)` | the policy saturates at the bounds, `-inf` log-probs | `2 (log 2 - u - softplus(-2u))` (rl07) |
-| `(I - K H) P` covariance update | P loses symmetry or PSD, filter diverges | Joseph form, symmetrise (rl09) |
+| `(I - K H) P` covariance update | P loses symmetry or PSD, filter diverges | Joseph form, symmetrize (rl09) |
 | `u = +K x` or `P[t]` instead of `P[t+1]` | unstable closed loop, wrong cost-to-go | check the spectral radius of `A - B K` (rl10) |
 | w-first vs w-last quaternions, `R` vs `R^T` | rotations off by a transpose or a frame | write the convention next to the code (rl11) |
 | Chunks crossing episode boundaries | the model learns to "teleport" at episode ends | episode ids + padding mask (rl12) |
@@ -162,18 +162,18 @@ Difficulty and target times are in `python gym.py list 07`.
 
 | ID | Title | What it trains |
 |---|---|---|
-| rl01 | Discounted Returns and GAE | Backward recursions, the `dones` convention, lambda between TD and Monte Carlo, vectorising over envs |
+| rl01 | Discounted Returns and GAE | Backward recursions, the `dones` convention, lambda between TD and Monte Carlo, vectorizing over envs |
 | rl02 | Value Iteration and Policy Iteration | Bellman backups as array ops, exact policy evaluation, contraction, tie-safe policy iteration |
 | rl03 | Tabular Q-Learning on a Gridworld | Epsilon-greedy with random ties, terminal vs time-limit bootstrapping, Q-learning vs SARSA on the cliff |
-| rl04 | REINFORCE with a Baseline | The score-function surrogate loss, stop-gradient on the baseline, advantage normalisation, a contextual bandit |
+| rl04 | REINFORCE with a Baseline | The score-function surrogate loss, stop-gradient on the baseline, advantage normalization, a contextual bandit |
 | rl05 | PPO Clipped Objective | Log-space ratios, where the clip zeroes the gradient, value and entropy terms, clip fraction and approx-KL |
 | rl06 | DQN Pieces: Replay Buffer and Double-DQN Targets | Ring buffer on preallocated arrays, double-DQN targets, Huber loss, `gather`, target networks |
-| rl07 | Tanh-Squashed Gaussian Policy | Reparameterised sampling, the stable tanh log-Jacobian, action rescaling, SAC's actor |
+| rl07 | Tanh-Squashed Gaussian Policy | Reparameterized sampling, the stable tanh log-Jacobian, action rescaling, SAC's actor |
 | rl08 | PID Control of a Point Mass | P/I/D terms, derivative on measurement, integrator anti-windup, steady-state error under disturbance |
 | rl09 | Kalman Filter for Constant-Velocity Tracking | Predict/update, the CV model and its Q, Joseph form, steady-state gain, filtering as exact Bayes |
 | rl10 | LQR via the Riccati Recursion | Deriving and coding the backward pass, DARE, closed-loop stability, cost-to-go checks |
 | rl11 | Rotations: Quaternions, Rotation Matrices, Homogeneous Transforms | Conversions (with Shepperd's robust branch), Hamilton product, Rodrigues, SE(3) inverse and composition |
-| rl12 | Behaviour Cloning with Action Chunking | Chunk windows with padding masks, masked L1, ACT temporal ensembling, fitting a chunked policy |
+| rl12 | Behavior Cloning with Action Chunking | Chunk windows with padding masks, masked L1, ACT temporal ensembling, fitting a chunked policy |
 | rl13 | Planar Arm: Forward Kinematics, Jacobian and Inverse Kinematics | FK chains, the analytic Jacobian, damped least-squares IK near singularities |
 | rl14 | Extended Kalman Filter for a Mobile Robot | Nonlinear motion and range-bearing models, their Jacobians, angle wrapping, consistency |
 | rl15 | A Flow-Matching Action Head | Conditional flow matching for action chunks, Euler sampling, why regression averages the modes |
@@ -182,8 +182,8 @@ Difficulty and target times are in `python gym.py list 07`.
 **Suggested order.** RL core: rl01 → rl04 → rl05, then rl02 → rl03 → rl06 → rl07. Control and estimation:
 rl08 → rl09 → rl10 → rl11. Imitation: rl12 (after rl01 for the `dones` convention).
 
-- For roles centred on RL and control (continuous control, autonomy), prioritise rl05, rl07, rl10, rl09 and rl11.
-- For manipulation and VLA roles, prioritise rl12, rl11, rl07 and rl05, and pair them with track 05 (world models
+- For roles centered on RL and control (continuous control, autonomy), prioritize rl05, rl07, rl10, rl09 and rl11.
+- For manipulation and VLA roles, prioritize rl12, rl11, rl07 and rl05, and pair them with track 05 (world models
   and the CEM planner).
 
 **Mock round.** From an empty file and in 30 minutes, write GAE plus the PPO loss (rl01 + rl05). Narrate the

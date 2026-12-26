@@ -71,8 +71,8 @@ def to_list(head: ListNode | None) -> list[int]:
 
 # >>> HIDE
 HINTS = [
-    "Walk the list once. At each node you want to point node.next backwards - but then you lose the way "
-    "forwards. What must you save first?",
+    "Walk the list once. At each node you want to point node.next backward - but then you lose the way "
+    "forward. What must you save first?",
     "Keep prev (the already-reversed part, initially None) and cur (the rest). Save nxt = cur.next, then "
     "set cur.next = prev, then advance: prev = cur, cur = nxt.",
     "When cur becomes None, prev is the old tail, i.e. the new head. Return prev. Empty and one-node lists "

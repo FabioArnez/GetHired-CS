@@ -45,7 +45,7 @@ Interface. a and b are `Num`, and one of the two may be a plain int or float ins
                              floats and `losses`, the list of the `steps` losses (floats), each measured before
                              its update.
 
-`backward` must not call itself, directly or through a helper: a test of step 6 goes back over a chain of 20 000
+`backward` must not call itself, directly or through a helper: a test of step 6 goes back over a chain of 20,000
 operations, and Python stops at about 1000 calls inside each other. Use a loop from the start.
 
 Do not define `__eq__`. Without it two different `Num` are never equal, even with the same value, and a `Num` can be
@@ -88,7 +88,7 @@ STEPS = [
     "`backward` for numbers that are used once: a chain and a tree",
     "`backward` for numbers that are used often: gradients add up, and every number passes back once, in time",
     "`-`, `/`, `**`, `exp` and `tanh`: more operations, and `backward` needs no change",
-    "`fit_line`: use it all to fit a line; and `backward` survives a chain of 20 000 operations",
+    "`fit_line`: use it all to fit a line; and `backward` survives a chain of 20,000 operations",
 ]
 
 # >>> HIDE
@@ -260,7 +260,7 @@ def fit_line(xs: list[float], ys: list[float], steps: int, lr: float) -> tuple[f
 #   the result holds its parents, they hold theirs, and so on. That is why training needs more memory than inference.
 # Other right orders. Every number is made after its parents, so "newest first" is a valid order too: give each Num a
 #   serial number, collect all numbers behind the result, and go through them from the highest serial to the lowest. A
-#   third way is a depth-first walk that writes a number down after its parents, read backwards. It is the shortest to
+#   third way is a depth-first walk that writes a number down after its parents, read backward. It is the shortest to
 #   write with recursion, and that is the version that dies on a chain of about 1000 operations.
 # Why the order matters: `pass_back` sends on the gradient a number has NOW. If one of its users comes later, the
 #   parents never hear of that part. Going back twice through the same number is just as wrong: the first part is then
@@ -276,7 +276,7 @@ def fit_line(xs: list[float], ys: list[float], steps: int, lr: float) -> tuple[f
 #   - It drops the saved tensors after one `backward` (so that a second call raises an error unless you asked it to
 #     keep them), and it does not keep `.grad` on results in the middle unless you call `retain_grad()`.
 # Follow-up questions: "second derivatives?" (the slopes would have to be `Num` themselves, so that the way back is
-#   recorded too: this is what create_graph=True does). "Why backwards?" (one pass gives the gradient of one result for
-#   all inputs; going forwards gives one input at a time). Next: np12 does this by hand for matrices, pt04 asks what
+#   recorded too: this is what create_graph=True does). "Why backward?" (one pass gives the gradient of one result for
+#   all inputs; going forward gives one input at a time). Next: np12 does this by hand for matrices, pt04 asks what
 #   PyTorch's own graph records.
 # <<< HIDE

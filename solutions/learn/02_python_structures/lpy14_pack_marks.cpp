@@ -38,12 +38,12 @@ vector<pair<vector<long long>, vector<long long>>> unpack_marks(const vector<lon
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time and space in both directions. `it` only moves forwards.
+// Complexity: O(n) time and space in both directions. `it` only moves forward.
 // * insert(end, first, last) appends a whole range. It is the `extend` of Python.
 // * The two calls of take stand in two statements on purpose. In a function call such as make_pair(take(), take()) the
 //   order of the arguments is not fixed, and the two lists could be swapped. Braces do go from left to right.
 // * push_back({move(homework), move(tests)}) hands over the memory of the two vectors and copies no marks.
 // * flat.erase(flat.begin(), it) after every student moves the rest to the front: O(n^2).
-// * it + count behind flat.end() is undefined behaviour. When the numbers come from outside, compare count with
+// * it + count behind flat.end() is undefined behavior. When the numbers come from outside, compare count with
 //   flat.end() - it first.
 // <<< HIDE

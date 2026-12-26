@@ -21,7 +21,7 @@ vector<vector<int>> merge(const vector<vector<int>>& intervals) {
 // Notes
 // -----
 // Complexity: O(n log n) time for the sort, O(n) extra space.
-// * The comparator must be a strict order: with <= instead of <, equal starts make sort undefined behaviour, and it
+// * The comparator must be a strict order: with <= instead of <, equal starts make sort undefined behavior, and it
 //   can really read outside the vector.
 // * Write const auto& in the comparator and in the loop. Plain auto copies a vector, with an allocation, every time.
 // * Taking the parameter by value is a good alternative: the function needs a copy anyway, and a caller that no

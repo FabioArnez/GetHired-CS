@@ -12,9 +12,9 @@ Problem
     "."   bare ground
 
 In one step the fire spreads: every tree that has a burning cell directly above it, below it, to its left or
-to its right catches fire. Cells that burn keep burning, bare ground stays bare, and diagonal neighbours do
+to its right catches fire. Cells that burn keep burning, bare ground stays bare, and diagonal neighbors do
 not count. Only the cells that burn at the START of the step spread the fire: a tree that catches fire in
-this step does not set its own neighbours alight until the next step.
+this step does not set its own neighbors alight until the next step.
 
 Return the forest after one step as a NEW grid, a new list of new rows. The grid that was passed in must be
 exactly as it was before the call.
@@ -37,21 +37,21 @@ Constraints
 Aim for
 -------
 O(rows * cols) time. Decide where the old values live while you write the new ones, and check every
-neighbour against the edges of the grid before you index.
+neighbor against the edges of the grid before you index.
 """
 
 from __future__ import annotations
 
 # >>> HIDE
 HINTS = [
-    "Every new value depends on OLD neighbours. If you write an F into the grid you are reading, a later "
-    "cell takes it for a fire that burnt at the start. Keep reading and writing apart.",
+    "Every new value depends on OLD neighbors. If you write an F into the grid you are reading, a later "
+    "cell takes it for a fire that burned at the start. Keep reading and writing apart.",
     "The task asks for a new grid anyway: make a copy with new rows, `[list(row) for row in forest]`, read "
     "only from `forest` and write only into the copy.",
     "For each burning cell of `forest`, look at the four cells (r - 1, c), (r + 1, c), (r, c - 1) and "
     "(r, c + 1). Use one only if `0 <= nr < rows and 0 <= nc < cols`.",
     "Without that test `forest[r - 1]` with r == 0 is the LAST row, and the fire jumps across the grid. If "
-    "the neighbour holds \"T\" in `forest`, set it to \"F\" in the copy.",
+    "the neighbor holds \"T\" in `forest`, set it to \"F\" in the copy.",
 ]
 # <<< HIDE
 
@@ -77,9 +77,9 @@ def fire_step(forest: list[list[str]]) -> list[list[str]]:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(rows * cols) time: every cell is read once and has at most four neighbours.
+# Complexity: O(rows * cols) time: every cell is read once and has at most four neighbors.
 #   O(rows * cols) extra memory for the new grid, which the task asks for.
-# The twist was that the lesson's example had one neighbour, on one side, and here there are four. No
+# The twist was that the lesson's example had one neighbor, on one side, and here there are four. No
 #   walking order saves a single in-place pass any more, so the old values need a home: here it is the
 #   caller's grid, which stays untouched while the copy is written.
 # The two classic bugs, both caught by the tests:
@@ -89,7 +89,7 @@ def fire_step(forest: list[list[str]]) -> list[list[str]]:
 # `list(forest)` is not enough for the copy: it is a new outer list that shares the rows, and writing into
 #   it would change the caller's grid (the lesson "Change it, or make a new one?").
 # The pairs (-1, 0), (1, 0), (0, -1), (0, 1) are a "direction table": one loop in place of four copies of
-#   the same if-statement. You can also scan the trees and ask whether a neighbour burns: the same cost.
+#   the same if-statement. You can also scan the trees and ask whether a neighbor burns: the same cost.
 # Follow-up: "in place, with O(1) extra memory?" Mark the new fires with a fourth letter, say "N", which the
 #   test `== "F"` does not see, and turn every "N" into "F" in a second pass.
 # Follow-up: "how many steps until nothing changes?" Calling this function in a loop costs a full scan per

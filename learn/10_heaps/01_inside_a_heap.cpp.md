@@ -32,8 +32,8 @@ Four things to know:
 
 - `greater<>` gives the **smallest** item on top. The comparison answers "does a come further down than b?", so the
   names look reversed. This is the most common mistake with heaps in C++.
-- `top()` and `pop()` on an empty `priority_queue` are undefined behaviour. There is no exception, so test `empty()`
+- `top()` and `pop()` on an empty `priority_queue` are undefined behavior. There is no exception, so test `empty()`
   first.
 - `pop()` returns nothing. Read `top()`, then call `pop()`.
-- `(i - 1) / 2` is 0 for `i = 0`, because C++ rounds towards zero. Python's `//` gives -1. A loop that waits for a
+- `(i - 1) / 2` is 0 for `i = 0`, because C++ rounds toward zero. Python's `//` gives -1. A loop that waits for a
   negative parent does not end in C++.

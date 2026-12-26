@@ -48,7 +48,7 @@ vector<optional<int>> cutoffs(const vector<string>& events) {
 // Notes
 // -----
 // Complexity: O(log n) time per event, O(1) to read the cut-off, O(n) memory.
-// * top() on an empty priority_queue is undefined behaviour, not an exception. Test empty() first, on the left of the
+// * top() on an empty priority_queue is undefined behavior, not an exception. Test empty() first, on the left of the
 //   &&.
 // * pop() returns nothing. A crossing is always two steps: push the top into the other group, then pop it here. In
 //   the opposite order the value is gone.

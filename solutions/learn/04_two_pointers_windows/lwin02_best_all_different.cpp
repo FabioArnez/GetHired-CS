@@ -28,8 +28,8 @@ optional<long long> best_all_different(const vector<int>& nums, int k) {
 // -----
 // Complexity: O(n) time on average, O(k) extra space. A new set for every stretch is O(n * k).
 // * One loop instead of two: the window fills up during the first k rounds. That is also why k > n needs no test of its
-//   own here: the map never reaches k keys. nums.begin() + k would be undefined behaviour then.
+//   own here: the map never reaches k keys. nums.begin() + k would be undefined behavior then.
 // * counts[leaving] is safe, because the value that leaves is in the map. In other places [] would insert it.
-// * 40 000 values of up to 100 000 add up to more than 3 * 10^9, more than an int holds.
+// * 40,000 values of up to 100,000 add up to more than 3 * 10^9, more than an int holds.
 // * !best asks whether there is an answer yet, not whether it is 0. `if (best == 0)` would compare the number.
 // <<< HIDE

@@ -29,10 +29,10 @@ bool all_positive(const TreeNode* node) {
 
 Three things to know:
 
-- `node->val` on a null pointer is undefined behaviour, not an error that you can catch. Often the program crashes,
+- `node->val` on a null pointer is undefined behavior, not an error that you can catch. Often the program crashes,
   but the compiler may also assume that it never happens and remove a null check that comes later.
 - There is no limit of 1000 calls, and no exception when the stack is full. On the main thread the stack often has 8
-  MB, enough for about 100 000 simple calls. A path of 10^6 nodes ends the program without a message.
+  MB, enough for about 100,000 simple calls. A path of 10^6 nodes ends the program without a message.
 - `TreeNode` holds plain pointers and nobody frees the nodes. Interview sites do the same. In your own code, let each
   node own its children with `unique_ptr<TreeNode> left, right;`, and pass `const TreeNode*` to functions that only
   read.

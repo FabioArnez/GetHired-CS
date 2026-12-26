@@ -117,9 +117,9 @@ path, it is up to n - 1 times:
 
 | nodes | shape | nodes visited by `total` |
 |---|---|---|
-| 1 023 | bushy, every level full | 8 194 |
-| 1 000 | one long path | 499 500 |
-| 2 000 | one long path | 1 999 000 |
+| 1,023 | bushy, every level full | 8,194 |
+| 1,000 | one long path | 499,500 |
+| 2,000 | one long path | 1,999,000 |
 
 Twice as many nodes on a path, four times the work: O(n²).
 
@@ -168,7 +168,7 @@ second tree starts with a new record.
 
 Here is the tree from above, one row per call, in the order in which the calls finish:
 
-| call on node | `left` | `right` | `gap` | `best` afterwards | returns |
+| call on node | `left` | `right` | `gap` | `best` afterward | returns |
 |---|---|---|---|---|---|
 | 2 | 0 | 0 | 0 | 0 | 2 |
 | 4 | 0 | 0 | 0 | 0 | 4 |
@@ -386,7 +386,7 @@ def highest_average(root):                # the tree is not empty
     return best
 ```
 
-| call on node | sum | nodes | average | `best` afterwards |
+| call on node | sum | nodes | average | `best` afterward |
 |---|---|---|---|---|
 | 1 | 1 | 1 | 1 | 1 |
 | 3 | 3 | 1 | 3 | 3 |
@@ -493,7 +493,7 @@ The answer may also come from a node far below, and the calls above that node ha
 returned, and the largest difference is kept in one place that all the calls share.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Look for a problem that asks for the best, the largest or the number of something **at any node**, or **anywhere
 in the tree**. Then ask the test question: "if I had this answer for both subtrees, could I work out the answer

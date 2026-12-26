@@ -4,7 +4,7 @@ Pattern: union-find with path compression and union by rank    Similar: LeetCode
 Why it matters: union-find answers "are these two already connected?" in near-constant
 time while edges keep arriving: Kruskal's minimum spanning tree, clustering, connected
 components of a streaming graph, merging duplicate records. It is short enough to write
-from memory, and interviewers expect both optimisations.
+from memory, and interviewers expect both optimizations.
 
 Problem
 -------
@@ -85,7 +85,7 @@ def find_redundant_connection(edges: list[list[int]]) -> list[int]:
 # -----
 # Complexity: O(n alpha(n)) time, where alpha is the inverse Ackermann function (< 5 for any
 #   realistic n): effectively linear. O(n) space.
-#   With only one of the two optimisations it is still O(log n) amortised per operation.
+#   With only one of the two optimizations it is still O(log n) amortized per operation.
 #
 # Why "last in the input" comes for free: the graph has exactly one cycle, and removing any
 # cycle edge leaves a tree. Processing edges in order, the cycle edges that appear earlier do
@@ -99,7 +99,7 @@ def find_redundant_connection(edges: list[list[int]]) -> list[int]:
 #   * Comparing u and v instead of find(u) and find(v).
 #   * Brute force (remove each edge, BFS for connectivity) is O(n^2): too slow for n = 10^5.
 #
-# Union-find template (worth memorising):
+# Union-find template (worth memorizing):
 #     parent = list(range(n)); size = [1] * n
 #     def find(x):
 #         while parent[x] != x:

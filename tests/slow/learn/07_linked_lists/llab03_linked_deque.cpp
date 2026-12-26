@@ -81,9 +81,9 @@ private:
     }
 
     int take_out(Node* node) {
-        Node* neighbour = before(node);
-        neighbour->next = node->next;
-        node->next->prev = neighbour;
+        Node* neighbor = before(node);
+        neighbor->next = node->next;
+        node->next->prev = neighbor;
         return node->val;
     }
 };

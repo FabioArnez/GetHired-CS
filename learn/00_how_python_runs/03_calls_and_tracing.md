@@ -69,7 +69,7 @@ Here is the trace of `count_rises([3, 5, 5, 2, 8])`. The list has 5 items, so `r
 | 4 | 4 | 2 | 8 | yes | 2 |
 
 The function returns 2. Now check the ends. The first round compares positions 0 and 1, and the last round
-compares positions 3 and 4, so every pair of neighbours is looked at exactly once. For an empty list, or a list
+compares positions 3 and 4, so every pair of neighbors is looked at exactly once. For an empty list, or a list
 with one item, `range(1, len(nums))` produces nothing: the body never runs and the function returns 0, which
 is right.
 
@@ -181,7 +181,7 @@ For `nums = [10, 20, 30]`:
 | `for i, x in enumerate(nums, start=1):` | `i = 1`, `x = 10` | `i = 2`, `x = 20` | `i = 3`, `x = 30` |
 
 Use `for x in nums` when the body needs only the items, `enumerate` when it also needs their positions, and
-`range` with an index when it looks at neighbours such as `nums[i - 1]`. The fewer indices you write, the fewer
+`range` with an index when it looks at neighbors such as `nums[i - 1]`. The fewer indices you write, the fewer
 off-by-one errors you can make.
 
 ::: predict
@@ -444,7 +444,7 @@ so the call hands back `None`, and the test compares `None` with the number it e
 `print(result)` by `return result` hands the object back, and the caller can print it if it wants to.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Draw a table and trace by hand:
 
@@ -459,5 +459,5 @@ Draw a table and trace by hand:
 A table does not suit a large input. Shrink the input to three or four items with the same shape. And a trace
 tells you whether the code is correct, not whether it is fast: counting steps is a topic of its own.
 
-Next, in the gym: py04 asks for running totals and for the differences between neighbours. Each of its
+Next, in the gym: py04 asks for running totals and for the differences between neighbors. Each of its
 functions makes one pass over a list, and you can now check the first and the last round of that pass on paper.

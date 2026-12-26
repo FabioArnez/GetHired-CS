@@ -4,7 +4,7 @@ Skills: broadcasting comparisons of index tensors, bool algebra     Similar: Mis
 Why it matters: most attention variants differ only in their mask. Building masks from
 `arange` comparisons (no loops) and getting their shapes to broadcast against (B, H, T, S) is
 routine in LLM and video world-model code, and mask bugs (off-by-one windows, leaking the
-future, blocking the wrong axis) are a favourite interview follow-up.
+future, blocking the wrong axis) are a favorite interview follow-up.
 
 Problem
 -------
@@ -62,7 +62,7 @@ import torch
 
 # >>> HIDE
 HINTS = [
-    "Hint 1: write the rule for entry (i, j) first, then vectorise it: i = torch.arange(T)[:, None] "
+    "Hint 1: write the rule for entry (i, j) first, then vectorize it: i = torch.arange(T)[:, None] "
     "and j = torch.arange(T)[None, :] broadcast to a (T, T) grid, e.g. causal is j <= i.",
     "Hint 2: padding: torch.arange(T)[None, :] < lengths[:, None] is (B, T); add the two singleton "
     "dims with [:, None, None, :]. Sliding window: (i - j >= 0) & (i - j < window).",
@@ -123,7 +123,7 @@ def combine(*masks: torch.Tensor) -> torch.Tensor:
 # Notes
 # -----
 # * Everything is O(T^2) memory, like the attention weights themselves. In production kernels
-#   (FlashAttention, FlexAttention) these masks are never materialised: the kernel evaluates
+#   (FlashAttention, FlexAttention) these masks are never materialized: the kernel evaluates
 #   the rule for (i, j) on the fly and skips whole tiles that are fully blocked. That is why
 #   sliding-window and block-causal attention are actually cheaper, not just masked.
 # * Padding: only KEYS are masked. Padded QUERY rows still produce (garbage) outputs; you

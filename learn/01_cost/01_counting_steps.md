@@ -75,10 +75,10 @@ paired with n − 1 others, and that way of counting meets every pair twice.
 | n | `first` | `total`: n + 2 steps | `closest_gap`: n(n − 1)/2 pairs |
 |---|---|---|---|
 | 10 | 1 | 12 | 45 |
-| 100 | 1 | 102 | 4 950 |
-| 1 000 | 1 | 1 002 | 499 500 |
+| 100 | 1 | 102 | 4,950 |
+| 1,000 | 1 | 1,002 | 499,500 |
 
-Read the table downwards. Each row has ten times as much input as the row above it. `first` does not notice.
+Read the table downward. Each row has ten times as much input as the row above it. `first` does not notice.
 `total` does ten times as much work. `closest_gap` does about a hundred times as much work. **How the count
 grows** tells you more than the count itself, because the inputs that matter are the large ones.
 
@@ -141,9 +141,9 @@ The same five classes in numbers:
 | n | log₂ n | n | n × log₂ n | n² |
 |---|---|---|---|---|
 | 10 | 3.3 | 10 | about 33 | 100 |
-| 100 | 6.6 | 100 | about 660 | 10 000 |
-| 1 000 | 10.0 | 1 000 | about 10 000 | 1 000 000 |
-| 1 000 000 | 19.9 | 1 000 000 | about 20 000 000 | 1 000 000 000 000 |
+| 100 | 6.6 | 100 | about 660 | 10,000 |
+| 1,000 | 10.0 | 1,000 | about 10,000 | 1,000,000 |
+| 1,000,000 | 19.9 | 1,000,000 | about 20,000,000 | 1,000,000,000,000 |
 
 Look at the last row. For a million items, a logarithmic method needs about 20 steps and a quadratic one needs a
 million million.
@@ -180,8 +180,8 @@ loop with three steps per round, and five steps of setting up.
 | n | n² | 3n + 5 | share of the total that comes from n² |
 |---|---|---|---|
 | 10 | 100 | 35 | 74 % |
-| 100 | 10 000 | 305 | 97 % |
-| 1 000 | 1 000 000 | 3 005 | 99.7 % |
+| 100 | 10,000 | 305 | 97 % |
+| 1,000 | 1,000,000 | 3,005 | 99.7 % |
 
 The largest term is soon almost everything, so the function is O(n²).
 
@@ -189,10 +189,10 @@ The largest term is soon almost everything, so the function is O(n²).
 
 | n | A: 100n | B: n² | fewer steps |
 |---|---|---|---|
-| 10 | 1 000 | 100 | B, by 10 times |
-| 100 | 10 000 | 10 000 | equal |
-| 1 000 | 100 000 | 1 000 000 | A, by 10 times |
-| 1 000 000 | 100 000 000 | 1 000 000 000 000 | A, by 10 000 times |
+| 10 | 1,000 | 100 | B, by 10 times |
+| 100 | 10,000 | 10,000 | equal |
+| 1,000 | 100,000 | 1,000,000 | A, by 10 times |
+| 1,000,000 | 100,000,000 | 1,000,000,000,000 | A, by 10,000 times |
 
 The factor 100 decides where the two meet. It does not decide who wins once n is large, and the gap keeps
 growing. So A is O(n) with the 100 dropped, and B is O(n²). There is a second reason to drop the factor: it
@@ -211,7 +211,7 @@ On a list of n items, function `f` performs 2n steps and function `g` performs n
 - [ ] `f` is O(2n), which is a slower class than O(n) :: Double n and see what happens to each count: both double. A class describes only that growth, so a constant factor such as 2 is dropped. O(2n) and O(n) are one and the same class.
 - [x] Both are O(n), but `f` takes twice as long :: Right. Big-O drops the factor 2 because it does not change how the work grows. The factor is still there when you run the code.
 - [ ] Both are O(n), so they take the same time :: The class is the same, but a class is not a time. Compare the two step counts at n = 1000.
-- [ ] `f` is O(n²), because it does n steps twice :: n steps done twice is n + n = 2n. For n² you need n steps done n times. At n = 1000 that is 2 000 against 1 000 000.
+- [ ] `f` is O(n²), because it does n steps twice :: n steps done twice is n + n = 2n. For n² you need n steps done n times. At n = 1000 that is 2,000 against 1,000,000.
 :::
 
 ## How to read code for cost
@@ -427,7 +427,7 @@ A colleague says: "My function is O(n) and yours is O(n²), so mine is faster on
 that not follow? And what do the two classes tell you?
 ---
 Big-O describes how the number of steps grows as n grows. It is not a running time. It drops constant factors and
-smaller terms, so on a small input the O(n²) function can need fewer steps: 100n steps against n² steps is 2 000
+smaller terms, so on a small input the O(n²) function can need fewer steps: 100n steps against n² steps is 2,000
 against 400 at n = 20. What the classes do tell you is that from some size on the O(n) function wins, by a margin
 that keeps growing.
 :::

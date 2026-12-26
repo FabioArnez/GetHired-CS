@@ -262,7 +262,7 @@ class KVStore:
 #         O(c). This is how most databases do it; overlays make rollback O(1) instead.
 #   * Level 1-2 methods delegate to the timed ones at ts = -inf (earlier than any expiry): one code path per op,
 #     so Levels 3-4 fix everything at once. Refactoring toward that at the start of Level 3 is the move
-#     CodeSignal-style rounds reward; copy-pasting a timed variant of every method is what they penalise.
+#     CodeSignal-style rounds reward; copy-pasting a timed variant of every method is what they penalize.
 #   * Instance attributes in __init__, never `_data = {}` at class level (shared by every store).
 #
 # Pitfalls the tests catch: `if value:` treating "" as absent; <= instead of < at the expiry boundary;

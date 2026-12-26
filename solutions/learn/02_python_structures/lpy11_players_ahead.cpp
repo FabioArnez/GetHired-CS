@@ -27,7 +27,7 @@ int players_ahead(const vector<int>& scores, int score) {
 // -----
 // Complexity: the range halves every round: O(log n) time, O(1) space.
 // * The library: lower_bound(scores.begin(), scores.end(), score, greater<int>()) - scores.begin(). The comparator must
-//   describe the order in which the vector is sorted, here downwards. Without it the result is meaningless, and no
+//   describe the order in which the vector is sorted, here downward. Without it the result is meaningless, and no
 //   error tells you.
 // * partition_point(scores.begin(), scores.end(), [=](int s) { return s > score; }) says it more directly: the first
 //   position where the answer is no.

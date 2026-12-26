@@ -5,10 +5,10 @@ minutes = 50
 tier = "core"
 requires = ["att2", "mod1", "mod5"]
 leads_to = ["ar04", "ar05", "ar07"]
-summary = "Say why a block adds and where it normalises, follow token ids to a first loss, and count the parameters of any part."
+summary = "Say why a block adds and where it normalizes, follow token ids to a first loss, and count the parameters of any part."
 +++
 
-**After this lesson you can** say what the additions and normalisations of a transformer do to a signal and to its
+**After this lesson you can** say what the additions and normalizations of a transformer do to a signal and to its
 gradient, follow token ids all the way to a loss, name the first loss to expect, and count the parameters of any part
 on paper.
 
@@ -79,9 +79,9 @@ total = sum(paths)
 the first only, through the second only, through both. Without the straight lines only the last one, 1.5, would exist.
 :::
 
-## Where the normalisation stands
+## Where the normalization stands
 
-Forty additions make the stream grow, and then every part gets inputs of another size. So a normalisation joins in,
+Forty additions make the stream grow, and then every part gets inputs of another size. So a normalization joins in,
 usually a layer norm: every position by itself, over its `dim` features. There are two places for it:
 
 ```text
@@ -120,7 +120,7 @@ for name, wire in wirings.items():
 With "replace", signal and gradient are gone, near 1e-12. The three additions keep both at a usable size. The two places
 of the norm differ in the last column:
 
-- **Post-norm** holds the stream at size 1. But every normalisation divides everything that was in the stream before, so
+- **Post-norm** holds the stream at size 1. But every normalization divides everything that was in the stream before, so
   early contributions fade from step to step.
 - **Pre-norm** never touches the stream itself. The way from the first to the last block consists of additions only. The
   stream grows with depth, and each part still reads inputs of a fixed size.
@@ -139,8 +139,8 @@ x = x + part(x)
 
 What do they get?
 
-- [ ] Pre-norm, as intended, because the part reads a normalised input :: The part does. Now look at the other term of the sum: which `x` is added there?
-- [x] A stack in which the stream itself is normalised at every step :: The first line overwrites the stream, so the sum uses the normalised `x`. Over many steps this is the post-norm wiring, shifted by half a step.
+- [ ] Pre-norm, as intended, because the part reads a normalized input :: The part does. Now look at the other term of the sum: which `x` is added there?
+- [x] A stack in which the stream itself is normalized at every step :: The first line overwrites the stream, so the sum uses the normalized `x`. Over many steps this is the post-norm wiring, shifted by half a step.
 - [ ] An error in `backward()`, because `x` was overwritten :: `x = norm(x)` gives the name to a new tensor. Nothing is changed in place, so the gradient passes.
 - [ ] The same numbers as pre-norm, only computed in two lines :: Try one feature vector with large numbers and a part that returns 0. Pre-norm gives the vector back unchanged. And here?
 :::
@@ -235,7 +235,7 @@ the "saw" that really came, and in row 3 "cat" to "dog": these two positions hav
 :::
 
 **The first loss is known in advance.** Before training, all scores should be close to each other. Then every token gets
-the probability 1 / vocab, and the cross-entropy is **log(vocab)**: 6.9 for 1000 tokens, 10.8 for 50 000. A first loss far
+the probability 1 / vocab, and the cross-entropy is **log(vocab)**: 6.9 for 1000 tokens, 10.8 for 50,000. A first loss far
 above it means that the starting scores are too large, so the model is confident and wrong. (Random scores with a standard
 deviation of 3 already give 11.2 for 1000 tokens.)
 
@@ -245,8 +245,8 @@ on texts it has never seen. When it generates, it repeats the last token for eve
 
 - [ ] The starting scores were too large :: Then the first loss would lie well above log(1000) = 6.9. This run started where it should.
 - [ ] The training texts are too easy, so the model knows them by heart :: Learning by heart does not help on new texts, and the loss is low there too.
-- [ ] The normalisation behind the last block is missing :: That changes the size of the scores. It cannot tell the model which token comes next in a new text.
-- [x] The targets are the input ids themselves, not shifted by one :: The model learnt to name the token it is looking at. That works on every text and is useless for continuing one.
+- [ ] The normalization behind the last block is missing :: That changes the size of the scores. It cannot tell the model which token comes next in a new text.
+- [x] The targets are the input ids themselves, not shifted by one :: The model learned to name the token it is looking at. That works on every text and is useless for continuing one.
 :::
 
 A missing causal mask gives the same suspiciously low loss: the answer stands in the input, one place to the right.
@@ -312,12 +312,12 @@ The final scores are made from a sum, so they can be taken apart: how much did t
 With the norm inside the branch, `x + part(norm(x))`, a stack needs one more norm behind its last block. With the norm after
 the addition it does not. Why?
 ---
-With the norm inside the branch only the input of each part is normalised, never the stream itself. The stream is a sum of
+With the norm inside the branch only the input of each part is normalized, never the stream itself. The stream is a sum of
 many contributions, its size grows with the depth, and so would the size of the scores that the projection makes from it.
-With the norm after the addition, the last step of every part, also of the last one, is a normalisation.
+With the norm after the addition, the last step of every part, also of the last one, is a normalization.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Three questions come up again and again. **Why the residual paths?** The output is the input plus contributions, and the
 gradient has a path with slope 1. **Norm before or after, and what changes?** Say which of the two leaves the stream

@@ -25,7 +25,7 @@ pub fn min_eating_speed(piles: &[i32], h: i32) -> i32 {
 // -----
 // Complexity: O(n log M) time with M the largest pile, O(1) space.
 // * sum() adds in the type it returns, so each term is converted before the sum. Summing i32 values and converting the
-//   result afterwards overflows: a panic in a debug build, a wrong number in a release build.
+//   result afterward overflows: a panic in a debug build, a wrong number in a release build.
 // * i64::from(x) compiles only for conversions that lose nothing. `as` also cuts values off, silently.
 // * p + k - 1 stays below 2 * 10^9 and fits in an i32. On unsigned integers, p.div_ceil(k) rounds up and cannot
 //   overflow.

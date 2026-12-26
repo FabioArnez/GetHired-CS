@@ -9,7 +9,7 @@ A street has free spots at the positions in `spots` (different integers, sorted 
 put up `k` market stalls, each on a spot of its own, with 2 <= k <= len(spots). Choose the spots so that the
 two stalls that are closest to each other are as far apart as possible, and return that distance.
 
-In other words: return the largest `gap` such that k stalls can be placed with every two neighbouring stalls at
+In other words: return the largest `gap` such that k stalls can be placed with every two neighboring stalls at
 least `gap` apart.
 
 This is the search turned round, "the largest value that still works". A small gap is easy to keep and a
@@ -32,7 +32,7 @@ from __future__ import annotations
 
 def widest_spacing(spots: list[int], k: int) -> int:
     def can_place(gap: int) -> bool:
-        # 2. feasible: can k stalls stand so that every two neighbours are at least `gap` apart?
+        # 2. feasible: can k stalls stand so that every two neighbors are at least `gap` apart?
         placed = 1  # the first stall goes on the first spot
         last = spots[0]  # the position of the stall placed most recently
         for s in spots[1:]:

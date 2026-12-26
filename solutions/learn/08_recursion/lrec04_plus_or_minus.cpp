@@ -20,11 +20,11 @@ int count_sign_ways(const vector<int>& nums, int target) {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(2^n) time for 2^(n+1) - 1 calls, O(n) stack. With n <= 16 that is 131 071 calls.
+// Complexity: O(2^n) time for 2^(n+1) - 1 calls, O(n) stack. With n <= 16 that is 131,071 calls.
 // * A lambda cannot call itself by its name. The usual way is
 //   `function<int(int, int)> go = [&](int i, int left) {...};`, which adds an indirect call each time. C++23 has
 //   `[&](this auto&& self, ...)`. A plain function is the simplest.
-// * nums goes down as a const reference. By value, each of the 131 071 calls would copy it.
+// * nums goes down as a const reference. By value, each of the 131,071 calls would copy it.
 // * There are 2^n rows of signs, and a target of 0 with n zeros counts them all. From n = 31 on, the count needs a
 //   long long.
 // * To remember the answers per (i, target), a vector indexed by target + sum(nums) is faster than a map: the target

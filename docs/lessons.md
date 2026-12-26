@@ -10,7 +10,7 @@ the 84 that the course counts as core take about 64.
 
 **Data structures and algorithms** (62 lessons, about 45 hours)
 
-| Module | Lessons | What you can do afterwards |
+| Module | Lessons | What you can do afterward |
 |---|---|---|
 | [How Python runs your code](../learn/00_how_python_runs/) | run1–run3 | Predict what code does: names and objects, changing versus copying, calls and loops traced by hand |
 | [Cost: counting steps](../learn/01_cost/) | cost1–cost2 | Read code for its time and space cost, and tell from the size of n which cost is fast enough |
@@ -31,19 +31,19 @@ the 84 that the course counts as core take about 64.
 
 If you work in C++ or Rust, you also see one of these, and the two modules on Python itself become optional:
 
-| Module | Lessons | What you can do afterwards |
+| Module | Lessons | What you can do afterward |
 |---|---|---|
-| [How C++ runs your code](../learn/00c_how_cpp_runs/) | cpp1–cpp3 | Say when something is copied, follow pointers safely, avoid overflow and undefined behaviour, and choose a container by its cost |
+| [How C++ runs your code](../learn/00c_how_cpp_runs/) | cpp1–cpp3 | Say when something is copied, follow pointers safely, avoid overflow and undefined behavior, and choose a container by its cost |
 | [How Rust runs your code](../learn/00r_how_rust_runs/) | rust1–rust4 | Move, borrow and clone on purpose, work with `Option`, choose a container by its cost, and build lists and trees with `Box` and `Rc<RefCell>` |
 
 **NumPy, PyTorch and model architectures** (33 lessons, about 28 hours)
 
-| Module | Lessons | What you can do afterwards |
+| Module | Lessons | What you can do afterward |
 |---|---|---|
 | [Arrays: shapes, axes, broadcasting](../learn/16_arrays/) | arr1–arr5 | Say what every operation does to a shape, which results share memory, how shapes stretch, and select, rank and sum by group without a loop |
-| [From loops to array expressions](../learn/17_vectorising/) | vec1–vec6 | Name axes with einsum, lay windows over a sequence, compute with logs, derive and check a gradient, turn uniform numbers into any distribution, solve and project |
+| [From loops to array expressions](../learn/17_vectorizing/) | vec1–vec6 | Name axes with einsum, lay windows over a sequence, compute with logs, derive and check a gradient, turn uniform numbers into any distribution, solve and project |
 | [Tensors and autograd](../learn/18_tensors/) | ten1–ten4, lab7 | Move from arrays to tensors, gather and scatter, say what autograd records and when a gradient stops; build a tiny autograd |
-| [Modules and training](../learn/19_training/) | mod1–mod6 | Write a module, a training loop, a padded batch, an optimiser step and a loss from the formula, and know what breaks when a line is missing |
+| [Modules and training](../learn/19_training/) | mod1–mod6 | Write a module, a training loop, a padded batch, an optimizer step and a loss from the formula, and know what breaks when a line is missing |
 | [Transformers](../learn/20_transformers/) | att1–att6 | Explain attention as a soft lookup, mask it, stack it into a model, tell positions apart, and generate quickly and well |
 | [Model families](../learn/21_model_families/) | gen1–gen5 | Explain what a model is fed, gates and experts, small changes to a big model, latent variables and learning to remove noise |
 
@@ -54,12 +54,12 @@ How a lesson works:
   Answers and explanations appear only after you have tried.
 * **Step through.** Where a program is worth watching, press *Start stepping*: the page runs it one line at a
   time and draws every variable, with pointers under the list they index, the part of a list still in play
-  shaded, the top of a stack and both ends of a queue labelled, and names that share one object grouped. Each
+  shaded, the top of a stack and both ends of a queue labeled, and names that share one object grouped. Each
   step says in a sentence what just happened. At chosen lines it stops and asks what a value will be *before*
   showing it. Arrow keys step back and forth; nothing here is graded. Linked nodes are drawn as boxes that stay
   put while their arrows move, trees as trees, a heap as the list and the tree it stands for, and a recursive
   function as its stack of waiting calls next to the tree of all calls made so far. A grid is drawn as a grid
-  with the current cell ringed, a table of a dynamic programme with the cells that the next line reads and
+  with the current cell ringed, a table of a dynamic program with the cells that the next line reads and
   writes marked, a graph as nodes and edges with each node's distance or count written on it, intervals as bars
   on a time line, and a trie as a tree of letters. An array or a tensor is drawn as its cells with its shape and
   number type, says which other name it shares memory with, shades the cells that a mask or an index picks, and
@@ -101,7 +101,7 @@ How a lesson works:
   whether you are on track. Nothing is locked by the plan, and `--plan off` removes it.
 * **Which technique fits?** From the hashing module on, finished lessons unlock short problem descriptions. A
   round mixes them across lessons and asks only for the plan (a set? two pointers? a stack?), with feedback on
-  every option. Recognising the pattern in an unfamiliar problem is the hard part of an interview, and a lesson
+  every option. Recognizing the pattern in an unfamiliar problem is the hard part of an interview, and a lesson
   on its own cannot train it, because inside a lesson you already know which pattern is coming
   (`python gym.py learn --patterns`).
 * **A gentler first pass in the gym.** If you said that the material is new to you, the first pass of a gym

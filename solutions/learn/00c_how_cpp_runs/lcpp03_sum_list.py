@@ -1,6 +1,6 @@
 """lcpp03 · Sum of a Linked List  (easy · 8 min)
 
-Lesson: Pointers, numbers and undefined behaviour (learn/00c_how_cpp_runs)
+Lesson: Pointers, numbers and undefined behavior (learn/00c_how_cpp_runs)
 Kind: complete the missing lines.
 
 Problem

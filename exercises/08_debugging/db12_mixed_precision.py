@@ -19,10 +19,10 @@ Two building blocks of a half-precision training setup, each with a symptom:
   * `train_step(model, opt, x, y, scale, max_norm=1.0)`: one step with STATIC loss scaling (the way
     `GradScaler` works, minus the growth schedule). Scale the loss by `scale` before backward so small
     float16 gradients do not underflow, then recover the true gradients, clip their global L2 norm to
-    `max_norm`, and take the optimiser step. If any gradient is inf/nan (scale too large, bad batch) the
+    `max_norm`, and take the optimizer step. If any gradient is inf/nan (scale too large, bad batch) the
     step must be SKIPPED (no parameter change, no polluted gradients left behind) and the scale halved.
     Returns `(loss, new_scale, stepped)`: `loss` is the ordinary (unscaled) cross-entropy as a float,
-    `new_scale` is `scale` (or `scale / 2` after a skip), `stepped` says whether the optimiser stepped.
+    `new_scale` is `scale` (or `scale / 2` after a skip), `stepped` says whether the optimizer stepped.
     Observed: training with clipping barely moves the weights, and one bad batch turns every parameter
     into nan for the rest of the run.
 

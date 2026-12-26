@@ -29,6 +29,6 @@ int coldest_start(const vector<int>& temps, int k) {
 // * accumulate adds in the type of its last argument. With 0 instead of 0LL the sum is an int, whatever the type of
 //   the variable that receives it.
 // * temps.begin() + k must not go past end(). The problem promises k <= n, and without that promise it is undefined
-//   behaviour, not a shorter window as with a Python slice.
+//   behavior, not a shorter window as with a Python slice.
 // * min_element with a vector of all window sums also works, for O(n) extra memory.
 // <<< HIDE

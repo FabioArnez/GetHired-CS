@@ -1,6 +1,6 @@
 """rl01 · Discounted Returns and GAE  (medium · 20 min)
 
-Skills: backward recursions, episode-boundary masks, vectorising over envs    Similar: PPO/A2C rollout code
+Skills: backward recursions, episode-boundary masks, vectorizing over envs    Similar: PPO/A2C rollout code
 Why it matters: every on-policy agent (A2C, PPO) turns a rollout into advantages with exactly this
 loop, and an off-by-one in the `dones` mask silently leaks value across episodes. Interviewers use it
 to check that you know what GAE interpolates between and can write the recursion without a reference.
@@ -41,7 +41,7 @@ Shapes
 
 Aim for
 -------
-One backward loop over time (T iterations), vectorised over the N environments. O(T * N).
+One backward loop over time (T iterations), vectorized over the N environments. O(T * N).
 """
 
 from __future__ import annotations
@@ -51,7 +51,7 @@ import numpy as np
 # >>> HIDE
 HINTS = [
     "Both quantities are defined by a recursion that looks one step into the FUTURE, so loop t from "
-    "T-1 down to 0 and carry the 'next' value in a variable (initialised to last_value, or 0 for A).",
+    "T-1 down to 0 and carry the 'next' value in a variable (initialized to last_value, or 0 for A).",
     "The mask (1 - dones[t]) multiplies everything that comes from step t+1: it cuts the bootstrap AND "
     "the advantage carry at an episode end. Convert dones to float once: not_done = 1.0 - dones.",
     "For GAE: next_value = last_value, next_adv = 0; for t in reversed(range(T)): "
@@ -113,6 +113,6 @@ def gae(rewards, values, dones, last_value, gamma: float, lam: float) -> tuple[n
 #   last step of one episode with the first step of the next.
 # * Pitfalls: forgetting the mask on the advantage carry (not only on the bootstrap); using values[t+1]
 #   across a boundary; integer dtype for rewards (G silently truncated); modifying inputs in place.
-# * Follow-ups: advantage normalisation per minibatch (rl04, rl05); why subtracting V reduces variance
+# * Follow-ups: advantage normalization per minibatch (rl04, rl05); why subtracting V reduces variance
 #   without bias (rl04 Notes); n-step returns are GAE with a truncated sum.
 # <<< HIDE

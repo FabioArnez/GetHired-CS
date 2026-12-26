@@ -2,7 +2,7 @@
 
 Pattern: hash set + "only start counting at the start of a run"        Similar: LeetCode 128
 Why it matters: the obvious answer is to sort (O(n log n)). Getting O(n) needs one small but
-deep observation, and then an amortised-complexity argument ("the inner loop is nested but the
+deep observation, and then an amortized-complexity argument ("the inner loop is nested but the
 total work is still O(n)"), which is exactly the kind of reasoning interviewers probe.
 
 Problem
@@ -60,21 +60,21 @@ def longest_consecutive(nums: list[int]) -> int:
 # -----
 # Complexity: O(n) time, O(n) space. The while loop only runs from run starts, and each value
 #   is stepped over by exactly one walk (the one from its run's start), so the total number of
-#   inner steps over the whole loop is at most the number of distinct values. Amortised
+#   inner steps over the whole loop is at most the number of distinct values. Amortized
 #   analysis: bound the TOTAL work, not the work per outer iteration.
 # The two O(n^2) traps (both caught by the tests):
 #   * Walking up from every value, without the "v - 1 not present" check: a single run of
 #     length n costs n + (n-1) + ... = O(n^2).
 #   * Iterating over `nums` instead of the set: if the start value appears n times, you walk
 #     the same run n times.
-# Sorting alternative: sort, then scan counting runs, skipping equal neighbours: O(n log n)
+# Sorting alternative: sort, then scan counting runs, skipping equal neighbors: O(n log n)
 #   time, O(1) extra if you may sort in place. Perfectly fine to present first.
 # Union-find alternative: union v with v + 1 when both present; the answer is the largest
 #   component. Also ~O(n), more code; good to mention if the interviewer likes graphs.
 # Follow-ups:
 #   * Return the run itself: remember the best start v; answer is range(v, v + best).
 #   * Streaming inserts with queries: maintain run boundaries in a dict (left end -> right
-#     end and vice versa), merging on each insert, O(1) amortised.
+#     end and vice versa), merging on each insert, O(1) amortized.
 #   * Longest consecutive path in a binary tree (07_trees): same idea on a different structure.
 # Related: alg02 (set membership), 12_dynamic_programming for "longest increasing subsequence"
 #   (different problem: order matters there).

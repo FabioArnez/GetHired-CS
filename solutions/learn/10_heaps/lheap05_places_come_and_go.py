@@ -9,8 +9,8 @@ A competition has a number of places, 0 at the start, and the entries with the h
 scores and the number of places change as time goes by. `events` is a list of what happens, in order:
 
   * a whole number: a new entry with this score comes in;
-  * the string "+": the organisers add one place;
-  * the string "-": the organisers take one place away (there is always at least one when this happens).
+  * the string "+": the organizers add one place;
+  * the string "-": the organizers take one place away (there is always at least one when this happens).
 
 After every event, note the cut-off: the lowest score that has a place, or `None` if no entry has a place.
 Return the list of these notes. While there are fewer entries than places, every entry has a place.
@@ -94,7 +94,7 @@ def cutoffs(events: list[int | str]) -> list[int | None]:
 # The twist compared with the lesson: the size rule does not follow from the number of entries. It is changed from
 #   outside, by "+" and "-". The two repairs are the same ones, because the repair never asks WHY a size is wrong.
 # Why one crossing is always enough: an event changes the number of places by one, or adds one entry. Before the
-#   event the sizes were right, so afterwards they are wrong by one at most.
+#   event the sizes were right, so afterward they are wrong by one at most.
 # Why the lower group must be kept: ["+", 50, 70, "+"] gives the second place to the 50 that had been beaten. A
 #   heap of the k best forgets that score, which is fine only while k never grows.
 # The empty case: with nobody inside there is no border to compare with. Putting the score outside is always safe:

@@ -315,7 +315,7 @@ not change when a score changes a little, so its gradient is 0. The average prob
 score, so training can lower the scores of the crowded expert.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Whenever a model has to decide, from the data, **how much** of something passes, a gate is the tool: keep or forget, this expert
 or that one. If the amount does not depend on the data, a trained weight is enough. Interviewers tend to ask:

@@ -25,9 +25,9 @@ int main() {
 Three things to know:
 
 - Step 4 of the recipe matters more here than in Python. If `mid + 1` is one past the end, `nums[mid + 1]` does not
-  raise an error. It is undefined behaviour: the program may read some number and return a wrong position. Say aloud
+  raise an error. It is undefined behavior: the program may read some number and return a wrong position. Say aloud
   why the index exists: `mid < hi`, and `hi` is a valid position.
 - Keep `lo`, `hi` and `mid` signed. With `size_t hi = nums.size() - 1`, an empty vector gives a huge `hi`, and a loop
   that writes `hi = mid - 1` jumps to the same huge number when `mid` is 0.
 - `lower_bound` and `partition_point` hand your test one **value**, not its position. A question that also looks at a
-  neighbour needs your own loop, and that is why interviewers like these problems.
+  neighbor needs your own loop, and that is why interviewers like these problems.

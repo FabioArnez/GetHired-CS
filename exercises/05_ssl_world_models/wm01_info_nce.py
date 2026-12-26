@@ -4,7 +4,7 @@ Skills: cosine-similarity logits, cross-entropy with arange labels   Similar: CL
 Why it matters: the contrastive baseline every SSL / world-model interviewer expects you to
 write in a few lines and then discuss: what the positive and negative terms do, why the
 temperature matters, and why contrastive methods need large batches (the thing JEPA-style
-regularisers such as VICReg and SIGReg try to avoid).
+regularizers such as VICReg and SIGReg try to avoid).
 
 Problem
 -------
@@ -13,7 +13,7 @@ Implement `info_nce(z_a, z_b, temperature=0.1) -> (loss, acc)`.
   * z_a, z_b: (B, D) float tensors. Row i of z_a and row i of z_b are a positive pair
     (two views / two modalities of the same item); every other row of the other tensor is
     a negative.
-  * L2-normalise each row of both inputs (the loss must not depend on their norms).
+  * L2-normalize each row of both inputs (the loss must not depend on their norms).
   * logits = z_a_n @ z_b_n.T / temperature, shape (B, B); logits[i, j] = cos(a_i, b_j) / tau.
   * The correct "class" of row i is i, so labels = arange(B).
   * loss = mean of the two cross-entropies: rows (retrieve b from a) and columns

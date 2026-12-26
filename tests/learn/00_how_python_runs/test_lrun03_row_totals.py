@@ -15,7 +15,7 @@ def check_add(rows):
     m.add_totals(grid)
     call = f"add_totals(grid) with grid = {rows}"
     want = expected(rows)
-    assert grid == want, f"{call}: afterwards the caller's grid is {grid}, expected {want}"
+    assert grid == want, f"{call}: afterward the caller's grid is {grid}, expected {want}"
     same = len(grid) == len(row_objects) and all(a is b for a, b in zip(grid, row_objects))
     assert same, f"{call}: the grid must keep its own row objects (change each row in place, do not replace it)"
 

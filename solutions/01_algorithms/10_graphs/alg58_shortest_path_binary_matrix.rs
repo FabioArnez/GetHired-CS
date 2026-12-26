@@ -18,7 +18,7 @@ pub fn shortest_path_binary_matrix(mut grid: Vec<Vec<i32>>) -> i32 {
         if (r, c) == (last, last) {
             return length; // cells leave the queue in order of distance
         }
-        // The 8 neighbours, cut off at the border. (r, c) itself is skipped, because it is marked.
+        // The 8 neighbors, cut off at the border. (r, c) itself is skipped, because it is marked.
         for nr in r.saturating_sub(1)..=(r + 1).min(last) {
             for nc in c.saturating_sub(1)..=(c + 1).min(last) {
                 if grid[nr][nc] == 0 {

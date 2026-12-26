@@ -121,7 +121,7 @@ sequences         padded, shape (3, 4)         mask, shape (3, 4)
 ```
 
 The dots are filled with some number, often 0. But 0 is also a token in two of these sequences, so the padding cannot be
-recognised by its value. The information must be kept separately, in one of two forms: the **lengths**, shape (batch,),
+recognized by its value. The information must be kept separately, in one of two forms: the **lengths**, shape (batch,),
 or a **mask**, shape (batch, time), which is True where a cell is real, that is, not padding. The mask follows from the
 lengths: every row of it compares its positions 0, 1, 2, 3 with one number, its own length, and "every position with
 every length" is a job for broadcasting.
@@ -252,8 +252,8 @@ As given: 2 * 9 + 2 * 8 = 34. Sorted, the batches are (2, 3) and (8, 9): 2 * 3 +
 so 12 cells were wasted at first and 2 after sorting.
 :::
 
-Sorting brings neighbours of similar length together. But then the batches are no longer random: training would see all
-the short sequences first, and the same neighbours in every pass. The usual compromise is to **shuffle, sort within
+Sorting brings neighbors of similar length together. But then the batches are no longer random: training would see all
+the short sequences first, and the same neighbors in every pass. The usual compromise is to **shuffle, sort within
 blocks** of a few hundred sequences, cut the blocks into batches, and shuffle the batches.
 
 ```python run
@@ -331,7 +331,7 @@ are padding. The lengths are known when the batch is put together, so that is wh
 made, and from there they go wherever positions are combined.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Look for a batch of sentences, trajectories, event lists: anything that has "a length". Ask three questions: up to which
 length is it filled, who carries the mask, and which lines combine positions? Symptoms of a forgotten mask are results

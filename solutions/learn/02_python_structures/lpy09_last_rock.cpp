@@ -34,5 +34,5 @@ int last_rock(const vector<int>& weights) {
 // * The constructor with two iterators builds the heap in O(n). Pushing the values one by one costs up to O(n log n).
 // * For the smallest on top write priority_queue<int, vector<int>, greater<int>>. Negated values work too, but -INT_MIN
 //   overflows.
-// * top() on an empty priority_queue is undefined behaviour, hence the check in the last line.
+// * top() on an empty priority_queue is undefined behavior, hence the check in the last line.
 // <<< HIDE

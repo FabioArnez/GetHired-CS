@@ -60,7 +60,7 @@ def test_ols_matches_lstsq_with_noise():
 
 def test_ols_rank_deficient_features():
     # Column 2 duplicates column 0: X^T X is singular, so inv / solve on it fails or returns
-    # garbage. Any least-squares minimiser is accepted: check predictions and normal equations.
+    # garbage. Any least-squares minimizer is accepted: check predictions and normal equations.
     X, y, _, _ = make_data(2, D=2, noise=0.3)
     X = np.hstack([X, X[:, :1]])
     w, b = m.fit_ols(X, y)
@@ -74,18 +74,18 @@ def test_ols_rank_deficient_features():
 
 def test_ridge_matches_reference():
     X, y, _, _ = make_data(3, noise=0.5)
-    y = y + 5.0  # non-zero mean: penalising the bias would now visibly change the answer
+    y = y + 5.0  # non-zero mean: penalizing the bias would now visibly change the answer
     for lam in (0.1, 1.0, 30.0):
         w, b = m.fit_ridge(X, y, lam)
         w_ref, b_ref = reference_ridge(X, y, lam)
         np.testing.assert_allclose(w, w_ref, rtol=1e-8, atol=1e-10, err_msg=f"lam={lam}: w")
-        np.testing.assert_allclose(b, b_ref, rtol=1e-8, atol=1e-10, err_msg=f"lam={lam}: b (is the bias penalised?)")
+        np.testing.assert_allclose(b, b_ref, rtol=1e-8, atol=1e-10, err_msg=f"lam={lam}: b (is the bias penalized?)")
 
 
 def test_ridge_limits():
     X, y, _, _ = make_data(4, noise=0.5)
     y = y + 5.0
-    w, b = m.fit_ridge(X, y, 1e8)  # huge penalty: w -> 0, but the (unpenalised) bias -> mean(y)
+    w, b = m.fit_ridge(X, y, 1e8)  # huge penalty: w -> 0, but the (unpenalized) bias -> mean(y)
     np.testing.assert_allclose(w, 0.0, atol=1e-5)
     np.testing.assert_allclose(b, y.mean(), atol=1e-5, err_msg="with huge lam the bias must tend to mean(y), not 0")
     w, b = m.fit_ridge(X, y, 1e-10)  # tiny penalty: same as OLS

@@ -20,7 +20,7 @@ Problem
   * `make_warmup_cosine_scheduler(optimizer, warmup_steps, total_steps, min_ratio=0.0)` ->
     a torch.optim.lr_scheduler.LambdaLR that applies warmup_cosine to every param group's
     base lr (after k calls to scheduler.step(), lr = base_lr * warmup_cosine(k, ...)).
-  * `clip_grad_norm(parameters, max_norm, norm_type=2.0) -> Tensor`, same behaviour as
+  * `clip_grad_norm(parameters, max_norm, norm_type=2.0) -> Tensor`, same behavior as
     torch.nn.utils.clip_grad_norm_ (do not call it):
       - `parameters` is a single tensor or any iterable of tensors (possibly a generator);
         tensors whose .grad is None are ignored;

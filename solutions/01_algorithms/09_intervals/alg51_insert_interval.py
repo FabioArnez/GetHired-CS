@@ -87,10 +87,10 @@ def insert(intervals: list[list[int]], new_interval: list[int]) -> list[list[int
 #
 # Follow-ups interviewers like:
 #   * Many insertions (a calendar)? Keep a balanced BST / SortedList keyed by start and merge with
-#     the neighbours: O(log n + number merged) per insert. (LeetCode 715, Range Module.)
+#     the neighbors: O(log n + number merged) per insert. (LeetCode 715, Range Module.)
 #   * Remove an interval instead? Same three phases; phase 2 keeps the parts of each overlapping
 #     interval that stick out on the left and right.
-#   * Can I book [s, e) without a double booking (LeetCode 729)? Find the neighbours by bisect and
+#   * Can I book [s, e) without a double booking (LeetCode 729)? Find the neighbors by bisect and
 #     check the two overlaps.
 # Related: alg50 (merge unsorted intervals), alg53 (two sorted lists at once).
 # <<< HIDE

@@ -82,7 +82,7 @@ def ppo_loss(
 
     value = 0.5 * ((values - returns) ** 2).mean()
     ent = entropy.mean()
-    total = policy + vf_coef * value - ent_coef * ent  # minus: we maximise entropy
+    total = policy + vf_coef * value - ent_coef * ent  # minus: we maximize entropy
 
     with torch.no_grad():
         clip_fraction = ((ratio - 1.0).abs() > clip_eps).float().mean()
@@ -114,14 +114,14 @@ def ppo_loss(
 # * k3 estimator: with r = p_new / p_old and samples from p_old, (r - 1) - log r is >= 0 for every
 #   sample and its mean is an unbiased estimate of KL(p_old || p_new) (Schulman's blog "Approximating
 #   KL divergence"); -mean(log r) is unbiased but can go negative.
-# * PPO in one paragraph: collect a rollout with pi_old, compute GAE advantages (rl01), normalise them
+# * PPO in one paragraph: collect a rollout with pi_old, compute GAE advantages (rl01), normalize them
 #   per minibatch, then run K epochs of minibatch SGD on this loss. The clip replaces TRPO's KL
 #   constraint with a first-order, cheap surrogate. Common extras: value clipping (the new value
 #   may not move more than eps from the old one), global gradient-norm clipping at 0.5, learning-rate
-#   annealing, orthogonal init, observation normalisation.
+#   annealing, orthogonal init, observation normalization.
 # * Pitfalls: forgetting to detach old_logp (gradient flows into the old policy's graph); computing
 #   probabilities and dividing (underflow); using max instead of min; a wrong sign on the entropy
-#   bonus; normalising advantages over the whole batch but training on minibatches (fine) vs normalising
+#   bonus; normalizing advantages over the whole batch but training on minibatches (fine) vs normalizing
 #   returns (not the same thing).
 # * Follow-ups: "Why is PPO on-policy if it reuses data for K epochs?" -> the ratio corrects for the
 #   small policy change, and the clip keeps it small; data older than one iteration is discarded.

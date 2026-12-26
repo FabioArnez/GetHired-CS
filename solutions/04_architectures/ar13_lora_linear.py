@@ -3,7 +3,7 @@
 Skills: freezing, low-rank updates, weight merging, module surgery    Similar: LoRA (Hu et al., 2021), HF PEFT
 Why it matters: parameter-efficient fine-tuning is how most teams adapt large models, and "write a
 LoRA layer" is a common short live-coding question. The follow-ups check that you understand the
-initialisation, the scaling, merging for inference and why the memory saving is real.
+initialization, the scaling, merging for inference and why the memory saving is real.
 
 Problem
 -------
@@ -15,21 +15,21 @@ Problem
      * `self.base`: the given nn.Linear, FROZEN (requires_grad False for its weight and bias).
      * `self.lora_A`: nn.Parameter (r, in_features), random init (e.g. kaiming_uniform_(a=sqrt(5)),
        the nn.Linear default), so that it is not all zeros.
-     * `self.lora_B`: nn.Parameter (out_features, r), initialised to ZEROS, so the layer computes
-       exactly base(x) at initialisation.
+     * `self.lora_B`: nn.Parameter (out_features, r), initialized to ZEROS, so the layer computes
+       exactly base(x) at initialization.
      * `self.scaling = alpha / r` and `self.merged` (bool, False at start).
    Only lora_A and lora_B require grad.
 
    * `forward(x)` accepts any leading dims (..., in_features) -> (..., out_features).
    * `merge()`: fold the update into the frozen weight, W <- W + scaling * B A, then set merged = True;
-     afterwards forward must NOT add the LoRA branch again (outputs are unchanged by merging).
+     afterward forward must NOT add the LoRA branch again (outputs are unchanged by merging).
      Calling merge() twice is a no-op.
    * `unmerge()`: undo it, W <- W - scaling * B A, merged = False (no-op if not merged).
    Neither may be recorded by autograd (use torch.no_grad()).
 
 2. `add_lora(model, r, alpha) -> model`: freeze every parameter of `model`, then replace every
    nn.Linear inside it (at any depth, e.g. inside nested nn.Sequential) by LoRALinear(that_linear, r,
-   alpha), in place. Return the model. Afterwards the only trainable parameters are the LoRA ones.
+   alpha), in place. Return the model. Afterward the only trainable parameters are the LoRA ones.
 
 Examples
 --------
@@ -44,8 +44,8 @@ Shapes
 
 Aim for
 -------
-Never materialise B @ A in forward (two thin matmuls cost O(r (in + out)) per token instead of
-O(in * out)); materialise it only in merge / unmerge.
+Never materialize B @ A in forward (two thin matmuls cost O(r (in + out)) per token instead of
+O(in * out)); materialize it only in merge / unmerge.
 """
 
 from __future__ import annotations
@@ -58,7 +58,7 @@ import torch.nn as nn
 # >>> HIDE
 HINTS = [
     "Freeze with self.base.weight.requires_grad_(False) (and the bias). New nn.Parameter tensors you create "
-    "afterwards require grad by default.",
+    "afterward require grad by default.",
     "forward: out = self.base(x); if not merged, add (x @ self.lora_A.T @ self.lora_B.T) * self.scaling. "
     "The matmuls work for any leading dims.",
     "merge: with torch.no_grad(): self.base.weight += self.scaling * (self.lora_B @ self.lora_A); flip the flag. "
@@ -144,22 +144,22 @@ def add_lora(model: nn.Module, r: int, alpha: float) -> nn.Module:
 # * Why scaling = alpha / r: the update B A x is a sum over r rank-one terms, so its size grows with r.
 #   Dividing by r keeps the effective step size roughly independent of r, so you can change r without
 #   re-tuning the learning rate (rsLoRA argues alpha / sqrt(r) is the right scaling for large r).
-# * Memory: the big saving is the OPTIMISER state. Adam keeps two extra tensors per trainable parameter,
+# * Memory: the big saving is the OPTIMIZER state. Adam keeps two extra tensors per trainable parameter,
 #   so fine-tuning 4096 x 4096 matrices with r = 8 stores 2 * 8 * (4096 + 4096) numbers per matrix instead
 #   of 2 * 4096^2 (0.4%). Activations are still stored for the backward pass, and the frozen weights
 #   still sit in memory (QLoRA keeps them in 4-bit NF4 and trains LoRA in bf16).
 # * Merging: after training, W' = W + scaling * B A gives a plain Linear with ZERO extra inference latency.
 #   Keep adapters unmerged to serve many fine-tunes on one base model (swap or batch adapters). With
-#   quantised or low-precision weights, merge then unmerge is not exact, and merging into a 4-bit base
-#   needs dequantise -> add -> requantise, which adds quantisation error.
-# * Pitfalls: forgetting to freeze the bias; initialising B randomly (the model changes at step 0);
+#   quantized or low-precision weights, merge then unmerge is not exact, and merging into a 4-bit base
+#   needs dequantize -> add -> requantize, which adds quantization error.
+# * Pitfalls: forgetting to freeze the bias; initializing B randomly (the model changes at step 0);
 #   adding the branch again after merge(); doing the merge under autograd (the in-place update of a leaf
-#   raises, or silently builds a graph); materialising B @ A inside forward.
+#   raises, or silently builds a graph); materializing B @ A inside forward.
 # * Follow-ups an interviewer may ask:
 #   - Which layers get LoRA? The paper used W_q and W_v; today usually all attention and MLP projections.
 #   - Why does a low rank suffice? Fine-tuning updates have low "intrinsic dimension": the task-specific
 #     change of W is well approximated by a low-rank matrix, even when W itself is full rank.
 #   - Variants: DoRA (separate magnitude and direction), LoRA+ (larger lr for B), dropout on the LoRA
 #     input branch, VeRA (shared frozen random A, B with trainable scaling vectors).
-# * Related: pt09 (optimisers and their state), ds01 (memory arithmetic), un13 (quantisation noise).
+# * Related: pt09 (optimizers and their state), ds01 (memory arithmetic), un13 (quantization noise).
 # <<< HIDE

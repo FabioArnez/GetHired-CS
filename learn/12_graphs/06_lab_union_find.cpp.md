@@ -30,4 +30,4 @@ Four things to know:
   `throw out_of_range("...")`. One test in the right place is enough for all the methods.
 - `iota(v.begin(), v.end(), 0)` fills a vector with 0, 1, 2 and so on.
 - A `find` that calls itself is common in short solutions. Together with union by size it is safe, because the trees
-  stay shallow. Without it, a chain of 100 000 items can use up the stack of the program.
+  stay shallow. Without it, a chain of 100,000 items can use up the stack of the program.

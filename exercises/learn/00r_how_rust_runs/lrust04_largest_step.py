@@ -1,11 +1,11 @@
-"""lrust04 · Largest Step Between Neighbours  (easy · 10 min)
+"""lrust04 · Largest Step Between Neighbors  (easy · 10 min)
 
 Lesson: Option, match and numbers (learn/00r_how_rust_runs)
 Kind: write it yourself.
 
 Problem
 -------
-A step is the distance between two neighbours in the list, always counted as 0 or more. Return the largest step of the
+A step is the distance between two neighbors in the list, always counted as 0 or more. Return the largest step of the
 list `nums`, or `None` if it has fewer than two values.
 
 Examples

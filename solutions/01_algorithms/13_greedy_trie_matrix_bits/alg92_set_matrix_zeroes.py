@@ -114,7 +114,7 @@ def set_zeroes(matrix: list[list[int]]) -> None:
 #   * One pass?  Not with a single read-and-write sweep: a cell's final value depends on its
 #     whole row and column, which the sweep has not finished reading when it reaches the cell.
 #   * Huge, sparse matrix stored as the list of its zero positions?  Build the two sets from
-#     that list directly and never materialise the dense grid.
+#     that list directly and never materialize the dense grid.
 #   * NumPy?  zr = (a == 0).any(axis=1); zc = (a == 0).any(axis=0); a[zr, :] = 0; a[:, zc] = 0
 #     (both masks are computed from the original before any write).
 #   * Game of Life in place (LeetCode 289) uses the same idea: store the new state in spare

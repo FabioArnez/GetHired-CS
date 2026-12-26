@@ -9,8 +9,8 @@ Problem
 -------
 Implement:
 
-  * `RMSNorm(dim, eps=1e-6)` with a learnable `weight` of shape (dim,), initialised to ones.
-    `forward(x)` normalises over the last dim:
+  * `RMSNorm(dim, eps=1e-6)` with a learnable `weight` of shape (dim,), initialized to ones.
+    `forward(x)` normalizes over the last dim:
 
         y = x / sqrt(mean(x^2) + eps) * weight
 
@@ -110,10 +110,10 @@ def llama_hidden_dim(dim: int, multiple_of: int = 256, ffn_dim_multiplier: float
 # >>> HIDE
 # Notes
 # -----
-# * RMSNorm vs LayerNorm: LayerNorm centres (subtract the mean) and scales (divide by the std),
-#   then applies weight and bias. RMSNorm (Zhang & Sennrich, 2019) drops the centring and the
+# * RMSNorm vs LayerNorm: LayerNorm centers (subtract the mean) and scales (divide by the std),
+#   then applies weight and bias. RMSNorm (Zhang & Sennrich, 2019) drops the centering and the
 #   bias. It is cheaper (one reduction instead of two) and works as well in practice: the
-#   re-scaling invariance is what stabilises training, the re-centring matters little.
+#   re-scaling invariance is what stabilizes training, the re-centering matters little.
 #   RMSNorm(c x) = RMSNorm(x) for c > 0 (up to eps), but it is NOT shift invariant.
 # * eps inside the sqrt, and in fp32. With eps outside (x / (rms + eps)) the output differs
 #   for small activations; with bf16 statistics the mean of squares loses precision. nn.RMSNorm
@@ -132,7 +132,7 @@ def llama_hidden_dim(dim: int, multiple_of: int = 256, ffn_dim_multiplier: float
 # * Complexity: RMSNorm O(dim) per token; SwiGLU 3 * dim * hidden MACs per token, i.e. about
 #   6 * dim * hidden FLOPs forward.
 # * Follow-ups: "Why no biases?" (they add little and complicate tensor parallelism and
-#   quantisation; most recent LLMs drop them). "GeGLU?" (same with GELU instead of SiLU; used
+#   quantization; most recent LLMs drop them). "GeGLU?" (same with GELU instead of SiLU; used
 #   in Gemma). "Where do the norms go in Llama?" (pre-norm: RMSNorm before attention and before
 #   the FFN, plus a final RMSNorm, as in ar04/ar05 with LayerNorm swapped out).
 # * Related: ar04 (pre-LN block), ar05 (GPT), ar08 (GQA, the other Llama/Mistral ingredient).

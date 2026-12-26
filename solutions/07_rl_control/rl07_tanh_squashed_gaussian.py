@@ -1,6 +1,6 @@
 """rl07 · Tanh-Squashed Gaussian Policy  (medium · 25 min)
 
-Skills: reparameterisation, change of variables, stable log-Jacobians     Similar: SAC (Haarnoja et al., 2018)
+Skills: reparameterization, change of variables, stable log-Jacobians     Similar: SAC (Haarnoja et al., 2018)
 Why it matters: SAC is the standard off-policy algorithm for continuous control (manipulation, real
 robots, drones). Its actor samples a Gaussian, squashes it with tanh and must correct the density
 for the squash; getting the Jacobian term wrong (or unstable) silently breaks the entropy bonus.
@@ -18,7 +18,7 @@ Implement, with PyTorch:
        -> (action, log_prob)`
    for a diagonal Gaussian with mean `mu` and log standard deviation `log_std` (both (B, A)):
      * draw eps = torch.randn(mu.shape, generator=generator, dtype=mu.dtype) and set
-       u = mu + exp(log_std) * eps (reparameterised: gradients flow to mu and log_std);
+       u = mu + exp(log_std) * eps (reparameterized: gradients flow to mu and log_std);
        if deterministic, u = mu (the evaluation-time action);
      * a = tanh(u), in (-1, 1);
      * log_prob = sum over action dims of [ log N(u; mu, std) - log(1 - tanh(u)^2) ]   -> (B,)
@@ -83,7 +83,7 @@ def sample_action(
         eps = torch.zeros_like(mu)
     else:
         eps = torch.randn(mu.shape, generator=generator, dtype=mu.dtype)
-    u = mu + std * eps  # reparameterisation: u is a differentiable function of (mu, log_std)
+    u = mu + std * eps  # reparameterization: u is a differentiable function of (mu, log_std)
 
     # Gaussian log-density of u, written with eps to avoid recomputing (u - mu) / std
     log_normal = -0.5 * eps**2 - log_std - 0.5 * math.log(2.0 * math.pi)
@@ -114,8 +114,8 @@ def sample_action(
 # * SAC in one paragraph: off-policy actor-critic with a maximum-entropy objective
 #   E[sum r + alpha * H(pi(.|s))]. Two Q-networks (take the min against overestimation, like TD3) with
 #   Polyak-averaged targets; target y = r + gamma (1 - d) (min_j Q_targ_j(s', a') - alpha log pi(a'|s')),
-#   a' ~ pi(.|s'). The actor minimises E[alpha log pi(a|s) - min_j Q_j(s, a)] with a = rsample, which is
-#   why the reparameterisation matters: the gradient flows from Q through a into mu and log_std.
+#   a' ~ pi(.|s'). The actor minimizes E[alpha log pi(a|s) - min_j Q_j(s, a)] with a = rsample, which is
+#   why the reparameterization matters: the gradient flows from Q through a into mu and log_std.
 #   alpha is tuned automatically to keep the entropy near a target (typically -dim(A)).
 # * Practical details: clamp log_std to e.g. [-20, 2] (or squash it with tanh into a range);
 #   use deterministic=True (tanh(mu)) for evaluation; the entropy of the squashed distribution has

@@ -30,6 +30,6 @@ pub fn longest_repeat(s: &str) -> i32 {
 // * dp[i][j] = dp[i - 1][j - 1] + 1 compiles, because the number on the right is copied before the cell on the left
 //   is borrowed for writing.
 // * i + 1..=n means (i + 1)..=n: the addition comes first. For i = n the range is empty.
-// * With one row: walk j downwards, with .rev(), and write 0 when the letters differ. The cell still holds the value
+// * With one row: walk j downward, with .rev(), and write 0 when the letters differ. The cell still holds the value
 //   of the row above.
 // <<< HIDE

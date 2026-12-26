@@ -830,7 +830,7 @@ function explainNode(b, ctx) {
 
 function exerciseNode(b) {
   const label = { complete: "Complete the missing lines", build: "Build it, step by step" }[b.role] || "Write it yourself";
-  const note = { complete: "A warm-up: most of the code is given.", build: "One file, one step at a time. The tests say which steps stand." }[b.role] || "Counts towards finishing the lesson.";
+  const note = { complete: "A warm-up: most of the code is given.", build: "One file, one step at a time. The tests say which steps stand." }[b.role] || "Counts toward finishing the lesson.";
   const node = shell({ kind: "exercise" }, label, note);
   node.querySelector(".lb-state").innerHTML = b.passed ? `<span class="ok">✓ passed</span>` : b.status === "progress" ? `<span class="muted">in progress</span>` : "";
   node.classList.toggle("resolved", b.passed);
@@ -1228,8 +1228,8 @@ function addBadge(node, target, pick) {
 // nodes: [{key, x, y, w, h, node (element), marks: [{name, dim}]}], edges: [{d (svg path), cls, head}]
 function graphBox(nodes, edges, label) {
   const width = Math.max(...nodes.map((n) => n.x + n.w)) + 10;
-  // The names under a node are centred under it, but never so far left that they are cut off. Where the names of
-  // two neighbours would run into each other, the second set goes one line lower, so that it stays clear which
+  // The names under a node are centered under it, but never so far left that they are cut off. Where the names of
+  // two neighbors would run into each other, the second set goes one line lower, so that it stays clear which
   // names belong to which node.
   const ends = new Map(); // the y of a row of nodes -> where the names on its two lines end
   for (const n of nodes.filter((m) => m.marks.length).sort((a, b) => a.y - b.y || a.x - b.x)) {
@@ -1719,9 +1719,9 @@ function gridBox(name, rows, prev, frame, T, A = null) {
   return box;
 }
 
-// A graph that is written as a dict from a node to its neighbours, or as a list of lists (the index is the node):
-// {keys, edges: [{u, v, w}]}; null when the value is not written that way. A neighbour may come with a weight:
-// ("B", 4) in a list, or as the value of a dict of neighbours.
+// A graph that is written as a dict from a node to its neighbors, or as a list of lists (the index is the node):
+// {keys, edges: [{u, v, w}]}; null when the value is not written that way. A neighbor may come with a weight:
+// ("B", 4) in a list, or as the value of a dict of neighbors.
 function graphEdges(e) {
   if (!e || !e.items) return null;
   const pairs = e.t === "dict" ? e.items.map(([k, v]) => [keyOf(k), v]) : e.t === "list" ? e.items.map((v, i) => [i, v]) : null;
@@ -1805,7 +1805,7 @@ function adjBox(name, e, prev, frame, T) {
   const had = was ? new Set(was.edges.map((x) => `${keyId(x.u)}>${keyId(x.v)}`)) : null;
   const done = new Set();
   const lines = [];
-  // where the line from the middle of node n towards (x, y) leaves its box
+  // where the line from the middle of node n toward (x, y) leaves its box
   const border = (n, x, y) => {
     const [dx, dy] = [x - n.cx, y - n.cy];
     const s = Math.min((n.w / 2 + 2) / Math.abs(dx || 1e-9), (n.h / 2 + 2) / Math.abs(dy || 1e-9), 1);
@@ -2020,11 +2020,11 @@ function traceNode(b, ctx) {
   stage.setAttribute("role", "group");
   stage.setAttribute("aria-label", "Step-through view. Left and right arrow keys move one step.");
   const codePane = el("div", "tr-code");
-  const colour = typeof codeHtml === "function" && window.CodeMirror;
+  const color = typeof codeHtml === "function" && window.CodeMirror;
   const lineNodes = lines.map((text, i) => {
     const row = el("div", "tr-line", `<span class="tr-gutter"></span><span class="tr-no">${i + 1}</span><code class="hl"></code>`);
     const code = row.querySelector("code");
-    if (colour) code.innerHTML = codeHtml(text);
+    if (color) code.innerHTML = codeHtml(text);
     else code.textContent = text;
     codePane.append(row);
     return row;
@@ -2443,7 +2443,7 @@ function renderPlan(v) {
     }
     if (v.left_out.length)
       html += `<section class="card module"><h2>Left out <span class="muted small">they go deeper · ${hm(left.deep)}</span></h2>
-        <p class="muted">Not needed for the gym's core exercises. Tick the box below to plan them too.</p>
+        <p class="muted">Not needed for the gym's core exercises. Check the box below to plan them too.</p>
         <ul class="lessons">${v.left_out.map((x) => lessonRow({ ...x, minutes: x.planned }, {})).join("")}</ul></section>`;
   }
   const deepBox = v.lessons.deep || (v.set && v.deep) ? `<label class="plan-check"><input type="checkbox" name="deep" ${v.set && v.deep ? "checked" : ""}> include the lessons that go deeper</label>` : "";
@@ -2711,9 +2711,9 @@ function finishPatterns() {
     <h1>Done · ${run.right} of ${run.items.length} right</h1>
     <section class="card">${
       again.length
-        ? `<p>The ones you missed come back first next time. Their lessons say how to recognise them:</p>
+        ? `<p>The ones you missed come back first next time. Their lessons say how to recognize them:</p>
            <ul class="todos">${again.map((x) => `<li class="todo"><span class="check">↻</span><a href="#learn/${esc(x.id)}">${esc(x.title)}</a></li>`).join("")}</ul>`
-        : `<p>All recognised. New problems join as you finish more lessons.</p>`
+        : `<p>All recognized. New problems join as you finish more lessons.</p>`
     }</section>
     <p class="lesson-nav"><a class="button primary" href="#learn">Back to the course map</a> <a class="button" href="#learn/patterns" id="pt-again">Another round</a></p>`;
   $("#pt-again").onclick = (e) => {

@@ -9,7 +9,7 @@ gradient size whatever the number of GPUs, and FSDP simply runs the two halves a
 Problem
 -------
 Simulate N workers (ranks 0..N-1) connected in a ring, with NumPy only (no torch.distributed). Worker w may
-only send to its RIGHT neighbour (w + 1) % N. Time advances in synchronous steps: in every step, EVERY worker
+only send to its RIGHT neighbor (w + 1) % N. Time advances in synchronous steps: in every step, EVERY worker
 sends exactly one message. You "send" by copying a chunk from one worker's state into another's.
 
 Chunks: a vector of length L is split into N chunks with np.array_split(v, N): chunk c of worker w's vector
@@ -22,11 +22,11 @@ the number of elements in the message. Record empty messages too (numel 0).
 1. `reduce_scatter_ring(buffers) -> (shards, log)`
    buffers: list of N 1-D arrays of the same length L >= 1; worker w starts with buffers[w].
    Run N - 1 steps. In each step every worker sends ONE chunk of its current partial sums to its right
-   neighbour, which ADDS it to its own copy of that chunk. Choose the chunks so that, at the end, worker i
+   neighbor, which ADDS it to its own copy of that chunk. Choose the chunks so that, at the end, worker i
    holds chunk i fully reduced:   shards[i] == sum over w of np.array_split(buffers[w], N)[i].
 2. `all_gather_ring(shards) -> (full, log)`
    Worker i starts with shards[i] = chunk i (1-D; lengths may differ, e.g. from np.array_split).
-   Run N - 1 steps. In each step every worker sends one chunk it already has to its right neighbour, which
+   Run N - 1 steps. In each step every worker sends one chunk it already has to its right neighbor, which
    STORES it. At the end every worker holds the whole vector: full[w] == np.concatenate(shards) for all w,
    each worker with its own array (no two workers share memory).
 3. `all_reduce_ring(buffers) -> (full, log)`
@@ -81,7 +81,7 @@ class Message(NamedTuple):
 
 # >>> HIDE
 HINTS = [
-    "Work backwards from the goal. Chunk i must end at worker i with all N contributions, picking up one "
+    "Work backward from the goal. Chunk i must end at worker i with all N contributions, picking up one "
     "contribution per hop around the ring: N - 1 hops in N - 1 steps, so it moves in EVERY step. Its last hop "
     "is (i - 1) -> i at step N - 2. Which worker sends chunk i at step 0?",
     "Chunk c starts at worker c + 1 and moves one worker to the right per step, so at step s worker w sends "
@@ -144,7 +144,7 @@ def all_gather_ring(shards: list[np.ndarray]) -> tuple[list[np.ndarray], list[Me
 def all_reduce_ring(buffers: list[np.ndarray]) -> tuple[list[np.ndarray], list[Message]]:
     # >>> SOLUTION
     shards, rs_log = reduce_scatter_ring(buffers)
-    full, ag_log = all_gather_ring(shards)  # our reduce-scatter leaves chunk i on worker i: no relabelling
+    full, ag_log = all_gather_ring(shards)  # our reduce-scatter leaves chunk i on worker i: no relabeling
     offset = len(buffers) - 1  # the all-gather starts after the N - 1 reduce-scatter steps
     return full, rs_log + [Message(s + offset, src, dst, c, k) for s, src, dst, c, k in ag_log]
     # <<< SOLUTION
@@ -175,13 +175,13 @@ def all_reduce_ring(buffers: list[np.ndarray]) -> tuple[list[np.ndarray], list[M
 #   bitwise-identical results. But that order differs from np.sum and changes with N: results are
 #   reproducible for a fixed world size, not across world sizes (hence allclose in the tests).
 # * FSDP connection (the interview answer). DDP = every rank keeps everything and all-reduces gradients.
-#   ZeRO-3 / FSDP = each rank stores only a 1/N shard of parameters, gradients and optimiser state, and uses
+#   ZeRO-3 / FSDP = each rank stores only a 1/N shard of parameters, gradients and optimizer state, and uses
 #   the two halves of the ring separately: before a block's forward, ALL-GATHER its parameters, compute, free
 #   them; in backward, all-gather them again, compute the gradients, then REDUCE-SCATTER them so that rank i
 #   receives the summed gradient of exactly the shard it owns and updates it locally (reduce-scatter ends with
 #   rank i owning chunk i, as here and as in torch.distributed.reduce_scatter_tensor). Traffic: 2 all-gathers +
 #   1 reduce-scatter = 3 (N - 1) / N * P elements, 1.5x DDP's 2 (N - 1) / N * P, for ~N times less memory for
-#   the training state. ZeRO-1/2 shard only optimiser state (and gradients): reduce-scatter grads, update the
+#   the training state. ZeRO-1/2 shard only optimizer state (and gradients): reduce-scatter grads, update the
 #   shard, all-gather the parameters = exactly one all-reduce split in two, the same traffic as DDP.
 #   Prefetching the next block's all-gather during the current block's compute hides most of the cost.
 # * Common bugs: mutating the caller's arrays through np.array_split views; running N steps instead of N - 1

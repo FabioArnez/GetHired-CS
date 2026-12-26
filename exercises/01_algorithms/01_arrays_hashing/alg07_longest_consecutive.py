@@ -2,7 +2,7 @@
 
 Pattern: hash set + "only start counting at the start of a run"        Similar: LeetCode 128
 Why it matters: the obvious answer is to sort (O(n log n)). Getting O(n) needs one small but
-deep observation, and then an amortised-complexity argument ("the inner loop is nested but the
+deep observation, and then an amortized-complexity argument ("the inner loop is nested but the
 total work is still O(n)"), which is exactly the kind of reasoning interviewers probe.
 
 Problem

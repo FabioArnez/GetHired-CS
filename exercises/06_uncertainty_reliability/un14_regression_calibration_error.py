@@ -24,7 +24,7 @@ Implement
         ece = mean_j |observed_j - p_j|, a Python float (the "mean absolute calibration error").
         levels and observed are (n_levels,) tensors.
   * ence(mu, sigma, y, n_bins=10) -> (rmv, rmse, ence)
-        Expected normalised calibration error, a variance-based check. Sort the samples by sigma,
+        Expected normalized calibration error, a variance-based check. Sort the samples by sigma,
         ascending, with a stable sort, and split the sorted indices into n_bins contiguous groups
         with torch.tensor_split (equal-mass bins; sizes differ by at most one, larger groups first).
         For each bin b:

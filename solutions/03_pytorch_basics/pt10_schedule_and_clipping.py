@@ -20,7 +20,7 @@ Problem
   * `make_warmup_cosine_scheduler(optimizer, warmup_steps, total_steps, min_ratio=0.0)` ->
     a torch.optim.lr_scheduler.LambdaLR that applies warmup_cosine to every param group's
     base lr (after k calls to scheduler.step(), lr = base_lr * warmup_cosine(k, ...)).
-  * `clip_grad_norm(parameters, max_norm, norm_type=2.0) -> Tensor`, same behaviour as
+  * `clip_grad_norm(parameters, max_norm, norm_type=2.0) -> Tensor`, same behavior as
     torch.nn.utils.clip_grad_norm_ (do not call it):
       - `parameters` is a single tensor or any iterable of tensors (possibly a generator);
         tensors whose .grad is None are ignored;
@@ -61,7 +61,7 @@ HINTS = [
     "last branch comes for free.",
     "LambdaLR(optimizer, lr_lambda=lambda s: warmup_cosine(s, warmup_steps, total_steps, min_ratio)). "
     "LambdaLR multiplies each group's initial lr by the returned factor.",
-    "clip_grad_norm: materialise first, grads = [p.grad for p in params if p.grad is not None] (a generator "
+    "clip_grad_norm: materialize first, grads = [p.grad for p in params if p.grad is not None] (a generator "
     "can only be iterated once). The total 2-norm is the 2-norm of the per-tensor 2-norms: "
     "torch.linalg.vector_norm(torch.stack([torch.linalg.vector_norm(g, p) for g in grads]), p).",
     "Scale in place with g.mul_(coef), coef = max_norm / (total + 1e-6), only when coef < 1.",
@@ -93,7 +93,7 @@ def clip_grad_norm(
     # >>> SOLUTION
     if isinstance(parameters, torch.Tensor):
         parameters = [parameters]
-    grads = [p.grad for p in parameters if p.grad is not None]  # materialise: generators run once
+    grads = [p.grad for p in parameters if p.grad is not None]  # materialize: generators run once
     if not grads:
         return torch.tensor(0.0)
     norm_type = float(norm_type)
@@ -103,7 +103,7 @@ def clip_grad_norm(
     coef = max_norm / (total + 1e-6)
     if coef < 1:
         for g in grads:
-            g.detach().mul_(coef)  # in place: the optimiser reads p.grad
+            g.detach().mul_(coef)  # in place: the optimizer reads p.grad
     return total
     # <<< SOLUTION
 
@@ -111,7 +111,7 @@ def clip_grad_norm(
 # >>> HIDE
 # Notes
 # -----
-# * Why warm-up: at initialisation Adam's second-moment estimates are noisy and the gradients
+# * Why warm-up: at initialization Adam's second-moment estimates are noisy and the gradients
 #   of a fresh transformer are large and badly conditioned; a full LR from step 0 often
 #   diverges (loss spikes, attention logit blow-up). Warm-up lets v_hat settle.
 # * Why cosine: anneals smoothly to a floor; most of the loss drop at the end comes from the
@@ -134,5 +134,5 @@ def clip_grad_norm(
 #   "clip before or after gradient accumulation?" (after the last micro-batch, on the summed
 #   gradient, see pt15); "adaptive gradient clipping (AGC)?" (clip per unit relative to the
 #   weight norm, NFNets).
-# * Related: pt09 (optimisers), pt11 (param groups: different base lrs are all scaled), pt15.
+# * Related: pt09 (optimizers), pt11 (param groups: different base lrs are all scaled), pt15.
 # <<< HIDE

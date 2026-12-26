@@ -3,7 +3,7 @@
 Pattern: recursive DFS comparing two trees in lockstep, tried at every node     Similar: LeetCode 100, 572
 Why it matters: "walk two structures in lockstep" is the core of tree equality, symmetry checks,
 diffing and unification, and calling one recursive function from inside another is a step up
-from single-tree recursion. The follow-up (do it in linear time) leads to serialisation and
+from single-tree recursion. The follow-up (do it in linear time) leads to serialization and
 hashing of trees - the idea behind Merkle trees and deduplicating repeated sub-expressions.
 
 Problem
@@ -153,7 +153,7 @@ def is_subtree(root: TreeNode | None, sub: TreeNode | None) -> bool:
 #     is_same_tree - the match may start further down.
 #   * Comparing nodes with `is` (identity) instead of `.val`: the trees are separate objects.
 #
-# O(n + m) via serialisation:
+# O(n + m) via serialization:
 #   Encode each tree in pre-order WITH null markers, e.g. [4, 1, 2] -> ",4,1,#,#,2,#,#". Every
 #   subtree of root appears as a contiguous block of root's encoding, so sub is a subtree exactly
 #   when its encoding is a substring of root's. Two details make that "exactly":
@@ -180,5 +180,5 @@ def is_subtree(root: TreeNode | None, sub: TreeNode | None) -> bool:
 #     (p.left, q.left) and (p.right, q.right).
 #   * Sub-structure instead of subtree (sub only has to match a top part)?  In the comparison, a
 #     missing node in sub matches anything: `if q is None: return True`.
-# Related: alg37 (single-tree recursion), alg38 (mirror), alg46 (serialisation with null markers).
+# Related: alg37 (single-tree recursion), alg38 (mirror), alg46 (serialization with null markers).
 # <<< HIDE

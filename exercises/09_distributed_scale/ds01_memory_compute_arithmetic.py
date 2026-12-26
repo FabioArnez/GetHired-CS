@@ -18,12 +18,12 @@ Six small pure-Python functions (no torch needed). GB means 10**9 bytes througho
                   two LayerNorms, each with a gain and a bias: 2 * (2 * d_model);
      * a final LayerNorm: 2 * d_model.
 2. `training_memory_gb(n_params, param_bytes=2, grad_bytes=2, optim_bytes=12) -> float`
-   Weights + gradients + optimiser state, before activations. The defaults are AdamW in mixed
+   Weights + gradients + optimizer state, before activations. The defaults are AdamW in mixed
    precision: bf16 weights (2) and gradients (2), plus an fp32 master copy and Adam's m and v
    (4 + 4 + 4 = 12). Hence the "16 bytes per parameter" rule.
 3. `train_flops(n_params, n_tokens) -> float`: the 6 * N * D rule for one training run.
 4. `training_days(flops, n_gpus, peak_flops, mfu) -> float`: wall-clock days when each GPU sustains
-   mfu * peak_flops FLOP/s (MFU = model FLOPs utilisation, typically 0.3 to 0.5).
+   mfu * peak_flops FLOP/s (MFU = model FLOPs utilization, typically 0.3 to 0.5).
 5. `kv_cache_bytes(batch, seq_len, n_layers, n_kv_heads, head_dim, bytes_per_elem=2) -> int`:
    keys AND values, for every layer, KV head, position and sequence of the batch.
 6. `max_micro_batch(budget_bytes, static_bytes, act_bytes_per_sample) -> int`: the largest integer b

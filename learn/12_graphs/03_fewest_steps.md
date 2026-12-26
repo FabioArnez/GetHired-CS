@@ -10,7 +10,7 @@ summary = "Find the fewest steps between two nodes with a queue: from one start 
 
 **After this lesson you can** find the fewest steps from one node of a graph to another with a queue, say why
 no path can be shorter, hand back the path itself, start from several nodes at once, and search a graph that
-exists only as a rule for making neighbours.
+exists only as a rule for making neighbors.
 
 ## Start with a guess
 
@@ -18,7 +18,7 @@ Try the question below before you read on. A wrong guess costs nothing, and havi
 explanation stick.
 
 ::: predict
-`adj` is a graph: a dict from each node to the list of its neighbours. The loop walks it from `A` with a stack
+`adj` is a graph: a dict from each node to the list of its neighbors. The loop walks it from `A` with a stack
 and writes down, for every node, how many edges the walk used to get there. Work out what it prints.
 
 ```python
@@ -80,7 +80,7 @@ key of `dist` has been met.
 
 1. **Give the start the distance 0 and put it in the queue.**
 2. **Take a node from the front.**
-3. **Give each neighbour that has no distance yet the node's distance plus 1, and put it at the back.**
+3. **Give each neighbor that has no distance yet the node's distance plus 1, and put it at the back.**
 4. **Repeat until the queue is empty.**
 
 ```python
@@ -92,7 +92,7 @@ def distances(adj, start):
     while queue:                             # 4. repeat until the queue is empty
         node = queue.popleft()               # 2. take a node from the front
         for nb in adj[node]:
-            if nb not in dist:               # 3. a neighbour without a distance:
+            if nb not in dist:               # 3. a neighbor without a distance:
                 dist[nb] = dist[node] + 1    #    one more than the node,
                 queue.append(nb)             #    and to the back of the queue
     return dist
@@ -103,7 +103,7 @@ node when you add it" of the depth-first walk: no node can be in the queue twice
 
 On the graph above, from `A`, one row per round:
 
-| node taken | its distance | neighbours that get a distance | queue afterwards (front on the left) |
+| node taken | its distance | neighbors that get a distance | queue afterward (front on the left) |
 |---|---|---|---|
 | A | 0 | C and B get 1 | C B |
 | C | 1 | E gets 2 | B E |
@@ -116,7 +116,7 @@ small number on each node and shows which nodes have a distance and which of the
 
 ::: trace graph=adj values=adj[dist] shade=adj[dist,queue] queue=queue mark=adj[node,nb]
 Watch the numbers spread from `A`, row by row. The view asks which node leaves the queue, and which distance a
-neighbour gets.
+neighbor gets.
 
 ```python
 from collections import deque
@@ -149,7 +149,7 @@ Now you are the queue.
 ::: hand show=adj,order graph=adj values=adj[dist]
 Do a breadth-first search from `D` by hand. Click the nodes in the order in which they are **taken from the
 queue**, starting with `D`. The rule: always take the node that has waited longest, and when a node is taken,
-its neighbours that have no number yet join the queue in alphabetical order. The drawing writes the distance
+its neighbors that have no number yet join the queue in alphabetical order. The drawing writes the distance
 on a node when it joins the queue. Press Done when the queue is empty.
 
 ```python
@@ -176,24 +176,24 @@ while queue:
             queue.append(nb)
 ```
 
-`B` was taken before `F`, so the neighbours of `B` joined the queue first: `E` and `G` came out before `A`,
+`B` was taken before `F`, so the neighbors of `B` joined the queue first: `E` and `G` came out before `A`,
 although `A` stands further left. The order inside one ring is the order of arrival. `C` got its 3 from `E`,
-the first of its two neighbours to be taken.
+the first of its two neighbors to be taken.
 :::
 
 ## Why the first arrival is by a shortest path
 
 Look at the queue column of the table again, and at the distances of the nodes in it. They never fall from the
-front to the back, and they differ by at most 1: a node taken with distance d puts its neighbours in with d + 1,
+front to the back, and they differ by at most 1: a node taken with distance d puts its neighbors in with d + 1,
 behind every node that is still waiting with d. So **every node of distance d leaves the queue before the first
 node of distance d + 1 does**.
 
-Now follow the rings outwards:
+Now follow the rings outward:
 
-- The neighbours of the start are 1 edge away, and they get the number 1 while the start is handled.
-- A node that is 2 edges away is a neighbour of some node that is 1 edge away. All of those are handled before
+- The neighbors of the start are 1 edge away, and they get the number 1 while the start is handled.
+- A node that is 2 edges away is a neighbor of some node that is 1 edge away. All of those are handled before
   any node with a larger number, so it gets the number 2 from the first of them. It cannot get a 1: that is
-  handed out only by the start, and it is not a neighbour of the start.
+  handed out only by the start, and it is not a neighbor of the start.
 - The same argument takes you from 2 to 3, and on to every distance.
 
 So the first time the search meets a node, it has come by a path that no other path can beat, and that is why
@@ -204,24 +204,24 @@ start while nodes close to the start are still waiting, as it did in the opening
 A breadth-first search from a node `S` takes a node with distance 4 from the front of its queue. At that
 moment, what is certain about the nodes that are still waiting in the queue?
 
-- [ ] They all have distance 4 :: Some nodes of distance 4 have been handled already, and they put their new neighbours into the queue. Which distance did those neighbours get?
+- [ ] They all have distance 4 :: Some nodes of distance 4 have been handled already, and they put their new neighbors into the queue. Which distance did those neighbors get?
 - [x] Each of them has distance 4 or 5 :: Right. Everything with 3 or less has left the queue. Nodes with 4 are still waiting, and behind them the nodes with 5 that earlier nodes of distance 4 added. A 6 can come only from a 5, and no 5 has been taken yet.
-- [ ] They can have any distance from 4 upwards :: A node gets distance 6 only when a node of distance 5 is taken from the queue. Has any node of distance 5 been taken yet?
-- [ ] Nothing is certain: it depends on the order of the neighbour lists :: The order of the lists decides which of two nodes of the same distance comes out first. It cannot change the distance of any node.
+- [ ] They can have any distance from 4 upward :: A node gets distance 6 only when a node of distance 5 is taken from the queue. Has any node of distance 5 been taken yet?
+- [ ] Nothing is certain: it depends on the order of the neighbor lists :: The order of the lists decides which of two nodes of the same distance comes out first. It cannot change the distance of any node.
 :::
 
 ## The same search on a grid
 
-In the lesson on flood fill a grid was a graph: every open cell is a node, and its neighbours are the open cells
+In the lesson on flood fill a grid was a graph: every open cell is a node, and its neighbors are the open cells
 directly below it, above it, to its right and to its left. Breadth-first search asks a node only for its
-neighbours, so it runs on a grid as it stands. The distance of a cell is the number of moves from the start
+neighbors, so it runs on a grid as it stands. The distance of a cell is the number of moves from the start
 cell, and a wall can put two cells that lie side by side many moves apart. Try it by hand.
 
 ::: hand show=maze grid=maze
 A breadth-first search starts at `S` and spreads through the open cells (`.`); `#` is a wall. Click the open
 cells in the order in which the search reaches them: first the cells one move from `S`, then the cells two
 moves away, and so on. The rule: always go on from the cell that was reached earliest, and from a cell look at
-its neighbours in the order down, up, right, left. Every cell you click gets its distance written in. Press
+its neighbors in the order down, up, right, left. Every cell you click gets its distance written in. Press
 Done when the search can reach no further cell.
 
 ```python
@@ -254,7 +254,7 @@ Often only one node matters: the goal. Then the search may **stop as soon as the
 queue**, because its distance is final. If the queue runs empty first, the goal cannot be reached, and the
 function has to say so. The usual signs are `None` or -1; a problem statement tells you which.
 
-A distance is only a number, and a traveller wants the path. The lesson on graphs kept a dict for this,
+A distance is only a number, and a traveler wants the path. The lesson on graphs kept a dict for this,
 `came_from`: whenever a node is met, the dict notes **which node it was reached from**, and following the notes
 back from any node leads to the start. Filled by a walk with a stack, the notes gave some path. Filled by a
 breadth-first search, they give a shortest one, because every node is met for the first time along a shortest
@@ -311,8 +311,8 @@ print("".join(path[::-1]))
 
 `A` puts `B` and `D` in the queue. `B` is taken first and reaches `C`. Then `D` is taken and reaches `F`, so
 the note for `F` says `D`. When `C` is taken, `F` has its note, and it is not overwritten. Going back from `F`
-gives F, D, A, and `path[::-1]` reads the list backwards. If you answered `ABCF`, you followed the first
-neighbour each time, as a walk with a stack might. The queue reached `F` through `D`, one edge sooner.
+gives F, D, A, and `path[::-1]` reads the list backward. If you answered `ABCF`, you followed the first
+neighbor each time, as a walk with a stack might. The queue reached `F` through `D`, one edge sooner.
 :::
 
 ## Several starting points at once
@@ -354,10 +354,10 @@ search from that node takes all the stations in its first round and then does wh
 number is one too large, and that is the only difference.
 
 ::: quiz
-A road map has 5 000 junctions, and 40 of them have a hospital. For every junction you need the number of road
+A road map has 5,000 junctions, and 40 of them have a hospital. For every junction you need the number of road
 sections to the nearest hospital. Which plan gives the right numbers with the least work?
 
-- [ ] One breadth-first search from every junction, each stopping at the first hospital it meets :: The numbers are right, but that is up to 5 000 searches, and neighbouring junctions repeat almost the same work.
+- [ ] One breadth-first search from every junction, each stopping at the first hospital it meets :: The numbers are right, but that is up to 5,000 searches, and neighboring junctions repeat almost the same work.
 - [ ] One breadth-first search from each hospital, then for every junction the smallest of its 40 numbers :: The numbers are right, at the price of 40 walks over the whole map. Could the 40 searches share one queue?
 - [x] One breadth-first search that starts with all 40 hospitals in the queue at distance 0 :: Right. The rings round all the hospitals grow together, each junction is reached first from its nearest hospital, and the map is walked once.
 - [ ] One breadth-first search from any one hospital; the other hospitals are met on the way :: That gives every junction its distance to that one hospital. A junction next door to another hospital would get a number that is far too large.
@@ -365,16 +365,16 @@ sections to the nearest hospital. Which plan gives the right numbers with the le
 
 ## A graph that is never stored
 
-A grid was a graph that nobody wrote down: the neighbours of a cell were worked out from its position. The same
+A grid was a graph that nobody wrote down: the neighbors of a cell were worked out from its position. The same
 goes for things that have no position at all. The search asks one question, again and again: what are the
-neighbours of this node? Anything that can answer that is a graph. A node is then usually called a **state**:
+neighbors of this node? Anything that can answer that is a graph. A node is then usually called a **state**:
 one arrangement of a puzzle, one position of a piece, one number. A rule turns a state into the states that are
 one move away.
 
 A worked example. *A display shows a whole number. Three keys change it: `+1`, `-1` and `x2`. The number may
 never leave the range from 0 to `limit`. What is the smallest number of key presses that turns `a` into `b`?*
 
-The states are the numbers from 0 to `limit`. The neighbours of `x` are `x + 1`, `x - 1` and `2 * x`, as far as
+The states are the numbers from 0 to `limit`. The neighbors of `x` are `x + 1`, `x - 1` and `2 * x`, as far as
 they stay in the range. Nobody stores these edges: the loop makes them at the moment it needs them.
 
 ```python
@@ -387,7 +387,7 @@ def fewest_presses(a, b, limit):
         x = queue.popleft()
         if x == b:
             return dist[x]
-        for y in (x + 1, x - 1, 2 * x):              # the rule makes the neighbours
+        for y in (x + 1, x - 1, 2 * x):              # the rule makes the neighbors
             if 0 <= y <= limit and y not in dist:    # legal, and not met before
                 dist[y] = dist[x] + 1
                 queue.append(y)
@@ -403,12 +403,12 @@ From `a = 3` with `limit = 20`, the rings are:
 | 2 | 5, 8, 1, 7, 12 |
 | 3 | 10, 9, 16, 0, 14, 13, 11 |
 
-So `fewest_presses(3, 10, 20)` is 3, for example by 3, 4, 5, 10. Two things are new. The neighbours come from
+So `fewest_presses(3, 10, 20)` is 3, for example by 3, 4, 5, 10. Two things are new. The neighbors come from
 a rule, with a test that throws out the illegal ones. And the memory has to be a dict or a set, because nobody
 knows in advance which states will turn up.
 
 ::: predict
-A frog sits on a row of stones numbered from 0 to `last`. With one jump it moves 3 stones forwards or 2 stones
+A frog sits on a row of stones numbered from 0 to `last`. With one jump it moves 3 stones forward or 2 stones
 back, and it may never leave the row. Trace it on paper, with the queue. What does the program print?
 
 ```python
@@ -438,7 +438,7 @@ the row. The queue runs empty before stone 2 has been met, so the function retur
 ## What it costs
 
 - **Time:** every node joins the queue at most once, because it gets a distance only once. When it is taken,
-  its neighbour list is read once. For V nodes and E edges that is **O(V + E)**, the cost of the depth-first
+  its neighbor list is read once. For V nodes and E edges that is **O(V + E)**, the cost of the depth-first
   walk. Stopping at the goal saves time on average, not in the worst case.
 - **Space:** the dict and the queue hold at most V nodes: **O(V)**.
 
@@ -474,12 +474,12 @@ print([n for n in dist if dist[n] == 2])
 
 ::: exercise lgraph05 complete
 A search between two people, with the steps numbered. The loop is written for you. Fill in the early stop, the
-three lines that handle a neighbour, and the answer for the case that the queue runs empty.
+three lines that handle a neighbor, and the answer for the case that the queue runs empty.
 :::
 
 ::: exercise lgraph06 write
 Now a search on a graph that nobody hands you. Decide first what a state is and which rule makes its
-neighbours.
+neighbors.
 :::
 
 ::: explain
@@ -488,13 +488,13 @@ number that the walk with the queue writes on a node the fewest steps to it, and
 with the stack be too large?
 ---
 The queue hands out the nodes in the order in which they were met, so every node of distance d is handled
-before any node of distance d + 1. A node that is d + 1 edges away is the neighbour of some node that is d edges
+before any node of distance d + 1. A node that is d + 1 edges away is the neighbor of some node that is d edges
 away, so it is met while those are handled and gets d + 1; it cannot be met earlier, and it is never met later.
 The stack takes the newest node, so it follows one path far away from the start while nodes close to the start
 still wait. It can then reach a node along that long path first, and the number is never corrected.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for breadth-first search when a problem asks for **the fewest** of something that comes in equal steps:
 the fewest moves, stops, changes or key presses, or "after how many rounds". "The nearest" is the same
@@ -509,5 +509,5 @@ reached?", any walk will do, and the walk with a stack is the shortest to write.
 
 Next, use it under the clock in the gym. alg58 (Shortest Path in a Binary Matrix) is one search from corner to
 corner of a grid in which a move may also go diagonally. alg57 (Rotting Oranges) starts from many cells at once.
-alg61 (Word Ladder) hands you no graph at all: the nodes are words, and the work lies in finding the neighbours
+alg61 (Word Ladder) hands you no graph at all: the nodes are words, and the work lies in finding the neighbors
 of a word quickly.

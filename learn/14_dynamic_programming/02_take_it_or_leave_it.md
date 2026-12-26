@@ -8,7 +8,7 @@ leads_to = ["alg69", "alg75"]
 summary = "Fill a table with one column for every amount of a capacity or budget, in which each item is taken or left, and choose the direction of the loop."
 +++
 
-**After this lesson you can** recognise a problem in which something is used up, a capacity, a budget or a
+**After this lesson you can** recognize a problem in which something is used up, a capacity, a budget or a
 length, fill a table with one column for every amount of it, in which every item is taken or left, and say in
 which direction the amounts must be walked.
 
@@ -142,7 +142,7 @@ At capacities 3 and 4 the new item fits and still loses: taking it leaves room f
 
 ## Reading the choices back
 
-The table holds more than the best value. Read backwards from the answer, it also tells you which items the
+The table holds more than the best value. Read backward from the answer, it also tells you which items the
 answer is made of. The next block shows no code: you make the moves.
 
 ::: hand show=weights,values,dp,taken table=dp labels=dp[names] shade=dp[path]
@@ -186,7 +186,7 @@ cell, in the other direction.
 ## One row is enough, walked from the large capacities down
 
 Every row reads only the row above it. So one list will do: before an item is handled it holds the row above,
-and afterwards the new row. The line for one cell becomes
+and afterward the new row. The line for one cell becomes
 
 ```text
 dp[c] = max(dp[c], dp[c - w] + v)
@@ -195,9 +195,9 @@ dp[c] = max(dp[c], dp[c - w] + v)
 
 For this line to mean what it meant in the big table, both cells on its right-hand side must still hold the
 values **from before this item**. `dp[c]` does: it is overwritten only now. `dp[c - w]` lies to the left of
-`c`. If the loop walks the capacities upwards, it has been there already: that cell holds its value of the
+`c`. If the loop walks the capacities upward, it has been there already: that cell holds its value of the
 new row, in which this item may be packed, and "taking" the item again packs it a second time. So walk
-**downwards**, from `cap` to `w`: everything to the left of `c` is then still untouched. The capacities below
+**downward**, from `cap` to `w`: everything to the left of `c` is then still untouched. The capacities below
 `w` need no visit. The item does not fit there, and "leave it" means the cell keeps its value.
 
 Here is the last row of the table above, item D (2 kg, worth 8), added to the row before it in both
@@ -228,7 +228,7 @@ would have been 3 by then, and the cell would have become 6: the same item twice
 
 ::: predict
 A one-row rucksack table holds the best values for the capacities 0 to 6 with the items handled so far. This
-program adds one more item, which weighs 2 kg and is worth 3, and walks the capacities upwards. What does it
+program adds one more item, which weighs 2 kg and is worth 3, and walks the capacities upward. What does it
 print?
 
 ```python
@@ -240,11 +240,11 @@ print(dp)
 ```
 
 The 6 at capacity 4 is the new item twice, 3 + 3, and the 9 at capacity 6 is the new item three times: each
-cell built on a cell to its left that already contained the item. Walking downwards gives
+cell built on a cell to its left that already contained the item. Walking downward gives
 `[0, 0, 3, 5, 5, 8, 8]`, where 8 is the earlier item and the new one, each once.
 :::
 
-## When an item may be used again, walk upwards
+## When an item may be used again, walk upward
 
 Sometimes packing an item again is what the problem wants. *A rod of length `n` is cut into pieces of whole
 lengths, and `price[k]` is what a piece of length `k` sells for. What is the most money the rod can bring?*
@@ -253,14 +253,14 @@ used as often as you like, since three pieces of length 2 are fine. The amount t
 of rod.
 
 So keep the one row, let `best[c]` be the most money for a rod of length `c`, and walk the lengths
-**upwards**. Now `best[c - k]` is read after it has been updated for the same piece length. It may already
+**upward**. Now `best[c - k]` is read after it has been updated for the same piece length. It may already
 contain pieces of length `k`, and that is the freedom the problem gives.
 
 ```python run
 def best_revenue(price, n):
     best = [0] * (n + 1)                    # 1. best[c]: most money for a rod of length c; 3. zeros
     for k in range(1, len(price)):          # every piece length, with its price
-        for c in range(k, n + 1):           # 4. upwards: a piece length may be used again
+        for c in range(k, n + 1):           # 4. upward: a piece length may be used again
             best[c] = max(best[c], best[c - k] + price[k])     # 2. none of length k, or one more
     return best[n]                          # 5. the answer
 
@@ -269,15 +269,15 @@ print([best_revenue(price, n) for n in range(8)])
 ```
 
 Run it. The list holds the most money for the lengths 0 to 7: a rod of length 6 brings 18, as two pieces of
-length 3. Then make the inner loop walk downwards, with `range(n, k - 1, -1)`, and run again: every piece
+length 3. Then make the inner loop walk downward, with `range(n, k - 1, -1)`, and run again: every piece
 length is now used at most once, and the rod of length 6 brings only 16, as 1 + 2 + 3.
 
-**The direction is the whole difference.** Downwards: each item at most once. Upwards: each item as often as
+**The direction is the whole difference.** Downward: each item at most once. Upward: each item as often as
 it fits.
 
 ## Four questions, one pair of loops
 
-An outer loop over the items and an inner loop over the amounts, downwards or upwards: that pair of loops
+An outer loop over the items and an inner loop over the amounts, downward or upward: that pair of loops
 answers four different questions. Only the line that combines "leave" and "take" changes, and with it the
 values that the row starts with.
 
@@ -318,8 +318,8 @@ time and space**. One row brings the space down to **O(cap)**, at a price: the r
 choices can no longer be read back.
 
 Look at what that product contains: the capacity itself, a number that stands in the input, and not the
-length of the input. 30 items and a capacity of 1 000 make 30 000 cells. The same 30 items and a capacity of
-5 000 000 000 make 150 000 000 000 cells, although the input is no longer than before. A table over amounts is
+length of the input. 30 items and a capacity of 1,000 make 30,000 cells. The same 30 items and a capacity of
+5,000,000,000 make 150,000,000,000 cells, although the input is no longer than before. A table over amounts is
 fast only while the amount is a small number, so read the limit on the amount before you choose it.
 
 In an interview you would say: "O(n · cap) time, and O(cap) space with one row. That is fine for a capacity in
@@ -329,10 +329,10 @@ the thousands, and no use for one in the billions."
 The one-row table for the rucksack takes about n × cap steps for n items and a capacity of `cap`. Which of
 these inputs is far too large for it?
 
-- [ ] 2 000 items and a capacity of 500 :: Many items, but multiply: 2 000 × 500 is a million cell updates, which is quick.
-- [x] 20 items and a capacity of 3 000 000 000 :: Yes. A list of three billion cells, walked once for every item: 60 billion updates. The number of items is tiny, but the table is as wide as the capacity is large.
-- [ ] 400 items and a capacity of 40 000 :: That is 16 million cell updates. Not instant in Python, but it finishes, and the list has only 40 001 cells.
-- [ ] None of them: 20, 400 or 2 000 items are all small inputs :: The number of items is one factor of the cost. The other is the capacity, and one of the three capacities is enormous.
+- [ ] 2,000 items and a capacity of 500 :: Many items, but multiply: 2,000 × 500 is a million cell updates, which is quick.
+- [x] 20 items and a capacity of 3,000,000,000 :: Yes. A list of three billion cells, walked once for every item: 60 billion updates. The number of items is tiny, but the table is as wide as the capacity is large.
+- [ ] 400 items and a capacity of 40,000 :: That is 16 million cell updates. Not instant in Python, but it finishes, and the list has only 40,001 cells.
+- [ ] None of them: 20, 400 or 2,000 items are all small inputs :: The number of items is one factor of the cost. The other is the capacity, and one of the three capacities is enormous.
 :::
 
 ::: note Names you will hear
@@ -374,7 +374,7 @@ walked, and what the row starts with.
 ::: explain
 A one-row rucksack table is updated with `dp[c] = max(dp[c], dp[c - w] + v)` for every item of weight `w` and
 value `v`. Why must `c` run from the capacity down to `w` when each item may be packed only once, and for
-which kind of problem is it right to let `c` run upwards?
+which kind of problem is it right to let `c` run upward?
 ---
 The line needs `dp[c - w]` as it was before this item was handled: the best value without the item. That cell
 lies to the left of `c`. Walking down, the cells to the left have not been touched yet, so they still hold the
@@ -383,7 +383,7 @@ item a second time. That is wrong for "each item once" and right when an item ma
 fits, as with the pieces of a rod.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - **Something is used up**: a capacity, a budget, a total, a length. Every item costs some of it, in whole
   numbers.
@@ -397,8 +397,8 @@ It does not apply when the amount is huge or is not a whole number: there are no
 items may be cut, so that half an item brings half its value, no table is needed: taking the best value per
 kilogram first is then right.
 
-Say the plan aloud before you code: "one row over the amounts, the items outside, downwards because each item
-is used once", or "upwards because it may be used again", and what the row starts with.
+Say the plan aloud before you code: "one row over the amounts, the items outside, downward because each item
+is used once", or "upward because it may be used again", and what the row starts with.
 
 Next, in the gym: alg69 (Coin Change) asks for the fewest pieces. alg75 (Partition Equal Subset Sum) is a
 yes-or-no question in which you first have to find the amount yourself. For both, settle the direction and

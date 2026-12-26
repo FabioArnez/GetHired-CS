@@ -6,7 +6,7 @@ from gymlib.loader import load_for
 m = load_for(__file__)
 
 
-def brute_neighbours(r, c, rows, cols, diagonal):
+def brute_neighbors(r, c, rows, cols, diagonal):
     out = []
     for rr in range(rows):
         for cc in range(cols):
@@ -29,24 +29,24 @@ def test_make_grid():
     assert m.make_grid(1, 1, "#") == [["#"]]
 
 
-def test_neighbour_examples():
-    assert sorted(m.neighbours4(0, 0, 3, 3)) == [(0, 1), (1, 0)]
-    assert len(m.neighbours8(1, 1, 3, 3)) == 8
-    assert sorted(m.neighbours4(1, 1, 3, 3)) == [(0, 1), (1, 0), (1, 2), (2, 1)]
-    assert m.neighbours4(0, 0, 1, 1) == [], "a 1x1 grid has no neighbours"
+def test_neighbor_examples():
+    assert sorted(m.neighbors4(0, 0, 3, 3)) == [(0, 1), (1, 0)]
+    assert len(m.neighbors8(1, 1, 3, 3)) == 8
+    assert sorted(m.neighbors4(1, 1, 3, 3)) == [(0, 1), (1, 0), (1, 2), (2, 1)]
+    assert m.neighbors4(0, 0, 1, 1) == [], "a 1x1 grid has no neighbors"
 
 
-def test_neighbours_against_brute_force():
+def test_neighbors_against_brute_force():
     for rows in range(1, 5):
         for cols in range(1, 5):
             for r in range(rows):
                 for c in range(cols):
-                    got = sorted(m.neighbours4(r, c, rows, cols))
-                    want = brute_neighbours(r, c, rows, cols, diagonal=False)
-                    assert got == want, f"neighbours4({r}, {c}, {rows}, {cols}) = {got}, expected {want}"
-                    got = sorted(m.neighbours8(r, c, rows, cols))
-                    want = brute_neighbours(r, c, rows, cols, diagonal=True)
-                    assert got == want, f"neighbours8({r}, {c}, {rows}, {cols}) = {got}, expected {want}"
+                    got = sorted(m.neighbors4(r, c, rows, cols))
+                    want = brute_neighbors(r, c, rows, cols, diagonal=False)
+                    assert got == want, f"neighbors4({r}, {c}, {rows}, {cols}) = {got}, expected {want}"
+                    got = sorted(m.neighbors8(r, c, rows, cols))
+                    want = brute_neighbors(r, c, rows, cols, diagonal=True)
+                    assert got == want, f"neighbors8({r}, {c}, {rows}, {cols}) = {got}, expected {want}"
 
 
 def test_transpose_examples():

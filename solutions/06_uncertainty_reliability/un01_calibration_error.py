@@ -118,9 +118,9 @@ def ece_mce(conf: np.ndarray, correct: np.ndarray, n_bins: int = 15) -> tuple[fl
 #       convention and needs a special case for conf = 1.0.
 #     - L1 gap weighted by bin mass. "ECE_2" uses squared gaps (with a square root), MCE the max.
 # * Pitfalls an expert interviewer expects you to know:
-#     - Two biases pull in opposite directions. Finite samples bias ECE upwards: within-bin
+#     - Two biases pull in opposite directions. Finite samples bias ECE upward: within-bin
 #       sampling noise makes |acc_b - conf_b| > 0 even for a perfect model (see the small-sample
-#       test); the bias grows with n_bins and shrinks with n. Binning biases it downwards: the
+#       test); the bias grows with n_bins and shrinks with n. Binning biases it downward: the
 #       binned quantity lower-bounds the true calibration error, because over- and
 #       under-confidence inside one bin cancel (Kumar et al. 2019).
 #     - Equal-width bins leave most bins almost empty for a modern network (confidences pile up
@@ -139,5 +139,5 @@ def ece_mce(conf: np.ndarray, correct: np.ndarray, n_bins: int = 15) -> tuple[fl
 #     - "Reliability diagram?" Plot avg_conf (x) against acc (y) per non-empty bin, with the
 #       diagonal and the bin counts as a histogram underneath.
 # * Related: un02 (temperature scaling), un11 (selective prediction), un12/un13 (calibration after
-#   quantisation).
+#   quantization).
 # <<< HIDE

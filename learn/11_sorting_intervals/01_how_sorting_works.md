@@ -58,8 +58,8 @@ counting steps:
 
 | n | the smallest first, again and again: about n²/2 comparisons | a sort that needs n × log₂ n steps |
 |---|---|---|
-| 1 000 | 500 000 | 10 000 |
-| 1 000 000 | 500 000 000 000 | 20 000 000 |
+| 1,000 | 500,000 | 10,000 |
+| 1,000,000 | 500,000,000,000 | 20,000,000 |
 
 The opening question shows the way out. Two lists that are **already sorted** can be made into one sorted list
 with at most one comparison per value.
@@ -206,13 +206,13 @@ one comparison of its own, so all the calls together cost O(n). Here the own ste
 costs as much as its list is long.
 
 ::: quiz
-A merge moves every value of its two input lists once. Merge sort is run on a list of 1 000 000 values. About
+A merge moves every value of its two input lists once. Merge sort is run on a list of 1,000,000 values. About
 how many moves do all of its merges make together?
 
-- [ ] About 1 000 000: every value is moved once :: Once in every merge that it takes part in. A value is merged into a list of 2, that list into a list of 4, and so on. In how many merges does one value take part?
-- [x] About 20 000 000 :: Right. Halving a million reaches 1 after about 20 halvings, so there are about 20 levels of merges, and the merges of one level move all the million values once.
-- [ ] About 2 000 000: the levels get cheaper on the way down, a million, half a million, a quarter :: One merge gets cheaper on the way down, but each level has twice as many merges as the level above it. Add up a whole level.
-- [ ] About 500 000 000 000: every value meets every other :: That is n²/2, the cost of looking for the smallest value again and again. A merge never compares a value with one that has been moved already.
+- [ ] About 1,000,000: every value is moved once :: Once in every merge that it takes part in. A value is merged into a list of 2, that list into a list of 4, and so on. In how many merges does one value take part?
+- [x] About 20,000,000 :: Right. Halving a million reaches 1 after about 20 halvings, so there are about 20 levels of merges, and the merges of one level move all the million values once.
+- [ ] About 2,000,000: the levels get cheaper on the way down, a million, half a million, a quarter :: One merge gets cheaper on the way down, but each level has twice as many merges as the level above it. Add up a whole level.
+- [ ] About 500,000,000,000: every value meets every other :: That is n²/2, the cost of looking for the smallest value again and again. A merge never compares a value with one that has been moved already.
 :::
 
 ## Stable: what a sort does with ties
@@ -271,8 +271,8 @@ def merge(left, right):
 
 ## Quicksort: partition, then sort both sides
 
-Merge sort splits without looking and does its work afterwards, in the merge. **Quicksort** turns that round:
-it does its work first, while it splits, and has nothing to do afterwards.
+Merge sort splits without looking and does its work afterward, in the merge. **Quicksort** turns that round:
+it does its work first, while it splits, and has nothing to do afterward.
 
 1. **Pick a pivot**: one value of the list. Here it is always the last one.
 2. **Partition**: rearrange the list so that every value smaller than the pivot is on its left and every other
@@ -287,7 +287,7 @@ right. At the end the pivot is swapped with `nums[i]`, which puts it between the
 
 On `[8, 3, 9, 1, 7, 5]`, with the pivot 5:
 
-| `j` | `nums[j]` | smaller than 5? | the list afterwards | `i` afterwards |
+| `j` | `nums[j]` | smaller than 5? | the list afterward | `i` afterward |
 |---|---|---|---|---|
 | 0 | 8 | no | 8 3 9 1 7 5 | 0 |
 | 1 | 3 | yes: swap with position 0 | 3 8 9 1 7 5 | 1 |
@@ -416,7 +416,7 @@ for name, nums in (("shuffled", shuffled), ("already sorted", list(range(n)))):
     print(f"{name}: {quick_sort(nums, 0, n - 1)} comparisons")
 ```
 
-For 400 values, n × log₂ n is about 3 500 and n²/2 is 80 000.
+For 400 values, n × log₂ n is about 3,500 and n²/2 is 80,000.
 
 **Memory.** Quicksort needs no second list. Its only extra memory is the stack of waiting calls: about log₂ n
 frames when the pivots are good, and n frames in the worst case.
@@ -426,13 +426,13 @@ list, partition once and look where the pivot has landed: the position you want 
 only that side has to be partitioned again. This is called **quickselect**, and on average it takes O(n) time.
 
 ::: quiz
-A quicksort always takes the last value of a stretch as its pivot. On which of these lists of 1 000 different
+A quicksort always takes the last value of a stretch as its pivot. On which of these lists of 1,000 different
 values does it make the most comparisons?
 
 - [ ] A list in random order :: Random order is the good case: most pivots land somewhere in the middle part of their stretch, and both sides shrink quickly.
-- [x] A list that is already sorted :: Right. The last value is the largest every time, so one side gets all the other values and the other side is empty: 999 comparisons, then 998, then 997, about 500 000 in all.
+- [x] A list that is already sorted :: Right. The last value is the largest every time, so one side gets all the other values and the other side is empty: 999 comparisons, then 998, then 997, about 500,000 in all.
 - [ ] A list whose last value is its median, the middle value of the sorted order :: That pivot cuts the list into two halves, which is the best a pivot can do. Look for the input on which every pivot does the worst.
-- [ ] None of them: a sort of 1 000 values costs about the same on every input :: That is true of merge sort, whose tree depends only on the length of the list. In quicksort the pivots decide how long the two sides are.
+- [ ] None of them: a sort of 1,000 values costs about the same on every input :: That is true of merge sort, whose tree depends only on the length of the list. In quicksort the pivots decide how long the two sides are.
 :::
 
 ## Side by side
@@ -497,7 +497,7 @@ list of n values, only the stack of its calls. Its risks are the O(n²) worst ca
 for example a sorted input with the last value as the pivot, and that it is not stable.
 :::
 
-## How to recognise it
+## How to recognize it
 
 For real work you call `sorted` and do not choose between these two. What you take from this lesson into
 other problems is their parts.

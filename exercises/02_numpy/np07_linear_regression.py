@@ -1,6 +1,6 @@
 """np07 · Linear Regression: Closed Form, Ridge, Gradient Descent  (medium · 25 min)
 
-Skills: least squares with lstsq/solve (never inv), unpenalised bias, batch GD     Similar: sklearn Ridge
+Skills: least squares with lstsq/solve (never inv), unpenalized bias, batch GD     Similar: sklearn Ridge
 Why it matters: the "hello world" of ML-from-scratch rounds, and a vehicle for the questions
 interviewers actually care about: conditioning, why not invert X^T X, what ridge does to the
 spectrum, and when gradient descent converges (learning rate vs curvature).
@@ -11,12 +11,12 @@ X has shape (N, D), y has shape (N,). The model is y_hat = X @ w + b with w (D,)
 bias b. Implement
 
     fit_ols(X, y) -> (w, b)
-        Minimise ||X w + b - y||^2. Append a column of ones to X and use np.linalg.lstsq
-        (never np.linalg.inv). If X has linearly dependent columns the minimiser is not
-        unique: return any minimiser (the tests check the predictions and the normal equations).
+        Minimize ||X w + b - y||^2. Append a column of ones to X and use np.linalg.lstsq
+        (never np.linalg.inv). If X has linearly dependent columns the minimizer is not
+        unique: return any minimizer (the tests check the predictions and the normal equations).
 
     fit_ridge(X, y, lam) -> (w, b)
-        Minimise ||X w + b - y||^2 + lam * ||w||^2 with lam > 0. The bias is NOT penalised.
+        Minimize ||X w + b - y||^2 + lam * ||w||^2 with lam > 0. The bias is NOT penalized.
         Solve a D x D linear system with np.linalg.solve.
 
     fit_gd(X, y, lr, n_steps) -> (w, b, losses)

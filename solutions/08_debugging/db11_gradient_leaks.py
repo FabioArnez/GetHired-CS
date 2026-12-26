@@ -15,23 +15,23 @@ A SimSiam-style head is trained on top of a PRETRAINED backbone that must stay f
 
   * `make_optimizer(model, lr=0.05)`: freezes `model.backbone` (its parameters must not require grad)
     and returns SGD (momentum 0.9, weight decay 1e-4) over the parameters that are still trainable.
-  * `l2_normalise(v, eps=1e-8)`: v / max(||v||, eps) along the last dim. Differentiable, and it must not
+  * `l2_normalize(v, eps=1e-8)`: v / max(||v||, eps) along the last dim. Differentiable, and it must not
     modify its input.
   * `simsiam_loss(model, x1, x2)`: the loss above; the stop-gradient means the target branch z is
     treated as a constant, so gradients reach the projector only through p.
-  * `train_step(model, opt, x1, x2)` (given): one optimiser step, returns the loss.
+  * `train_step(model, opt, x1, x2)` (given): one optimizer step, returns the loss.
 
 Observed: within about 50 steps the projector outputs blow up to inf (the logged loss reads -0.0 or
 nan), and the weights of the "frozen" backbone have changed by orders of magnitude.
-torch.autograd.gradcheck fails on l2_normalise. A colleague who patched the normalisation reports the
-next layer of symptoms: the loss now drops to -1 within 50 steps while all normalised outputs become
+torch.autograd.gradcheck fails on l2_normalize. A colleague who patched the normalization reports the
+next layer of symptoms: the loss now drops to -1 within 50 steps while all normalized outputs become
 the same vector (collapse), and the backbone still drifts. There are exactly 3 bugs.
 
 What the tests check
 --------------------
   * After make_optimizer and a few training steps: backbone parameters unchanged and without
     gradients, projector and predictor parameters changed.
-  * l2_normalise: values and gradients equal those of F.normalize; the input is left untouched.
+  * l2_normalize: values and gradients equal those of F.normalize; the input is left untouched.
   * simsiam_loss: value and parameter gradients equal a reference with an explicit stop-gradient.
 """
 
@@ -46,7 +46,7 @@ HINTS = [
     "model.named_parameters()}). Which groups move? Then print p.requires_grad for the backbone.",
     "nn.Module happily accepts any new attribute: `module.requires_grad = False` just stores a Python "
     "attribute. The method that changes the parameters is module.requires_grad_(False).",
-    "Compare l2_normalise's gradient with F.normalize's on a random input. Operations on .data are "
+    "Compare l2_normalize's gradient with F.normalize's on a random input. Operations on .data are "
     "invisible to autograd: the backward pass behaves as if they never happened.",
     "Stop-gradient in PyTorch is .detach(). Where is it in simsiam_loss?",
 ]
@@ -73,7 +73,7 @@ def make_optimizer(model: SiameseNet, lr: float = 0.05) -> torch.optim.Optimizer
     # <<< SOLUTION
 
 
-def l2_normalise(v: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
+def l2_normalize(v: torch.Tensor, eps: float = 1e-8) -> torch.Tensor:
     # >>> SOLUTION
     # Out of place: autograd records the division and the norm, and the caller's tensor is untouched.
     return v / v.norm(dim=-1, keepdim=True).clamp_min(eps)
@@ -90,7 +90,7 @@ def simsiam_loss(model: SiameseNet, x1: torch.Tensor, x2: torch.Tensor) -> torch
     p1, p2 = model.predictor(z1), model.predictor(z2)
 
     def neg_cos(p: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
-        return -(l2_normalise(p) * l2_normalise(z.detach())).sum(dim=-1).mean()  # stop-gradient on z
+        return -(l2_normalize(p) * l2_normalize(z.detach())).sum(dim=-1).mean()  # stop-gradient on z
 
     return 0.5 * (neg_cos(p1, z2) + neg_cos(p2, z1))
     # === STUB
@@ -99,7 +99,7 @@ def simsiam_loss(model: SiameseNet, x1: torch.Tensor, x2: torch.Tensor) -> torch
     # p1, p2 = model.predictor(z1), model.predictor(z2)
 
     # def neg_cos(p: torch.Tensor, z: torch.Tensor) -> torch.Tensor:
-    #     return -(l2_normalise(p) * l2_normalise(z)).sum(dim=-1).mean()
+    #     return -(l2_normalize(p) * l2_normalize(z)).sum(dim=-1).mean()
 
     # return 0.5 * (neg_cos(p1, z2) + neg_cos(p2, z1))
     # <<< SOLUTION
@@ -126,15 +126,15 @@ def train_step(
 #    (the method, with underscore) or a loop over parameters. Also consider backbone.eval() if it has
 #    BatchNorm/Dropout, and torch.no_grad() around its forward to save memory.
 # 2. No stop-gradient on the target branch: gradients flow into z through both terms, so the network
-#    can lower the loss by moving the TARGETS towards the predictions; the cheapest way is a constant
+#    can lower the loss by moving the TARGETS toward the predictions; the cheapest way is a constant
 #    output, i.e. collapse (the "loss -> -1, all outputs equal" symptom). SimSiam's key finding is that
 #    the stop-gradient is what prevents this. (With the fix, the loss here also approaches -0.96, but
-#    the normalised outputs keep their spread: always log a collapse metric next to the loss.)
+#    the normalized outputs keep their spread: always log a collapse metric next to the loss.)
 #    Find it: compare the projector's gradient with a reference that detaches z (as the test does).
 #    Fix: z.detach().
 # 3. `v.data /= norm`: typically written after `v /= v.norm(...)` raised "one of the variables needed
 #    for gradient computation has been modified by an inplace operation". .data silences the error by
-#    hiding the operation from autograd: backward treats the normalisation as the identity. The true
+#    hiding the operation from autograd: backward treats the normalization as the identity. The true
 #    gradient of <v/||v||, target> is orthogonal to v (scale-invariant); the identity version has a
 #    component along v that keeps growing ||p||, so weights grow until overflow (inf/nan in ~50 steps
 #    here). The caller's tensor is also overwritten (here z1/z2, which the predictor already saved for
@@ -152,7 +152,7 @@ def train_step(
 # Follow-ups
 # * detach() vs no_grad(): detach cuts one tensor out of the graph; no_grad stops recording for a whole
 #   block (teacher forward, EMA updates, evaluation).
-# * Frozen parameters in the optimiser: with requires_grad=False their grad stays None and SGD/AdamW
+# * Frozen parameters in the optimizer: with requires_grad=False their grad stays None and SGD/AdamW
 #   skip them (no weight decay either); if a grad exists (even zeros), weight decay still moves them.
 # * Partial freezing (e.g. only LayerNorms trainable) and parameter groups with different lr/wd.
 # Related: db06 (EMA teacher: the other way to build a target), db05 (anti-collapse by SIGReg, no

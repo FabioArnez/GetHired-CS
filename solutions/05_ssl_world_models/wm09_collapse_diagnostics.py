@@ -12,7 +12,7 @@ For embeddings z of shape (N, D):
 
 1. `per_dim_std(z) -> (D,)`: the standard deviation of each dimension over the batch
    (unbiased, i.e. z.std(dim=0)).
-2. `rankme(z, eps=1e-7) -> float`: the effective rank of z (no centring):
+2. `rankme(z, eps=1e-7) -> float`: the effective rank of z (no centering):
        s = singular values of z;  p_k = s_k / sum(s) + eps;  RankMe = exp(-sum_k p_k log p_k)
    It is about D for isotropic Gaussian data, about k for rank-k data, about 1 when collapsed.
 3. `mean_pairwise_cosine(z) -> float`: the mean cosine similarity over all ORDERED pairs
@@ -83,24 +83,24 @@ def mean_pairwise_cosine(z: torch.Tensor) -> float:
 #     - dimensional collapse: embeddings vary, but only in a low-dimensional subspace. per_dim_std
 #       can look fine (a single direction spread across all coordinates gives non-zero std
 #       everywhere!), but RankMe is small. This is why std alone is not enough.
-# * RankMe = exp(Shannon entropy of the normalised singular values), the "effective rank" of Roy
+# * RankMe = exp(Shannon entropy of the normalized singular values), the "effective rank" of Roy
 #   & Vetterli. It is bounded by min(N, D), so use N >> D when measuring (N = 2 * D is too small:
 #   even Gaussian data then shows an unequal spectrum). Garrido et al. report that it tracks
-#   downstream performance without labels. No centring in the original definition; a large mean
+#   downstream performance without labels. No centering in the original definition; a large mean
 #   shows up as one dominant singular value (which is itself a useful signal).
 # * Cost: SVD is O(N D min(N, D)); for large N compute the (D, D) Gram matrix z.T @ z and take
 #   the square roots of its eigenvalues (same singular values, O(N D^2) + O(D^3)).
 # * In world models, compute these per time step (the embeddings of frame t across the batch),
 #   and on predicted latents as well as encoded ones - a predictor can collapse on its own.
 # * A healthy SIGReg-trained encoder should give per_dim_std ~ 1 and RankMe close to D; a healthy
-#   L2-normalised contrastive encoder gives std ~ 1 / sqrt(D) per dimension (SimSiam's diagnostic).
+#   L2-normalized contrastive encoder gives std ~ 1 / sqrt(D) per dimension (SimSiam's diagnostic).
 # * Link to OoD detection (e.g. LaREx): the entropy of a latent distribution is a
 #   per-sample uncertainty signal; RankMe is the same idea at the dataset level - an entropy of
 #   the embedding spectrum as a health metric.
 # * Pitfalls: std over the wrong axis (dim=1 gives per-sample spread); forgetting eps (log 0);
-#   including the diagonal in the cosine mean (biases it towards 1 for small N); running SVD in
+#   including the diagonal in the cosine mean (biases it toward 1 for small N); running SVD in
 #   bf16 (unsupported / inaccurate).
-# * Follow-ups: "Could you use RankMe as a regulariser?" (it is differentiable but expensive and
+# * Follow-ups: "Could you use RankMe as a regularizer?" (it is differentiable but expensive and
 #   noisy; SIGReg / VICReg are cheaper); "How to detect collapse in a running job?" (log these
 #   every few hundred steps on a fixed probe batch).
 # <<< HIDE

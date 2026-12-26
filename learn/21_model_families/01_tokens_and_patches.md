@@ -48,7 +48,7 @@ With pieces, frequent words stay whole and a rare word falls apart into known pa
 A widely used procedure, **byte-pair encoding** (BPE), finds the pieces by counting:
 
 1. **Cut** the text into single characters.
-2. **Count** every pair of neighbours. Every position counts, even where two occurrences overlap.
+2. **Count** every pair of neighbors. Every position counts, even where two occurrences overlap.
 3. **Join** the most frequent pair everywhere, from left to right. The result is a new piece and enters the table.
 4. **Repeat** steps 2 and 3 until the table is large enough, or until no pair occurs twice.
 
@@ -66,7 +66,7 @@ the  _  the  n               every pair occurs once: stop
 ```
 
 ::: hand show=pieces,table
-Build a table of pieces by merging. **Count** all pairs of neighbours in `pieces`: every position counts, also where two
+Build a table of pieces by merging. **Count** all pairs of neighbors in `pieces`: every position counts, also where two
 occurrences overlap. Take the most frequent pair; if there is a tie, the one whose first occurrence is furthest to the left.
 **Join** it everywhere, from left to right: click the **left part** of each occurrence, and the two parts become one piece at
 once. When all occurrences are joined, the new piece is written into `table`; then count again. You are finished when no
@@ -92,7 +92,7 @@ while True:
 ```
 
 First (a, n) with 4 occurrences, against 3 for (n, a). Then a tie: (b, an) twice, and (an, an) twice, because three
-neighbouring `an` form two overlapping pairs. (b, an) comes first. Eleven characters have become five pieces.
+neighboring `an` form two overlapping pairs. (b, an) comes first. Eleven characters have become five pieces.
 :::
 
 ## Cutting a new text
@@ -115,14 +115,14 @@ print(join(join(word, "sh", "o"), "s", "h"))
 ```
 
 In the first line `s h` becomes `sh`, and then `sh o` becomes `sho`: the result is `sho p`. In the second line, the merge of
-`sh` and `o` comes too early. There is no `sh` yet, so nothing happens, and afterwards only `s h` is joined: `sh o p`.
+`sh` and `o` comes too early. There is no `sh` yet, so nothing happens, and afterward only `s h` is joined: `sh o p`.
 :::
 
 Another rule goes from left to right and always takes the **longest piece** that fits. It needs no order, but it may cut
 differently: with the merges (b, c) and then (a, b), the text `a b c` becomes `a bc` by the merges and `ab c` by the longest
 piece. Use a model with the rule it was trained with.
 
-A character that never occurred would still be unknown. Many tokenisers therefore start from the 256 possible **bytes**, in
+A character that never occurred would still be unknown. Many tokenizers therefore start from the 256 possible **bytes**, in
 which every text of every script can be written.
 
 ## What a larger table buys, and what it costs
@@ -131,7 +131,7 @@ Look at the two ends of the scale first:
 
 ```python run
 text = """a tailor in a small town made coats for sailors every coat had eleven buttons
-and a deep pocket for letters one winter the harbour froze and no ship came in so
+and a deep pocket for letters one winter the harbor froze and no ship came in so
 the tailor cut the unsold coats into blankets for the horses of the town"""
 
 for name, units in (("characters", list(text)), ("words", text.split())):
@@ -142,11 +142,11 @@ for name, units in (("characters", list(text)), ("words", text.split())):
 
 The words make a sequence five times shorter, but 25 of the 33 rows in their table were met only once. In a longer text the
 table of characters hardly grows, and that of words keeps growing: try it with a text of your own. Now move from characters
-towards words, merge by merge:
+toward words, merge by merge:
 
 - **Shorter sequences.** That is the gain. In attention every token is compared with every other one, so half the length
   means a quarter of the comparisons. But the most frequent pairs are merged first, and each later merge saves less.
-- **Larger tables.** The table at the input has vocabulary * width numbers: 38 million for 50 000 pieces and a width of 768.
+- **Larger tables.** The table at the input has vocabulary * width numbers: 38 million for 50,000 pieces and a width of 768.
   A model that writes text also gives one score per piece at its output, which takes a second table of that size unless
   the two are shared.
 - **Rarer entries.** A row whose piece hardly occurs is hardly trained.
@@ -155,18 +155,18 @@ Whatever the size, the model sees ids and not letters. Asked how often a letter 
 have learned how its pieces are spelled.
 
 ::: quiz
-The table of pieces for a language model is enlarged from 8 000 to 64 000 entries by further merges on the same text. The
+The table of pieces for a language model is enlarged from 8,000 to 64,000 entries by further merges on the same text. The
 width of the model stays the same. What is to be expected?
 
 - [ ] Texts become 8 times shorter :: That would need every merge to save as much as the first ones did. Which pairs are merged first?
 - [x] Texts get shorter, and many of the new rows are seldom trained :: The late merges join rare pairs: each saves little and gives a row that seldom occurs. The table grows by a factor of 8.
-- [ ] Texts get longer, because the pieces are more specialised :: Each merge replaces two pieces by one, so a text can only get shorter.
+- [ ] Texts get longer, because the pieces are more specialized :: Each merge replaces two pieces by one, so a text can only get shorter.
 - [ ] The model itself does not change, only the preparation of the text :: How many rows does the table at the input need, and how many scores does the model give at its output?
 :::
 
 ## A picture as a sequence of patches
 
-Pixel by pixel, a picture of 224 by 224 is a sequence of 50 176, and an attention layer would compare 2.5 billion pairs. So
+Pixel by pixel, a picture of 224 by 224 is a sequence of 50,176, and an attention layer would compare 2.5 billion pairs. So
 the picture is cut into **patches**: squares of P by P pixels that do not overlap. The numbers of one patch, written in one
 line, are one token:
 
@@ -177,9 +177,9 @@ length of each        P * P * channels
 
 | P, for 224 x 224 with 3 channels | patches | numbers in each | pairs |
 |---|---|---|---|
-| 32 | 49 | 3 072 | 2 401 |
-| 16 | 196 | 768 | 38 416 |
-| 8 | 784 | 192 | 614 656 |
+| 32 | 49 | 3,072 | 2,401 |
+| 16 | 196 | 768 | 38,416 |
+| 8 | 784 | 192 | 614,656 |
 
 Halve P, and there are 4 times as many tokens and 16 times as many pairs. Small patches show finer detail and cost more.
 
@@ -194,14 +194,14 @@ before any matrix is applied. What does the sequence look like?
 - [ ] 24 vectors of 64 numbers :: 6 * 4 patches is right, and 8 * 8 are the places in a patch. How many numbers stand at each place?
 - [x] 24 vectors of 192 numbers :: 48 / 8 = 6 rows of 32 / 8 = 4 patches, and 8 * 8 * 3 numbers in each. As a check, 24 * 192 = 48 * 32 * 3.
 - [ ] 72 vectors of 64 numbers :: That cuts every channel by itself. Here a patch is one token, with all its channels.
-- [ ] 1 536 vectors of 3 numbers :: Those are the pixels, one by one. The patches are there to make the sequence shorter than that.
+- [ ] 1,536 vectors of 3 numbers :: Those are the pixels, one by one. The patches are there to make the sequence shorter than that.
 :::
 
 ## Cutting without scrambling
 
-The pixels of a patch are not neighbours in memory. In a picture that is 6 wide, the upper left patch of 2 by 2 lies at the
+The pixels of a patch are not neighbors in memory. In a picture that is 6 wide, the upper left patch of 2 by 2 lies at the
 places 0, 1, 6 and 7. A plain `reshape` reads on in order and returns strips. You need the three steps of the lesson "From
-arrays to tensors". For a grey picture of shape (4, 6):
+arrays to tensors". For a gray picture of shape (4, 6):
 
 1. **Split** both axes into "which patch" and "where in the patch": (2, 2, 3, 2), that is row of patches, row inside the
    patch, column of patches, column inside the patch.
@@ -302,7 +302,7 @@ as a grid and interpolate it to 20 by 20; the row of a class token stays as it i
 times as many pairs.
 :::
 
-## How to recognise it
+## How to recognize it
 
 For any new kind of data (sound, a table, a video), ask what one token is, how many there are, and how each becomes a
 vector. Interviewers tend to ask:
@@ -311,5 +311,5 @@ vector. Interviewers tend to ask:
 - What happens if the patches are half as wide?
 - How does the model know where a patch was, and how do you get one answer for the whole picture?
 
-In the gym, "Byte-Pair Encoding Tokeniser" (ar18) asks for the merging procedure as a program that works on bytes, and "Vision
+In the gym, "Byte-Pair Encoding Tokenizer" (ar18) asks for the merging procedure as a program that works on bytes, and "Vision
 Transformer" (ar12) for a whole image model, from the patches to the class scores.

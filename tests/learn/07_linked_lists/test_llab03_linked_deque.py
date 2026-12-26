@@ -213,7 +213,7 @@ def test_step1_push_back_returns_the_new_node():
     second = d.push_back("b")
     assert isinstance(first, m.Node), f"push_back must return the Node it created, but returned {first!r}"
     assert (first.val, second.val) == ("a", "b"), f"the returned nodes hold {first.val!r} and {second.val!r}, expected 'a' and 'b'"
-    assert first.next is second and second.prev is first, "the two nodes returned by push_back('a'), push_back('b') must be neighbours"
+    assert first.next is second and second.prev is first, "the two nodes returned by push_back('a'), push_back('b') must be neighbors"
     assert first.prev is d.head and second.next is d.tail, "the first node must follow head, and the last must be followed by tail"
 
 
@@ -422,7 +422,7 @@ def test_step4_remove_goes_by_the_node_not_by_the_value():
     check(d, [5, 5, 5], "remove of the third of four nodes that all hold 5")
     assert langs.compiled() or (nodes[1].next is nodes[3] and nodes[3].prev is nodes[1]), (
         "four nodes hold the same value 5; remove(third node) must unlink exactly that node, "
-        "so the second and the fourth node become neighbours"
+        "so the second and the fourth node become neighbors"
     )
 
 
@@ -460,7 +460,7 @@ def test_step4_remove_does_not_walk_the_chain(link_reads):
         reads = link_reads(lambda: d.remove(nodes[position]))
         assert reads <= FEW, (
             f"remove(node) in a deque of about 1000 values read {reads} links. It must not search: "
-            "the node's own `prev` and `next` are its two neighbours"
+            "the node's own `prev` and `next` are its two neighbors"
         )
     assert len(d) == 996, f"len is {len(d)} after removing 4 of 1000 nodes"
 

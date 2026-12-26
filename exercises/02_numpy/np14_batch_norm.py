@@ -41,7 +41,7 @@ Shapes
 
 Aim for
 -------
-Fully vectorised. Derive the compact dx formula; with x_hat = (x - mu) / sqrt(var + eps):
+Fully vectorized. Derive the compact dx formula; with x_hat = (x - mu) / sqrt(var + eps):
     dx = gamma / (N * sqrt(var + eps)) * (N * dout - sum(dout) - x_hat * sum(dout * x_hat))
 with the sums over the batch axis.
 """

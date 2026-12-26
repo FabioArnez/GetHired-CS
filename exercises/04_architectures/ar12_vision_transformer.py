@@ -22,7 +22,7 @@ Problem
      * `patch_embed`: PatchEmbed(patch_size, in_chans, d_model)
      * `cls_token`: nn.Parameter (1, 1, d_model)
      * `pos_embed`: nn.Parameter (1, N + 1, d_model), learned (one row per patch plus one for CLS);
-       initialise cls_token and pos_embed with small random values (e.g. trunc_normal_, std 0.02)
+       initialize cls_token and pos_embed with small random values (e.g. trunc_normal_, std 0.02)
      * `blocks`: nn.ModuleList of `depth` pre-LN encoder blocks. You may use
        nn.TransformerEncoderLayer(d_model, n_heads, dim_feedforward=int(mlp_ratio * d_model),
        dropout=dropout, activation="gelu", batch_first=True, norm_first=True)

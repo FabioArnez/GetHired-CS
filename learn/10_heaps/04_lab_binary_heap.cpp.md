@@ -23,7 +23,7 @@ The two helpers are private, so the tests cannot call them. They read `items` th
 `contents()`: in C++ a method cannot have the name of a field.
 
 `peek`, `pop` and `replace` on an empty heap throw `out_of_range`. The library does less: there it is undefined
-behaviour.
+behavior.
 
 **In the standard library** the container is `priority_queue`, and `make_heap`, `push_heap` and `pop_heap` do the same
 work on a vector of your own. None of them has a `replace`.
@@ -32,7 +32,7 @@ Four things to know:
 
 - `size()` of a vector is unsigned. A loop that counts down to index 0 needs a signed `int i`, because `i >= 0` is
   always true for a `size_t`.
-- `items[i]` with an index past the end is undefined behaviour. In `sift_down`, test that a child exists before you
+- `items[i]` with an index past the end is undefined behavior. In `sift_down`, test that a child exists before you
   read it, on the left of the `&&`.
 - `swap(items[i], items[j])` exchanges two items. For large items it moves them and does not copy.
 - The generic version is `template <class T, class Compare = less<T>>`. Use only `compare(a, b)` on the items, as the

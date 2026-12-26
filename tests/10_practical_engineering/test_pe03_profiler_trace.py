@@ -148,7 +148,7 @@ def test_level1_does_not_modify_the_input():
     assert samples == copy, "samples_to_events must not modify its input"
 
 
-def test_level1_rejects_backwards_timestamps():
+def test_level1_rejects_backward_timestamps():
     with pytest.raises(ValueError):
         m.samples_to_events([(0, ["a"]), (2, ["a"]), (1, ["a"])])
 

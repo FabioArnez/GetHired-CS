@@ -50,12 +50,12 @@ def test_random_against_brute_force():
 
 
 def test_large_inputs_need_binary_search():
-    # Trying speeds one by one - upwards from 1 (or from ceil(sum / h)), or downwards from
+    # Trying speeds one by one - upward from 1 (or from ceil(sum / h)), or downward from
     # max(piles) - takes millions of steps on one of these two inputs (a few seconds), so it fails
     # here before the random inputs below, where it would never finish.
     start = time.perf_counter()
     fast = m.min_eating_speed([5_000_000] + [1] * 9, 10)  # the big pile gets a single hour
-    slow = m.min_eating_speed([5_000_000] * 10, 25_000_000)  # 2 500 000 hours per pile
+    slow = m.min_eating_speed([5_000_000] * 10, 25_000_000)  # 2,500,000 hours per pile
     elapsed = time.perf_counter() - start
     assert fast == 5_000_000, f"min_eating_speed([5e6] + [1] * 9, 10) = {fast}, expected 5000000"
     assert slow == 2, f"min_eating_speed([5e6] * 10, 25_000_000) = {slow}, expected 2"
@@ -65,5 +65,5 @@ def test_large_inputs_need_binary_search():
     piles = [rng.randint(1, 10**9) for _ in range(10_000)]
     for h in [10_000, 25_000, 10**6, 10**9]:
         k = m.min_eating_speed(piles, h)
-        assert k >= 1 and hours(piles, k) <= h, f"10 000 random piles, h = {h}: speed {k} is too slow"
-        assert k == 1 or hours(piles, k - 1) > h, f"10 000 random piles, h = {h}: speed {k - 1} also works"
+        assert k >= 1 and hours(piles, k) <= h, f"10,000 random piles, h = {h}: speed {k} is too slow"
+        assert k == 1 or hours(piles, k - 1) > h, f"10,000 random piles, h = {h}: speed {k - 1} also works"

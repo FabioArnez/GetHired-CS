@@ -1,6 +1,6 @@
 """un10 · Bootstrap Confidence Intervals and Seed Budgets  (medium · 25 min)
 
-Skills: vectorised resampling, pairing, binomial intervals (NumPy)     Similar: rliable (Agarwal et al. 2021)
+Skills: vectorized resampling, pairing, binomial intervals (NumPy)     Similar: rliable (Agarwal et al. 2021)
 Why it matters: "method A succeeds on 87% of episodes, B on 83%: is A better?" is the daily
 question of a model-evaluation team, and the core of experimental-design interviews. You are
 expected to produce an interval, pair the comparison when both methods ran on the same
@@ -21,7 +21,7 @@ Two-sided intervals at level 1 - alpha; z = NormalDist().inv_cdf(1 - alpha / 2).
         resample episode indices, and use the same indices for a and b.
   * wilson_interval(k, n, alpha=0.05) -> (lo, hi)
         Wilson score interval for a success probability after k successes in n trials:
-            centre = (p + z^2 / (2n)) / (1 + z^2 / n),   p = k / n
+            center = (p + z^2 / (2n)) / (1 + z^2 / n),   p = k / n
             half   = z / (1 + z^2 / n) * sqrt(p (1 - p) / n + z^2 / (4 n^2))
         It is the set of p0 that a two-sided score test does not reject: |p - p0| <= z sqrt(p0 (1 - p0) / n).
   * episodes_needed(p, half_width, alpha=0.05) -> int
@@ -91,9 +91,9 @@ def wilson_interval(k: int, n: int, alpha: float = 0.05) -> tuple[float, float]:
     z = NormalDist().inv_cdf(1 - alpha / 2)
     p = k / n
     denom = 1 + z**2 / n
-    centre = (p + z**2 / (2 * n)) / denom
+    center = (p + z**2 / (2 * n)) / denom
     half = z / denom * math.sqrt(p * (1 - p) / n + z**2 / (4 * n**2))
-    return max(0.0, centre - half), min(1.0, centre + half)
+    return max(0.0, center - half), min(1.0, center + half)
     # <<< SOLUTION
 
 
@@ -117,11 +117,11 @@ def episodes_needed(p: float, half_width: float, alpha: float = 0.05) -> int:
 #   t-test; McNemar's test is the exact paired test for 0/1 outcomes.
 # * Percentile bootstrap caveats: it under-covers for small n and for statistics near a boundary
 #   (success rate near 0 or 1: all resamples of an all-success run give 1.0, a zero-width interval).
-#   Use Wilson (or Clopper-Pearson, exact but conservative) for a single proportion; BCa or studentised
+#   Use Wilson (or Clopper-Pearson, exact but conservative) for a single proportion; BCa or studentized
 #   bootstrap for skewed statistics.
 # * Wald (p +- z sqrt(p (1 - p) / n)) is the interval NOT to use: zero width at p = 0 or 1, and poor
 #   coverage for small n or extreme p (Brown, Cai & DasGupta 2001). Wilson fixes both by inverting the
-#   score test (variance evaluated at the hypothesised p0, not at the estimate).
+#   score test (variance evaluated at the hypothesized p0, not at the estimate).
 # * Budgets: half-width ~ z sqrt(p (1 - p) / n) is largest at p = 0.5; +-5% needs 385 episodes, +-2%
 #   needs 2401, +-1% needs 9604: halving the width costs 4x the episodes. To detect a DIFFERENCE, size
 #   for the paired difference's variance, plus power (a z_{1 - beta} term), not for each method's width.

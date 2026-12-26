@@ -34,10 +34,10 @@ def check(nums, want=None):
     assert nums == snapshot, "three_sum must not modify its input (sort a copy)"
     assert isinstance(got, list), f"expected a list of triplets, got {type(got).__name__}"
     assert all(len(t) == 3 for t in got), f"every triplet needs 3 values: {got}"
-    normalised = [tuple(sorted(t)) for t in got]
-    assert len(normalised) == len(set(normalised)), f"three_sum({nums}) returned a triplet twice: {got}"
+    normalized = [tuple(sorted(t)) for t in got]
+    assert len(normalized) == len(set(normalized)), f"three_sum({nums}) returned a triplet twice: {got}"
     want = brute_force(nums) if want is None else want
-    assert set(normalised) == want, f"three_sum({nums}) = {sorted(normalised)}, expected {sorted(want)}"
+    assert set(normalized) == want, f"three_sum({nums}) = {sorted(normalized)}, expected {sorted(want)}"
 
 
 def test_examples():
@@ -80,7 +80,7 @@ def test_large_input_is_quadratic():
     start = time.perf_counter()
     got = m.three_sum(nums)
     elapsed = time.perf_counter() - start
-    normalised = [tuple(sorted(t)) for t in got]
-    assert len(normalised) == len(set(normalised)), "duplicate triplets in the output"
-    assert set(normalised) == want, f"wrong triplets on the large input: {len(normalised)} found, {len(want)} expected"
+    normalized = [tuple(sorted(t)) for t in got]
+    assert len(normalized) == len(set(normalized)), "duplicate triplets in the output"
+    assert set(normalized) == want, f"wrong triplets on the large input: {len(normalized)} found, {len(want)} expected"
     assert elapsed < 0.5, f"took {elapsed:.2f} s for n = 800; O(n^2) takes ~20 ms, O(n^3) takes seconds"

@@ -6,7 +6,7 @@ from gymlib.loader import load_for
 m = load_for(__file__)
 
 
-def normalise(groups):
+def normalize(groups):
     """Order-independent form: each group sorted, then the list of groups sorted."""
     return sorted(sorted(g) for g in groups)
 
@@ -27,20 +27,20 @@ def check(words):
     got = m.group_anagrams(list(words))
     assert isinstance(got, list), f"expected a list of groups, got {type(got).__name__}"
     want = brute_force(words)
-    assert normalise(got) == normalise(want), (
+    assert normalize(got) == normalize(want), (
         f"group_anagrams({words}) = {got}, expected (in any order) {want}"
     )
 
 
 def test_examples():
     check(["stop", "pots", "tops", "cat", "act", "dog"])
-    assert normalise(m.group_anagrams([""])) == [[""]]
-    assert normalise(m.group_anagrams(["a", "a"])) == [["a", "a"]]
+    assert normalize(m.group_anagrams([""])) == [[""]]
+    assert normalize(m.group_anagrams(["a", "a"])) == [["a", "a"]]
     assert m.group_anagrams([]) == []
 
 
 def test_counts_matter_not_just_letters():
-    got = normalise(m.group_anagrams(["aab", "abb", "aba"]))
+    got = normalize(m.group_anagrams(["aab", "abb", "aba"]))
     assert got == [["aab", "aba"], ["abb"]], f"got {got}: 'aab' and 'abb' use the same letters with different counts"
 
 
@@ -71,4 +71,4 @@ def test_many_words():
     want = {}
     for w in words:
         want.setdefault("".join(sorted(w)), []).append(w)
-    assert normalise(got) == normalise(want.values()), "wrong grouping on 5000 words"
+    assert normalize(got) == normalize(want.values()), "wrong grouping on 5000 words"

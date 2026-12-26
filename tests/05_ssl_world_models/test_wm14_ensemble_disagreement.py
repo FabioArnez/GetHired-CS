@@ -24,7 +24,7 @@ class MLPMember(nn.Module):
 
 
 class BumpMember(nn.Module):
-    """z' = z + a + scale * bump(z) * e_y: members only disagree near the bump centre (2, 0)."""
+    """z' = z + a + scale * bump(z) * e_y: members only disagree near the bump center (2, 0)."""
 
     def __init__(self, scale):
         super().__init__()
@@ -40,7 +40,7 @@ def bump_ensemble():
     return m.Ensemble([BumpMember(s) for s in (-1.0, -0.5, 0.5, 1.0)])  # mean perturbation is zero
 
 
-def test_vectorised_matches_loop_over_members():
+def test_vectorized_matches_loop_over_members():
     members = [MLPMember(seed) for seed in range(5)]
     g = torch.Generator().manual_seed(0)
     z, a = torch.randn(7, D, generator=g), torch.randn(7, A, generator=g)

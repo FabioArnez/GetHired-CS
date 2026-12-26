@@ -9,7 +9,7 @@ long long count_mixes(const vector<int>& lengths, int n) {
     ways[0] = 1;                    // the empty path: one mix, no planks
     for (int plank : lengths)       // plank lengths outside: a mix is built one length after the other
         for (int c = plank; c <= n; ++c)
-            ways[c] += ways[c - plank];  // upwards: ways[c - plank] may already contain this length
+            ways[c] += ways[c - plank];  // upward: ways[c - plank] may already contain this length
     return ways[n];
     // <<< SOLUTION
 }

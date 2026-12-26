@@ -85,7 +85,7 @@ def unpack_marks(flat: list[int]) -> list[tuple[list[int], list[int]]]:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(n) time and space in both directions. `i` only moves forwards. Cutting the front off with
+# Complexity: O(n) time and space in both directions. `i` only moves forward. Cutting the front off with
 #   `flat = flat[end:]` copies the rest for every student: O(n^2).
 # The twist: a record has two parts of variable length, so it needs two counts. The border between the two lists is
 #   information, and it must be written somewhere. Writing both counts first, then all the marks of the student,

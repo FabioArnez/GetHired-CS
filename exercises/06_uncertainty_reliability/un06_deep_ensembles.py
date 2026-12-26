@@ -21,7 +21,7 @@ PyTorch. 1-D (or low-dimensional) regression, x (N, in_dim), y (N, 1).
         do not call it).
   * train_ensemble(x, y, n_members=5, steps=300, lr=1e-2, seed=0) -> list[GaussianMLP]
         For member k: torch.manual_seed(seed + k), build a GaussianMLP(x.shape[1]), train it with
-        full-batch Adam(lr) on gaussian_nll for `steps` steps. Different initialisations are the only
+        full-batch Adam(lr) on gaussian_nll for `steps` steps. Different initializations are the only
         source of diversity here (no bootstrap).
   * ensemble_predict(models, x) -> (mean, aleatoric, epistemic, total), each (N, 1), no grad
         Treat the ensemble as a uniform mixture of the M Gaussians N(mu_m, var_m):

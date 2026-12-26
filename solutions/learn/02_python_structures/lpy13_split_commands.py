@@ -26,7 +26,7 @@ Examples
 
 Aim for
 -------
-O(n) time for a stream of n integers: move a position forwards, never cut off the front of the list.
+O(n) time for a stream of n integers: move a position forward, never cut off the front of the list.
 """
 
 from __future__ import annotations
@@ -62,7 +62,7 @@ def split_commands(stream: list[int], sizes: dict[int, int]) -> list[list[int]]:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forwards.
+# Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forward.
 # The twist: the size is not written in the stream. The kind stands for it, and writer and reader share the table
 #   `sizes`. The reader still never searches: it knows where a command ends before it looks at its numbers. That is
 #   why a 3 among the coordinates is not taken for the command "clear".

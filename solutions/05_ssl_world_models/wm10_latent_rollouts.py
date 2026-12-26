@@ -88,7 +88,7 @@ def error_curve(pred: torch.Tensor, z_true: torch.Tensor) -> torch.Tensor:
 # >>> HIDE
 # Notes
 # -----
-# * Cost: rollout is H SEQUENTIAL predictor calls on B samples (cannot be parallelised over time);
+# * Cost: rollout is H SEQUENTIAL predictor calls on B samples (cannot be parallelized over time);
 #   teacher forcing is ONE call on B * H samples. That asymmetry is why training usually uses
 #   teacher forcing (LeWM predicts one step from true context embeddings) and why long imagined
 #   rollouts are expensive at planning time (samples x horizon x iterations - wm11).
@@ -100,7 +100,7 @@ def error_curve(pred: torch.Tensor, z_true: torch.Tensor) -> torch.Tensor:
 # * Distribution shift: after a few steps the predictor is fed its own outputs, which may leave
 #   the region of latent space it was trained on (exposure bias). Remedies: multi-step /
 #   rollout losses during training, scheduled sampling, short planning horizons with
-#   receding-horizon replanning (wm11), and penalising imagined states that look
+#   receding-horizon replanning (wm11), and penalizing imagined states that look
 #   out-of-distribution - e.g. ensemble disagreement (wm14) or, with a SIGReg-trained
 #   encoder whose latents are ~N(0, I), a latent-density score.
 # * Pitfalls: preallocating out = torch.zeros(B, H, D) and writing out[:, t] = z works but

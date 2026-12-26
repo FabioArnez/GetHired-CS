@@ -18,7 +18,7 @@ def test_empty_and_single():
     assert m.running_totals([]) == []
     assert m.running_max([]) == []
     assert m.diffs([]) == []
-    assert m.diffs([7]) == [], "one element has no neighbour: diffs([7]) must be []"
+    assert m.diffs([7]) == [], "one element has no neighbor: diffs([7]) must be []"
     assert m.running_totals([7]) == [7]
     assert m.first_index_exceeding([], 0) == -1
 

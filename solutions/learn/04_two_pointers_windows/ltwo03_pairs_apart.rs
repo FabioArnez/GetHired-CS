@@ -22,7 +22,7 @@ pub fn pairs_apart(nums: &[i32], d: i32) -> Vec<(i32, i32)> {
             out.push((nums[i], nums[j])); // a match: report it, and both values leave
             i += 1;
             j += 1;
-            // 3. skip equal neighbours: step past the copies of the value that j stood on a moment ago.
+            // 3. skip equal neighbors: step past the copies of the value that j stood on a moment ago.
             // >>> SOLUTION
             while j < nums.len() && nums[j] == nums[j - 1] {
                 j += 1;

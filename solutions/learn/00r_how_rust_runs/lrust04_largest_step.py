@@ -1,11 +1,11 @@
-"""lrust04 · Largest Step Between Neighbours  (easy · 10 min)
+"""lrust04 · Largest Step Between Neighbors  (easy · 10 min)
 
 Lesson: Option, match and numbers (learn/00r_how_rust_runs)
 Kind: write it yourself.
 
 Problem
 -------
-A step is the distance between two neighbours in the list, always counted as 0 or more. Return the largest step of the
+A step is the distance between two neighbors in the list, always counted as 0 or more. Return the largest step of the
 list `nums`, or `None` if it has fewer than two values.
 
 Examples
@@ -28,7 +28,7 @@ from __future__ import annotations
 
 # >>> HIDE
 HINTS = [
-    "`nums.windows(2)` gives every pair of neighbours as a slice of two. It gives nothing when the list is too short.",
+    "`nums.windows(2)` gives every pair of neighbors as a slice of two. It gives nothing when the list is too short.",
     "The step of a pair is `(w[0] - w[1]).abs()`.",
     "`max()` of an iterator is already an Option, and it is None when there was nothing to compare.",
 ]

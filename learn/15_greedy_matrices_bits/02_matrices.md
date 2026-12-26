@@ -80,13 +80,13 @@ by column. Every other order is a matter of working out `r` and `c` from the loo
 *Return the values of a matrix in snake order: the first row from left to right, the second from right to
 left, the third from left to right again, and so on.*
 
-In a row that runs backwards, step number `k` is at column `cols - 1 - k`: step 0 at the last column, step 1
+In a row that runs backward, step number `k` is at column `cols - 1 - k`: step 0 at the last column, step 1
 at the one before it. Remember this expression. **The mirror image of position `k` in a row of length `cols`
 is `cols - 1 - k`**, and nearly every matrix problem uses it somewhere.
 
 ::: trace grid=m
 The ringed cell is the one that is read. Three times the view asks for the column in a row that runs
-backwards.
+backward.
 
 ```python
 m = [[1, 2, 3],
@@ -242,7 +242,7 @@ first row of the grid is now its first column.
 Some problems work from the outside in: the outer **ring** of the matrix first, then the ring inside it. A
 ring is fixed by four numbers. `top` and `bottom` are its first and last row, `left` and `right` its first
 and last column. For the outer ring they are 0, `rows - 1`, 0 and `cols - 1`. For the next ring each of
-them moves one step inwards.
+them moves one step inward.
 
 Walked clockwise from the top-left corner, a ring is four stretches, and every corner belongs to exactly one
 of them:
@@ -250,9 +250,9 @@ of them:
 ```text
            left                right
   top        A    A    A    A    A        A: the top row, left to right, all of it
-             D    .    .    .    B        B: the right column downwards, below the corner
+             D    .    .    .    B        B: the right column downward, below the corner
              D    .    .    .    B        C: the bottom row, right to left, without its right corner
-  bottom     C    C    C    C    B        D: the left column upwards, between the two corners
+  bottom     C    C    C    C    B        D: the left column upward, between the two corners
 ```
 
 The stretches have `cols`, `rows - 1`, `cols - 1` and `rows - 2` cells: 5 + 3 + 4 + 2 = 14 here. That
@@ -307,10 +307,10 @@ row. The ring inside was a single cell, which is a single row and a single colum
 ## Changing a matrix that you are still reading
 
 *Ink spreads to the right. `m` holds 1 in a cell with ink and 0 in a dry cell. In one step, every dry cell
-whose left neighbour has ink gets ink as well. Change `m` in place.*
+whose left neighbor has ink gets ink as well. Change `m` in place.*
 
 ::: quiz
-This function is meant to do one step of the ink: every cell whose left neighbour holds 1 becomes 1. What is
+This function is meant to do one step of the ink: every cell whose left neighbor holds 1 becomes 1. What is
 the row `[1, 0, 0, 0]` after one call?
 
 ```python
@@ -329,10 +329,10 @@ def spread_right(m):
 
 The pass reads cells that it has written itself, and a 1 that it wrote a moment ago looks exactly like a 1
 that was there at the start. A mirror did not have this problem: a swap moves two old values, and no later
-swap reads those cells. Here the new value of a cell depends on the **old** value of a neighbour, so the old
+swap reads those cells. Here the new value of a cell depends on the **old** value of a neighbor, so the old
 values have to survive until all of them have been read. There are two ways out.
 
-**Collect first, change afterwards.** The first pass only reads and notes down what has to change. The second
+**Collect first, change afterward.** The first pass only reads and notes down what has to change. The second
 only writes.
 
 ```python
@@ -346,7 +346,7 @@ def spread_right(m):
         m[r][c] = 1
 ```
 
-**Mark with a value that cannot occur, clean up afterwards.** The first pass writes a mark, here 2 for "new
+**Mark with a value that cannot occur, clean up afterward.** The first pass writes a mark, here 2 for "new
 in this step", that none of its own tests takes for old ink. The second pass turns the marks into the real
 value. Run it. Then write a 1 in place of the 2 in the line `m[r][c + 1] = 2` and run it again: the mark has
 become a value that the test takes for old ink, and the first row fills up.
@@ -373,7 +373,7 @@ costs O(1) extra memory, and it needs a spare value and tests that know what the
 the contract "make a new one" from the lesson "Change it, or make a new one?": read the old matrix, write
 into a copy, and pay for a second matrix.
 
-When a rule looks at the neighbours of a cell, some of them may lie outside the matrix. Test
+When a rule looks at the neighbors of a cell, some of them may lie outside the matrix. Test
 `0 <= r < rows and 0 <= c < cols` before you index. Python will not warn you: `m[-1]` raises nothing, it is
 the last row.
 
@@ -411,7 +411,7 @@ partner of a cell, and which cells make up the half that the loop must cover.
 :::
 
 ::: exercise lmat02 write
-One step of a fire in a forest: every new value depends on the old values of the neighbours. Decide first
+One step of a fire in a forest: every new value depends on the old values of the neighbors. Decide first
 where the old values live while you write the new ones.
 :::
 
@@ -421,14 +421,14 @@ ink cell gets ink" goes wrong when a single pass writes into the matrix it is re
 and the second not, and why must the loop of the mirror cover only half of the cells?
 ---
 A swap moves two old values to their final places, and no later swap reads those two cells, so nothing that
-is still needed is lost. In the ink step the new value of a cell depends on the old value of a neighbour:
+is still needed is lost. In the ink step the new value of a cell depends on the old value of a neighbor:
 once the pass has written a cell, a later round reads the new value as if it were old, and the ink spreads
 too far. The old values must be kept until all have been read, by collecting the changes first or by marking
 them with a value that the tests can tell apart. The mirror covers half of the cells because every pair must
 be swapped exactly once: a loop over all cells meets each pair twice, and the second swap undoes the first.
 :::
 
-## How to recognise it
+## How to recognize it
 
 A matrix problem rarely needs a clever data structure. It needs the right index expressions and no
 off-by-one mistake. Before you write the loops:
@@ -436,7 +436,7 @@ off-by-one mistake. Before you write the loops:
 - For a move, write down where `(r, c)` goes, and check the rule on a corner and on one more cell.
 - For a job in place, find the partner of each cell and loop over one cell of every pair.
 - For a walk in rings, name the four boundaries, and try your plan on a single row and on a single column.
-- When new values depend on old neighbours, decide where the old values live while you write.
+- When new values depend on old neighbors, decide where the old values live while you write.
 
 Index arithmetic is not the tool when the question is which cells are connected: islands, regions, the
 shortest way through a maze. Those treat the grid as a graph and search it, which is the module on graphs.

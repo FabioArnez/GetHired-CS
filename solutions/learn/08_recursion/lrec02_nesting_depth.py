@@ -35,7 +35,7 @@ HINTS = [
     "Say the promise: nesting_depth(items) is the depth of the list `items`. What does it promise for a list inside `items`?",
     "Walk along `items` with a loop. For every item that is a list (`isinstance(item, list)`), call nesting_depth(item) and keep the largest answer.",
     "Start the largest inner depth at 0. A list that holds no list then needs no test of its own: the answer is 1 + 0.",
-    "Return 1 + the largest inner depth. Do not recurse on `items[1:]`: a flat list of 100 000 numbers would need 100 000 frames.",
+    "Return 1 + the largest inner depth. Do not recurse on `items[1:]`: a flat list of 100,000 numbers would need 100,000 frames.",
 ]
 # <<< HIDE
 
@@ -63,7 +63,7 @@ def nesting_depth(items: list) -> int:
 # The base case is hidden: a list with no list inside makes no call, and 1 + 0 is its answer. That also makes
 #   the empty list right without a special test.
 # Loop across, recurse down. A "first item + rest of the list" recursion (nesting_depth(items[1:])) is as deep
-#   as the list is long: RecursionError on a flat list of 100 000 numbers, and O(n^2) copying before that.
+#   as the list is long: RecursionError on a flat list of 100,000 numbers, and O(n^2) copying before that.
 # Follow-up an interviewer may ask: "and without recursion?" Keep your own stack of (list, depth) pairs:
 #   pop one, record its depth, push every inner list with depth + 1. That is what the call stack did for you.
 # <<< HIDE

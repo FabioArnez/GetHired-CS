@@ -95,7 +95,7 @@ def test_all_equal_characters():
         check_longest(s, s)
 
 
-def test_even_length_centres():
+def test_even_length_centers():
     check_count("bb", 3)
     check_count("abbaabba", brute("abbaabba")[0])
     check_longest("xyzzyw", "yzzy")
@@ -120,7 +120,7 @@ def test_random_against_brute_force():
 
 
 def test_long_strings_need_quadratic_time():
-    # Every substring of 1500 equal characters is a palindrome: centre expansion takes about
+    # Every substring of 1500 equal characters is a palindrome: center expansion takes about
     # 10^6 steps, while checking each substring character by character takes about 3 * 10^8.
     s = "a" * 1500
     check_count(s, 1500 * 1501 // 2)

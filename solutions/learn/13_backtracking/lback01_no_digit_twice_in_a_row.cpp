@@ -37,7 +37,7 @@ vector<vector<int>> codes(int n, int m) {
 // Complexity: m * (m - 1)^(n - 1) codes for n >= 1, each copied in n steps. O(n) space besides the output.
 // * The trap of the lesson, recording the list itself, does not exist here: push_back stores a copy. A vector of
 //   references or pointers to `path` would bring it back.
-// * back() on an empty vector is undefined behaviour and raises nothing. So the test for an empty path comes first.
+// * back() on an empty vector is undefined behavior and raises nothing. So the test for an empty path comes first.
 // * [&] lets the lambda change path and result. With [=] it would hold copies of its own, which it may not even
 //   change.
 // * function<void()> gives the lambda a name that it can call from inside. Each call through it costs a little more

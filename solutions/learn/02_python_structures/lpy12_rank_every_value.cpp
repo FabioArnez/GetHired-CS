@@ -21,7 +21,7 @@ vector<int> ranks(const vector<int>& nums) {
 // Notes
 // -----
 // Complexity: O(n log n) for the sort, then n binary searches of O(log n) each: O(n log n) time, O(n) space.
-// * unique only removes equal neighbours, so sort first. It does not shorten the vector: it returns the new end, and
+// * unique only removes equal neighbors, so sort first. It does not shorten the vector: it returns the new end, and
 //   erase cuts off the rest. Forgetting the erase is the usual bug.
 // * lower_bound returns an iterator. Minus begin() it becomes an index.
 // * set<int> also gives the different values in order. But lower_bound on a set returns an iterator without a position:

@@ -50,7 +50,7 @@ left.** A tree of this shape is called **complete**. The rule buys two things. T
 list level by level with no empty slot anywhere, so it needs no node objects and no pointers. And the tree is
 as flat as a tree of that many items can be.
 
-**The order rule: no item is smaller than its parent.** Walk upwards from any item and the values can only fall
+**The order rule: no item is smaller than its parent.** Walk upward from any item and the values can only fall
 or stay equal. So the smallest item of all is at the root, which is index 0 of the list.
 
 ```text
@@ -254,7 +254,7 @@ Python does a whole push or a whole pop in one call. Step through two of each, a
 every call. The tree is drawn next to the list, so you can do the swaps in your head on the picture.
 
 ::: trace heap=h
-Before each call runs, decide what the whole list will be afterwards: where does the new item stop, and which
+Before each call runs, decide what the whole list will be afterward: where does the new item stop, and which
 item sinks how far?
 
 ```python
@@ -295,8 +295,8 @@ larger child. If the 4 ended in the last slot, you let it sink past the 5, which
 
 ## Why both cost O(log n)
 
-A push moves one item up along the path from the last slot towards the root. A pop moves one item down along
-one path from the root towards a leaf. Either way there is at most one swap per level, so the cost is the
+A push moves one item up along the path from the last slot toward the root. A pop moves one item down along
+one path from the root toward a leaf. Either way there is at most one swap per level, so the cost is the
 number of levels.
 
 Each level holds twice as many items as the level above it: 1, 2, 4, 8 and so on. The shape rule does not let
@@ -337,7 +337,7 @@ a push makes one. Both are O(log n) all the same. Neither needs any memory besid
 You could build a heap from n items with n pushes. Each push can cost up to log₂ n swaps, so that is
 O(n log n) in the worst case. `heapq.heapify(items)` rearranges the list in place in **O(n)**.
 
-The reason, without the proof: `heapify` works from the bottom of the tree upwards and lets each item sink to
+The reason, without the proof: `heapify` works from the bottom of the tree upward and lets each item sink to
 its place, and most items are near the bottom, where there is hardly anywhere to sink to. Half of the items are
 leaves and do not move at all. A quarter sit one level above the leaves and can sink one level. An eighth can
 sink two levels, and only the root can sink through the whole tree. Added up, that is fewer than n swaps. With

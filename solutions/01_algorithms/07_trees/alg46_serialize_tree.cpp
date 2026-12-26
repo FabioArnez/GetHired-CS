@@ -1,4 +1,4 @@
-// alg46 · Serialise and Deserialise a Binary Tree
+// alg46 · Serialize and Deserialize a Binary Tree
 //
 // Given in gym.hpp: `struct TreeNode { int val; TreeNode* left; TreeNode* right; };` with the constructor
 // `TreeNode(int val)`. `nullptr` is the empty tree. Values are any `int`, from `INT_MIN` to `INT_MAX`.

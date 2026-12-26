@@ -35,5 +35,5 @@ must a cell be taken out of the set again?
 - [ ] Never: a cell that has been visited stays visited, as in a flood fill :: A flood fill asks which cells can be reached, and for that one visit is enough. Here a later route may pass through the same cell, and it would find the cell blocked.
 - [ ] Only when a route arrives at the goal: then the whole set is emptied for the next route :: The next route shares its first cells with this one, since the search steps back one cell and tries another direction. Those cells are still on the route. And a dead end never arrives at the goal, so its cells would stay in the set.
 - [x] When the search steps back off the cell, once all that goes on from it is tried :: Right. The set then holds exactly the cells of the route that is being built, and a cell that one route gave up is free for the next.
-- [ ] Before each of its four neighbours is tried, so that every direction starts fresh :: While a neighbour is being explored, the cell is part of the route that leads there. If it were taken out, the route could step back on to it and use it twice.
+- [ ] Before each of its four neighbors is tried, so that every direction starts fresh :: While a neighbor is being explored, the cell is part of the route that leads there. If it were taken out, the route could step back on to it and use it twice.
 :::

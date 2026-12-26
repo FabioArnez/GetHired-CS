@@ -9,8 +9,8 @@ A competition has a number of places, 0 at the start, and the entries with the h
 scores and the number of places change as time goes by. `events` is a list of what happens, in order:
 
   * a whole number: a new entry with this score comes in;
-  * the string "+": the organisers add one place;
-  * the string "-": the organisers take one place away (there is always at least one when this happens).
+  * the string "+": the organizers add one place;
+  * the string "-": the organizers take one place away (there is always at least one when this happens).
 
 After every event, note the cut-off: the lowest score that has a place, or `None` if no entry has a place.
 Return the list of these notes. While there are fewer entries than places, every entry has a place.

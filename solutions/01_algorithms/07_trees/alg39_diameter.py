@@ -117,7 +117,7 @@ def diameter(root: TreeNode | None) -> int:
         # The longest path that bends at `node` uses `left` edges into the left subtree and
         # `right` edges into the right one (a subtree of height h is h edges away).
         best = max(best, left + right)
-        return 1 + max(left, right)  # what the PARENT needs: only one arm can continue upwards
+        return 1 + max(left, right)  # what the PARENT needs: only one arm can continue upward
 
     height(root)
     return best

@@ -5,21 +5,21 @@ Kind: complete the missing lines. The loop and the three running numbers are giv
 
 Problem
 -------
-A ring road has n petrol stations, numbered 0 to n - 1 in driving direction. At station `i` you can take on
-`fuel[i]` litres. The leg from station `i` to the next station burns `cost[i]` litres, and the leg from the
+A ring road has n gas stations, numbered 0 to n - 1 in driving direction. At station `i` you can take on
+`fuel[i]` liters. The leg from station `i` to the next station burns `cost[i]` liters, and the leg from the
 last station leads back to station 0. You start at a station of your choice with an empty tank, which is large
 enough to hold any amount, and you fill up at every station you come to, the first one included.
 
 Return the number of a station from which you can drive once round the ring and arrive back where you
 started, or `None` if no station works. If several stations work, return the one with the smallest number.
 
-Arriving with exactly 0 litres is fine: the tank must never go below zero.
+Arriving with exactly 0 liters is fine: the tank must never go below zero.
 
 Examples
 --------
     round_trip_start([1, 2, 6, 1], [3, 3, 2, 2])   ->  2      (from 2: tank 4, 3, 1, 0 after the four legs)
     round_trip_start([3, 1, 2], [2, 2, 2])         ->  0      (tank 1, 0, 0)
-    round_trip_start([2, 3, 1], [3, 3, 2])         ->  None   (6 litres on offer, 8 needed)
+    round_trip_start([2, 3, 1], [3, 3, 2])         ->  None   (6 liters on offer, 8 needed)
     round_trip_start([0, 5], [2, 3])               ->  1      (station 0 fails on its first leg)
     round_trip_start([4], [4])                     ->  0
 
@@ -40,7 +40,7 @@ from __future__ import annotations
 def round_trip_start(fuel: list[int], cost: list[int]) -> int | None:
     start = 0  # the candidate: the station the drive would begin at
     tank = 0  # what the candidate has left after the legs driven so far
-    total = 0  # fuel taken on minus fuel burnt over all the legs, whatever the start
+    total = 0  # fuel taken on minus fuel burned over all the legs, whatever the start
     for i in range(len(fuel)):
         gain = fuel[i] - cost[i]
         total += gain

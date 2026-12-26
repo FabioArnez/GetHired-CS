@@ -24,7 +24,7 @@ pub fn subsets(nums: &[i32]) -> Vec<Vec<i32>> {
 //   parameters, and the signature shows what it may change.
 // * Forgetting the clone does not compile: path is only borrowed, so it cannot be moved into out.
 // * path and out are passed on without writing &mut again. The compiler lends them for the length of the call
-//   (a reborrow), and afterwards they can be used again.
+//   (a reborrow), and afterward they can be used again.
 // * &rest[i + 1..] is a view, not a copy. For the last element it is the empty slice, not a panic.
 // * Vec::with_capacity(1 << nums.len()) would save the regrowing of out.
 // <<< HIDE

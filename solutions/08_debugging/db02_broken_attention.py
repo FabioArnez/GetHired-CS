@@ -49,7 +49,7 @@ HINTS = [
     "outputs. Then test invariants one at a time: with n_heads=1 (no head split to get wrong), with T=1, "
     "with constant value vectors (output must equal them).",
     "Print weights.sum(-1): each query's attention weights must sum to 1. Which dimension did the softmax "
-    "normalise? And what happens to the row sums if you zero some weights AFTER the softmax?",
+    "normalize? And what happens to the row sums if you zero some weights AFTER the softmax?",
     "Take a (1, 2, 4) tensor with distinct values and split it into 2 heads with _split_heads: head 0 must "
     "hold features 0-1 of BOTH positions. Does it? view() only reinterprets memory; it never moves data.",
     "The logits are divided by d_head. The variance argument (q.k has variance d_head for unit-variance "
@@ -95,7 +95,7 @@ class MultiHeadSelfAttention(nn.Module):
             # Mask BEFORE the softmax, so blocked keys get exactly zero weight and the allowed
             # weights still sum to one.
             scores = scores.masked_fill(~mask, float("-inf"))
-        weights = scores.softmax(dim=-1)  # normalise over the keys (last axis)
+        weights = scores.softmax(dim=-1)  # normalize over the keys (last axis)
         out = weights @ v
         out = out.transpose(1, 2).reshape(B, T, self.d_model)
         return self.out_proj(out)
@@ -126,13 +126,13 @@ class MultiHeadSelfAttention(nn.Module):
 # 2. Scaling by d_head instead of sqrt(d_head). Logits become too small, the softmax too flat, and
 #    attention too uniform: the model trains but worse. Only a numerical comparison with a reference
 #    finds this one; no shape or invariant check does. Fix: / d_head ** 0.5.
-# 3. softmax(dim=-2) normalises over the QUERIES: the weights of each column sum to one, not those of
+# 3. softmax(dim=-2) normalizes over the QUERIES: the weights of each column sum to one, not those of
 #    each row. Symptom: weights.sum(-1) != 1, so a constant value vector is not returned unchanged,
 #    and (with a causal mask) a query's weights depend on later queries. Fix: dim=-1 (the keys).
-# 4. Mask applied after the softmax (weights zeroed afterwards). The blocked keys still contribute to
-#    the normaliser, so the row sums fall below one and future tokens influence the past through the
+# 4. Mask applied after the softmax (weights zeroed afterward). The blocked keys still contribute to
+#    the normalizer, so the row sums fall below one and future tokens influence the past through the
 #    denominator: exactly the causality symptom from the statement. Fix: masked_fill(~mask, -inf) on the
-#    scores, before the softmax (or renormalise, which is the same thing done worse).
+#    scores, before the softmax (or renormalize, which is the same thing done worse).
 #
 # Method worth saying out loud
 # * Reference first: F.scaled_dot_product_attention (True = may attend) or nn.MultiheadAttention
@@ -145,7 +145,7 @@ class MultiHeadSelfAttention(nn.Module):
 # * Why sqrt(d_head)? For i.i.d. unit-variance q and k, q.k has variance d_head; dividing by its square
 #   root keeps the logits O(1) so the softmax does not saturate (vanishing gradients) at init.
 # * A fully masked row: softmax over all -inf is nan. Guard it (let each token see itself, or use a
-#   large finite negative number and zero the row afterwards).
+#   large finite negative number and zero the row afterward).
 # * Memory: the (B, H, T, T) weights are what FlashAttention avoids by tiling and recomputing.
 # Related: ar02 (implement MHA from scratch), db03 (numerics of softmax and logsumexp).
 # <<< HIDE

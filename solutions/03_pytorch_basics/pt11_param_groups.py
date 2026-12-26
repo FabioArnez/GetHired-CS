@@ -1,10 +1,10 @@
 """pt11 · Parameter Groups: No-Decay Sets, LR Multipliers, Freezing  (medium · 20 min)
 
 Skills: named_modules / named_parameters, optimizer param groups, requires_grad   Similar: minGPT configure_optimizers
-Why it matters: every serious training script builds its optimiser from parameter groups:
+Why it matters: every serious training script builds its optimizer from parameter groups:
 no weight decay on biases, norm gains and embeddings; a smaller LR for a pretrained backbone
 when fine-tuning; frozen encoders for linear probing (standard for SSL / JEPA evaluation).
-It is a favourite "extend this training script" task, and name-matching bugs here are silent.
+It is a favorite "extend this training script" task, and name-matching bugs here are silent.
 
 Problem
 -------
@@ -19,7 +19,7 @@ A parameter name MATCHES a prefix if it equals the prefix or starts with prefix 
 
   * `split_decay(model) -> tuple[list[str], list[str]]`: names of the trainable
     (requires_grad) parameters, split into (decay, no_decay). NO decay for: every parameter
-    named "bias", every parameter of a normalisation layer (nn.LayerNorm, nn.RMSNorm,
+    named "bias", every parameter of a normalization layer (nn.LayerNorm, nn.RMSNorm,
     nn.BatchNorm1d/2d/3d, nn.GroupNorm), every nn.Embedding weight. Everything else decays.
   * `freeze_by_prefix(model, prefixes) -> list[str]`: set requires_grad=False on every
     parameter whose name matches any of the prefixes; return the frozen names.
@@ -140,7 +140,7 @@ def build_param_groups(
     buckets: dict[tuple[float, float], list[torch.Tensor]] = {}
     for name, p in model.named_parameters():  # de-duplicates tied parameters
         if not p.requires_grad:
-            continue  # frozen: not handed to the optimiser at all
+            continue  # frozen: not handed to the optimizer at all
         key = (lr_for(name), weight_decay if name in decay else 0.0)
         buckets.setdefault(key, []).append(p)
     return [{"params": ps, "lr": lr, "weight_decay": wd} for (lr, wd), ps in buckets.items()]
@@ -150,19 +150,19 @@ def build_param_groups(
 # >>> HIDE
 # Notes
 # -----
-# * Why no decay on biases / norm gains / embeddings: weight decay pulls parameters towards 0.
+# * Why no decay on biases / norm gains / embeddings: weight decay pulls parameters toward 0.
 #   For a LayerNorm gain, 0 means "switch the feature off", not "simpler function"; biases have
 #   no scale symmetry to exploit; embeddings of rare tokens get few gradient updates, so decay
-#   would shrink them towards 0 between visits. The usual rule of thumb in LLM codebases:
+#   would shrink them toward 0 between visits. The usual rule of thumb in LLM codebases:
 #   decay only matrices that multiply activations (Linear / Conv weights).
 # * Shortcut used by nanoGPT: decay iff p.dim() >= 2. Same answer for biases and norms, but it
 #   DOES decay embedding tables; state which convention you follow.
 # * Deciding from the owning module (named_modules + recurse=False) is robust; string rules
-#   like "norm" in name break on a layer called "normaliser_proj" or on nn.GroupNorm named "gn".
+#   like "norm" in name break on a layer called "normalizer_proj" or on nn.GroupNorm named "gn".
 # * Prefix matching with the "." boundary: "blocks.1" must not match "blocks.10". This bug
 #   silently changes the LR of the wrong layers and nothing crashes.
 # * Freezing: set requires_grad=False (no grads computed, saves memory and compute) AND keep the
-#   params out of the optimiser. A frozen param left in an AdamW group with a zero (not None)
+#   params out of the optimizer. A frozen param left in an AdamW group with a zero (not None)
 #   gradient would still be decayed every step. For BatchNorm in a frozen backbone also call
 #   .eval() on it, or its running statistics keep changing.
 # * Linear probing (SSL / JEPA evaluation): freeze the encoder, train only a linear head on top
@@ -170,5 +170,5 @@ def build_param_groups(
 #   is exactly lr_multipliers with one prefix per block.
 # * Checking your groups: sum of group sizes == number of trainable params; each param in one
 #   group (torch raises "some parameters appear in more than one parameter group").
-# * Related: pt06 (registration), pt09 (optimisers), pt10 (schedules act per group).
+# * Related: pt06 (registration), pt09 (optimizers), pt10 (schedules act per group).
 # <<< HIDE

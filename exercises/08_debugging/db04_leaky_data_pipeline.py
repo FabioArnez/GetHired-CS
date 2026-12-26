@@ -3,7 +3,7 @@
 Skills: train/test hygiene, alignment of paired arrays, window indexing     Similar: any world-model data loader
 Why it matters: most "the model is great offline and useless online" stories are data bugs, not model
 bugs. World-model and robotics labs build exactly this kind of pipeline (episodes -> windows ->
-normalised tensors), and a debugging round will expect you to audit it line by line.
+normalized tensors), and a debugging round will expect you to audit it line by line.
 
 The situation
 -------------
@@ -17,10 +17,10 @@ The dataset is a set of E recorded episodes: observations `obs` (E, T, F) and ac
     the input is obs[e, s:s+K] and actions[e, s:s+K] (K = context), and the target is the NEXT
     observation obs[e, s+K]. Returns (ctx_obs (N, K, F), ctx_act (N, K, A), target (N, F)) with
     N = E * (T - K), ordered episode by episode, then by s.
-  * `build_datasets(obs, actions, context, test_frac=0.25, seed=0)`: split, then standardise the
+  * `build_datasets(obs, actions, context, test_frac=0.25, seed=0)`: split, then standardize the
     observations with a per-feature mean and std computed on the TRAINING episodes only (over episodes
     and time; std is the population std plus 1e-8), apply the same transform to the test episodes, and
-    window both splits. Actions are not normalised. Returns a dict with keys "train" and "test"
+    window both splits. Actions are not normalized. Returns a dict with keys "train" and "test"
     (each the tuple from make_windows) and "mean", "std" (each (F,)).
 
 The next-step model trained on this data reaches an almost-zero training loss within one epoch

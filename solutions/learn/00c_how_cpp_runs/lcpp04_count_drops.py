@@ -1,6 +1,6 @@
 """lcpp04 · Count the Drops  (easy · 8 min)
 
-Lesson: Pointers, numbers and undefined behaviour (learn/00c_how_cpp_runs)
+Lesson: Pointers, numbers and undefined behavior (learn/00c_how_cpp_runs)
 Kind: write it yourself.
 
 Problem
@@ -26,7 +26,7 @@ from __future__ import annotations
 
 # >>> HIDE
 HINTS = [
-    "Compare each value with the one after it. Which is the last position that has a neighbour?",
+    "Compare each value with the one after it. Which is the last position that has a neighbor?",
     "The condition `i < nums.size() - 1` fails for an empty vector. Move the 1 to the other side.",
     "`for (size_t i = 0; i + 1 < nums.size(); ++i)`, and in the body compare nums[i] with nums[i + 1].",
 ]

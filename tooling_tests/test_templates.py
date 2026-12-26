@@ -615,7 +615,7 @@ def guide_build_graph(m, rng, lang):
     same(m.build_graph(n, edges), [adj[u] for u in range(n)], "build_graph", n, edges)
     r, c = rng.randrange(3), rng.randrange(4)
     want = [(x, y) for x in range(3) for y in range(4) if abs(x - r) + abs(y - c) == 1]
-    same(sorted(map(tuple, m.neighbours(r, c, 3, 4))), want, "neighbours", r, c)
+    same(sorted(map(tuple, m.neighbors(r, c, 3, 4))), want, "neighbors", r, c)
 
 
 def guide_flood(m, rng, lang):
@@ -721,7 +721,7 @@ def values_by_count(nums) -> list:""", guide_arrays)],
            ("def level_order(root) -> list:", guide_levels), ("def inorder(root) -> list:", guide_inorder)],
     "08": [("def heap_operations(items, k) -> None:", guide_heap_operations), ("def k_largest(nums, k) -> list:", guide_largest), (MEDIAN, guide_median)],
     "09": [("def merge_intervals(intervals) -> list:", guide_merge), None, ("def intersections(a, b) -> list:", guide_intersections), ("def rooms_needed(intervals) -> int:", guide_rooms)],
-    "10": [("def build_graph(n, edges) -> list:\ndef neighbours(r, c, rows, cols) -> list:", guide_build_graph), ("def flood_fill(grid, r0, c0) -> list:", guide_flood),
+    "10": [("def build_graph(n, edges) -> list:\ndef neighbors(r, c, rows, cols) -> list:", guide_build_graph), ("def flood_fill(grid, r0, c0) -> list:", guide_flood),
            ("def bfs(graph, start, target) -> int | None:", guide_bfs), ("def topo_order(n, edges) -> list | None:", guide_topo),
            ("def has_cycle(graph) -> bool:", guide_cycle), ("def dijkstra(graph, src) -> list:", guide_dijkstra), (SETS, guide_dsu)],
     "11": [None],

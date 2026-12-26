@@ -1,32 +1,32 @@
 """pt15 · Gradient Accumulation, Checkpoints and Reproducibility  (medium · 25 min)
 
-Skills: loss scaling for accumulation, state_dict for model + optimiser, RNG state capture
+Skills: loss scaling for accumulation, state_dict for model + optimizer, RNG state capture
 Similar: "your job was pre-empted: resume it", "the batch does not fit in memory"
 Why it matters: large-batch training on limited memory uses gradient accumulation, and long
 runs on shared clusters get pre-empted and must resume exactly. Interviewers ask how to make
 k micro-batches equal one big batch (the scaling is where people slip) and what a checkpoint
-must contain for a bit-exact resume (optimiser moments and RNG states are the usual misses).
+must contain for a bit-exact resume (optimizer moments and RNG states are the usual misses).
 
 Problem
 -------
   * `seed_everything(seed)`: seed Python's `random`, NumPy's global RNG and torch's CPU RNG.
   * `accumulated_step(model, optimizer, loss_fn, x, y, n_micro) -> float`: perform ONE
-    optimiser update equivalent to `loss_fn(model(x), y).backward(); optimizer.step()` on the
+    optimizer update equivalent to `loss_fn(model(x), y).backward(); optimizer.step()` on the
     full batch, but computing it on `n_micro` contiguous micro-batches (e.g. torch.chunk along
     dim 0; micro-batches may have different sizes, e.g. 4, 4, 2). `loss_fn` returns the MEAN
     over its batch. Reset gradients at the start, call backward once per micro-batch, step
     once. Return the full-batch mean loss as a Python float. The model has no batch-coupled
     layers (no BatchNorm).
   * `save_checkpoint(path, model, optimizer, step)`: write one file (torch.save) holding the
-    model state_dict, the optimiser state_dict, `step`, and the RNG states of torch
+    model state_dict, the optimizer state_dict, `step`, and the RNG states of torch
     (torch.get_rng_state()), Python `random` (random.getstate()) and NumPy
     (np.random.get_state()).
   * `load_checkpoint(path, model, optimizer) -> int`: restore all of that into the given
-    (already constructed) model and optimiser, restore the three RNG states, return `step`.
+    (already constructed) model and optimizer, restore the three RNG states, return `step`.
     The file contains NumPy objects, so load it with torch.load(path, weights_only=False)
     (only ever do this for files you trust).
 
-Resuming must be EXACT: training 5 steps, saving, building a fresh model/optimiser (even with
+Resuming must be EXACT: training 5 steps, saving, building a fresh model/optimizer (even with
 a different seed), loading and training 5 more steps must give bit-identical parameters to
 training 10 steps without interruption (the given `train_steps` uses dropout and random
 mini-batches, so RNG state matters).
@@ -152,7 +152,7 @@ def load_checkpoint(path: str, model: nn.Module, optimizer: torch.optim.Optimize
 #   masks, fine in expectation), and floating-point summation order (tiny differences, so
 #   compare with a tolerance). Gradient clipping must be applied once, after the last micro-
 #   batch; in DDP, wrap all but the last backward in model.no_sync() to avoid k all-reduces.
-# * Checkpoint contents: model state_dict (parameters AND buffers), optimiser state_dict
+# * Checkpoint contents: model state_dict (parameters AND buffers), optimizer state_dict
 #   (Adam's exp_avg / exp_avg_sq / step: resuming without them restarts bias correction and
 #   causes a loss spike), LR scheduler state_dict, step / epoch counters, RNG states (torch
 #   CPU + torch.cuda.get_rng_state_all(), random, numpy), the data-loader position / sampler
@@ -168,5 +168,5 @@ def load_checkpoint(path: str, model: nn.Module, optimizer: torch.optim.Optimize
 # * Follow-ups: "save only the best model" (track val metric, copy state_dict with
 #   {k: v.detach().clone()}: a bare state_dict() is a view that keeps changing), "resume on a
 #   different number of GPUs" (sharded / distributed checkpoints, torch.distributed.checkpoint).
-# * Related: pt07 (training loop), pt09 (optimiser state), pt10 (clip after accumulation).
+# * Related: pt07 (training loop), pt09 (optimizer state), pt10 (clip after accumulation).
 # <<< HIDE

@@ -63,14 +63,14 @@ def test_weight_tying():
     assert model.tok_emb.weight.grad is not None
 
 
-def test_initialisation_follows_the_spec():
+def test_initialization_follows_the_spec():
     model = make()
     for name, mod in model.named_modules():
         if isinstance(mod, (nn.Linear, nn.Embedding)):
             std = mod.weight.std().item()
             assert 0.015 < std < 0.025, f"{name}.weight std = {std:.4f}, expected about 0.02"
         if isinstance(mod, nn.Linear) and mod.bias is not None:
-            assert torch.all(mod.bias == 0), f"{name}.bias must be initialised to 0"
+            assert torch.all(mod.bias == 0), f"{name}.bias must be initialized to 0"
 
 
 def test_initial_loss_is_about_log_vocab():
@@ -78,7 +78,7 @@ def test_initial_loss_is_about_log_vocab():
     _, loss = model(tokens(8, BS), targets=tokens(8, BS, seed=1))
     assert abs(loss.item() - math.log(V)) < 0.1, (
         f"initial loss {loss.item():.3f}, expected about log(V) = {math.log(V):.3f}: "
-        "are the embeddings initialised with std 0.02?"
+        "are the embeddings initialized with std 0.02?"
     )
 
 

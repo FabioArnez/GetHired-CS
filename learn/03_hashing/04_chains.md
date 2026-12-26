@@ -61,13 +61,13 @@ The direct attempt walks from every runner, as the program above did. For one te
 | runners in one team | hand-overs | steps when you walk from every runner |
 |---|---|---|
 | 5 | 4 | 10 |
-| 1 000 | 999 | 499 500 |
-| 100 000 | 99 999 | about 5 000 000 000 |
+| 1,000 | 999 | 499,500 |
+| 100,000 | 99,999 | about 5,000,000,000 |
 
 The attempt is not only slow. The walk from bob gives "bob, cy, dee", which is not a team at all. It is the rear
 part of one. Both faults have the same cure: do not walk from bob.
 
-## How do I recognise a start?
+## How do I recognize a start?
 
 A start is an item that nobody links to. The dict answers "who comes after bob?" in one step. The question here
 runs the other way: "does anybody come **before** bob?" In terms of the dict: is bob one of its **values**?
@@ -222,7 +222,7 @@ one question each. In all, that is a small constant times n: **O(n)** time. The 
 space.
 
 This way of counting, the total over the whole run and not the worst round times the number of rounds, is called
-an **amortised** argument. It is the one that makes `append` on a list cheap. In an interview: "the inner loop
+an **amortized** argument. It is the one that makes `append` on a list cheap. In an interview: "the inner loop
 looks nested, but each link is followed once, by the walk from its chain's start, so the total is O(n)."
 
 ## What the argument rests on
@@ -330,7 +330,7 @@ once. All walks together make at most n steps, and the loop over the items adds 
 but then the other items of that chain are skipped in one step each.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - Items that point to a next item, and a question about whole rows of them: the full route, the last stop, the
   best total, how many rows there are.

@@ -15,7 +15,7 @@ Move every batch to `device` before using it.
 
   * `train_one_epoch(model, loader, optimizer, loss_fn, device="cpu") -> float`
       Put the model in training mode, then for every batch: reset the gradients, forward,
-      loss, backward, optimiser step. Return the sample-weighted mean training loss of the
+      loss, backward, optimizer step. Return the sample-weighted mean training loss of the
       epoch: sum over batches of (batch loss * batch size) / number of samples, using the
       loss value of each batch as computed during the forward pass (before its step).
   * `evaluate(model, loader, loss_fn, device="cpu") -> tuple[float, float]`

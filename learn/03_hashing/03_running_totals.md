@@ -37,7 +37,7 @@ sum of the values at positions 1, 2 and 3.
 
 ## The slow way: adding up again for every question
 
-A **stretch** of a list is a run of neighbouring values, what a slice `nums[i:j]` gives you: the values from
+A **stretch** of a list is a run of neighboring values, what a slice `nums[i:j]` gives you: the values from
 position `i` up to, but not including, position `j`. Interviewers call it a contiguous subarray.
 
 Here is the problem. *You are given a list of n numbers, and then many questions of the form: what is the sum
@@ -48,8 +48,8 @@ q questions it is as many as n × q additions:
 
 | n values | q questions | additions, at worst |
 |---|---|---|
-| 1 000 | 1 000 | 1 000 000 |
-| 100 000 | 100 000 | 10 000 000 000 |
+| 1,000 | 1,000 | 1,000,000 |
+| 100,000 | 100,000 | 10,000,000,000 |
 
 Most of that is repeated work. The questions overlap, and every question adds the shared values up again.
 
@@ -95,7 +95,7 @@ def stretch_sum(prefix, i, j):           # the sum of nums[i:j]
 
 Here is `build_prefix` on `[3, 1, 4, 1, 5]`, one row per round:
 
-| `x` | `prefix[-1]` before | `prefix` afterwards |
+| `x` | `prefix[-1]` before | `prefix` afterward |
 |---|---|---|
 | (start) | | [0] |
 | 3 | 0 | [0, 3] |
@@ -270,7 +270,7 @@ print(has_zero_stretch([2, -2, 5]))
 
 Here is the loop on `[4, -1, 2, -1, 6]`:
 
-| `x` | `total` | is `total` in `seen`? | `seen` afterwards |
+| `x` | `total` | is `total` in `seen`? | `seen` afterward |
 |---|---|---|---|
 | (start) | 0 | | {0} |
 | 4 | 4 | no | {0, 4} |
@@ -319,7 +319,7 @@ Without it, the code misses every stretch that starts at the very beginning of t
 makes the mistake hard to notice, because most inputs still give the right answer.
 
 ::: quiz
-This function should return `True` when some stretch of one or more neighbouring values adds up to zero. For
+This function should return `True` when some stretch of one or more neighboring values adds up to zero. For
 which input does it return the wrong answer?
 
 ```python
@@ -360,7 +360,7 @@ is fixed: the current total minus the target.
 
 Here is the search for a stretch that adds up to 6 in `[1, 4, 2, 3]`:
 
-| `x` | `total` | `total - 6` | is it in `seen`? | `seen` afterwards |
+| `x` | `total` | `total - 6` | is it in `seen`? | `seen` afterward |
 |---|---|---|---|---|
 | (start) | 0 | | | {0} |
 | 1 | 1 | -5 | no | {0, 1} |
@@ -482,7 +482,7 @@ including position `k`. For range sums, put the 0 in front yourself. In plain Py
 :::
 
 ::: note Coming from Java or C++
-There, reading index -1 of an array is an exception or undefined behaviour. In Python it is the last element,
+There, reading index -1 of an array is an exception or undefined behavior. In Python it is the last element,
 so an off-by-one at the left edge gives a wrong number and no crash. In the other direction Python is kinder:
 its integers never overflow, whereas a running total of many large values needs a `long` in those languages.
 :::
@@ -518,7 +518,7 @@ remember, and which place to keep when a running total occurs more than once.
 :::
 
 ::: explain
-A list may contain negative numbers. To find out whether some stretch of neighbouring values adds up to
+A list may contain negative numbers. To find out whether some stretch of neighboring values adds up to
 `target`, a one-pass solution keeps the running total `total` and a set of the earlier running totals, and at
 each position asks whether `total - target` is in the set. Why does that question find such a stretch, and why
 must the set start with 0 in it?
@@ -530,10 +530,10 @@ every start. The 0 is the running total before the first value: without it, a st
 0 has nothing to match, and for example `[3, 4]` with target 3 would be missed.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a table of running totals when a problem asks for the sum of a range many times, or when the slow
-solution keeps adding up the same neighbouring values. Add a memory of earlier totals when the problem asks
+solution keeps adding up the same neighboring values. Add a memory of earlier totals when the problem asks
 for a stretch (a "contiguous subarray") **with a given sum**, above all when the values may be negative. The
 four parts are the ones you know. What you remember is the running total, and the memory starts with the
 total 0 already in it.

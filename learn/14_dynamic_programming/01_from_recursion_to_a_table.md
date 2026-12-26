@@ -93,8 +93,8 @@ by one:
 | stones | calls of the plain recursion | different questions |
 |---|---|---|
 | 5 | 9 | 5 |
-| 21 | 21 891 | 21 |
-| 41 | 331 160 281 | 41 |
+| 21 | 21,891 | 21 |
+| 41 | 331,160,281 | 41 |
 
 A problem with these two properties is what **dynamic programming** is for: the answer is built from the
 answers to subproblems, and the same few subproblems are needed again and again. The method is to solve every
@@ -105,7 +105,7 @@ code.)
 
 The first way to solve every subproblem once is the one from the lesson on recursion that branches: a dict
 that holds every answer worked out so far. The function looks into the dict before it works anything out, and
-stores what it works out. This is called **memoisation**.
+stores what it works out. This is called **memoization**.
 
 ::: trace calls=cheapest
 The same five stones, with a memory. Watch what the second call of `cheapest(2)` does now.
@@ -170,7 +170,7 @@ Look at the order in which the memory was filled in the last trace: `memo[2]`, t
 The recursion started at the top, but the answers arrived from the bottom, the smallest first. So leave out
 the way down. Make a list with one cell for every question and fill it with a loop, from the small questions
 to the large one. When the loop comes to a cell, the cells it needs are filled already. This is called
-**bottom-up**, and the list is the **table** of the dynamic programme.
+**bottom-up**, and the list is the **table** of the dynamic program.
 
 Five questions turn a problem into a table. They are the same five in every lesson of this module:
 
@@ -275,7 +275,7 @@ the program keeps only the cells it will still read. What are its time and its e
 - [ ] O(kⁿ) time and O(n) space :: That is the cost of the plain recursion, which works the same cells out again and again. In a table every cell is worked out once.
 :::
 
-## The other flavour: counting the ways
+## The other flavor: counting the ways
 
 The stones asked for the *best* way, so the recurrence took the `min` of the possibilities. The other common
 question is *how many* ways there are. Then the possibilities do not compete: each of them leads to ways of
@@ -337,7 +337,7 @@ laid and stay 0. Length 7 is the first with two rows: 2+5 and 5+2. If your list 
 second line: the empty row counts as one way, and every other count grows from it.
 :::
 
-Whatever the flavour, the recurrence is found in the same way: **look at the last decision**. The last jump,
+Whatever the flavor, the recurrence is found in the same way: **look at the last decision**. The last jump,
 the last plank, the last item, taken or not. List its possibilities, say which smaller problem each of them
 leaves, and combine: with `min` or `max` when they compete, with `+` when you count.
 
@@ -353,7 +353,7 @@ be won from the prizes at positions 0 to `i`. Which line fills cell `i` correctl
 :::
 
 ::: note Names you will hear
-The recursion with a memory is **memoisation** or **top-down** dynamic programming, and filling a table with a
+The recursion with a memory is **memoization** or **top-down** dynamic programming, and filling a table with a
 loop is **tabulation** or **bottom-up**. What the index of a cell stands for is called the **state**, and the
 recurrence is also called the **transition**. The two properties that make it all work have names too:
 **optimal substructure** (the best answer is built from best answers to subproblems) and **overlapping
@@ -394,14 +394,14 @@ A recursion with a memory (top-down) and a loop that fills a list (bottom-up) wo
 once. Name one thing the loop gives you that the recursion does not, and one thing that is easier with the
 recursion.
 ---
-The loop opens no calls, so it has no limit on depth: a list of 100 000 cells is filled without trouble, where
+The loop opens no calls, so it has no limit on depth: a list of 100,000 cells is filled without trouble, where
 a recursion that deep stops with a `RecursionError`. The loop also lets you drop cells that will not be read
 again, down to two variables when a cell needs only the two before it. The recursion is easier to write
 straight from the recurrence: you do not have to work out an order in which the cells are ready, because every
 call asks for what it needs, and it works out only the cells that the answer depends on.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a table when a problem asks for the best, the cheapest, the longest or the number of ways, and the
 answer for the whole input can be put together from the answers for a shorter input: a row of things handled
@@ -418,4 +418,4 @@ which order it is filled, where the answer is.
 
 Next, in the gym: alg67 (Climbing Stairs) is the smallest table there is, and it counts. alg68 (House Robber)
 takes or leaves each item of a row. alg91 (Decode Ways) counts again, with base cases that need care. py11
-(Memoisation with functools.cache) practises the top-down form.
+(Memoization with functools.cache) practices the top-down form.

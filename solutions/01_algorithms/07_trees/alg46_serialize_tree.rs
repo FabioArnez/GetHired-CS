@@ -1,4 +1,4 @@
-// alg46 · Serialise and Deserialise a Binary Tree
+// alg46 · Serialize and Deserialize a Binary Tree
 //
 // Given by gym: `TreeNode { val: i32, left, right }`, with children of type `Option<Rc<RefCell<TreeNode>>>`, and
 // `TreeNode::new(val)`. `None` is the empty tree. Values are any `i32`, from `i32::MIN` to `i32::MAX`.

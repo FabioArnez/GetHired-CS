@@ -13,7 +13,7 @@ Implement, for a symmetric positive-definite covariance matrix (D, D):
   * solve_lower(L, B) -> X
         Solve L X = B by forward substitution. L (D, D) lower triangular with a non-zero diagonal;
         B is (D,) or (D, K) and X has the same shape as B. One Python loop over the D rows is
-        fine; vectorise over the K right-hand sides.
+        fine; vectorize over the K right-hand sides.
   * mvn_logpdf(x, mean, cov) -> (N,)
         log N(x_n | mean, cov) for x (N, D), mean (D,):
             -0.5 * (D log(2 pi) + log det(cov) + (x - mean)^T cov^{-1} (x - mean))
@@ -47,7 +47,7 @@ import numpy as np
 # >>> HIDE
 HINTS = [
     "Forward substitution: row i of L X = B reads L[i, :i] @ X[:i] + L[i, i] X[i] = B[i], so "
-    "X[i] = (B[i] - L[i, :i] @ X[:i]) / L[i, i]. Rows are solved in order; each step is vectorised over K.",
+    "X[i] = (B[i] - L[i, :i] @ X[:i]) / L[i, i]. Rows are solved in order; each step is vectorized over K.",
     "mvn_logpdf: L = np.linalg.cholesky(cov); solve L Z = (x - mean).T, a (D, N) right-hand side. "
     "The Mahalanobis term is (Z ** 2).sum(axis=0) and log det(cov) = 2 * np.log(np.diag(L)).sum().",
     "KL: with L0, L1 the Cholesky factors, tr(cov1^{-1} cov0) = |L1^{-1} L0|_F^2 = (solve_lower(L1, L0) ** 2).sum(), "
@@ -108,7 +108,7 @@ def gaussian_entropy(cov: np.ndarray) -> float:
 #   Forming inv(cov) is more work, less accurate, and never needed: you only ever need cov^{-1} v.
 # * Why not det: det(1e-8 * I_50) = 1e-400 underflows to 0 and log gives -inf; det(1e8 * I_50)
 #   overflows. sum(log(diag(L))) is fine for both. np.linalg.slogdet also avoids this, but the
-#   Cholesky gives you the log-det and the solves from one factorisation. In SciPy/PyTorch the
+#   Cholesky gives you the log-det and the solves from one factorization. In SciPy/PyTorch the
 #   triangular solve is scipy.linalg.solve_triangular / torch.linalg.solve_triangular (or
 #   cho_solve / torch.cholesky_solve).
 # * Cholesky failing = the matrix is not (numerically) positive definite. Standard fix: add
@@ -116,7 +116,7 @@ def gaussian_entropy(cov: np.ndarray) -> float:
 # * Pitfalls: using L^T instead of L in the solve; forgetting the factor 2 in log det; mixing up
 #   which covariance is inverted in the KL (it is cov1, the second argument).
 # Follow-ups
-#   - "Why is KL asymmetric, and which one do you minimise?" KL(p || q) = E_p[log p - log q] is an
+#   - "Why is KL asymmetric, and which one do you minimize?" KL(p || q) = E_p[log p - log q] is an
 #     expectation under p. Forward KL, min_q KL(p || q) (maximum likelihood), punishes q for missing
 #     any mass of p: q becomes mass-covering / mean-seeking (it spreads over all modes). Reverse KL,
 #     min_q KL(q || p) (variational inference), punishes q for putting mass where p has little:

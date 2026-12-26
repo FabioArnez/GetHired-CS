@@ -23,7 +23,7 @@ int diameter(TreeNode* root) {
         if (!node) return 0;            // [&] lets the lambda change best; it receives itself to recurse
         int l = self(self, node->left), r = self(self, node->right);
         best = max(best, l + r);        // the path that bends here
-        return 1 + max(l, r);           // only one arm can continue upwards
+        return 1 + max(l, r);           // only one arm can continue upward
     };
     height(height, root);
     return best;

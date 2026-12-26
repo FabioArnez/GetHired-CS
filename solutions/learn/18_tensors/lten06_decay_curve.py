@@ -83,5 +83,5 @@ def fit_decay(
 #   p = p - lr * p.grad in the loop over (height, rate): that only moves the name p, and the leaves never change.
 # For exact data the fit could be found from a straight line through log(y). With noise that weighs the small values too
 #   heavily, and log fails for a measured value of 0 or less, as in the example.
-# torch.optim.SGD does the same update; writing it once by hand shows that an optimiser is a loop over leaves.
+# torch.optim.SGD does the same update; writing it once by hand shows that an optimizer is a loop over leaves.
 # <<< HIDE

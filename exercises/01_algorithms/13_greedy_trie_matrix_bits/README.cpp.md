@@ -1,6 +1,6 @@
 ```cpp
 int max_subarray(const vector<int>& nums) {
-    int best = nums[0], cur = nums[0];    // initialise from the data, not from 0, when values can be negative
+    int best = nums[0], cur = nums[0];    // initialize from the data, not from 0, when values can be negative
     for (size_t i = 1; i < nums.size(); ++i) {
         cur = max(nums[i], cur + nums[i]);  // update the summary of "everything up to here"
         best = max(best, cur);              // and the answer

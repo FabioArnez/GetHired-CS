@@ -65,6 +65,6 @@ def test_long_list():
     size = 100_000
     values = list(range(size))
     got = m.to_list(m.remove_nth_from_end(m.from_list(values), size))
-    assert got == values[1:], "removing the head of a 100 000-node list failed"
+    assert got == values[1:], "removing the head of a 100,000-node list failed"
     got = m.to_list(m.remove_nth_from_end(m.from_list(values), 1))
-    assert got == values[:-1], "removing the tail of a 100 000-node list failed"
+    assert got == values[:-1], "removing the tail of a 100,000-node list failed"

@@ -30,7 +30,7 @@ HINTS = [
     "The first gap: the lesson entered an undirected edge twice, under u and under v. What changes for a street "
     "that can only be driven from u to v?",
     "A one-way street is entered once, under the junction it leaves: `adj[u].append(v)`.",
-    "The second gap is step 3 of the walk: a neighbour that is not in `seen` yet is marked and put on the stack.",
+    "The second gap is step 3 of the walk: a neighbor that is not in `seen` yet is marked and put on the stack.",
     "`if nb not in seen:` then `seen.add(nb)` and `stack.append(nb)`. Marking at this moment keeps a junction "
     "from being put on the stack twice.",
 ]
@@ -48,8 +48,8 @@ def one_way_reach(n: int, streets: list[tuple[int, int]], start: int) -> list[in
     stack = [start]
     while stack:  # 4. repeat until nothing waits
         node = stack.pop()  # 2. take a node
-        for nb in adj[node]:  # 3. look at each neighbour:
-            # a neighbour that has not been seen is marked and put on the stack
+        for nb in adj[node]:  # 3. look at each neighbor:
+            # a neighbor that has not been seen is marked and put on the stack
             # >>> SOLUTION
             if nb not in seen:
                 seen.add(nb)
@@ -66,6 +66,6 @@ def one_way_reach(n: int, streets: list[tuple[int, int]], start: int) -> list[in
 #   once, under the node it leaves. With `adj[v].append(u)` as well, the car would drive against the traffic and
 #   one_way_reach(4, [(0, 1), (1, 2), (3, 0)], 0) would wrongly contain 3.
 # In a directed graph "a reaches b" does not mean "b reaches a": 3 reaches 0 in the example, 0 does not reach 3.
-# The walk itself does not change at all: it only ever asks `adj[node]` for the neighbours.
+# The walk itself does not change at all: it only ever asks `adj[node]` for the neighbors.
 # A ring of one-way streets is a cycle. Without `seen` the walk would go round it for ever.
 # <<< HIDE

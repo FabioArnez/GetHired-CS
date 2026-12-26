@@ -36,7 +36,7 @@ long long longest_busy_stretch(const vector<vector<long long>>& bookings) {
 // * max needs two arguments of the same type. max(best, far - first) works because both are long long; max(0, far -
 //   first) does not compile, max(0LL, far - first) does.
 // * vector compares item by item, so the plain sort orders by start and then by end. With your own rule use <:
-//   [](auto& a, auto& b) { return a[0] < b[0]; }. A rule with <= is undefined behaviour in sort.
+//   [](auto& a, auto& b) { return a[0] < b[0]; }. A rule with <= is undefined behavior in sort.
 // * const auto& in a loop over intervals saves a copy, and an allocation, per booking. A vector<pair<long long, long
 //   long>> or a small struct stores the times side by side and sorts faster.
 // * If the function may change the list, take the parameter by reference and sort it directly. Ask before you do that.

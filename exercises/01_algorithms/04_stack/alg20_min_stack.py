@@ -36,7 +36,7 @@ Up to 10^5 operations in total.
 
 Aim for
 -------
-O(1) per operation (not amortised, not "min() over the list"), O(n) space.
+O(1) per operation (not amortized, not "min() over the list"), O(n) space.
 """
 
 from __future__ import annotations

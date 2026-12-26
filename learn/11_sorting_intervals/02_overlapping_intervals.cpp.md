@@ -40,5 +40,5 @@ Three things to know:
   counts as true. The order is then nonsense, and `sort` may read outside the vector.
 - `for (auto [start, end] : xs)` takes a `pair` or an `array` apart, but not a `vector`: its length is not known to
   the compiler. Read `x[0]` and `x[1]`, or store the intervals as pairs.
-- `xs[0]` of an empty vector is undefined behaviour. The function above needs a line for the empty list as soon as the
+- `xs[0]` of an empty vector is undefined behavior. The function above needs a line for the empty list as soon as the
   statement allows one.

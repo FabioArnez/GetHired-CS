@@ -23,7 +23,7 @@ def data():
 
 
 def compare(make_mine, make_ref, steps=10, groups=None):
-    """Run both optimisers on identical copies of a model; compare parameters after every step."""
+    """Run both optimizers on identical copies of a model; compare parameters after every step."""
     model = make_model()
     ref_model = copy.deepcopy(model)
     if groups is None:
@@ -131,5 +131,5 @@ def test_decoupled_vs_coupled_weight_decay_on_zero_gradient():
     q = nn.Parameter(torch.tensor([10.0, -0.01], dtype=torch.float64))
     q.grad = torch.zeros(2, dtype=torch.float64)
     m.Adam([q], lr=0.1, weight_decay=0.5).step()
-    # coupled L2: first step moves every weight by ~lr towards 0, whatever its size
+    # coupled L2: first step moves every weight by ~lr toward 0, whatever its size
     torch.testing.assert_close(q.detach(), torch.tensor([9.9, 0.09], dtype=torch.float64), rtol=1e-6, atol=1e-6)

@@ -104,7 +104,7 @@ def row_sq_norms(X: np.ndarray) -> np.ndarray:
 # Complexity: einsum computes the same number of multiply-adds as the explicit expression.
 #   With THREE or more operands pass optimize=True (or use np.einsum_path) so that NumPy picks
 #   a good contraction order and may dispatch to BLAS; for 'bi,ij,bj->b' the naive order builds
-#   no big temporary, but e.g. 'ij,jk,kl->il' costs O(n^4) without optimisation vs O(n^3) with it.
+#   no big temporary, but e.g. 'ij,jk,kl->il' costs O(n^4) without optimization vs O(n^3) with it.
 #   For plain matmuls, @ is usually as fast or faster (it always calls BLAS).
 # Pitfalls:
 #   * diagonal via 'ii->i' returns a VIEW of A, and (unlike np.diagonal, which is read-only)

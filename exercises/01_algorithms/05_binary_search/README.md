@@ -4,7 +4,7 @@ Binary search is not "search in a sorted array". It is: **find the boundary of a
 predicate** in O(log n) evaluations. Sorted arrays are just the most common source of monotone
 predicates.
 
-## Recognise it
+## Recognize it
 
 - The input is sorted (or sorted and rotated), and O(log n) is expected.
 - The question is "the first / last position where…", "how many elements are ≤ x", "where would x
@@ -30,7 +30,7 @@ while lo <= hi:                   # [lo, hi] non-empty
 return -1                         # (lo is now the insertion point)
 ```
 
-## Template B: first True, half-open (alg26, alg28, alg29) — memorise this one
+## Template B: first True, half-open (alg26, alg28, alg29) — memorize this one
 
 ```python
 def first_true(lo, hi, pred):
@@ -45,7 +45,7 @@ def first_true(lo, hi, pred):
     return lo
 ```
 
-Invariant: everything left of `lo` is False, everything from `hi` onwards is True (or out of range).
+Invariant: everything left of `lo` is False, everything from `hi` onward is True (or out of range).
 It terminates because `mid < hi`, so both updates shrink `[lo, hi)`.
 
 - lower bound (`bisect_left`): `first_true(0, n, lambda i: nums[i] >= x)`

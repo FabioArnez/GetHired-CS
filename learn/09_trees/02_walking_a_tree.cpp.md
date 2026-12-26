@@ -38,5 +38,5 @@ Three things to know:
 - For the depth, the queue holds pairs: `queue<pair<TreeNode*, int>>`. Take one out with
   `auto [node, depth] = todo.front();` and then call `pop()`. With `auto&` the two names would refer to an item that
   `pop()` has destroyed.
-- `front()` and `pop()` on an empty queue are undefined behaviour. An empty tree must not enter the queue as a null
+- `front()` and `pop()` on an empty queue are undefined behavior. An empty tree must not enter the queue as a null
   pointer either: check `root` before the first `push`.

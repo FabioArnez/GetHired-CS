@@ -32,7 +32,7 @@ ListNode* last_k_to_front(ListNode* head, int k) {
 // Notes
 // -----
 // Complexity: O(n) time, one walk; O(1) extra space.
-// * k < n is a precondition. With k >= n the first loop follows a null pointer, which is undefined behaviour. Say so,
+// * k < n is a precondition. With k >= n the first loop follows a null pointer, which is undefined behavior. Say so,
 //   or reduce k first: k %= n, which needs the length.
 // * Without the line back->next = nullptr the list becomes a ring. A walk over it never ends, and code that frees the
 //   nodes one by one frees the first one twice.

@@ -7,7 +7,7 @@ no visitor can get to by starting on the home page and clicking links.
 - [ ] Count the links that point to each page, and report the pages with a count of 0 :: A page can have links pointing to it and still be out of reach, when those links sit on pages that are out of reach themselves. The count looks one step back, and the question is about whole chains of clicks.
 - [x] Walk the links from the home page with a stack and a set of the pages seen, then report the pages that are not in the set :: "Can get to by clicking" means "can be reached from". One walk marks everything that can be reached, and whatever stays unmarked is the answer.
 - [ ] Follow the links from the home page with a recursion that calls itself for every link, as on a tree :: Pages link to each other in circles: the home page to the news, the news back to the home page. A walk without a memory of where it has been goes round for ever.
-- [ ] For every page, a search of its own that follows links backwards until the home page turns up :: That answers the question page by page and repeats nearly the same walk thousands of times. One walk forwards from the home page settles every page at once.
+- [ ] For every page, a search of its own that follows links backward until the home page turns up :: That answers the question page by page and repeats nearly the same walk thousands of times. One walk forward from the home page settles every page at once.
 :::
 
 ::: pattern graph1
@@ -31,12 +31,12 @@ through empty squares lying side by side. Which squares does one click uncover?
 
 ::: pattern graph2
 A black-and-white scan of a printed page is a grid of pixels. The white paper round the letters must be turned
-grey, but the white inside closed letters such as O and B must stay white. The paper reaches the edge of the
+gray, but the white inside closed letters such as O and B must stay white. The paper reaches the edge of the
 scan; the inside of a letter never does.
 
 - [ ] For every white pixel, a flood fill of its own that tells whether this pixel is connected to the edge :: It gives the right picture and repeats the same fill for every pixel of the paper: up to the number of pixels squared, where one fill is enough.
 - [x] One flood fill over white pixels that starts from all the white pixels on the edge at once :: The paper is exactly the white that is connected to the edge. Starting from every edge pixel fills all of it in one pass and never gets inside a closed letter.
-- [ ] Go along each row from both ends and turn white pixels grey until the first black pixel :: White paper also lies between two letters in the middle of a row, where neither end gets to it without crossing black. The paper hangs together round the letters, not along the rows.
+- [ ] Go along each row from both ends and turn white pixels gray until the first black pixel :: White paper also lies between two letters in the middle of a row, where neither end gets to it without crossing black. The paper hangs together round the letters, not along the rows.
 :::
 
 ::: pattern graph3
@@ -57,7 +57,7 @@ fewest moves from 0000 to the secret combination.
 
 - [ ] Turn each wheel the shorter way round to its digit, one wheel after the other :: That is the fewest moves as long as nothing is forbidden. A forbidden combination on the way forces a detour, and arithmetic on single wheels cannot see it coming.
 - [ ] A depth-first walk over the combinations with a set of those seen :: It finds some sequence of moves that avoids the forbidden combinations, usually a very long one. Nothing makes it the shortest.
-- [x] A breadth-first search in which a node is a combination and a rule makes its eight neighbours :: "The fewest moves" between situations that a rule connects. No graph is given, but every combination has eight neighbours, and a forbidden one is never entered.
+- [x] A breadth-first search in which a node is a combination and a rule makes its eight neighbors :: "The fewest moves" between situations that a rule connects. No graph is given, but every combination has eight neighbors, and a forbidden one is never entered.
 - [ ] Binary search on the answer: can the lock be opened in k moves? :: To decide "in k moves?" you would have to search the combinations anyway, and that search already tells you the fewest moves.
 :::
 
@@ -82,7 +82,7 @@ print a ranking in which every player stands above everybody they beat, or a not
 
 ::: pattern graph5
 Ferries run between the islands of an archipelago, and each crossing takes a different number of minutes. Find
-the shortest travelling time from one island to another. Changing from one ferry to the next takes no time.
+the shortest traveling time from one island to another. Changing from one ferry to the next takes no time.
 
 - [ ] A breadth-first search from the first island :: It finds the connection with the fewest crossings. Two short crossings can take less time than one long one, and the queue never looks at the minutes.
 - [ ] From each island take the shortest crossing that leaves it, until the goal is reached :: The shortest crossing may lead away from the goal or into a dead end. A choice that looks one step ahead says nothing about the total.
@@ -91,11 +91,11 @@ the shortest travelling time from one island to another. Changing from one ferry
 :::
 
 ::: pattern graph5
-Two jugs hold 5 litres and 3 litres, and both are empty. One move fills a jug to the brim from the tap, empties
+Two jugs hold 5 liters and 3 liters, and both are empty. One move fills a jug to the brim from the tap, empties
 a jug into the sink, or pours one jug into the other until the first is empty or the second is full. Find a
-way to end with exactly 4 litres in the larger jug that takes as little water from the tap as possible.
+way to end with exactly 4 liters in the larger jug that takes as little water from the tap as possible.
 
-- [x] Dijkstra's algorithm over the pairs (litres in the first jug, litres in the second): a heap of (litres taken so far, pair), with the moves as the edges :: No graph is given, but a pair of fill levels is a state and a move is an edge with a price: the litres it takes from the tap. Moves with different prices and "as little as possible" call for the search that goes on from the cheapest state.
-- [ ] A breadth-first search over the pairs of fill levels, with the moves as the edges :: It finds the way with the fewest moves: six of them, which take 10 litres from the tap. A way of eight moves takes only 9, because it fills the small jug three times and never the large one. Pouring and emptying cost no water, and the queue cannot see that.
-- [ ] A depth-first walk over the pairs of fill levels, with a set of the pairs seen :: It finds some way to 4 litres if there is one, with no regard to the number of moves or to the water. Nothing makes that way the cheapest.
+- [x] Dijkstra's algorithm over the pairs (liters in the first jug, liters in the second): a heap of (liters taken so far, pair), with the moves as the edges :: No graph is given, but a pair of fill levels is a state and a move is an edge with a price: the liters it takes from the tap. Moves with different prices and "as little as possible" call for the search that goes on from the cheapest state.
+- [ ] A breadth-first search over the pairs of fill levels, with the moves as the edges :: It finds the way with the fewest moves: six of them, which take 10 liters from the tap. A way of eight moves takes only 9, because it fills the small jug three times and never the large one. Pouring and emptying cost no water, and the queue cannot see that.
+- [ ] A depth-first walk over the pairs of fill levels, with a set of the pairs seen :: It finds some way to 4 liters if there is one, with no regard to the number of moves or to the water. Nothing makes that way the cheapest.
 :::

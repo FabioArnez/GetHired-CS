@@ -35,7 +35,7 @@ int coins_in_reach(const vector<string>& grid, int r, int c) {
 // * A cell of the map is a char: compare it with '$' and '#' in single quotes. "$" in double quotes is a string, and
 //   the comparison does not compile.
 // * The bounds come first: && stops at the first test that is false, so grid[nr][nc] is never read outside the map.
-//   In Python row -1 is the last row. Here it is undefined behaviour.
+//   In Python row -1 is the last row. Here it is undefined behavior.
 // * `auto [row, col] = stack.back()` copies the pair. With `auto& [row, col]` the names would refer to an element
 //   that pop_back removes in the next line.
 // * unordered_set<pair<int, int>> does not compile, because the library has no hash for a pair. A table of marks with

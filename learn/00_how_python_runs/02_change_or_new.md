@@ -56,7 +56,7 @@ Python's built-in types fall into two families:
 - A type whose objects can never change once they are built is called **immutable**. Every operation that
   seems to change such an object builds a new object.
 
-A tuple is written with round brackets, and it behaves like a list that cannot be changed: you can read `t[0]`,
+A tuple is written with parentheses, and it behaves like a list that cannot be changed: you can read `t[0]`,
 but `t[0] = 5` raises a `TypeError`. Text works the same way:
 
 ```python
@@ -98,8 +98,8 @@ Every surprise with shared objects needs a mutable object with two names tied to
 
 `a[start:stop]` is a **slice**: a new list with the items from position `start` up to, but not including,
 position `stop`. Leaving out `start` means "from the beginning", and leaving out `stop` means "to the end".
-`a[::-1]` adds a step of -1, which walks the whole list backwards. `del a[3:]` goes the other way: it deletes
-the items from position 3 onwards out of the list itself.
+`a[::-1]` adds a step of -1, which walks the whole list backward. `del a[3:]` goes the other way: it deletes
+the items from position 3 onward out of the list itself.
 
 What they cost: an in-place spelling needs no second list, and `append` takes about one step however long the
 list is. Every spelling in the right-hand column builds a whole new list, which takes one step per item and as
@@ -417,7 +417,7 @@ which is mutable. `grid[0][1] = 5` changes that one row object, and all three po
 tied to it, so the change shows in every row. Sharing only hurts when the shared object can be changed in place.
 :::
 
-## How to recognise it
+## How to recognize it
 
 In a problem statement, look for the contract:
 

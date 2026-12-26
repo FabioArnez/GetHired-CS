@@ -42,4 +42,4 @@ Three things to know:
   the second kind. Only the first kind can answer "the next larger key".
 - `lower_bound` gives the first key `>= x`, `upper_bound` the first key `> x`. Call them on the `set`: the free
   function `lower_bound(s.begin(), s.end(), x)` needs O(n) steps there.
-- Do not read `*it` before the check against `end()`. Reading at `end()` is undefined behaviour.
+- Do not read `*it` before the check against `end()`. Reading at `end()` is undefined behavior.

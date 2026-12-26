@@ -19,7 +19,7 @@ int count_runs(const vector<int>& nums, int lo, int hi) {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time for 2n - 1 calls, O(log n) stack: 100 000 values need 18 frames.
+// Complexity: O(n) time for 2n - 1 calls, O(log n) stack: 100,000 values need 18 frames.
 // * The `&` in `const vector<int>& nums` decides the cost. Without it every one of the 2n - 1 calls copies the whole
 //   vector: O(n^2) time, and nothing in the answers shows it.
 // * span<const int> (C++20) is a view that can be cut without copying: nums.first(k), nums.subspan(k). The two

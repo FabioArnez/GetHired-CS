@@ -127,7 +127,7 @@ Which version compiles and adds the first element at the end of the vector `v` (
 
 `for` follows the same rules. What stands after `in` decides whether you lend the elements or give them away.
 
-| loop | `x` is | afterwards |
+| loop | `x` is | afterward |
 |---|---|---|
 | `for x in &v` | `&i32`, to read | `v` is still yours |
 | `for x in &mut v` | `&mut i32`, to change | `v` is still yours, changed |

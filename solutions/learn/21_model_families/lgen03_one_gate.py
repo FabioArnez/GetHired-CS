@@ -81,7 +81,7 @@ def run_memory(
 # The twist: one gate does both jobs, so keep and write always add up to 1. The content is then a weighted average of the
 #   start and of everything written, and it never leaves the range between the smallest and the largest of them. With two
 #   separate gates the cell could also add without forgetting (keep 1, write 1), for example to count.
-# With a fixed number in place of `write` this is a running average, as in the lesson on optimisers. The gate makes the rate
+# With a fixed number in place of `write` this is a running average, as in the lesson on optimizers. The gate makes the rate
 #   depend on the input: "take this one, ignore the next hundred".
 # The gradient of the last content with respect to `start` is the product of all (1 - write), one factor per step. With the
 #   gate shut it is 1 after any number of steps.

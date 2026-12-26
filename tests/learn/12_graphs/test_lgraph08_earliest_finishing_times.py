@@ -67,7 +67,7 @@ def test_random_against_slow_reference():
         rng.shuffle(tasks)
         duration = {t: rng.randint(1, 9) for t in tasks}
         pairs = [(tasks[i], tasks[j]) for i in range(n) for j in range(i + 1, n) if rng.random() < 0.35]
-        if round_ % 3 == 0 and n >= 2:  # one arrow backwards: it closes a circle if there is a way forwards
+        if round_ % 3 == 0 and n >= 2:  # one arrow backward: it closes a circle if there is a way forward
             i, j = sorted(rng.sample(range(n), 2))
             pairs.append((tasks[j], tasks[i]))
         rng.shuffle(pairs)

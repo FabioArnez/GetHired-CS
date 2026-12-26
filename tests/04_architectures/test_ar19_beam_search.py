@@ -133,7 +133,7 @@ def reference_beam(lm, beam_size, max_len, alpha):
     return finished[:beam_size]
 
 
-def normalise(result, ctx):
+def normalize(result, ctx):
     """Check the return type and turn the result into [(list of int, float), ...]."""
     assert isinstance(result, list), f"{ctx}: beam_search must return a list, got {type(result).__name__}"
     out = []
@@ -149,7 +149,7 @@ def fmt(hyps):
 
 
 def assert_same(got, want, ctx):
-    got = normalise(got, ctx)
+    got = normalize(got, ctx)
     scores = [s for _, s in got]
     assert scores == sorted(scores, reverse=True), f"{ctx}: result is not sorted best first: {fmt(got)}"
     assert [t for t, _ in got] == [t for t, _ in want], f"{ctx}:\n  got      {fmt(got)}\n  expected {fmt(want)}"
@@ -171,7 +171,7 @@ def test_gnmt_length_penalty():
 
 def assert_close_to(got, want, ctx):
     """Compare with the rounded numbers printed in the docstring."""
-    got = normalise(got, ctx)
+    got = normalize(got, ctx)
     assert [t for t, _ in got] == [t for t, _ in want], f"{ctx}: got {fmt(got)}, expected {want}"
     for (toks, gs), (_, ws) in zip(got, want):
         assert abs(gs - ws) < 1e-3, f"{ctx}: score of {toks} is {gs:.4f}, expected {ws}"
@@ -202,8 +202,8 @@ def test_length_penalty_changes_the_winner():
     short_wins, long_wins = brute_force(lm, 3, 0.0)[0][0], brute_force(lm, 3, 1.0)[0][0]
     assert (short_wins, long_wins) == ([1], [2, 2, 1])  # sanity check of the crafted model itself
     for beam_size in (2, 3, 27):
-        best0 = normalise(m.beam_search(TableLM(), 0, 1, beam_size, 3, 0.0), "alpha=0")[0][0]
-        best1 = normalise(m.beam_search(TableLM(), 0, 1, beam_size, 3, 1.0), "alpha=1")[0][0]
+        best0 = normalize(m.beam_search(TableLM(), 0, 1, beam_size, 3, 0.0), "alpha=0")[0][0]
+        best1 = normalize(m.beam_search(TableLM(), 0, 1, beam_size, 3, 1.0), "alpha=1")[0][0]
         assert best0 == [1], f"beam_size={beam_size}, alpha=0: winner {best0}, expected [1] (best raw log-prob)"
         assert best1 == [2, 2, 1], (
             f"beam_size={beam_size}, alpha=1: winner {best1}, expected [2, 2, 1] "
@@ -216,7 +216,7 @@ def test_beam_size_one_is_greedy(eos_bias):
     for seed in range(12):
         lm = ToyLM(V=5, seed=seed, bos=4, eos=2, eos_bias=eos_bias)
         want_tokens, want_raw = greedy(lm, max_len=5)
-        got = normalise(m.beam_search(lm, bos=4, eos=2, beam_size=1, max_len=5), f"seed={seed}")
+        got = normalize(m.beam_search(lm, bos=4, eos=2, beam_size=1, max_len=5), f"seed={seed}")
         assert len(got) == 1 and got[0][0] == want_tokens and math.isclose(got[0][1], want_raw, abs_tol=1e-9), (
             f"seed={seed}, eos_bias={eos_bias}: beam_size=1 returned {fmt(got)}, "
             f"expected greedy [({want_tokens}, {want_raw:.4f})]"
@@ -232,7 +232,7 @@ def test_exhaustive_beam_matches_brute_force():
             for alpha in (0.0, 0.6, 1.5):
                 lm = ToyLM(V=4, seed=100 + seed, bos=0, eos=3, eos_bias=eos_bias)
                 ctx = f"seed={100 + seed}, eos_bias={eos_bias}, alpha={alpha}, beam_size=256, max_len=4"
-                got = normalise(m.beam_search(lm, bos=0, eos=3, beam_size=256, max_len=4, length_penalty=alpha), ctx)
+                got = normalize(m.beam_search(lm, bos=0, eos=3, beam_size=256, max_len=4, length_penalty=alpha), ctx)
                 everything = brute_force(lm, 4, alpha)
                 assert got, f"{ctx}: empty result"
                 assert got[0][0] == everything[0][0], f"{ctx}: best {fmt(got[:1])}, brute force {fmt(everything[:1])}"
@@ -271,7 +271,7 @@ def test_one_batched_model_call_per_step():
         assert all(n <= 3 for n, _ in lm.calls), f"more rows than beam_size=3 in a call: {lm.calls}"
         assert all(n == 3 for n, _ in lm.calls[1:]), f"the beam must stay full (V=6 is plenty): {lm.calls}"
         assert len(steps) <= 6, f"seed={seed}: {len(steps)} model calls for max_len=6"
-        assert len(normalise(result, f"seed={seed}")) >= 1, f"seed={seed}: empty result"
+        assert len(normalize(result, f"seed={seed}")) >= 1, f"seed={seed}: empty result"
 
 
 @pytest.mark.parametrize("eos_bias", [0.0, 4.0])  # eos ranks last / second among the 5 first-step tokens

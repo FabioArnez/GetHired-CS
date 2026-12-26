@@ -150,7 +150,7 @@ def dedupe(items: list) -> list:
 #   * The inner loop over `out` makes dedupe_slow O(n * u) for u distinct items, O(n^2) worst.
 # Hidden O(n) operations to watch for inside loops: `in` on a list or string, list.index /
 #   count / remove, list.insert(0, x) and pop(0), slicing (xs[1:] copies!), `s += t` on
-#   strings in a loop (often optimised by CPython, but not guaranteed; prefer ''.join),
+#   strings in a loop (often optimized by CPython, but not guaranteed; prefer ''.join),
 #   sorted() or min()/max() over the whole list, len() is fine (O(1)).
 # Semantics check: sets and dicts use hash + ==, so they treat 1, 1.0 and True as the same
 #   key, exactly like the == in dedupe_slow. dict.fromkeys keeps the FIRST occurrence and

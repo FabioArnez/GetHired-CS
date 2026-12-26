@@ -5,13 +5,13 @@ Similar: LLM sampling code, GNN message passing, per-token log-likelihoods
 Why it matters: "pick the log-prob of each target token" (RLHF / DPO / perplexity code),
 "top-k sampling" (every LLM decoder) and "average the features of each segment/node" (graph
 nets, pooling objects in a world model) are one-liners if you know these primitives, and
-painful Python loops if you do not. They also come up when interviewers ask you to vectorise.
+painful Python loops if you do not. They also come up when interviewers ask you to vectorize.
 
 Problem
 -------
 Implement, without Python loops over elements:
 
-  * `target_log_probs(logits, targets) -> (B, T)`: logits (B, T, V) are unnormalised scores
+  * `target_log_probs(logits, targets) -> (B, T)`: logits (B, T, V) are unnormalized scores
     over a vocabulary of size V, targets (B, T) are int64 token ids. Return
     log softmax(logits[b, t])[targets[b, t]] for every (b, t). Must be numerically stable
     and differentiable w.r.t. logits.
@@ -111,7 +111,7 @@ def segment_mean(values: torch.Tensor, segment_ids: torch.Tensor, n_segments: in
 # * target_log_probs is exactly -F.cross_entropy(logits.reshape(-1, V), targets.reshape(-1),
 #   reduction="none").view(B, T). It is the building block of sequence log-likelihoods
 #   (sum over t with a padding mask), perplexity, DPO/PPO ratios and "LLM-as-a-scorer"
-#   uncertainty methods (length-normalised log-likelihood, token entropy).
+#   uncertainty methods (length-normalized log-likelihood, token entropy).
 # * top_k_logits with ties: the threshold rule keeps every entry equal to the k-th value, so it
 #   may keep more than k. The alternative (scatter the topk values into a -inf tensor) keeps
 #   exactly k and breaks ties arbitrarily. Both are used in practice; say which one you chose.

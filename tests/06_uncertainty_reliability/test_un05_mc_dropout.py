@@ -47,7 +47,7 @@ def test_other_dropout_variants_are_enabled():
     assert not model[0].training
 
 
-def test_shapes_normalisation_and_mean():
+def test_shapes_normalization_and_mean():
     model = make_model()
     x = torch.randn(5, 8)
     mean, samples = m.mc_predict(model, x, n_samples=10)
@@ -85,7 +85,7 @@ def test_without_dropout_equals_plain_eval():
     torch.testing.assert_close(mean, want)
 
 
-def test_plain_eval_afterwards_is_deterministic():
+def test_plain_eval_afterward_is_deterministic():
     model = make_model()
     x = torch.randn(4, 8)
     m.mc_predict(model, x, n_samples=3)

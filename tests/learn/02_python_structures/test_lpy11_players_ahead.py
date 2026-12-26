@@ -65,13 +65,13 @@ def test_random_against_counting():
 def test_large_board_needs_halving():
     rng = random.Random(13)
     n = 1_000_000
-    scores = list(range(2 * n, 0, -2))  # 2 000 000, 1 999 998, ..., 2: sorted downwards
-    upwards = scores[::-1]
+    scores = list(range(2 * n, 0, -2))  # 2,000,000, 1,999,998, ..., 2: sorted downward
+    upward = scores[::-1]
     queries = [rng.randint(-5, 2 * n + 5) for _ in range(3000)]
     start = time.perf_counter()
     for k, new in enumerate(queries):
         got = m.players_ahead(scores, new)
-        want = n - bisect.bisect_right(upwards, new)  # all the scores, minus those that are <= new
+        want = n - bisect.bisect_right(upward, new)  # all the scores, minus those that are <= new
         assert got == want, f"on a board of {n} scores, players_ahead(scores, {new}) returned {got!r}, expected {want!r}"
         elapsed = time.perf_counter() - start
         assert elapsed < 1.0, (

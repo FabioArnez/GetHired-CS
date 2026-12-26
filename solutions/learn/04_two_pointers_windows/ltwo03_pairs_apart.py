@@ -37,7 +37,7 @@ HINTS = [
     "So when `diff < d`, `nums[j]` cannot reach `d` with any partner that is left: `j += 1`.",
     "Too far apart is the mirror image. Every `j` still to come is at least as large, so the difference from "
     "`nums[i]` only grows: `i += 1`.",
-    "The skip: after a match both pointers have moved one step. While `nums[j]` equals its left neighbour "
+    "The skip: after a match both pointers have moved one step. While `nums[j]` equals its left neighbor "
     "`nums[j - 1]`, it is a copy of the value that was reported: `while j < len(nums) and nums[j] == nums[j - 1]: "
     "j += 1`.",
 ]
@@ -64,7 +64,7 @@ def pairs_apart(nums: list[int], d: int) -> list[list[int]]:
             out.append([nums[i], nums[j]])  # a match: report it, and both values leave
             i += 1
             j += 1
-            # 3. skip equal neighbours: step past the copies of the value that j stood on a moment ago.
+            # 3. skip equal neighbors: step past the copies of the value that j stood on a moment ago.
             # >>> SOLUTION
             while j < len(nums) and nums[j] == nums[j - 1]:
                 j += 1
@@ -86,6 +86,6 @@ def pairs_apart(nums: list[int], d: int) -> list[list[int]]:
 #   the old x, the pair is now too far apart and i moves on without a match.
 # Lesson hash1 solved "two values that differ by k" on unsorted data with a dict: O(n) time and O(n) memory.
 #   Here the sorted order replaces the dict.
-# A set of tuples would also remove the repeats, at the price of O(n) memory. Skipping neighbours is the
+# A set of tuples would also remove the repeats, at the price of O(n) memory. Skipping neighbors is the
 #   answer that shows where the repeats come from.
 # <<< HIDE

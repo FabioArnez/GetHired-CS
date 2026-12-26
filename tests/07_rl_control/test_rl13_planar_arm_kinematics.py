@@ -197,7 +197,7 @@ def test_ik_unreachable_targets():
     # with clamping the iteration settles on the least-squares pose: the arm pointing at the target
     cases = [
         # L, target, q0, best reachable tip
-        ([1.0, 1.0], [3.0, 0.0], [0.4, 0.8], [2.0, 0.0]),  # beyond reach: stretched towards the target
+        ([1.0, 1.0], [3.0, 0.0], [0.4, 0.8], [2.0, 0.0]),  # beyond reach: stretched toward the target
         ([1.0, 0.8, 0.5], [-2.0, 4.0], [0.1, 0.2, 0.3], 2.3 * np.array([-1.0, 2.0]) / np.sqrt(5)),
         ([1.0, 0.4], [0.3, 0.1], [0.3, 2.0], 0.6 * np.array([3.0, 1.0]) / np.sqrt(10)),  # inside the hole
     ]

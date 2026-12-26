@@ -4,7 +4,7 @@ Items for the mixed "which pattern?" practice. Each belongs to the lesson named 
 A page of markup is made of opening tags such as `<div>` and closing tags such as `</div>`, and a tag can sit
 inside another tag of the same name. For every closing tag, find the opening tag that it closes.
 
-- [ ] Two pointers, one from each end of the page, moving inwards and pairing the tags they meet :: That pairs the first tag with the last, which is right for `<a><b></b></a>` and wrong for `<a></a><b></b>`, where neighbours belong together.
+- [ ] Two pointers, one from each end of the page, moving inward and pairing the tags they meet :: That pairs the first tag with the last, which is right for `<a><b></b></a>` and wrong for `<a></a><b></b>`, where neighbors belong together.
 - [ ] A dict from tag name to the position where that name was last opened :: A `div` inside a `div` overwrites the entry of the outer one, so the outer closing tag finds the wrong partner.
 - [x] A stack of the opening tags that are not closed yet :: A closing tag belongs to the most recent opening tag that is still open, and that is the top of the stack. Nesting is the signal.
 - [ ] A queue of the opening tags, taken from the front :: The front of a queue is the oldest open tag, the outermost one. A closing tag closes the innermost.
@@ -26,7 +26,7 @@ People of different heights queue at a ticket desk, all facing the desk. The vie
 by the nearest taller person in front of them. For everyone in the queue, name the person who blocks their
 view, if there is one.
 
-- [ ] One variable that holds the tallest person seen so far, walking from the desk backwards :: The tallest person in front is not always the nearest taller one. A person who is a little taller and stands closer blocks the view first.
+- [ ] One variable that holds the tallest person seen so far, walking from the desk backward :: The tallest person in front is not always the nearest taller one. A person who is a little taller and stands closer blocks the view first.
 - [ ] Sort the people by height :: Sorting loses who stands in front of whom, and "the nearest in front" is a question about position.
 - [x] A stack of the people who can still block somebody, with heights falling from bottom to top :: "The nearest one before me that is larger" is the signal. Anyone who is no taller than the newcomer can never block a later person, so they leave the stack.
 - [ ] A deque kept in order that drops people who are more than k places ahead :: Nothing here limits how far ahead the blocker may stand. There is no window, so nobody ever leaves for being too far away.

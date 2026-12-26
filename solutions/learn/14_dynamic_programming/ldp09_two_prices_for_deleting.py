@@ -38,7 +38,7 @@ HINTS = [
     "The choice: the cell above, `dp[i - 1][j]`, is the same question with one letter of `a` fewer. Going there "
     "means deleting a letter of `a`, so it costs `cost_a`. The cell to the left stands for a letter of `b`.",
     "`dp[i][j] = min(dp[i - 1][j] + cost_a, dp[i][j - 1] + cost_b)`: each price inside the `min`, next to its "
-    "own neighbour.",
+    "own neighbor.",
 ]
 # <<< HIDE
 
@@ -66,7 +66,7 @@ def cheapest_to_equal(a: str, b: str, cost_a: int, cost_b: int) -> int:
                 dp[i][j] = dp[i - 1][j - 1]  # 2. equal last letters: keep both, pay nothing
             else:
                 # 2. different last letters: delete one of them. Each way has its own
-                #    neighbouring cell and its own price. Take the cheaper.
+                #    neighboring cell and its own price. Take the cheaper.
                 # >>> SOLUTION
                 dp[i][j] = min(dp[i - 1][j] + cost_a, dp[i][j - 1] + cost_b)
                 # <<< SOLUTION
@@ -77,7 +77,7 @@ def cheapest_to_equal(a: str, b: str, cost_a: int, cost_b: int) -> int:
 # Notes
 # -----
 # Complexity: O(n * m) time and space for words of n and m letters.
-# The twist: with one price for every deletion, `1 + min(above, left)` works without knowing which neighbour
+# The twist: with one price for every deletion, `1 + min(above, left)` works without knowing which neighbor
 #   stands for which word. With two prices you have to know: the cell above has one letter of `a` fewer, so
 #   going there deletes from `a`. A solution with the prices swapped passes every test in which they are equal.
 # The price belongs inside the `min`: `min(above, left) + cost_a` charges the price of `a` for a letter of `b`.

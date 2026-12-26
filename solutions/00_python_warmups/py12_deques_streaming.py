@@ -33,7 +33,7 @@ Up to 10^5 calls; size up to 10^4.
 
 Aim for
 -------
-O(1) amortised time per call and O(window) memory. Do not re-sum the whole window on every call.
+O(1) amortized time per call and O(window) memory. Do not re-sum the whole window on every call.
 """
 
 from __future__ import annotations
@@ -79,7 +79,7 @@ class RecentCounter:
         # >>> SOLUTION
         self.times.append(t)
         # Times are increasing, so every expired ping is at the front. Each ping is appended
-        # once and popped at most once: O(1) amortised per call.
+        # once and popped at most once: O(1) amortized per call.
         while self.times[0] < t - 3000:
             self.times.popleft()
         return len(self.times)
@@ -89,7 +89,7 @@ class RecentCounter:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(1) per next(); O(1) amortised per ping() (a single call can pop many items,
+# Complexity: O(1) per next(); O(1) amortized per ping() (a single call can pop many items,
 #   but the total number of pops over all calls is at most the number of pings).
 # deque cheat sheet: append / appendleft / pop / popleft are O(1); d[0] and d[-1] are O(1);
 #   d[i] in the middle is O(n); deque(maxlen=k) drops from the other end automatically.

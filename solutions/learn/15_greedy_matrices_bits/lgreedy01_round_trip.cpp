@@ -6,7 +6,7 @@
 optional<int> round_trip_start(const vector<int>& fuel, const vector<int>& cost) {
     int start = 0;        // the candidate: the station the drive would begin at
     long long tank = 0;   // what the candidate has left after the legs driven so far
-    long long total = 0;  // fuel taken on minus fuel burnt over all the legs, whatever the start
+    long long total = 0;  // fuel taken on minus fuel burned over all the legs, whatever the start
     for (int i = 0; i < ssize(fuel); ++i) {
         int gain = fuel[i] - cost[i];
         total += gain;

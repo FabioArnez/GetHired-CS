@@ -93,7 +93,7 @@ def attention(
 # -----
 # * Why divide by sqrt(Dh): if the entries of q and k are independent with mean 0 and variance
 #   1, then q.k is a sum of Dh such products and has variance Dh. Dividing by sqrt(Dh) brings
-#   the logits back to unit scale. Without it, large Dh pushes the softmax towards one-hot,
+#   the logits back to unit scale. Without it, large Dh pushes the softmax toward one-hot,
 #   whose gradient is almost zero ("saturation"), and training stalls.
 # * Cost: O(T * S * Dh) time for the scores plus O(T * S * Dv) for weights @ v, and O(T * S)
 #   memory per head for the weights. For self-attention (S = T) that is quadratic in sequence
@@ -116,7 +116,7 @@ def attention(
 #   decoding bug; see ar09.
 # * Follow-ups: "Add dropout on the weights" (dropout(weights) before weights @ v, training
 #   only). "Why softmax and not sigmoid?" (softmax makes a convex combination of values;
-#   sigmoid attention exists but needs a bias/normalisation to train stably). "Memory for
+#   sigmoid attention exists but needs a bias/normalization to train stably). "Memory for
 #   T = 32k?" (32k^2 * 2 bytes = 2 GiB per head per sequence in fp16: hence FlashAttention).
 # * Next: ar02 (multi-head), ar03 (building masks), ar08 (grouped-query), ar09 (KV cache).
 # <<< HIDE

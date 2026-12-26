@@ -55,7 +55,7 @@ def check(n, edges, components=None, tree=None):
 
 
 def random_tree_edges(rng, n):
-    """A random labelled tree: node i > 0 attaches to a random earlier node; shuffled labels,
+    """A random labeled tree: node i > 0 attaches to a random earlier node; shuffled labels,
     order and orientation."""
     label = list(range(n))
     rng.shuffle(label)

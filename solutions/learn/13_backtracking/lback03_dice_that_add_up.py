@@ -83,7 +83,7 @@ def dice_rolls(k: int, total: int) -> list[list[int]]:
 # Notes
 # -----
 # Complexity: with both checks every call can be completed to a result, so the number of calls is at most the
-#   number of results times k + 1. Without them the tree has 6^k leaves whatever `total` is: 2 176 782 336
+#   number of results times k + 1. Without them the tree has 6^k leaves whatever `total` is: 2,176,782,336
 #   for twelve dice.
 # The twist: the check looks ahead. It is not enough that `face` fits into `left`; the dice that come after
 #   it must be able to finish the job, and they have a smallest and a largest total of their own.

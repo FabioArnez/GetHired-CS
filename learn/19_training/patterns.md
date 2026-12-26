@@ -18,7 +18,7 @@ runs without an error but improves the forecasts very little, and the saved file
 - [ ] Train longer, with larger steps :: More steps move the same few numbers. The size of the file hints that most of them are not known to the model.
 - [ ] Give all the small networks the same starting values :: That would make them more alike. It does not make the model aware of them.
 - [ ] Limit the size of the gradient before every step :: That helps when training blows up. Here most of the model does not move at all.
-- [x] Keep the small networks in a container that registers them with the model :: A plain list hides them, so they are neither handed to the optimiser nor saved. One cause explains both symptoms.
+- [x] Keep the small networks in a container that registers them with the model :: A plain list hides them, so they are neither handed to the optimizer nor saved. One cause explains both symptoms.
 :::
 
 ::: pattern mod2
@@ -36,8 +36,8 @@ You have written a new model and new code to train it. On the full data set the 
 size of the model or a mistake in the code, and one attempt takes three hours.
 
 - [ ] Double the size of the model and compare after three hours :: If the code is wrong, a larger model has the same mistake. You learn little, slowly.
-- [ ] Collect more examples :: More data helps a model that memorises instead of learning. This one does not even manage to memorise.
-- [x] Train on the same 8 examples again and again, and see whether the loss gets close to 0 :: Any working setup can memorise 8 examples within seconds. If this fails, the mistake is in the code.
+- [ ] Collect more examples :: More data helps a model that memorizes instead of learning. This one does not even manage to memorize.
+- [x] Train on the same 8 examples again and again, and see whether the loss gets close to 0 :: Any working setup can memorize 8 examples within seconds. If this fails, the mistake is in the code.
 - [ ] Stop as soon as the loss on held-out data has not improved for some epochs :: That decides when to end a run that works. It does not say why this one does not.
 :::
 

@@ -5,10 +5,10 @@ minutes = 45
 tier = "core"
 requires = ["ten1", "ten3"]
 leads_to = ["pt06", "pt14"]
-summary = "Write a module whose parameters the optimiser can find, count them on paper, and choose their starting values."
+summary = "Write a module whose parameters the optimizer can find, count them on paper, and choose their starting values."
 +++
 
-**After this lesson you can** write a module whose parameters the optimiser finds, decide whether a tensor belongs in a
+**After this lesson you can** write a module whose parameters the optimizer finds, decide whether a tensor belongs in a
 parameter, a buffer or a plain attribute, count parameters on paper, and choose starting values from which a network can
 learn.
 
@@ -36,7 +36,7 @@ Four would be right if the network knew about its layers. It does not. A module 
 attributes, and here that is a plain Python list. It does not look inside the list, so it reports nothing.
 :::
 
-An optimiser is given `net.parameters()` and trains what it finds there. This lesson is about how a tensor gets on that
+An optimizer is given `net.parameters()` and trains what it finds there. This lesson is about how a tensor gets on that
 list, and about what else is lost when it does not.
 
 ## The register
@@ -81,7 +81,7 @@ total.backward()  #? gain.grad.tolist()
 ```
 
 Each number of `gain` acts on three rows, so its gradient is the sum of a column of `x`. `offset` took part in the
-computation and is on no list. An optimiser built from this module will never move it, and nothing warns you.
+computation and is on no list. An optimizer built from this module will never move it, and nothing warns you.
 :::
 
 ## Everything walks the same register
@@ -90,7 +90,7 @@ The list of parameters is only one of the things a module reads off its register
 
 | call | what it does | an unregistered tensor or layer |
 |---|---|---|
-| `parameters()`, `named_parameters()` | hands the parameters to the optimiser | is never trained |
+| `parameters()`, `named_parameters()` | hands the parameters to the optimizer | is never trained |
 | `state_dict()` | names and values, for saving | is missing from the file |
 | `.to(device)`, `.double()` | moves or converts what is registered | stays behind, until an error mentions two devices |
 | `zero_grad()` | clears the gradients | keeps adding them up |
@@ -100,12 +100,12 @@ So one missing registration shows up as several unrelated bugs, and in the first
 
 ::: quiz
 A model keeps ten blocks in a Python list, `self.blocks = [...]`, and its last layer in `self.out = nn.Linear(64, 5)`. The
-optimiser was built from `model.parameters()`. What happens in training?
+optimizer was built from `model.parameters()`. What happens in training?
 
-- [ ] All layers are trained, since the weights in the blocks require grad :: They do, and gradients arrive there. But who moves the numbers afterwards, and how does it know which numbers to move?
-- [ ] The first step raises an error, because the optimiser misses the blocks :: An optimiser complains only when it is given no parameters at all. Here it is given two tensors.
-- [x] Only the last layer learns, and the blocks keep their random starting values :: The optimiser was handed the weight and bias of `out` and nothing else. The loss may still fall a little, which hides the bug.
-- [ ] All layers learn, but the blocks are missing when the model is saved :: They will be missing from the file. The same register also feeds the optimiser.
+- [ ] All layers are trained, since the weights in the blocks require grad :: They do, and gradients arrive there. But who moves the numbers afterward, and how does it know which numbers to move?
+- [ ] The first step raises an error, because the optimizer misses the blocks :: An optimizer complains only when it is given no parameters at all. Here it is given two tensors.
+- [x] Only the last layer learns, and the blocks keep their random starting values :: The optimizer was handed the weight and bias of `out` and nothing else. The loss may still fall a little, which hides the bug.
+- [ ] All layers learn, but the blocks are missing when the model is saved :: They will be missing from the file. The same register also feeds the optimizer.
 :::
 
 ## Several layers of the same kind: `ModuleList`
@@ -215,7 +215,7 @@ parameters of a linear layer = n_in * n_out + n_out
 
 `nn.Embedding(rows, width)`, a table with one row of trainable numbers per id, has `rows * width` and no bias. Activations
 such as ReLU have none. In `float32` a parameter takes 4 bytes. Training needs a gradient of the same size as well, and
-the optimiser Adam keeps two more numbers for each: 16 bytes in all.
+the optimizer Adam keeps two more numbers for each: 16 bytes in all.
 
 ::: predict
 Work it out on paper first.
@@ -290,7 +290,7 @@ does the hidden layer look like after a long training?
 
 - [x] 64 copies of a single unit :: Equal weights give equal outputs, equal gradients and equal steps. Nothing ever makes two units different.
 - [ ] 64 different units, since the gradients pull them apart :: A unit's gradient depends on its own weights and on the weight that leads from it to the output. Where should a difference between two units come from?
-- [ ] All weights are still 0.1, since no gradient reaches them :: The output depends on these weights, so gradients do arrive. Compare the gradient of one unit with that of its neighbour.
+- [ ] All weights are still 0.1, since no gradient reaches them :: The output depends on these weights, so gradients do arrive. Compare the gradient of one unit with that of its neighbor.
 - [ ] All weights have shrunk to nearly 0 :: Signals shrink from layer to layer when weights start too small. That is a question of size, and nothing here pulls the weights to 0.
 :::
 
@@ -328,11 +328,11 @@ A module holds a table of fixed numbers in `self.table = torch.tensor([...])`. O
 devices. Why, and why is turning the table into an `nn.Parameter` not the right repair?
 ---
 `model.to(device)` moves only what is registered, and a plain tensor is not, so the table stays on the CPU. As a parameter
-it would be moved and saved, but it would also be handed to the optimiser, and training would change numbers that should
+it would be moved and saved, but it would also be handed to the optimizer, and training would change numbers that should
 stay fixed. `register_buffer` is made for this: moved and saved, never trained.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of the register whenever something about a model is silently ignored: a layer that does not learn, a name that is
 missing from the saved file, a tensor on the wrong device. The first check takes one line: print the names and shapes in

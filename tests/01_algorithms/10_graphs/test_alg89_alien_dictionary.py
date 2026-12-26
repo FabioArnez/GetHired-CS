@@ -80,7 +80,7 @@ def test_one_word_gives_no_constraints():
     check(["z"], True)
 
 
-def test_all_words_equal_and_duplicate_neighbours():
+def test_all_words_equal_and_duplicate_neighbors():
     got = m.alien_order(["aa", "aa", "aa"])
     assert got == "a", f"alien_order(['aa', 'aa', 'aa']) = {got!r}, expected 'a'"
     check(["cab", "cab"], True)

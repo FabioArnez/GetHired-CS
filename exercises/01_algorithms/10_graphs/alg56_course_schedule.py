@@ -1,13 +1,13 @@
 """alg56 · Course Schedule: Cycles and Topological Order  (medium · 30 min)
 
-Pattern: topological sort (Kahn's BFS on in-degrees; DFS three-colour)   Similar: LeetCode 207, 210
+Pattern: topological sort (Kahn's BFS on in-degrees; DFS three-color)   Similar: LeetCode 207, 210
 Why it matters: dependency resolution is everywhere: build systems, package managers,
 task schedulers, the order in which autograd visits a computation graph. Interviewers want
 a correct cycle check and a valid order, and the two classic algorithms behind them.
 
 Problem
 -------
-There are `num_courses` courses labelled 0 .. num_courses - 1. Each pair [a, b] in
+There are `num_courses` courses labeled 0 .. num_courses - 1. Each pair [a, b] in
 `prerequisites` means "course b must be taken before course a" (an edge b -> a). Pairs may
 repeat; [a, a] (a course that requires itself) makes the schedule impossible.
 

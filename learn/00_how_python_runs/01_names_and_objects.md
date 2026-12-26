@@ -9,7 +9,7 @@ summary = "Know which object every name refers to: assignment ties a name to an 
 +++
 
 **After this lesson you can** say, for any line of a program, whether it changes an object or only moves a name,
-and so predict what every name refers to afterwards.
+and so predict what every name refers to afterward.
 
 ## Start with a guess
 
@@ -293,7 +293,7 @@ print(nums)                   # [10, 20, 30]
 ::: note Coming from C, C++ or Java
 In C and C++ a variable really is a box: `b = a` copies a struct or a `std::vector`, and you ask for sharing
 with a pointer or a reference. Python is the other way round: every name behaves like a pointer that is followed
-for you, `b = a` always shares, and you ask for a copy when you want one. Java programmers know this behaviour
+for you, `b = a` always shares, and you ask for a copy when you want one. Java programmers know this behavior
 from object references. In Python it holds for numbers too, because there are no primitive types. Arguments are
 passed the way Java passes objects: the function gets the caller's object, not a copy, and assigning to the
 parameter does not change what the caller's name is tied to.
@@ -337,7 +337,7 @@ and `b` are two names for one object (`a is b`) or two separate objects. If they
 through `a` as well. If they are two objects, only the list that `b` is tied to grows, and `a` is unchanged.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Stop and draw the names and the objects whenever one of these happens:
 

@@ -17,7 +17,7 @@ pub fn current_addresses(moved_to: &HashMap<String, String>) -> HashMap<String, 
         }
         // <<< SOLUTION
         let mut address = first;
-        // 3. walk from the start to the end: afterwards `address` is where the page is now.
+        // 3. walk from the start to the end: afterward `address` is where the page is now.
         // >>> SOLUTION
         while let Some(next) = moved_to.get(address) {
             address = next;

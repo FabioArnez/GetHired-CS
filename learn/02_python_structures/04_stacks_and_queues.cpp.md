@@ -34,7 +34,7 @@ Three things to know:
 
 - Every pop returns nothing. Taking an item always needs two steps: read it, then remove it. A reference to it (`auto&`)
   is invalid after the second step, so make a copy.
-- Reading or popping an empty container is undefined behaviour. There is no `IndexError` that saves you: ask `empty()`
+- Reading or popping an empty container is undefined behavior. There is no `IndexError` that saves you: ask `empty()`
   first, on the left of `&&`.
 - `stack<int>` exists too, with `push`, `top` and `pop`. A `vector` does the same, and you can also loop over it, which
   helps when the stack itself is the answer. A `deque` with `maxlen` does not exist: pop the front yourself when

@@ -14,7 +14,7 @@ int closest_value(const vector<int>& nums, int x) {
         else lo = mid + 1;             // mid is smaller than x, and so is everything to its left
     }
     // Everything to the left of lo is smaller than x, everything from lo on is at least x.
-    // So the closest value is one of the two neighbours of the boundary.
+    // So the closest value is one of the two neighbors of the boundary.
     if (lo == 0) return nums.front();  // no value is smaller than x
     if (lo == n) return nums.back();   // no value is at least x
     long long to_below = 0LL + x - nums[lo - 1];
@@ -28,7 +28,7 @@ int closest_value(const vector<int>& nums, int x) {
 // -----
 // Complexity: O(log n) time, O(1) space.
 // * The library version of the loop is `auto it = lower_bound(nums.begin(), nums.end(), x)`. Test it == begin() and
-//   it == end() before you read *prev(it) and *it: both reads are undefined behaviour at the wrong end.
+//   it == end() before you read *prev(it) and *it: both reads are undefined behavior at the wrong end.
 // * x - nums[lo - 1] is computed in int and can overflow, for example 2 * 10^9 - (-2 * 10^9). Starting the sum with
 //   0LL makes the whole calculation 64 bits wide. A cast around the finished difference comes too late.
 // * nums.size() is unsigned. The int n keeps the comparisons and the subtraction lo - 1 signed.

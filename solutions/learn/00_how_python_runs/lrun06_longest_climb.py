@@ -5,7 +5,7 @@ Kind: write it yourself.
 
 Problem
 -------
-A climb is a stretch of neighbouring positions in which every value is strictly larger than the value just
+A climb is a stretch of neighboring positions in which every value is strictly larger than the value just
 before it. A single value on its own is a climb of length 1.
 
 Return the length of the longest climb in `nums`. Return 0 for an empty list.
@@ -52,7 +52,7 @@ def longest_climb(nums: list[int]) -> int:
         return 0  # no values, no climb: the loop below could not tell this apart from a single value
     best = 1
     current = 1  # length of the climb that ends at the position visited last
-    for i in range(1, len(nums)):  # first round is 1: position 0 has no left neighbour
+    for i in range(1, len(nums)):  # first round is 1: position 0 has no left neighbor
         if nums[i] > nums[i - 1]:
             current += 1
         else:

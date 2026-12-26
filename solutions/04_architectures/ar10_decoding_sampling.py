@@ -59,7 +59,7 @@ Aim for
 -------
 No Python loops over the batch or the vocabulary (the loop over new tokens in generate is expected).
 Say out loud why you filter with -inf on the logits instead of zeroing probabilities: the softmax
-after the filter renormalises the surviving tokens for free.
+after the filter renormalizes the surviving tokens for free.
 """
 
 from __future__ import annotations
@@ -166,7 +166,7 @@ def generate(
 #   (start of a story) k = 50 may cut off plausible options. Top-p keeps a fixed amount of probability
 #   MASS, so the nucleus is 1-2 tokens when the model is confident and hundreds when it is not.
 #   Min-p (keep tokens with prob >= min_p * max_prob) is a newer, cheaper alternative with the same aim.
-# * Pitfalls: filtering probabilities instead of logits and forgetting to renormalise; modifying the
+# * Pitfalls: filtering probabilities instead of logits and forgetting to renormalize; modifying the
 #   logits in place (the caller may reuse them); dividing by temperature 0; forgetting to always keep
 #   the top token (p very small would then leave an all -inf row and softmax returns nan);
 #   float round-off in the cumsum near p = 1 (hence the p >= 1 shortcut).
@@ -184,5 +184,5 @@ def generate(
 #   - Speculative decoding? A small draft model proposes several tokens; the large model scores them
 #     in one parallel pass and accepts a prefix with a rejection-sampling rule that keeps the exact
 #     target distribution.
-# * Related: ar05 (tiny GPT: a real step_fn), ar09 (KV cache), ar18 (BPE tokeniser: where the ids come from).
+# * Related: ar05 (tiny GPT: a real step_fn), ar09 (KV cache), ar18 (BPE tokenizer: where the ids come from).
 # <<< HIDE

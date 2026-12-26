@@ -2,11 +2,11 @@
 
 Skills: broadcasting, index-relation tables, integer-tensor indexing, where, matmul as a masked sum
 Similar: Tensor Puzzles 1 to 11 (srush/Tensor-Puzzles)
-Why it matters: every "vectorise this loop" question, and most silent shape bugs in research
+Why it matters: every "vectorize this loop" question, and most silent shape bugs in research
 code, come down to fluency with broadcasting and indexing: seeing that a double loop over
 (row, column) is a table `arange(n)[:, None] OP arange(m)`, that a gather is an integer index,
 and that a masked sum is a matmul with a 0/1 table. These puzzles take the library away so that
-only those moves are left. Afterwards, dense one-liners in attention masks, positional encodings
+only those moves are left. Afterward, dense one-liners in attention masks, positional encodings
 and loss code become much quicker to write, read and explain.
 
 Problem
@@ -181,7 +181,7 @@ def flip(a: torch.Tensor, i: int) -> torch.Tensor:
 #        and gives a whole (i, i) block instead.
 #     4. where instead of if. A per-element branch becomes where(condition, then, else): the
 #        first slot of diff and the two rows of vstack are both "a different rule for some indices".
-# * Cost: the table tricks are not free. eye(j) and triu(j) materialise j^2 entries, and cumsum via
+# * Cost: the table tricks are not free. eye(j) and triu(j) materialize j^2 entries, and cumsum via
 #   a @ triu(n) does O(n^2) work and memory where a running sum needs O(n): for n = 100k that is
 #   10^10 int64 entries, about 80 GB. Real code uses .sum(), torch.cumsum, torch.diagonal (a
 #   strided view, no copy), torch.roll and .flip, and for the one-hot tricks scatter_add_ /

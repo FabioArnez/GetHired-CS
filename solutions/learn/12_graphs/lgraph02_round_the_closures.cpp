@@ -36,6 +36,6 @@ bool can_travel(int n, const vector<vector<int>>& roads, int start, int goal, co
 // * Another way: write seen[c] = true for every closed junction before the walk. The test in the loop is then one
 //   test.
 // * `for (auto road : roads)` would copy every small vector. `const auto&` only looks at it.
-// * A recursive walk is not safe here: the stack of a program is about 8 MB, and a chain of 100 000 junctions can
+// * A recursive walk is not safe here: the stack of a program is about 8 MB, and a chain of 100,000 junctions can
 //   need more. The program then stops without an exception that could be caught.
 // <<< HIDE

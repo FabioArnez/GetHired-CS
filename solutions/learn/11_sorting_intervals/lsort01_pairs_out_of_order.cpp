@@ -1,6 +1,6 @@
 // lsort01 · Pairs Out of Order
 //
-// 100 000 values in descending order have about 5 * 10^9 pairs out of order: the counts are `long long`.
+// 100,000 values in descending order have about 5 * 10^9 pairs out of order: the counts are `long long`.
 // The tuple `(list, count)` is a `pair`. The tests run their own copy of the first two functions around your
 // `merge_and_count`; they stand here to show where it is called.
 #include "gym.hpp"
@@ -52,7 +52,7 @@ pair<vector<int>, long long> merge_and_count(const vector<int>& left, const vect
 // Notes
 // -----
 // Complexity: O(n log n) time and O(n) extra space, the cost of merge sort.
-// * An int count is too small from about 65 536 values in descending order on: n * (n - 1) / 2 passes 2^31. Say this
+// * An int count is too small from about 65,536 values in descending order on: n * (n - 1) / 2 passes 2^31. Say this
 //   in an interview before you are asked.
 // * left.size() - i is unsigned. Here it cannot go below 0, because the loop has just checked i < left.size().
 // * The library has the merge as merge(..) and inplace_merge(..), and stable_sort uses the same tie rule. None of

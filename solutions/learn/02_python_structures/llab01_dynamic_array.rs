@@ -92,7 +92,7 @@ impl DynamicArray {
         assert!(i < self.used, "index {i} out of range for length {}", self.used);
         let x = self.slots[i];
         for j in i + 1..self.used {
-            self.slots[j - 1] = self.slots[j]; // forwards: every value moves into the slot on its left
+            self.slots[j - 1] = self.slots[j]; // forward: every value moves into the slot on its left
         }
         self.used -= 1;
         x
@@ -114,7 +114,7 @@ impl DynamicArray {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: get, set, pop, len and capacity O(1); append O(1) amortised; insert and delete O(n - i). Memory: O(n).
+// Complexity: get, set, pop, len and capacity O(1); append O(1) amortized; insert and delete O(n - i). Memory: O(n).
 // * self.slots = bigger moves the new block into the field and drops the old one at once. You free nothing by hand, so
 //   you cannot forget it.
 // * The check against `used` is your own work. slots[i] panics only if i is at least the capacity, and a spare slot is

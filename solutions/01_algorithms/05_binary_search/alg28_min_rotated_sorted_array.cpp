@@ -21,6 +21,6 @@ int find_min(const vector<int>& nums) {
 //   and nums[mid] is never compared with itself.
 // * *min_element(nums.begin(), nums.end()) is the O(n) baseline. It returns an iterator, hence the star.
 // * The library can do the binary search too: partition_point(nums.begin(), nums.end(), [&](int x) { return x >
-//   nums.back(); }) returns an iterator to the minimum. It needs a condition that is true first and false afterwards.
-// * On an empty vector, nums[lo] and nums.back() are undefined behaviour. State the precondition, or check and throw.
+//   nums.back(); }) returns an iterator to the minimum. It needs a condition that is true first and false afterward.
+// * On an empty vector, nums[lo] and nums.back() are undefined behavior. State the precondition, or check and throw.
 // <<< HIDE

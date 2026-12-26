@@ -111,7 +111,7 @@ def samples_to_events(samples: list[Sample]) -> list[Event]:
     prev_ts = None
     for ts, stack in samples:
         if prev_ts is not None and ts < prev_ts:
-            raise ValueError(f"timestamps go backwards: {ts} after {prev_ts}")
+            raise ValueError(f"timestamps go backward: {ts} after {prev_ts}")
         # A frame survives iff it and all its ancestors match: the longest common prefix.
         k = 0
         while k < len(prev) and k < len(stack) and prev[k] == stack[k]:

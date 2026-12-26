@@ -82,7 +82,7 @@ def test_parameters_and_shapes():
     assert vit.pos_embed.shape == (1, 17, 32), "pos_embed needs N + 1 = 16 + 1 rows (one for CLS)"
     assert isinstance(vit.head, nn.Linear) and isinstance(vit.norm, nn.LayerNorm)
     assert len(vit.blocks) == 2
-    assert vit.pos_embed.abs().sum() > 0, "pos_embed should be randomly initialised, not zeros"
+    assert vit.pos_embed.abs().sum() > 0, "pos_embed should be randomly initialized, not zeros"
     x = torch.randn(5, 3, 16, 16)
     assert vit(x).shape == (5, 4)
 
@@ -96,7 +96,7 @@ def test_number_of_tokens(img, patch, n_tokens):
     )
 
 
-def test_head_reads_the_normalised_cls_token():
+def test_head_reads_the_normalized_cls_token():
     vit = small_vit().eval()
     x = torch.randn(3, 3, 16, 16)
     feats = vit.forward_features(x)
@@ -152,4 +152,4 @@ def test_overfits_a_tiny_batch():
         logits = vit(x)
     acc = (logits.argmax(-1) == y).float().mean().item()
     final = F.cross_entropy(logits, y).item()
-    assert acc == 1.0 and final < 0.1, f"could not memorise 8 images: accuracy {acc:.2f}, loss {final:.3f}"
+    assert acc == 1.0 and final < 0.1, f"could not memorize 8 images: accuracy {acc:.2f}, loss {final:.3f}"

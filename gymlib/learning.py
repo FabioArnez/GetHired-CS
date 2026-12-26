@@ -614,7 +614,7 @@ def _revealed(b: dict) -> dict:
     """The parts of a block that are only sent once it is resolved."""
     kind = b["kind"]
     if kind == "predict":
-        return {"expected": ls.normalise_output(_reference(b)["stdout"]), "explain": b["explain"]}
+        return {"expected": ls.normalize_output(_reference(b)["stdout"]), "explain": b["explain"]}
     if kind in ("quiz", "pattern"):
         return {
             "answer_index": next((i for i, o in enumerate(b["options"]) if o["correct"]), None),
@@ -833,12 +833,12 @@ def _grade(b: dict, payload: dict) -> tuple[bool, dict]:
         if program == b["code"]:
             return True, {}
         ref, got = _reference(b), run_snippet(program, lang=b.get("lang", "python"))
-        same = got["ok"] and ref["ok"] and ls.normalise_output(got["stdout"]) == ls.normalise_output(ref["stdout"])
+        same = got["ok"] and ref["ok"] and ls.normalize_output(got["stdout"]) == ls.normalize_output(ref["stdout"])
         if same:
             return True, {}
         if got["timed_out"]:
             return False, {"output": "", "error": "In this order the program does not finish."}
-        return False, {"output": got["stdout"][-2000:], "error": got["error"][-2000:], "wanted": ls.normalise_output(ref["stdout"])[-2000:]}
+        return False, {"output": got["stdout"][-2000:], "error": got["error"][-2000:], "wanted": ls.normalize_output(ref["stdout"])[-2000:]}
     return bool(payload.get("self_ok")), {}  # explain: graded by the learner against the model answer
 
 
@@ -869,7 +869,7 @@ def answer(lesson_id: str, key: str, payload: dict, lock=None) -> dict:
             run = rec.setdefault("review_run", {})
             if key in rec.get("review_keys", []):
                 run.setdefault(key, bool(correct))
-            resolved, answer_state = True, None  # one attempt per review question: always show the answer afterwards
+            resolved, answer_state = True, None  # one attempt per review question: always show the answer afterward
         else:
             a = rec["answers"].setdefault(key, {"tries": 0, "ok": False, "first_ok": False})
             if a["tries"] == 0:
@@ -1484,7 +1484,7 @@ def patterns_start() -> dict:
 
 
 def pattern_answer(key: str, payload: dict, lock=None) -> dict:
-    """One try. The lesson the item belongs to is only named afterwards: its title would give the answer away."""
+    """One try. The lesson the item belongs to is only named afterward: its title would give the answer away."""
     found = next(((lesson, b) for lesson, b in _pattern_items(st.load()) if b["key"] == key), None)
     if found is None:
         raise svc.ServiceError("That item is not available. Start the practice again.")

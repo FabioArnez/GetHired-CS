@@ -1,10 +1,10 @@
-"""pt09 · Optimisers from Scratch: SGD with Momentum, Adam, AdamW  (medium · 30 min)
+"""pt09 · Optimizers from Scratch: SGD with Momentum, Adam, AdamW  (medium · 30 min)
 
 Skills: torch.optim.Optimizer API (param_groups, state, step), in-place updates under no_grad
 Similar: "implement Adam" (a classic ML-coding question)
 Why it matters: writing Adam from memory, with bias correction and the AdamW distinction,
 is one of the most common ML coding questions. It also tests whether you know how PyTorch
-optimisers are structured (param_groups carry hyper-parameters, self.state carries buffers),
+optimizers are structured (param_groups carry hyper-parameters, self.state carries buffers),
 which you need for schedulers, parameter groups (pt11) and checkpointing (pt15).
 
 Background
@@ -17,18 +17,18 @@ whose .grad is None must be skipped (no update, no decay, no state).
 
 Problem
 -------
-Implement `step(closure=None)` for three optimisers whose __init__ is given. If a closure is
+Implement `step(closure=None)` for three optimizers whose __init__ is given. If a closure is
 passed, call it (with gradients enabled) first and return its result; otherwise return None.
 
   * `SGDMomentum(params, lr, momentum=0.0, weight_decay=0.0)` = torch.optim.SGD with
     dampening=0, nesterov=False:
         g = grad + weight_decay * p
         buf = g                    on the first step (for this parameter)
-        buf = momentum * buf + g   afterwards              (only if momentum != 0; else buf = g)
+        buf = momentum * buf + g   afterward              (only if momentum != 0; else buf = g)
         p   = p - lr * buf
   * `Adam(params, lr=1e-3, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.0)` = torch.optim.Adam.
     With t the per-parameter step count (1 on the first step):
-        g = grad + weight_decay * p                        (L2 regularisation, "coupled")
+        g = grad + weight_decay * p                        (L2 regularization, "coupled")
         m = b1 * m + (1 - b1) * g;       v = b2 * v + (1 - b2) * g^2        (m, v start at 0)
         m_hat = m / (1 - b1^t);          v_hat = v / (1 - b2^t)
         p = p - lr * m_hat / (sqrt(v_hat) + eps)

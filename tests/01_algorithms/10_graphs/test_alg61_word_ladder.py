@@ -32,7 +32,7 @@ def brute_ladder(begin, end, word_list):
 
 
 def letter_ladder(begin, end, word_list):
-    """Second reference (fast): neighbours by trying every letter at every position."""
+    """Second reference (fast): neighbors by trying every letter at every position."""
     words = set(word_list)
     if end not in words:
         return 0

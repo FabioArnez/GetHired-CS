@@ -379,7 +379,7 @@ def test_pytorch_snippets_match_references():
     assert batch.shape == (2, 3) and mask.sum().item() == 4
 
 
-def test_numpy_vectorised_helpers_match_loops():
+def test_numpy_vectorized_helpers_match_loops():
     g = run_sheet("numpy")
     rng = np.random.default_rng(1)
     x = rng.normal(size=20)

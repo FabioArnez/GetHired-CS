@@ -70,7 +70,7 @@ def min_eating_speed(piles: list[int], h: int) -> int:
 #   1. Say what the answer ranges over (here speeds 1..max(piles)).
 #   2. Write feasible(x) and argue it is monotone (faster never hurts).
 #   3. Find the first feasible x with the "first True" template (or the last feasible x for
-#      maximisation problems: search for the first infeasible one and subtract 1).
+#      maximization problems: search for the first infeasible one and subtract 1).
 # Common bugs:
 #   * lo = 0: then hours(0) divides by zero.
 #   * Float ceil: math.ceil(p / k) is fine here but can round wrongly for huge ints; (p + k - 1) // k

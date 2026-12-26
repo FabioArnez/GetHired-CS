@@ -13,7 +13,7 @@ contiguous). It is strictly increasing if every element is larger than the previ
 Return the length of the longest strictly increasing subsequence (0 for an empty list).
 Write it twice:
 
-  * lis_length_dp(nums)    the O(n^2) dynamic programme.
+  * lis_length_dp(nums)    the O(n^2) dynamic program.
   * lis_length_fast(nums)  the O(n log n) version (stretch goal: {{`bisect` :: `lower_bound` :: `partition_point`}} is allowed).
 
 Examples

@@ -52,7 +52,7 @@ def cheapest_to_equal(a: str, b: str, cost_a: int, cost_b: int) -> int:
                 dp[i][j] = dp[i - 1][j - 1]  # 2. equal last letters: keep both, pay nothing
             else:
                 # 2. different last letters: delete one of them. Each way has its own
-                #    neighbouring cell and its own price. Take the cheaper.
+                #    neighboring cell and its own price. Take the cheaper.
                 # TODO: your code here
                 raise NotImplementedError
     return dp[n][m]  # 5. the answer: both whole words

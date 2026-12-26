@@ -21,7 +21,7 @@ int max_subarray(const vector<int>& nums) {
 //   best, and write max<long long>(x, cur + x), because max wants two arguments of one type.
 // * Starting best at INT_MIN also works, since best is only compared. Never add to INT_MIN: a negative number
 //   overflows.
-// * nums[0] on an empty vector is undefined behaviour. The problem rules it out; say so, or throw.
+// * nums[0] on an empty vector is undefined behavior. The problem rules it out; say so, or throw.
 // * With running totals from partial_sum the answer is the largest prefix minus the smallest one before it. That
 //   costs O(n) memory unless you keep the minimum as you go.
 // <<< HIDE

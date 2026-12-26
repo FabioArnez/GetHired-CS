@@ -200,7 +200,7 @@ int main() {
 
 **It prints** `-3 -1`
 
-Division rounds towards zero, and the remainder takes the sign of the left side. Python prints `-4 1` for `-7 // 2, -7 % 2`. For an index that goes round a ring, write `((i % n) + n) % n`.
+Division rounds toward zero, and the remainder takes the sign of the left side. Python prints `-4 1` for `-7 // 2, -7 % 2`. For an index that goes round a ring, write `((i % n) + n) % n`.
 
 </details>
 

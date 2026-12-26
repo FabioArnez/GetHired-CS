@@ -51,7 +51,7 @@ grid = [[1, 2, 3], [4, 5, 6]]
 | reverse | `xs[::-1]` | `[9, 2, 9, 5]` |
 | the last k items | `xs[-2:]` | `[2, 9]` |
 | running sums (prefix sums) | `list(accumulate(xs, initial=0))` | `[0, 5, 14, 16, 25]` |
-| differences of neighbours | `[b - a for a, b in pairwise(xs)]` | `[4, -7, 7]` |
+| differences of neighbors | `[b - a for a, b in pairwise(xs)]` | `[4, -7, 7]` |
 | flatten one level | `[x for row in grid for x in row]` | `[1, 2, 3, 4, 5, 6]` |
 | transpose | `[list(col) for col in zip(*grid)]` | `[[1, 4], [2, 5], [3, 6]]` |
 | chunks of size 2 | `list(batched(xs, 2))` | `[(5, 9), (2, 9)]` |
@@ -71,7 +71,7 @@ grid = [[1, 2, 3], [4, 5, 6]]
 
 ## Containers and what they cost
 
-| Structure | Fast (O(1) or amortised) | Slow (O(n)) | Notes |
+| Structure | Fast (O(1) or amortized) | Slow (O(n)) | Notes |
 |---|---|---|---|
 | `list` | `xs[i]`, `xs.append(x)`, `xs.pop()`, `len(xs)` | `x in xs`, `xs.pop(0)`, `xs.insert(0, x)`, `xs.remove(x)`, `xs.index(x)`, slicing `xs[a:b]` | `xs.sort()` is O(n log n) and returns `None` |
 | `dict` | `d[k]`, `d[k] = v`, `k in d`, `del d[k]`, `d.get(k, 0)` | iterating, `d.values()` search | insertion-ordered since 3.7 |
@@ -279,7 +279,7 @@ gen = (x for x in range(3)); list(gen), list(gen)   # -> ([0, 1, 2], [])  genera
 |---|---|---|
 | prefix sums | `list(accumulate([1, 2, 3], initial=0))` | `[0, 1, 3, 6]` |
 | running maximum | `list(accumulate([3, 1, 4], max))` | `[3, 3, 4]` |
-| neighbouring pairs | `list(pairwise("abc"))` | `[('a', 'b'), ('b', 'c')]` |
+| neighboring pairs | `list(pairwise("abc"))` | `[('a', 'b'), ('b', 'c')]` |
 | k-subsets, in input order | `list(combinations("abc", 2))` | `[('a', 'b'), ('a', 'c'), ('b', 'c')]` |
 | subsets with repetition | `list(combinations_with_replacement("ab", 2))` | `[('a', 'a'), ('a', 'b'), ('b', 'b')]` |
 | orderings | `list(permutations("ab"))` | `[('a', 'b'), ('b', 'a')]` |
@@ -315,7 +315,7 @@ parse_binary = partial(int, base=2)
 parse_binary("101")                            # -> 5
 ```
 
-Memoising a nested function that closes over the input is a clean pattern: the cache dies with the call.
+Memoizing a nested function that closes over the input is a clean pattern: the cache dies with the call.
 
 ## Strings
 
@@ -354,8 +354,8 @@ loop is O(n^2) in the worst case.
 
 | Fact | Code | Result |
 |---|---|---|
-| `//` floors towards minus infinity | `-7 // 2` | `-4` |
-| truncate towards zero instead | `int(-7 / 2)` | `-3` |
+| `//` floors toward minus infinity | `-7 // 2` | `-4` |
+| truncate toward zero instead | `int(-7 / 2)` | `-3` |
 | `%` takes the sign of the divisor | `-7 % 3` | `2` |
 | quotient and remainder | `divmod(17, 5)` | `(3, 2)` |
 | modular power / inverse | `pow(2, 10, 1000), pow(3, -1, 7)` | `(24, 5)` |
@@ -377,15 +377,15 @@ grid = [[1, 2, 3], [4, 5, 6]]
 R, C = len(grid), len(grid[0])
 DIRS = [(1, 0), (-1, 0), (0, 1), (0, -1)]
 
-def neighbours(r: int, c: int):
+def neighbors(r: int, c: int):
     for dr, dc in DIRS:
         nr, nc = r + dr, c + dc
         if 0 <= nr < R and 0 <= nc < C:           # chained comparison
             yield nr, nc
 
-sorted(neighbours(0, 0))                          # -> [(0, 1), (1, 0)]
+sorted(neighbors(0, 0))                           # -> [(0, 1), (1, 0)]
 [list(row) for row in zip(*grid[::-1])]           # -> [[4, 1], [5, 2], [6, 3]]  rotate clockwise
-[list(row) for row in zip(*grid)][::-1]           # -> [[3, 6], [2, 5], [1, 4]]  rotate counter-clockwise
+[list(row) for row in zip(*grid)][::-1]           # -> [[3, 6], [2, 5], [1, 4]]  rotate counterclockwise
 copy_ = [row[:] for row in grid]; copy_[0][0] = 0; grid[0][0]   # -> 1  rows copied, not shared
 bad = [[0] * 2] * 2; bad[0][0] = 1; bad           # -> [[1, 0], [1, 0]]  one row object, twice
 ```
@@ -655,7 +655,7 @@ top_k([3, 1, 2], 2), list(evens(5)), total((0.5, 1.5))   # -> ([3, 2], [0, 2, 4]
 | `lambda: i` inside a loop | every lambda sees the last `i` | `lambda i=i: i` |
 | `x is 5`, `s is "a"` | works by accident, then does not | `==` for values, `is` only for `None` |
 | `(1)` meant as a tuple | it is the int 1 | `(1,)` |
-| reusing a generator or `zip` object | empty the second time | materialise with `list(...)` once |
+| reusing a generator or `zip` object | empty the second time | materialize with `list(...)` once |
 | `-7 // 2` | `-4`, not `-3` | `int(-7 / 2)` to truncate |
 | `0.1 + 0.2 == 0.3` | `False` | `math.isclose` |
 | a list as a dict key or in a set | `TypeError: unhashable type` | `tuple(xs)` |

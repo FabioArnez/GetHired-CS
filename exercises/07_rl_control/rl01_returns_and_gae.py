@@ -1,6 +1,6 @@
 """rl01 · Discounted Returns and GAE  (medium · 20 min)
 
-Skills: backward recursions, episode-boundary masks, vectorising over envs    Similar: PPO/A2C rollout code
+Skills: backward recursions, episode-boundary masks, vectorizing over envs    Similar: PPO/A2C rollout code
 Why it matters: every on-policy agent (A2C, PPO) turns a rollout into advantages with exactly this
 loop, and an off-by-one in the `dones` mask silently leaks value across episodes. Interviewers use it
 to check that you know what GAE interpolates between and can write the recursion without a reference.
@@ -41,7 +41,7 @@ Shapes
 
 Aim for
 -------
-One backward loop over time (T iterations), vectorised over the N environments. O(T * N).
+One backward loop over time (T iterations), vectorized over the N environments. O(T * N).
 """
 
 from __future__ import annotations

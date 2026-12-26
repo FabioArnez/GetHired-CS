@@ -85,8 +85,8 @@ class CorrectedTable(nn.Module):
 #   numbers and pays for every word in the table, in time and in the memory that autograd keeps.
 # To merge after training, compute that sum once and use it as an ordinary table.
 # Buffer or frozen parameter? Both work. A frozen nn.Parameter (requires_grad False) still appears in parameters(); a
-#   buffer does not, so nobody can hand it to an optimiser by accident.
-# The optimiser does not break the promise: plain SGD, momentum and Adam leave a number that has always had the gradient 0
+#   buffer does not, so nobody can hand it to an optimizer by accident.
+# The optimizer does not break the promise: plain SGD, momentum and Adam leave a number that has always had the gradient 0
 #   where it is, and weight decay shrinks 0 to 0.
-# Related: ar13 (a low-rank correction around linear layers), pt11 (which parameters the optimiser is given).
+# Related: ar13 (a low-rank correction around linear layers), pt11 (which parameters the optimizer is given).
 # <<< HIDE

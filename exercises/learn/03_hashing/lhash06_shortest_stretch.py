@@ -5,7 +5,7 @@ Kind: write it yourself.
 
 Problem
 -------
-A stretch of a list is a run of neighbouring values: a slice `nums[i:j]` with `i < j`, so it holds at least
+A stretch of a list is a run of neighboring values: a slice `nums[i:j]` with `i < j`, so it holds at least
 one value. Return the length of the shortest stretch whose values add up to exactly `target`, or `None` if
 no stretch does.
 

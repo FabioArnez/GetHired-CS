@@ -138,13 +138,13 @@ def mpc_step(dynamics: Dynamics, z0: torch.Tensor, z_goal: torch.Tensor, horizon
 #   defaults (300 samples, 30 iterations, horizon 5) that is 150 world-model calls per executed
 #   action - this is why planning speed dominates evaluation time, and why the latent (not
 #   pixel) space matters. Memory: O(B S H A) for candidates plus the model activations.
-# * What CEM is doing: a zeroth-order optimiser. Refitting a Gaussian to the elites is maximum
-#   likelihood on the top quantile (minimising a KL to the elite distribution). It needs no
-#   gradients through the world model, handles non-smooth costs and bounds, and parallelises
+# * What CEM is doing: a zeroth-order optimizer. Refitting a Gaussian to the elites is maximum
+#   likelihood on the top quantile (minimizing a KL to the elite distribution). It needs no
+#   gradients through the world model, handles non-smooth costs and bounds, and parallelizes
 #   over samples; it struggles in high-dimensional action spaces (long horizons x action_dim).
 # * Details interviewers check:
 #     - candidate 0 = mean: guarantees the current plan is evaluated (monotone-ish progress);
-#     - topk(largest=False): we MINIMISE cost - largest=True silently maximises it;
+#     - topk(largest=False): we MINIMIZE cost - largest=True silently maximizes it;
 #     - gather with a (B, K, 1, 1)-expanded index, not candidates[:, idx] (wrong shape);
 #     - std floor (min_std): without it std can reach 0 and CEM stops exploring for good;
 #     - the returned plan is the MEAN, not the best sample (smoother, less noise-exploiting).
@@ -162,7 +162,7 @@ def mpc_step(dynamics: Dynamics, z0: torch.Tensor, z_goal: torch.Tensor, horizon
 #   and replanning makes the agent wander (try it: horizon 5 in the closed-loop test). Fixes:
 #   execute the whole plan before replanning (as the LeWM PushT eval does), add a running cost
 #   (sum over t of ||z_t - z_goal||^2) or an action-magnitude cost, or warm-start (wm12).
-# * Variants: iCEM (coloured noise, keep a fraction of elites across iterations, shrink the
+# * Variants: iCEM (colored noise, keep a fraction of elites across iterations, shrink the
 #   population), MPPI (soft weights instead of hard elites, wm12), gradient-based planning
 #   (back-propagate the cost through the rollout, wm10's differentiable rollout),
 #   constraints (wm13).

@@ -32,7 +32,7 @@ power of" in Python. That is `**`.
 ## A number is a row of switches
 
 A computer stores a whole number as a row of **bits**: switches that are either off (0) or on (1). Every switch
-is worth twice as much as its neighbour on the right: 1, 2, 4, 8, 16 and so on. The number is the sum of the
+is worth twice as much as its neighbor on the right: 1, 2, 4, 8, 16 and so on. The number is the sum of the
 switches that are on. Writing a number this way is called **binary**.
 
 ```text
@@ -177,7 +177,7 @@ print(row, is_on)
 ```
 
 Switch 3 was off, so the test said `False`, and the set recipe then switched it on. The two flips of switch 5
-cancelled: the row after the second flip is the row before the first.
+canceled: the row after the second flip is the row before the first.
 :::
 
 ::: quiz
@@ -258,7 +258,7 @@ facts follow from that reading.
   any order and grouped in any way: the result is the same.
 
 Together they say that XOR-ing with the same value twice changes nothing: `(a ^ b) ^ b == a`. You saw it in
-the first trace, where two flips of the same switch cancelled.
+the first trace, where two flips of the same switch canceled.
 
 XOR is also half of addition. Add two single bits:
 
@@ -369,7 +369,7 @@ Zero has no switch on at all, so `0 & (0 - 1)` is 0 as well, but 0 is not a powe
 out, together with the negative numbers.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - **The statement talks about the binary form of a number**: "the number of 1 bits", "a power of two", "the
   lowest set bit", "a 32-bit integer". Think in rows of switches, and of `x & (x - 1)`.

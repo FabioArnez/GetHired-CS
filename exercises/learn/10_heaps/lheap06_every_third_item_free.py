@@ -6,7 +6,7 @@ Kind: write it yourself.
 Problem
 -------
 A shop gives a discount: with n items in the basket, the `n // 3` cheapest of them are free. The items are
-scanned one after another, and `prices` holds their prices in that order. After every scan the till shows the
+scanned one after another, and `prices` holds their prices in that order. After every scan the register shows the
 amount to pay for the basket so far: the sum of all the prices that are not free.
 
 Return the list of the amounts shown, one per item.

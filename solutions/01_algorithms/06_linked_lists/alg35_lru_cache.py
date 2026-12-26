@@ -69,7 +69,7 @@ HINTS = [
     "insert at the front and evict the back node when over capacity (delete its key from the "
     "{{dict :: map}} too - that is why nodes store keys).",
     "Two sentinel nodes, head and tail (head.next is the most recent, tail.prev the least recent), "
-    "remove every check for {{None :: null :: a missing neighbour}}. Write two helpers: "
+    "remove every check for {{None :: null :: a missing neighbor}}. Write two helpers: "
     "_unlink(node) and _push_front(node); get and put become a few lines each.",
 ]
 # <<< HIDE
@@ -87,7 +87,7 @@ class LRUCache:
 
     # >>> HIDE
     def _unlink(self, node: Node) -> None:
-        node.prev.next, node.next.prev = node.next, node.prev  # sentinels: neighbours always exist
+        node.prev.next, node.next.prev = node.next, node.prev  # sentinels: neighbors always exist
 
     def _push_front(self, node: Node) -> None:
         first = self.head.next
@@ -131,7 +131,7 @@ class LRUCache:
 # Why doubly linked: removing a node from the middle needs its predecessor; with prev pointers you
 #   have it in O(1). Why store the key in the node: on eviction you only have the tail node and must
 #   delete its dict entry.
-# Why sentinels: with head/tail dummies every real node has both neighbours, so _unlink/_push_front
+# Why sentinels: with head/tail dummies every real node has both neighbors, so _unlink/_push_front
 #   have no `if node is self.first` branches - the classic source of bugs here.
 # The one-liner the interviewer does not want (but you should mention):
 #     from collections import OrderedDict

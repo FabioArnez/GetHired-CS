@@ -40,6 +40,6 @@ fn walk(grid: &[Vec<i32>], r: usize, c: usize, on_path: &mut Vec<Vec<bool>>) -> 
 // * The recursion is a function of its own, because a closure cannot call itself. The grid is lent for reading, the
 //   marks are lent for changing, and both are handed on at every call.
 // * Without a table of marks: make a copy with grid.to_vec(), write 0 into a cell while it is on the path, and write
-//   its number back afterwards. A 0 already means "do not enter".
+//   its number back afterward. A 0 already means "do not enter".
 // * With 16 cells, the marks also fit into the bits of one u16. Passed by value, such a mask needs no unmarking.
 // <<< HIDE

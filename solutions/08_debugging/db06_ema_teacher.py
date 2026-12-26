@@ -1,6 +1,6 @@
 """db06 · EMA Teacher Gone Wrong (3 bugs)  (medium · 20 min)
 
-Skills: EMA target networks, optimiser step order, parameters vs buffers      Similar: BYOL, DINO, I-JEPA
+Skills: EMA target networks, optimizer step order, parameters vs buffers      Similar: BYOL, DINO, I-JEPA
 Why it matters: every self-distillation method (BYOL, DINO, I-JEPA, V-JEPA, data2vec) has a teacher that
 is an exponential moving average of the student. The update is four lines long and easy to get subtly
 wrong; world-model and SSL labs expect you to write it, and to explain what each mistake does.
@@ -18,8 +18,8 @@ teacher is never trained by gradient descent; it follows the student slowly:
     floating-point buffer (BatchNorm running_mean / running_var); integer buffers (num_batches_tracked)
     are copied from the student. Parameters and buffers are matched by position (same architecture).
   * `train_step(student, teacher, opt, x_student, x_teacher, momentum)`: computes the loss (squared
-    distance between L2-normalised student and teacher outputs, teacher without gradient), takes one
-    optimiser step on the student, then moves the teacher towards the UPDATED student. Returns the loss.
+    distance between L2-normalized student and teacher outputs, teacher without gradient), takes one
+    optimizer step on the student, then moves the teacher toward the UPDATED student. Returns the loss.
 
 Observed: with momentum = 0.996 the teacher should lag far behind the student, yet after a few steps
 its weights are almost identical to the student's, and the run collapses. The teacher, evaluated on
@@ -122,7 +122,7 @@ def train_step(
 #    = 1 must leave the teacher unchanged; print ||teacher - student|| over steps (it should be large
 #    and slowly varying, not ~0). Fix: t.mul_(m).add_(s, alpha=1 - m) (or torch._foreach_lerp_, or
 #    t.lerp_(s, 1 - m)).
-# 2. Buffers ignored: only parameters are averaged, so the eval-mode teacher normalises with the
+# 2. Buffers ignored: only parameters are averaged, so the eval-mode teacher normalizes with the
 #    initial running_mean = 0, running_var = 1 forever ("BatchNorm never saw any data"). Find it:
 #    compare dict(teacher.named_buffers()) with the student's after training. Fix: iterate over
 #    buffers too (EMA the float ones, copy the integer counters). Some codebases copy all buffers
@@ -130,7 +130,7 @@ def train_step(
 #    which is one reason this bug survives in code ported from them.
 # 3. EMA before opt.step(): the teacher averages in the student from BEFORE this step's update, so it
 #    lags one extra step. Small effect per step but a real deviation from the algorithm, and with
-#    gradient accumulation or several optimiser steps per EMA call it grows. Find it: a unit test with
+#    gradient accumulation or several optimizer steps per EMA call it grows. Find it: a unit test with
 #    a known lr, exactly like the one here. Fix: zero_grad -> backward -> step -> EMA.
 #
 # Method
@@ -140,11 +140,11 @@ def train_step(
 #
 # Follow-ups
 # * Why must the teacher get no gradient? It is a target: back-propagating into it lets both branches
-#   move towards each other, which is the collapse shortcut (see db11 for stop-gradient).
+#   move toward each other, which is the collapse shortcut (see db11 for stop-gradient).
 # * Momentum schedules: BYOL/DINO raise m from 0.996 to 1 with a cosine schedule, so the target becomes
 #   stationary at the end of training.
 # * Distributed training: the EMA must be applied identically on every rank (params are already
-#   synchronised after the all-reduced step), or done once and broadcast.
+#   synchronized after the all-reduced step), or done once and broadcast.
 # * Effective averaging window of an EMA with momentum m: about 1 / (1 - m) steps (250 for 0.996).
 # Related: db05 (a JEPA without EMA, anti-collapse by SIGReg), db07 (train/eval modes), db11.
 # <<< HIDE

@@ -16,9 +16,9 @@ NumPy. logits (N, C); features (N, D) from a penultimate layer; labels (N,) in {
         Stable (use the max trick; no scipy).
   * fit_mahalanobis(features, labels, shrinkage=0.0) -> (means (K, D), cov (D, D))
         Class means mu_k, and ONE covariance shared by all classes: the pooled within-class
-        covariance with the maximum-likelihood normalisation,
+        covariance with the maximum-likelihood normalization,
             S = (1/N) sum_i (x_i - mu_{y_i}) (x_i - mu_{y_i})^T,
-        then shrunk towards a scaled identity: cov = (1 - shrinkage) * S + shrinkage * (tr(S) / D) * I.
+        then shrunk toward a scaled identity: cov = (1 - shrinkage) * S + shrinkage * (tr(S) / D) * I.
   * mahalanobis_score(features, means, cov) -> (M,)
         min over classes k of the squared distance (x - mu_k)^T cov^{-1} (x - mu_k).
         Higher = more OoD. Do not form cov^{-1}: use a Cholesky factor and linear solves.
@@ -37,7 +37,7 @@ Examples
 
 Aim for
 -------
-No loops over samples; at most a loop over classes (a vectorised pairwise-distance form avoids it).
+No loops over samples; at most a loop over classes (a vectorized pairwise-distance form avoids it).
 """
 
 from __future__ import annotations
@@ -48,8 +48,8 @@ import numpy as np
 HINTS = [
     "msp and energy both need a stable log-softmax / logsumexp: subtract the row max before exp. "
     "msp = exp(max - logsumexp) = 1 / sum(exp(z - max)).",
-    "fit_mahalanobis: means[k] = features[labels == k].mean(0); centred = features - means[labels] "
-    "(fancy indexing gives every sample its class mean); S = centred.T @ centred / N.",
+    "fit_mahalanobis: means[k] = features[labels == k].mean(0); centered = features - means[labels] "
+    "(fancy indexing gives every sample its class mean); S = centered.T @ centered / N.",
     "mahalanobis: with cov = L L^T, (x - mu)^T cov^{-1} (x - mu) = ||L^{-1} (x - mu)||^2. "
     "np.linalg.solve(L, A.T).T whitens every row of A.",
     "Whiten features and means once (z = L^{-1} x, w_k = L^{-1} mu_k), then use "
@@ -84,8 +84,8 @@ def fit_mahalanobis(
     n, d = X.shape
     k = int(y.max()) + 1
     means = np.stack([X[y == c].mean(axis=0) for c in range(k)])  # (K, D)
-    centred = X - means[y]  # each sample minus its own class mean
-    S = centred.T @ centred / n  # pooled (tied) covariance, MLE normalisation
+    centered = X - means[y]  # each sample minus its own class mean
+    S = centered.T @ centered / n  # pooled (tied) covariance, MLE normalization
     cov = (1.0 - shrinkage) * S + shrinkage * (np.trace(S) / d) * np.eye(d)
     return means, cov
     # <<< SOLUTION
@@ -112,14 +112,14 @@ def mahalanobis_score(features: np.ndarray, means: np.ndarray, cov: np.ndarray) 
 #   covariance is singular: that is what shrinkage (or Ledoit-Wolf's data-driven shrinkage) is for.
 # * Energy vs MSP: softmax is invariant to adding a constant to all logits, so MSP throws away the
 #   logit magnitude; -energy = T logsumexp(z / T) keeps it (it is, up to a constant, the log of the
-#   unnormalised density p(x) of the classifier seen as an energy-based model). As T -> 0, energy ->
+#   unnormalized density p(x) of the classifier seen as an energy-based model). As T -> 0, energy ->
 #   -max logit (the MaxLogit score); in practice T = 1.
 # * Sign conventions are the classic source of an inverted AUROC. Write down "higher = OoD" and
 #   convert every score to it before computing metrics (un03).
 # * Logit-based vs feature-space detectors:
 #     - MSP, energy, MaxLogit, ODIN, GEN see only the head's output: cheap, architecture-agnostic,
 #       but blind to inputs that land in a confident region of logit space ("confidently wrong" far-OoD).
-#     - Mahalanobis, kNN distance in normalised feature space (Sun et al. 2022), and density/entropy
+#     - Mahalanobis, kNN distance in normalized feature space (Sun et al. 2022), and density/entropy
 #       estimates on latent representations (e.g. LaREx-style latent entropy) look at the geometry of
 #       the representation: better on near-OoD and covariate shift that barely moves the logits, but
 #       they assume a sensible feature geometry (Mahalanobis assumes class-conditional Gaussians with a

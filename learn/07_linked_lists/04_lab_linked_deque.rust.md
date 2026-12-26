@@ -1,7 +1,7 @@
 ## In Rust
 
 The lab has the same five steps, and the values are `i32`. What changes is the link. In a doubly linked list two
-neighbours lead to every node, and a `Box` has only one owner. So the design with a `Box` for each link does not work
+neighbors lead to every node, and a `Box` has only one owner. So the design with a `Box` for each link does not work
 here.
 
 **The usual way in safe Rust** is a vector that owns all nodes, with positions as links. This is called an arena:
@@ -19,7 +19,7 @@ sentinels are the first two nodes of the vector, so "is this the tail sentinel?"
 returns the position of its node, and that is what `remove` and `move_to_front` receive.
 
 **The other way** uses `Option<Rc<RefCell<Node>>>` for `next` and `Weak` for `prev`. With `Rc` in both directions the
-neighbours would keep each other alive, and nothing would ever be freed. Each access then needs a `borrow()` or
+neighbors would keep each other alive, and nothing would ever be freed. Each access then needs a `borrow()` or
 `borrow_mut()`, and two of them at the wrong moment panic while the program runs. Mention it, and choose the arena.
 
 **In the standard library** `VecDeque` is the everyday deque, a ring buffer in one block of memory. `LinkedList`

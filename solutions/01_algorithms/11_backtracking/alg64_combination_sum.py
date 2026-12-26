@@ -26,7 +26,7 @@ Constraints
 
 Aim for
 -------
-Backtracking that never generates the same multiset twice (no dedup with a set afterwards),
+Backtracking that never generates the same multiset twice (no dedup with a set afterward),
 and prunes as soon as the running sum would exceed `target`.
 """
 

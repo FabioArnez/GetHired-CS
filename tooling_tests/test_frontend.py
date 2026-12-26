@@ -1,7 +1,7 @@
 """Tests of the page itself (gymlib/web/*.js and style.css), in a real browser without a window.
 
 They open every lesson of the course in a throwaway copy of the repo, step through every trace to its end and play
-every by-hand exercise with real mouse clicks, in the light and the dark colour scheme and at the width of a phone,
+every by-hand exercise with real mouse clicks, in the light and the dark color scheme and at the width of a phone,
 and they fail on: an error of the page, a drawing without content, something to click that another element covers,
 text that is too faint to read, and content that sticks out of the window.
 
@@ -64,7 +64,7 @@ window.T9 = (() => {
   };
   const name = (e) => e.tagName.toLowerCase() + (e.className && e.className.split ? "." + e.className.trim().split(/\s+/).join(".") : "");
   const seen = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getClientRects().length > 0;
-  // the colour behind an element: every ancestor's background, from the page up
+  // the color behind an element: every ancestor's background, from the page up
   const behind = (e) => {
     const chain = [];
     for (let n = e; n; n = n.parentElement) chain.unshift(rgba(getComputedStyle(n).backgroundColor));
@@ -267,7 +267,7 @@ def test_lesson_in_the_browser(site, chrome, lesson, scheme, width):
 
 @pytest.fixture
 def speak(site, chrome):
-    """Switches the site to another language, and back to Python afterwards."""
+    """Switches the site to another language, and back to Python afterward."""
     chrome.goto(f"{site}/#learn")
     chrome.wait("S.list")
     switch = "api('POST', '/api/language', { lang: %r }).then(() => 1)"
@@ -302,7 +302,7 @@ def test_a_companion_program_runs_in_the_page(site, chrome, speak, lang):
     speak(lang)
     open_lesson(chrome, site, "hash1")
     block = "[...document.querySelectorAll('.lblock.k-run')].find((x) => x.textContent.includes('Run it: '))"
-    assert chrome.js(f"{block}.querySelectorAll('.cm-keyword').length") > 3, "the program is coloured"
+    assert chrome.js(f"{block}.querySelectorAll('.cm-keyword').length") > 3, "the program is colored"
     chrome.js(f"{block}.querySelector('button.primary').click()")
     chrome.wait(f"{block}.querySelector('.run-out').textContent.trim() === '{ {'cpp': '7', 'rust': 'Some(7)'}[lang] }'", 20)
     assert not problems(chrome, f"hash1 after running {lang}")
@@ -475,8 +475,8 @@ def test_an_exercise_in_another_language(site, chrome, lang):
 
         said = run_tests(code["broken"])
         assert "does not compile yet" in said and "nothing" in said, said
-        coloured = b.js("[...document.querySelectorAll('.CodeMirror .cm-keyword')].map((x) => x.textContent)")
-        assert code["keyword"] in coloured, coloured
+        colored = b.js("[...document.querySelectorAll('.CodeMirror .cm-keyword')].map((x) => x.textContent)")
+        assert code["keyword"] in colored, colored
         said = run_tests(code["wrong"])
         assert "tests failed" in said and "[0, 0] == [0, 1]" in said, said
         b.js("setBottomTab('try'); document.querySelector('#try-expr').value = 'two_sum([2, 7], 9)'; runTry()")
@@ -485,7 +485,7 @@ def test_an_exercise_in_another_language(site, chrome, lang):
         said = run_tests(solution)
         assert "tests passed" in said and "Recorded" in said, said
 
-        # the comparison shows the reference in the same language, and the notes are coloured in it
+        # the comparison shows the reference in the same language, and the notes are colored in it
         b.js("showSolution()")
         b.wait("document.querySelector('#solution').open")
         assert "two_sum" in b.js("document.querySelector('#cmp-ref').textContent") and b.js("document.querySelectorAll('#cmp-notes code.hl').length") >= 0

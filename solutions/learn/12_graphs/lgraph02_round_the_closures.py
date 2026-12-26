@@ -80,7 +80,7 @@ def can_travel(n: int, roads: list[list[int]], start: int, goal: int, closed: se
 # Complexity: O(n + E) time and space for E roads. Building the adjacency list is O(n + E), the walk takes every
 #   junction off the stack at most once and looks at every road at most twice.
 # The twists: the graph arrives as a list of edges, so you build `adj` yourself (both directions, or a route
-#   that has to use a road "backwards" is missed), and some nodes are forbidden.
+#   that has to use a road "backward" is missed), and some nodes are forbidden.
 # Another way to forbid them: start with `seen = set(closed)` and then add `start`. A closed junction then looks
 #   like one that has been visited already, and the walk needs no second test. Make a new set for this: adding
 #   to `closed` itself would change the caller's set.

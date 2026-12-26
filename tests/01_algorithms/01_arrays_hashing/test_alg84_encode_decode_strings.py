@@ -66,7 +66,7 @@ def test_unicode():
     check(["\U0001f468\u200d\U0001f469\u200d\U0001f467", "\u2028\u2029", "\ufeff"])  # ZWJ, separators, BOM
 
 
-def test_does_not_use_a_library_serialiser():
+def test_does_not_use_a_library_serializer():
     strs = ["world", "model", "a,b", "#"]
     enc = m.encode(list(strs))
     banned = {json.dumps(strs), json.dumps(strs, ensure_ascii=False), repr(strs), str(strs)}

@@ -2,7 +2,7 @@
 
 Pattern: union-find or iterative BFS; tree = n - 1 edges + connected   Similar: LeetCode 323, 261
 (Both are LeetCode Premium problems; NeetCode hosts free versions.)
-Why it matters: counting components and recognising a tree are the two most basic questions
+Why it matters: counting components and recognizing a tree are the two most basic questions
 about an undirected graph, and they come up inside bigger problems: clustering by linking
 similar items, checking that a set of links forms a single network with no redundant loop,
 or validating a skeleton or kinematic tree before you traverse it.
@@ -145,5 +145,5 @@ def valid_tree(n: int, edges: list[list[int]]) -> bool:
 #   * Components after each added edge (online)? Union-find, report `components` after each edge.
 #   * Number of edges to add to connect everything? components - 1.
 # Related: alg54 (components by flood fill on a grid), alg60 (union-find), alg56 (cycles in a
-# DIRECTED graph need the three-colour DFS or Kahn instead).
+# DIRECTED graph need the three-color DFS or Kahn instead).
 # <<< HIDE

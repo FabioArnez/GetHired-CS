@@ -38,5 +38,5 @@ pub fn can_travel(n: usize, roads: &[[usize; 2]], start: usize, goal: usize, clo
 // * Another way: set seen[c] = true for every closed junction before the walk. The test in the loop is then one test.
 // * The pattern `&[u, v]` takes a road apart. It needs no check, because the type says that a road has two junctions.
 // * A recursive walk is not safe here: the stack of the main thread is about 8 MB, that of another thread 2 MB. A
-//   chain of 100 000 junctions can need more, and a stack overflow stops the program at once.
+//   chain of 100,000 junctions can need more, and a stack overflow stops the program at once.
 // <<< HIDE

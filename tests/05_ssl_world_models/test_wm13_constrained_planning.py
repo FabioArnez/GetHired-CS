@@ -71,7 +71,7 @@ def test_rejection_ranks_feasible_first(monkeypatch):
     probes = []
     real = m.cem
     detour = torch.tensor([[0.5, 1.0]] * 2 + [[0.5, 0.0]] * 4 + [[0.5, -1.0]] * 2)  # over the disk
-    straight = torch.tensor([[0.5, 0.0]] * 8)  # through the centre: cheap but infeasible
+    straight = torch.tensor([[0.5, 0.0]] * 8)  # through the center: cheap but infeasible
     grazing = torch.tensor([[0.5, 0.3]] * 2 + [[0.5, 0.0]] * 4 + [[0.5, -0.3]] * 2)  # clips the disk
     cand = torch.stack([detour, straight, grazing])[None]  # (1, 3, 8, 2)
 

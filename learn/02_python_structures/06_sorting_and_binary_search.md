@@ -49,8 +49,8 @@ pass over the data, and far less than comparing every item with every other:
 
 | n | one pass: n | sorting: about n × log₂ n | all pairs: n² |
 |---|---|---|---|
-| 1 000 | 1 000 | 10 000 | 1 000 000 |
-| 1 000 000 | 1 000 000 | 20 000 000 | 1 000 000 000 000 |
+| 1,000 | 1,000 | 10,000 | 1,000,000 |
+| 1,000,000 | 1,000,000 | 20,000,000 | 1,000,000,000,000 |
 
 A reminder: log₂ n is the number of times you can halve n before you reach 1, about 10 for a thousand and about
 20 for a million. `sorted` also builds a new list, so it uses O(n) extra memory.
@@ -80,7 +80,7 @@ Four things to know about keys:
 - **Several rules at once: return a tuple.** Python compares tuples element by element: the first elements
   decide, and only when they are equal does it look at the second elements. So the key `(len(w), w)` sorts by
   length and settles ties between words of equal length alphabetically.
-- **One rule downwards, another upwards: negate the number.** `reverse=True` would turn round every rule in the
+- **One rule downward, another upward: negate the number.** `reverse=True` would turn round every rule in the
   tuple. To turn round only a numeric rule, negate it inside the key: `(-len(w), w)` puts the longest words
   first and still settles ties from a to z.
 
@@ -109,11 +109,11 @@ longest words first, and the word itself settles ties, alphabetically this time 
 
 Sorting is also a way to prepare data for a simpler algorithm. Many questions are about pairs of items: which
 two are closest, do any two clash. On unsorted data they need two nested loops, because any two items could be
-the pair. After sorting, the items that matter to each other are neighbours, and one pass over neighbours is
+the pair. After sorting, the items that matter to each other are neighbors, and one pass over neighbors is
 enough. The move has two parts:
 
 1. **Sort.** O(n log n).
-2. **One pass over neighbours.** O(n).
+2. **One pass over neighbors.** O(n).
 
 A worked example. *Return the smallest difference between any two values of `nums`, which has at least two
 values.*
@@ -121,20 +121,20 @@ values.*
 The slow way compares every pair: O(n²). The cost lesson counted those pairs: there are n × (n - 1) / 2 of
 them. Now think about the sorted order. The two closest values must end up next to each other: if a third value
 lay between them, it would be at least as close to each of them as they are to each other. So only the n - 1
-pairs of neighbours need a look.
+pairs of neighbors need a look.
 
 ```python
 def closest_gap(nums):
     ordered = sorted(nums)                              # 1. sort
     best = ordered[1] - ordered[0]
-    for i in range(2, len(ordered)):                    # 2. one pass over neighbours
+    for i in range(2, len(ordered)):                    # 2. one pass over neighbors
         best = min(best, ordered[i] - ordered[i - 1])
     return best
 ```
 
 On `[30, 5, 19, 12, 22]`, which sorts to `[5, 12, 19, 22, 30]`:
 
-| neighbours | gap | `best` afterwards |
+| neighbors | gap | `best` afterward |
 |---|---|---|
 | 5 and 12 | 7 | 7 |
 | 12 and 19 | 7 | 7 |
@@ -188,7 +188,7 @@ def closest_gap(nums):
 - [ ] O(n): there is only one loop :: The loop is O(n), but it is not the only work. Count the cost of the line before it as well.
 - [x] O(n log n): the sort costs more than the pass :: Right. `sorted` is O(n log n) and the loop is O(n). When two costs are added, the larger one is the total.
 - [ ] O(n² log n): a sort and a loop multiply :: Costs multiply when one piece of work is repeated inside another. Here the sort runs once and the loop runs after it, so the two costs are added.
-- [ ] O(n²): the closest pair can only be found by comparing all pairs :: That is the cost without sorting. In sorted order the two closest values are neighbours, so only n - 1 pairs are compared.
+- [ ] O(n²): the closest pair can only be found by comparing all pairs :: That is the cost without sorting. In sorted order the two closest values are neighbors, so only n - 1 pairs are compared.
 :::
 
 ## Binary search: halve the range
@@ -409,7 +409,7 @@ need to.
 
 ::: arrange
 A shop sells one of each item, and you have a fixed budget. Build the function that returns the largest number
-of items you can buy. It sorts first, then makes one pass, buying from the cheapest upwards.
+of items you can buy. It sorts first, then makes one pass, buying from the cheapest upward.
 
 ```python
 def most_items(prices, budget):
@@ -426,7 +426,7 @@ print(most_items([7, 2, 9, 3, 4], 10))
 :::
 
 ::: exercise lpy11 complete
-A binary search on a list that is sorted downwards. The loop is written for you. Fill in the two missing parts:
+A binary search on a list that is sorted downward. The loop is written for you. Fill in the two missing parts:
 the starting range, and the test that throws away a half.
 :::
 
@@ -445,7 +445,7 @@ O((n + m) log n) against O(n × m) for m scans. Sorting is a price paid once, an
 order is used many times.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think "sort first" when a question is about pairs or groups of items, the order of the input does not matter,
 and n is too large for comparing all pairs. The signals are "closest", "smallest difference", "overlap"

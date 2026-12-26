@@ -12,7 +12,7 @@ For embeddings z of shape (N, D):
 
 1. `per_dim_std(z) -> (D,)`: the standard deviation of each dimension over the batch
    (unbiased, i.e. z.std(dim=0)).
-2. `rankme(z, eps=1e-7) -> float`: the effective rank of z (no centring):
+2. `rankme(z, eps=1e-7) -> float`: the effective rank of z (no centering):
        s = singular values of z;  p_k = s_k / sum(s) + eps;  RankMe = exp(-sum_k p_k log p_k)
    It is about D for isotropic Gaussian data, about k for rank-k data, about 1 when collapsed.
 3. `mean_pairwise_cosine(z) -> float`: the mean cosine similarity over all ORDERED pairs

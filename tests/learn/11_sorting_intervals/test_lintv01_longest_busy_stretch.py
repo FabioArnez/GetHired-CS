@@ -81,7 +81,7 @@ def test_random_against_ticking():
 
 
 def test_large_times_need_a_sweep():
-    # 60 000 bookings with times up to about 10^12: ticking off units of time is out of the question
+    # 60,000 bookings with times up to about 10^12: ticking off units of time is out of the question
     n = 60_000
     step = 10**7
     bookings = [[k * step, k * step + step + 5] for k in range(n)]  # each overlaps the next: one long stretch

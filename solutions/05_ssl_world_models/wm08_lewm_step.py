@@ -106,7 +106,7 @@ def lewm_loss(
 # Notes
 # -----
 # * Why LeWM can drop the EMA and the stop-gradient: with gradients flowing into the targets,
-#   the prediction loss alone is minimised by collapse (emb = constant -> pred_loss = 0).
+#   the prediction loss alone is minimized by collapse (emb = constant -> pred_loss = 0).
 #   SIGReg makes that solution expensive: a constant (or low-rank, or shrunken) batch of
 #   embeddings has a statistic that grows like B (wm03), so the optimum must keep each time
 #   step's embeddings spread like N(0, I). Anti-collapse is now a property of the LOSS, not of

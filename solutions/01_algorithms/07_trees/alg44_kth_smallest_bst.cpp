@@ -22,8 +22,8 @@ int kth_smallest(TreeNode* root, int k) {
 // Notes
 // -----
 // Complexity: O(h + k) time, O(h) extra space.
-// * top() on an empty stack is undefined behaviour. It cannot happen here because k is at most the number of nodes; if
-//   the caller may be wrong, loop while (node || !path.empty()) and throw out_of_range afterwards.
+// * top() on an empty stack is undefined behavior. It cannot happen here because k is at most the number of nodes; if
+//   the caller may be wrong, loop while (node || !path.empty()) and throw out_of_range afterward.
 // * k is passed by value, so counting it down does not change the caller's variable.
 // * std::stack uses a deque inside. stack<TreeNode*, vector<TreeNode*>> is often a little faster.
 // * The same loop, cut into hasNext and next with the stack as a member, is a BST iterator. std::map walks its keys in

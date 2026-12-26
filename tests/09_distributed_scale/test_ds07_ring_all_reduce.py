@@ -42,7 +42,7 @@ def check_ring_phase(log, n, sizes, what, first_step=0):
     for msg in log:
         assert msg.dst == (msg.src + 1) % n, (
             f"{what}, N={n}: {msg} goes from worker {msg.src} to worker {msg.dst}; in a ring, worker w only "
-            f"sends to its right neighbour (w + 1) % N"
+            f"sends to its right neighbor (w + 1) % N"
         )
         assert 0 <= msg.chunk < n, f"{what}, N={n}: {msg} has chunk index outside 0..N-1"
         assert msg.numel == sizes[msg.chunk], (

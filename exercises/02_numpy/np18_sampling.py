@@ -3,7 +3,7 @@
 Skills: uniforms to other distributions, cumsum + searchsorted, Gumbel-max    Similar: Devroye, Non-Uniform Random Variates
 Why it matters: sampling sits under every generative model, every RL policy and every Monte Carlo
 estimate. "Sample from a categorical / a Gaussian using only uniforms" is a common quick question,
-and Gumbel-max leads straight into Gumbel-softmax, top-k sampling and reparameterisation.
+and Gumbel-max leads straight into Gumbel-softmax, top-k sampling and reparameterization.
 
 Problem
 -------
@@ -35,7 +35,7 @@ Examples
 
 Aim for
 -------
-Vectorised: no Python loop over samples. Know which uniform endpoint each formula can hit.
+Vectorized: no Python loop over samples. Know which uniform endpoint each formula can hit.
 """
 
 from __future__ import annotations

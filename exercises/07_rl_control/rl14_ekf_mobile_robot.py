@@ -1,8 +1,8 @@
 """rl14 · Extended Kalman Filter for a Mobile Robot  (hard · 40 min)
 
-Skills: EKF localisation, analytic Jacobians, angle wrapping     Similar: Probabilistic Robotics ch. 7 (EKF localisation)
+Skills: EKF localization, analytic Jacobians, angle wrapping     Similar: Probabilistic Robotics ch. 7 (EKF localization)
 Why it matters: "filtering" is one of the topics of the robotics quiz reported for a Google DeepMind
-robotics research-engineer loop (Glassdoor candidate report), and EKF localisation against known
+robotics research-engineer loop (Glassdoor candidate report), and EKF localization against known
 landmarks is the canonical way to probe it; it is equally fair game for other
 robotics roles. Interviewers check that you can derive the
 Jacobians, use them in the right place, and handle angles (the classic bug that makes a real robot
@@ -10,7 +10,7 @@ spin when a landmark crosses +-180 deg behind it). Builds on rl09 (linear Kalman
 
 Problem
 -------
-State s = (x, y, theta): position in metres and heading in radians (0 = facing +x, counter-clockwise
+State s = (x, y, theta): position in meters and heading in radians (0 = facing +x, counterclockwise
 positive). Control u = (v, w): forward speed (m/s) and turn rate (rad/s), held for dt seconds.
 Landmarks are known points, an array of shape (K, 2), K >= 1. Every angle you return (theta,
 bearings, wrapped innovations) lies in [-pi, pi]. NumPy only.
@@ -37,7 +37,7 @@ bearings, wrapped innovations) lies in [-pi, pi]. NumPy only.
    - `predict(u, dt) -> x`:  F = motion_jacobian at the CURRENT estimate (before moving it), then
          x <- motion_model(x, u, dt),   P <- F P F^T + Q
    - `update(z) -> x`, with z (K, 2) the measured (range, bearing) of every landmark. Do ONE batch
-     update of all K landmarks, linearised at the current (predicted) x:
+     update of all K landmarks, linearized at the current (predicted) x:
          y = z.ravel() - measurement_model(x, landmarks).ravel(),  then wrap every bearing entry of y
          H = measurement_jacobian(x, landmarks),   R_all = block-diag(R, R, ..., R)   (2K, 2K)
          S = H P H^T + R_all,   K = P H^T S^-1   (use np.linalg.solve, not inv)
@@ -60,7 +60,7 @@ Shapes
 
 Aim for
 -------
-Closed-form Jacobians, vectorised over landmarks (no Python loop over K). Say out loud where each
+Closed-form Jacobians, vectorized over landmarks (no Python loop over K). Say out loud where each
 Jacobian is evaluated and why every angle difference is wrapped. Cost per update is O(K^3) for the
 solve with S; fine for a handful of landmarks.
 """

@@ -99,12 +99,12 @@ def test_resume_reproduces_uninterrupted_run(tmp_path):
     torch.rand(100)  # consume some randomness
     step = m.load_checkpoint(path, model_c, opt_c)
     assert step == 5, f"load_checkpoint must return the saved step, got {step}"
-    assert opt_c.state_dict()["state"], "the optimiser state (Adam moments) was not restored"
+    assert opt_c.state_dict()["state"], "the optimizer state (Adam moments) was not restored"
     m.train_steps(model_c, opt_c, x, y, n_steps=5)
 
     for (name, p), q in zip(model_c.named_parameters(), model_a.parameters()):
         assert torch.equal(p, q), (
-            f"{name}: resumed run differs from the uninterrupted one. Missing optimiser state or torch RNG state?"
+            f"{name}: resumed run differs from the uninterrupted one. Missing optimizer state or torch RNG state?"
         )
 
 

@@ -2,7 +2,7 @@
 
 Pattern: 1-D DP over prefixes (feasibility)                      Similar: LeetCode 139
 Why it matters: a feasibility DP ("can the prefix be built?") where the naive recursion is
-exponential on innocent-looking inputs. The same prefix lattice is what subword tokenisers
+exponential on innocent-looking inputs. The same prefix lattice is what subword tokenizers
 search when they segment text into vocabulary pieces.
 
 Problem
@@ -25,7 +25,7 @@ Constraints
 Aim for
 -------
 O(n * L) substring checks, where n = len(s) and L = the longest word length (or O(n^2) if
-you try every split point). The tests include inputs where recursion without memoisation
+you try every split point). The tests include inputs where recursion without memoization
 never finishes.
 """
 
@@ -72,7 +72,7 @@ def word_break(s: str, words: list[str]) -> bool:
 #
 # Why the naive recursion explodes: on s = "aaaa...ab" with words {"a", "aa", "aaa"} it
 #   tries every composition of the a's (Fibonacci-many, like alg67) before failing on "b".
-#   Memoising `can(i)` (the suffix s[i:] can be split) fixes it: n states, O(L) work each.
+#   Memoizing `can(i)` (the suffix s[i:] can be split) fixes it: n states, O(L) work each.
 #
 # Complexity: O(n * L) iterations, each doing a slice + hash of length <= L, so O(n * L^2)
 #   character work in the worst case; O(n + total word length) memory.
@@ -90,6 +90,6 @@ def word_break(s: str, words: list[str]) -> bool:
 #   * Many long words?  Walk a trie (alg78) forward from each reachable position i: every trie
 #     node that marks a word end at position j sets ok[j]. No slicing, no hashing.
 #   * Best segmentation instead of any?  Replace `or` by max/min over scores: this is the
-#     Viterbi-style search a unigram subword tokeniser runs over the same lattice.
+#     Viterbi-style search a unigram subword tokenizer runs over the same lattice.
 # Related: alg67 (counting over prefixes), alg78 (trie).
 # <<< HIDE

@@ -1,8 +1,8 @@
 # Track 03 · PyTorch basics
 
 The PyTorch you must be able to write from a blank file, quickly and without looking things up:
-tensors and their memory layout, autograd, `nn.Module`, the training loop, optimisers, losses and
-normalisation layers. Almost every ML-lab coding round (LLM labs, world-model / JEPA labs, robotics,
+tensors and their memory layout, autograd, `nn.Module`, the training loop, optimizers, losses and
+normalization layers. Almost every ML-lab coding round (LLM labs, world-model / JEPA labs, robotics,
 safety teams) assumes this layer is automatic, so that the interview can be about the model on top.
 
 ```bash
@@ -23,7 +23,7 @@ out loud while you code; interviewers listen for it.
 |---|---|
 | `torch.tensor(data, dtype=, device=)` | Always **copies**. Infers dtype: Python ints -> `int64`, floats -> `float32`, bools -> `bool`. `torch.tensor([])` is `float32`: pass `dtype=torch.long` for ids. |
 | `torch.as_tensor(x)` / `torch.from_numpy(a)` | **Share memory** with a NumPy array when possible (no copy). A float64 array stays float64. |
-| `torch.zeros / ones / full / empty(shape, dtype=, device=)` | `empty` is uninitialised memory: never read it before writing. |
+| `torch.zeros / ones / full / empty(shape, dtype=, device=)` | `empty` is uninitialized memory: never read it before writing. |
 | `torch.arange(n)`, `torch.linspace(a, b, n)` | `arange` of ints is `int64`; `arange(0., n)` is float. |
 | `torch.randn / rand / randint(low, high, shape, generator=g)` | Pass a `torch.Generator().manual_seed(s)` for local reproducibility. |
 | `torch.zeros_like(x)`, `x.new_zeros(shape)`, `x.new_tensor(data)` | Inherit dtype **and** device from `x`: the easy way to stay device-agnostic. |
@@ -42,7 +42,7 @@ out loud while you code; interviewers listen for it.
   (`long_tensor.mul_(0.5)` fails).
 * One op, one device: every operand must be on the same device. Get a model's device with
   `next(model.parameters()).device`.
-* `x.item()` (one element -> Python number) and `x.tolist()` copy to the host; on GPU they synchronise.
+* `x.item()` (one element -> Python number) and `x.tolist()` copy to the host; on GPU they synchronize.
   `x.numpy()` needs a CPU tensor without grad: `x.detach().cpu().numpy()`.
 
 ## 3. Broadcasting
@@ -98,7 +98,7 @@ In-place ops end in `_` (`add_`, `mul_`, `clamp_`, `zero_`), plus `x += ...`, `x
 `out=`. They save memory but interact with autograd:
 
 * A **leaf that requires grad** cannot be modified in place outside `torch.no_grad()` (that is why
-  optimisers wrap `step` in `no_grad`, and why `nn.init.*` functions use it internally).
+  optimizers wrap `step` in `no_grad`, and why `nn.init.*` functions use it internally).
 * Autograd saves some inputs/outputs for the backward pass and tracks a **version counter**. Modifying a
   saved tensor in place makes backward fail ("... modified by an inplace operation"). Typical culprits:
   `x.relu_()` / `ReLU(inplace=True)` on a tensor that is needed later, `h[:, 0] = ...` on an activation.
@@ -127,7 +127,7 @@ In-place ops end in `_` (`add_`, `mul_`, `clamp_`, `zero_`), plus `x += ...`, `x
 | `with torch.no_grad():` | nothing inside is recorded; outputs have `requires_grad=False` |
 | `with torch.inference_mode():` | like `no_grad`, faster; its tensors can never enter autograd later |
 | `p.requires_grad_(False)` | freeze a parameter: no grad computed for it (pt11) |
-| `model.eval()` | **not** an autograd switch: changes Dropout/BatchNorm behaviour only |
+| `model.eval()` | **not** an autograd switch: changes Dropout/BatchNorm behavior only |
 
 * Custom gradients: subclass `torch.autograd.Function` with static `forward(ctx, ...)` and
   `backward(ctx, grad_out)`, call via `.apply` (pt05). Check true gradients with
@@ -158,15 +158,15 @@ class Block(nn.Module):
   dotted paths, matching `state_dict()` keys.
 * `state_dict()` returns references to live tensors; copy with `{k: v.detach().clone() ...}` to snapshot.
   `load_state_dict(sd, strict=True)` checks key names and shapes.
-* Initialisation: `nn.Linear` uses U(-1/sqrt(fan_in), 1/sqrt(fan_in)) for weight and bias (pt06);
-  re-initialise with `model.apply(fn)` or `nn.init.*_` under the hood of `reset_parameters()`.
+* Initialization: `nn.Linear` uses U(-1/sqrt(fan_in), 1/sqrt(fan_in)) for weight and bias (pt06);
+  re-initialize with `model.apply(fn)` or `nn.init.*_` under the hood of `reset_parameters()`.
 * Hooks: `register_forward_hook(fn)` returns a handle; always `handle.remove()` (pt14).
 
 ## 9. The canonical training loop
 
 ```python
 device = "cuda" if torch.cuda.is_available() else "cpu"
-model = Model().to(device)                               # move the model BEFORE building the optimiser
+model = Model().to(device)                               # move the model BEFORE building the optimizer
 opt = torch.optim.AdamW(param_groups, lr=3e-4, weight_decay=0.1)          # pt09, pt11
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)                 # pt10
 
@@ -181,7 +181,7 @@ for epoch in range(epochs):
         loss.backward()                                  # 4. backward
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)   # optional, between backward and step
         opt.step()                                       # 5. update
-        sched.step()                                     # per optimiser step, after it
+        sched.step()                                     # per optimizer step, after it
         running += loss.item() * x.shape[0]              # .item(): never accumulate the tensor
         seen += x.shape[0]                               # epoch loss = running / seen (pt07)
 
@@ -216,7 +216,7 @@ batch; shapes printed once; `model.training` is what you think it is.
 | `The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 1` | Broadcasting failed. | Align shapes from the right; add `unsqueeze` / `keepdim=True`. |
 | `view size is not compatible with input tensor's size and stride ... Use .reshape(...) instead` | `view` on a non-contiguous tensor (after `transpose`/`permute`). | `reshape`, or `.contiguous().view(...)`. |
 | `shape '[4, 2]' is invalid for input of size 6` | Element count mismatch in `view`/`reshape`. | Recompute the target shape; use `-1` for one dim. |
-| `a leaf Variable that requires grad is being used in an in-place operation` | In-place update of a parameter outside `no_grad` (hand-written optimiser, manual init). | Wrap in `with torch.no_grad():`. |
+| `a leaf Variable that requires grad is being used in an in-place operation` | In-place update of a parameter outside `no_grad` (hand-written optimizer, manual init). | Wrap in `with torch.no_grad():`. |
 | `one of the variables needed for gradient computation has been modified by an inplace operation: [...] is at version 1; expected version 0` | You modified a tensor autograd saved (`relu_`, `x[...] = `, `+=` on an activation). | Use the out-of-place op; `clone()` before editing. |
 | `Trying to backward through the graph a second time (or directly access saved tensors after they have already been freed)` | Second `backward` on the same graph, or a tensor from the previous step still attached (e.g. a buffer or RNN hidden state updated with grad). | Recompute the forward; `detach()` carried state; update buffers under `no_grad`; `retain_graph=True` only if you really need it. |
 | `element 0 of tensors does not require grad and does not have a grad_fn` | Backward from something outside the graph: computed under `no_grad`, detached, or `.item()`ed and rewrapped; or all params frozen. | Check `requires_grad` along the path; remove the stray `no_grad`/`detach`. |
@@ -238,21 +238,21 @@ batch; shapes printed once; `model.training` is what you think it is.
 
 ## 12. Exercises
 
-| ID | Title | Level | Min | You practise |
+| ID | Title | Level | Min | You practice |
 |---|---|---|---|---|
 | pt01 | Tensor Basics: dtype, device, view vs reshape | easy | 15 | storage and strides, contiguity, dtype conversion, counting parameters |
 | pt02 | Reshape Gymnastics: Heads and Patches | medium | 20 | split/merge attention heads, MAE-style patchify / unpatchify |
 | pt03 | gather, scatter_add, masked_fill, topk | medium | 20 | per-token log-probs, bincount, top-k filtering, segment means |
 | pt04 | Autograd Mechanics | medium | 20 | `autograd.grad`, stop-gradient, straight-through, saliency, second derivatives |
-| pt05 | Custom autograd.Function: Straight-Through Estimator and Gradient Reversal | medium | 25 | `ctx.save_for_backward`, STE fake quantisation, gradient reversal |
+| pt05 | Custom autograd.Function: Straight-Through Estimator and Gradient Reversal | medium | 25 | `ctx.save_for_backward`, STE fake quantization, gradient reversal |
 | pt06 | Writing nn.Modules: Linear and MLP | easy | 20 | Parameters, buffers, default init, `ModuleList` / `Sequential` |
 | pt07 | The Canonical Training Loop | easy | 25 | `train()`/`eval()`, `no_grad`, sample-weighted metrics, `fit` |
 | pt08 | Dataset, DataLoader and a Padding collate_fn | medium | 25 | map-style datasets, padding + masks, masked pooling |
-| pt09 | Optimisers from Scratch: SGD with Momentum, Adam, AdamW | medium | 30 | `Optimizer` API, bias correction, decoupled weight decay |
+| pt09 | Optimizers from Scratch: SGD with Momentum, Adam, AdamW | medium | 30 | `Optimizer` API, bias correction, decoupled weight decay |
 | pt10 | Warm-up + Cosine Schedule and Gradient Clipping | medium | 20 | `LambdaLR`, global-norm clipping |
 | pt11 | Parameter Groups: No-Decay Sets, LR Multipliers, Freezing | medium | 20 | no-decay rules, layer-wise LR, freezing by name |
 | pt12 | Losses from Scratch | medium | 30 | CE with smoothing / ignore_index, stable BCE, focal loss, KL direction |
-| pt13 | Normalisation Layers: LayerNorm, RMSNorm, BatchNorm1d | medium | 30 | reductions, running statistics, train/eval behaviour |
+| pt13 | Normalization Layers: LayerNorm, RMSNorm, BatchNorm1d | medium | 30 | reductions, running statistics, train/eval behavior |
 | pt14 | Forward Hooks: Capturing Intermediate Features | easy | 20 | hooks as a context manager, features for OoD detection |
 | pt15 | Gradient Accumulation, Checkpoints and Reproducibility | medium | 25 | loss scaling, exact resume, RNG state |
 | pt16 | Conv2d via unfold | medium | 25 | im2col, convolution as matmul, groups |

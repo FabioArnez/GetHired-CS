@@ -12,7 +12,7 @@ int knight_moves(int n, pair<int, int> start, pair<int, int> goal) {
         auto [r, c] = waiting.front();
         waiting.pop();
         if (pair{r, c} == goal) break;  // the first time the goal leaves the queue, its distance is final
-        for (auto [dr, dc] : jumps) {   // the rule that makes the neighbours
+        for (auto [dr, dc] : jumps) {   // the rule that makes the neighbors
             int nr = r + dr, nc = c + dc;
             if (nr >= 0 && nr < n && nc >= 0 && nc < n && dist[nr][nc] == -1) {
                 dist[nr][nc] = dist[r][c] + 1;

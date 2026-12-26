@@ -29,5 +29,5 @@ long long find_kth_largest(const vector<long long>& nums, int k) {
 // * There is no "replace the top" operation, so it is pop, then push. pop returns nothing: read top() first.
 // * The library versions: nth_element(first, first + k - 1, last, greater<>()) is a quickselect, O(n) on average;
 //   partial_sort is O(n log k). Both reorder the range, so with a const input they need a copy, O(n) memory.
-// * top() on an empty queue is undefined behaviour. Here 1 <= k <= n, so the heap is never empty at the end.
+// * top() on an empty queue is undefined behavior. Here 1 <= k <= n, so the heap is never empty at the end.
 // <<< HIDE

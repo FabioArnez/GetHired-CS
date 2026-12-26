@@ -643,13 +643,13 @@ int edit_distance(const string& a, const string& b) {
 int knapsack_01(const vector<int>& weights, const vector<int>& values, int capacity) {
     vector<int> dp(capacity + 1);
     for (size_t i = 0; i < weights.size(); ++i)
-        for (int c = capacity; c >= weights[i]; --c)  // BACKWARDS: each item used at most once
+        for (int c = capacity; c >= weights[i]; --c)  // BACKWARD: each item used at most once
             dp[c] = max(dp[c], dp[c - weights[i]] + values[i]);
     return dp[capacity];
 }
 
 
-int min_coins(const vector<int>& coins, int amount) {  // unbounded: forwards
+int min_coins(const vector<int>& coins, int amount) {  // unbounded: forward
     const int NONE = amount + 1;               // more than any answer, and NONE + 1 does not overflow
     vector<int> dp(amount + 1, NONE);
     dp[0] = 0;
@@ -691,10 +691,10 @@ bool word_break(const string& s, const vector<string>& words) {
 }
 
 
-int count_palindromic_substrings(const string& s) {  // expand around the 2n - 1 centres: O(n^2) time, O(1) space
+int count_palindromic_substrings(const string& s) {  // expand around the 2n - 1 centers: O(n^2) time, O(1) space
     int n = s.size(), count = 0;
-    for (int centre = 0; centre < 2 * n - 1; ++centre)  // odd-length centre: lo == hi; even-length: hi == lo + 1
-        for (int lo = centre / 2, hi = (centre + 1) / 2; lo >= 0 && hi < n && s[lo] == s[hi]; --lo, ++hi)
+    for (int center = 0; center < 2 * n - 1; ++center)  // odd-length center: lo == hi; even-length: hi == lo + 1
+        for (int lo = center / 2, hi = (center + 1) / 2; lo >= 0 && hi < n && s[lo] == s[hi]; --lo, ++hi)
             ++count;                           // s[lo..hi] is a palindrome; track the longest here too
     return count;
 }

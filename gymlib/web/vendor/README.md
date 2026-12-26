@@ -1,15 +1,15 @@
 # Vendored front-end libraries
 
 The GUI (`python gym.py gui`) loads these local copies, so it works offline. They were downloaded unmodified on
-2026-09-30 (the C++ and Rust modes and the `simple` add-on on 2026-12-25). Every library is MIT-licensed; its licence text is included next to it.
+2026-09-30 (the C++ and Rust modes and the `simple` add-on on 2026-12-25). Every library is MIT-licensed; its license text is included next to it.
 
-| Library | Version | Source | Licence |
+| Library | Version | Source | License |
 |---|---|---|---|
 | CodeMirror (editor, Python, C-like and Rust modes, `matchbrackets`, `foldcode` and `simple` add-ons, `material-darker` theme) | 5.65.16 | https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/ | MIT, `codemirror/LICENSE` |
 | marked (Markdown rendering) | 4.3.0 | https://cdnjs.cloudflare.com/ajax/libs/marked/4.3.0/ | MIT, `marked/LICENSE.md` |
-| KaTeX (maths rendering, `auto-render`, WOFF2 fonts only) | 0.16.9 | https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/ | MIT, `katex/LICENSE` |
+| KaTeX (math rendering, `auto-render`, WOFF2 fonts only) | 0.16.9 | https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/ | MIT, `katex/LICENSE` |
 
-Licence texts come from the same versions on npm (via jsdelivr). To upgrade a library, download the new files to the
+License texts come from the same versions on npm (via jsdelivr). To upgrade a library, download the new files to the
 same paths (or update the paths in `gymlib/web/index.html`), refresh this table, and check the page.
 
 ## Files (size in bytes, first 16 hex digits of SHA-256)

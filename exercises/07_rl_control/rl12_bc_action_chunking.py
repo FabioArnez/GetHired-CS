@@ -1,4 +1,4 @@
-"""rl12 · Behaviour Cloning with Action Chunking  (medium · 30 min)
+"""rl12 · Behavior Cloning with Action Chunking  (medium · 30 min)
 
 Skills: windowing with padding masks, masked losses, temporal ensembling     Similar: ACT (ALOHA), Diffusion Policy
 Why it matters: modern robot-learning policies (ACT, Diffusion Policy, pi0, OpenVLA-OFT) predict a
@@ -23,7 +23,7 @@ step t is the LAST step of its episode (the end of the data also ends an episode
    chunk s (predicted at time s) proposes chunks[s, j] for time s + j. The executed action at time t
    averages every proposal for t, from the chunks s = max(0, t - H + 1), ..., t, with weights
        w_i = exp(-k * i),   i = 0 for the OLDEST contributing chunk, 1 for the next, ...
-   normalised to sum to 1 (ACT's convention: k > 0 favours older predictions, k = 0 is a plain mean).
+   normalized to sum to 1 (ACT's convention: k > 0 favors older predictions, k = 0 is a plain mean).
 4. `fit_chunk_policy(obs, actions, dones, horizon, steps=300, lr=1e-2, seed=0) -> ChunkPolicy`:
    torch.manual_seed(seed); build chunks and mask; create `ChunkPolicy(obs_dim, act_dim, horizon)`
    (given); train it full-batch with Adam(lr) on masked_l1_loss(policy(obs), chunks, mask).

@@ -62,7 +62,7 @@ def _per_rank(rank, world_size, xs, ys):
 
 def _single_process(xs, ys, grad_scale=1.0):
     """Reference: one process, full batch. grad_scale=WORLD emulates summing instead of averaging."""
-    torch.manual_seed(100)  # rank 0's initialisation
+    torch.manual_seed(100)  # rank 0's initialization
     ref = _Net()
     init = {k: v.clone() for k, v in ref.state_dict().items()}
     opt = torch.optim.SGD(ref.parameters(), lr=LR, momentum=0.9)

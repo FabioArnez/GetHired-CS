@@ -34,7 +34,7 @@ print(read)
 ## What is computed again
 
 Writing n tokens in this way, starting from a single one, sends 1 + 2 + ... + n = n * (n + 1) / 2 tokens through the
-model. For n = 1000 that is 500 500 tokens for 1000 results, and twice the length means four times the work.
+model. For n = 1000 that is 500,500 tokens for 1000 results, and twice the length means four times the work.
 
 Most of it is repetition. In attention every token has a **query** (what it looks for), a **key** (what it is found by) and
 a **value** (what it hands over). In a model that writes, nobody looks ahead: the query at place i is compared only with
@@ -102,8 +102,8 @@ For 1000 tokens, written one by one:
 
 | | tokens sent through the model | comparisons of a query with a key, per head and layer |
 |---|---|---|
-| the whole text each time | 500 500 | 167 167 000 |
-| with a cache | 1000 | 500 500 |
+| the whole text each time | 500,500 | 167,167,000 |
+| with a cache | 1000 | 500,500 |
 
 A step is cheap now, but its cost still grows with the text: the 900th token compares its query with 900 keys, and all of
 them have to be read from memory.
@@ -193,7 +193,7 @@ A cache trades time for memory, and it is a lot of memory. Build the number up, 
 |---|---|
 | one token, one head: a key and a value | 2 * 64 = 128 numbers |
 | all 16 heads | 2048 numbers |
-| all 24 layers | 49 152 numbers |
+| all 24 layers | 49,152 numbers |
 | at 2 bytes per number | about 98 KB for every token |
 | a text of 8000 tokens | 0.79 GB |
 | 32 such texts at the same time | 25 GB |
@@ -230,7 +230,7 @@ head for keys, values     0  0  0  1  1  1         2 groups of 3
 ```
 
 Every query head still asks its own question and gets its own shares. It only looks into a store that it shares with its
-neighbours. The two extremes have names:
+neighbors. The two extremes have names:
 
 - As many key-value heads as query heads: ordinary **multi-head attention**.
 - One for all query heads: **multi-query attention**, the smallest cache.
@@ -316,7 +316,7 @@ result of all others in the first layer, and so their keys and values in every l
 computed again.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of a cache whenever a program reads a growing list again from the start: ask which results a new item can change, and
 keep the rest. It does not help in training, where the whole text is known and all places are computed at once.

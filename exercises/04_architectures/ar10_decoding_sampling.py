@@ -59,7 +59,7 @@ Aim for
 -------
 No Python loops over the batch or the vocabulary (the loop over new tokens in generate is expected).
 Say out loud why you filter with -inf on the logits instead of zeroing probabilities: the softmax
-after the filter renormalises the surviving tokens for free.
+after the filter renormalizes the surviving tokens for free.
 """
 
 from __future__ import annotations

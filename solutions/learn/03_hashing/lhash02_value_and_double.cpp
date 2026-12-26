@@ -27,5 +27,5 @@ optional<vector<int>> value_and_double(const vector<int>& nums) {
 //   key with the position 0 when it is missing.
 // * `if (auto it = ...; condition)` keeps `it` inside the if, so the name can be used again.
 // * 2 * x fits in an int up to about 1.07 * 10^9. Without that limit, use long long for the key.
-// * x / 2 rounds towards zero: 7 / 2 is 3 and -7 / 2 is -3. The test for even numbers makes that harmless.
+// * x / 2 rounds toward zero: 7 / 2 is 3 and -7 / 2 is -3. The test for even numbers makes that harmless.
 // <<< HIDE

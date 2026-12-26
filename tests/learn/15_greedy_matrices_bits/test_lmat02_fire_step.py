@@ -6,7 +6,7 @@ m = load_for(__file__)
 
 
 def brute(forest):
-    """Decide every cell on its own from the old grid: it burns if it burnt, or if it is a tree next to a fire."""
+    """Decide every cell on its own from the old grid: it burns if it burned, or if it is a tree next to a fire."""
     rows = len(forest)
     out = []
     for r in range(rows):
@@ -72,7 +72,7 @@ def test_fire_does_not_jump_across_the_grid():
     check(["FT.", "...", "T.T"])
 
 
-def test_diagonal_neighbours_do_not_count():
+def test_diagonal_neighbors_do_not_count():
     check(["F.", ".T"])
     check([".T", "F."])
     check(["T.T", ".F.", "T.T"])

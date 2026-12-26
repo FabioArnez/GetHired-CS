@@ -1,7 +1,7 @@
-"""ar18 · Byte-Pair Encoding Tokeniser  (medium · 35 min)
+"""ar18 · Byte-Pair Encoding Tokenizer  (medium · 35 min)
 
-Skills: counting with dicts, careful list rewriting, UTF-8 bytes vs characters    Similar: minbpe, GPT-2 tokeniser
-Why it matters: every LLM starts with a tokeniser, and many of its quirks (arithmetic, spelling, cost of
+Skills: counting with dicts, careful list rewriting, UTF-8 bytes vs characters    Similar: minbpe, GPT-2 tokenizer
+Why it matters: every LLM starts with a tokenizer, and many of its quirks (arithmetic, spelling, cost of
 non-English text, glitch tokens) come from BPE. Writing a byte-level BPE from scratch is a common live
 exercise because it is short, stateful and easy to get subtly wrong (overlaps, merge order, ties).
 
@@ -50,7 +50,7 @@ Examples
 Aim for
 -------
 Correctness first: training O(num_merges * n) with a full recount per merge is fine here. Be ready to
-say how production tokenisers make training and encoding fast (see the Notes).
+say how production tokenizers make training and encoding fast (see the Notes).
 """
 
 from __future__ import annotations

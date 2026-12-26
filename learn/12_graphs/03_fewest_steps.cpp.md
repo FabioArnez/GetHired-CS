@@ -12,7 +12,7 @@ map<char, int> distances(const map<char, vector<char>>& adj, char start) {
         char node = waiting.front();  // 2. take a node from the front
         waiting.pop();
         for (char nb : adj.at(node)) {
-            if (!dist.contains(nb)) {  // 3. a neighbour without a distance
+            if (!dist.contains(nb)) {  // 3. a neighbor without a distance
                 dist[nb] = dist[node] + 1;
                 waiting.push(nb);
             }

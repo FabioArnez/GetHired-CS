@@ -5,7 +5,7 @@ Kind: write it yourself.
 
 Problem
 -------
-A climb is a stretch of neighbouring positions in which every value is strictly larger than the value just
+A climb is a stretch of neighboring positions in which every value is strictly larger than the value just
 before it. A single value on its own is a climb of length 1.
 
 Return the length of the longest climb in `nums`. Return 0 for an empty list.

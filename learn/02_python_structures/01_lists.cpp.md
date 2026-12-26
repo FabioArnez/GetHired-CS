@@ -16,7 +16,7 @@ int main() {
 
 | Python | C++ | cost |
 |---|---|---|
-| `nums.append(x)` | `v.push_back(x)` | O(1), amortised |
+| `nums.append(x)` | `v.push_back(x)` | O(1), amortized |
 | `x = nums.pop()` | `x = v.back(); v.pop_back();` | O(1) |
 | `nums.insert(0, x)`, `nums.pop(0)` | `v.insert(v.begin(), x)`, `v.erase(v.begin())` | O(n) |
 | `x in nums` | `find(v.begin(), v.end(), x) != v.end()` | O(n) |
@@ -31,7 +31,7 @@ erase_if(nums, [](int x) { return x == 2; });  // C++20, O(n) for all of them to
 
 Three things to know:
 
-- `v[i]` does not check the index. `v[-1]` is not the last element but undefined behaviour. The last element is
+- `v[i]` does not check the index. `v[-1]` is not the last element but undefined behavior. The last element is
   `v.back()`, and `v.at(i)` checks and throws `out_of_range`.
 - When the block is full, `push_back` moves all elements to a new one. Every reference, pointer and iterator into the
   vector is invalid from then on. Keep an index instead, or `reserve` enough room first.

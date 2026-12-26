@@ -1,6 +1,6 @@
 """lmod07 · One Step of Adagrad  (easy · 8 min)
 
-Lesson: What an optimiser does with a gradient (learn/19_training)
+Lesson: What an optimizer does with a gradient (learn/19_training)
 Kind: complete the missing lines.
 
 Problem

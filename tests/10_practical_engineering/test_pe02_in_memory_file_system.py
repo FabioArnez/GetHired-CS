@@ -87,7 +87,7 @@ def test_level1_mkdir_creates_parents_and_is_idempotent():
     assert fs.ls("/x") == ["w", "y"]
 
 
-def test_level1_path_normalisation():
+def test_level1_path_normalization():
     fs = m.FileSystem()
     fs.mkdir("//a///b/")
     assert fs.ls("/") == ["a"], "'//a///b/' means '/a/b'"

@@ -22,7 +22,7 @@ Problem
      * `patch_embed`: PatchEmbed(patch_size, in_chans, d_model)
      * `cls_token`: nn.Parameter (1, 1, d_model)
      * `pos_embed`: nn.Parameter (1, N + 1, d_model), learned (one row per patch plus one for CLS);
-       initialise cls_token and pos_embed with small random values (e.g. trunc_normal_, std 0.02)
+       initialize cls_token and pos_embed with small random values (e.g. trunc_normal_, std 0.02)
      * `blocks`: nn.ModuleList of `depth` pre-LN encoder blocks. You may use
        nn.TransformerEncoderLayer(d_model, n_heads, dim_feedforward=int(mlp_ratio * d_model),
        dropout=dropout, activation="gelu", batch_first=True, norm_first=True)
@@ -133,7 +133,7 @@ class ViT(nn.Module):
             )
             for _ in range(depth)
         )
-        self.norm = nn.LayerNorm(d_model)  # pre-LN blocks leave the residual stream un-normalised
+        self.norm = nn.LayerNorm(d_model)  # pre-LN blocks leave the residual stream un-normalized
         self.head = nn.Linear(d_model, n_classes)
         # === STUB
         # # TODO: create (the tests use these names)
@@ -173,7 +173,7 @@ class ViT(nn.Module):
 # * Why ViTs need lots of data or self-supervision: they have almost no image prior. A CNN hard-codes
 #   locality and translation equivariance; a ViT only has them at the patch level and must learn the
 #   rest (even the 2D layout: pos_embed is learned). Trained from scratch on ImageNet-1k they lag
-#   ResNets unless heavily regularised and augmented (DeiT); with JFT-300M-scale data they win.
+#   ResNets unless heavily regularized and augmented (DeiT); with JFT-300M-scale data they win.
 #   Self-supervised pre-training supplies the missing signal without labels:
 #     - DINO: self-distillation between a student and an EMA teacher on different crops; CLS features
 #       become excellent for k-NN and the attention maps segment objects.

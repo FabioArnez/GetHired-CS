@@ -9,7 +9,7 @@ An attention layer with `heads` heads makes its keys with one table of weights, 
 (heads * head_size, width). Head h owns the rows h * head_size to (h + 1) * head_size - 1: they turn a token of `width`
 numbers into the key of that head, which has `head_size` numbers.
 
-To make the KV cache smaller, neighbouring heads are going to share one key: the heads are divided into `groups` groups of
+To make the KV cache smaller, neighboring heads are going to share one key: the heads are divided into `groups` groups of
 equal size, the first group being the first heads, and so on. The new table starts as the average of the old ones: for each
 group, the weights of its heads are averaged, row by row (first row with first row, second row with second row).
 

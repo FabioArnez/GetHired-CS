@@ -14,7 +14,7 @@ z0, goal: (B, 2); center: (2,); radius: float.
 Given helpers (below): `rollout_states`; `task_cost` = terminal distance^2 + 0.05 * sum ||a_t||^2
 (the effort term makes detours cost something); `disk_constraint` c_t = radius - ||z_t - center||
 for every predicted state t = 1..H (feasible iff c_t <= 0 for all t); `cem(cost_fn, ...) ->
-(mean, best)` minimising cost_fn(candidates (B, S, H, 2)) -> (B, S); `plan_unconstrained`.
+(mean, best)` minimizing cost_fn(candidates (B, S, H, 2)) -> (B, S); `plan_unconstrained`.
 Write the three constrained planners. Each builds a cost_fn and calls `cem` (the tests intercept
 it), passing on `horizon`, `generator` and **cem_kwargs.
 
@@ -29,7 +29,7 @@ it), passing on `horizon`, `generator` and **cem_kwargs.
    rho_max=1e4, horizon=8, generator=None, **cem_kwargs) -> (plan, lam, history)`:
    multipliers lam (B, H) start at 0, rho = rho_init, plan = None. For each outer step:
        L = task_cost + sum_t lam_t * c_t + rho * sum_t relu(c_t)^2     (lam broadcast over samples)
-       plan = CEM mean minimising L, warm-started with init_mean=plan;
+       plan = CEM mean minimizing L, warm-started with init_mean=plan;
        c = constraint values of the plan (B, H);
        history.append({"lam": lam, "c": c, "rho": rho})     (lam and rho USED in this step)
        lam = max(0, lam + rho * c);  rho = min(rho_max, rho * rho_scale)
@@ -37,7 +37,7 @@ it), passing on `horizon`, `generator` and **cem_kwargs.
 
 Examples
 --------
-    start (0, 0), goal (4, 0), disk centre (2, 0), radius 0.8, H = 8:
+    start (0, 0), goal (4, 0), disk center (2, 0), radius 0.8, H = 8:
         plan_unconstrained -> straight line, states (0.5, 0), (1, 0), ... pass through the disk
         all three constrained planners -> a detour above or below the disk, ending near (4, 0)
 
@@ -48,7 +48,7 @@ Shapes
 
 Aim for
 -------
-Vectorised cost functions (no loops over samples or time). Know when each method fails.
+Vectorized cost functions (no loops over samples or time). Know when each method fails.
 """
 
 from __future__ import annotations

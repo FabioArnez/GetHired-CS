@@ -1,7 +1,7 @@
 """un05 · MC Dropout Inference  (medium · 20 min)
 
 Skills: module modes (train/eval), model.modules(), torch.no_grad (PyTorch)     Similar: Gal & Ghahramani 2016
-Why it matters: the cheapest Bayesian-flavoured uncertainty, and a favourite PyTorch
+Why it matters: the cheapest Bayesian-flavored uncertainty, and a favorite PyTorch
 "gotcha" question: model.train() at test time also switches BatchNorm to batch statistics and
 silently updates its running averages. Knowing exactly what .train()/.eval() touch is basic
 PyTorch literacy for any research-engineer loop.

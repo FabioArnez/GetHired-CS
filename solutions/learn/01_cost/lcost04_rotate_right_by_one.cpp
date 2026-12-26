@@ -20,10 +20,10 @@ void rotate_right_one(vector<int>& nums) {
 // Notes
 // -----
 // Complexity: O(n) time, O(1) extra space.
-// * back() on an empty vector is undefined behaviour, not an exception. That is why the check comes first.
+// * back() on an empty vector is undefined behavior, not an exception. That is why the check comes first.
 // * With `size_t i` a loop that runs down to and including 0 (i >= 0) never ends, because i cannot become negative.
 // * insert(nums.begin(), nums.back()) and then pop_back() looks like O(1) extra space. But when the vector is full, the
 //   insert moves everything to a larger block, and for that moment both blocks exist: O(n).
 // * The library: rotate(nums.begin(), nums.end() - 1, nums.end()). It works in place, and its second argument is the
-//   element that comes first afterwards. It rotates by any number of places in O(n).
+//   element that comes first afterward. It rotates by any number of places in O(n).
 // <<< HIDE

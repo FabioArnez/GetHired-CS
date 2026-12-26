@@ -13,7 +13,7 @@ beforehand and is never trained.
   * `judges` holds k layers `nn.Linear(features, 1)`, with the starting values that the library gives them. Their weights
     are called `judges.0.weight`, `judges.1.weight` and so on.
   * `trust` is a tensor of shape (k,) and dtype float32: the given numbers divided by their sum. It must be saved with the
-    model and must follow `.to(...)` and `.double()`, but no optimiser may ever change it.
+    model and must follow `.to(...)` and `.double()`, but no optimizer may ever change it.
   * `forward(x)` takes x of shape (n, features) and returns two tensors of shape (n,):
       - the verdict: the average of the k scores of each example, weighted by `trust`;
       - the spread: the largest minus the smallest of the k scores of each example.
@@ -73,7 +73,7 @@ class Panel(nn.Module):
 # Notes
 # -----
 # The twist: two kinds of state in one module. A parameter for `trust` would pass a quick look at the output, and the first
-#   optimiser step would change it. A plain tensor would give the right numbers on the CPU, be lost in the saved file, and
+#   optimizer step would change it. A plain tensor would give the right numbers on the CPU, be lost in the saved file, and
 #   fail after .to("cuda") or .double().
 # An nn.Parameter with requires_grad=False also is saved, moved and left alone, but it still shows up in parameters(), so it
 #   is counted as a weight and a later `requires_grad_(True)` on the model sets it free. A buffer says what is meant.

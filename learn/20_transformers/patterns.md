@@ -12,10 +12,10 @@ more, and the program should learn from its errors which features make two flats
 
 ::: pattern att1
 A model compares a question with stored items by multiplying two vectors position by position and adding up. With vectors of
-16 numbers it learns well. With 2 048 numbers every question takes practically everything from a single item, from the very
+16 numbers it learns well. With 2,048 numbers every question takes practically everything from a single item, from the very
 first step, and hardly anything is learned.
 
-- [x] Divide the scores by the square root of the length of the vectors :: A sum of 2 048 random terms spreads far more than one of 16. The division brings the scores back to the same size for every length.
+- [x] Divide the scores by the square root of the length of the vectors :: A sum of 2,048 random terms spreads far more than one of 16. The division brings the scores back to the same size for every length.
 - [ ] Subtract the largest score from all scores before they become shares :: That protects against numbers that are too large to store. The differences stay the same, and so do the shares.
 - [ ] Limit the length of the gradient before every step :: That helps when gradients are too large. Here they are nearly 0, because the shares hardly react to the scores.
 - [ ] Divide the shares by the number of stored items :: One item would still have practically everything, and the shares would no longer add up to 1.
@@ -52,13 +52,13 @@ layers hardly move from their starting values.
 :::
 
 ::: pattern att3
-A new model chooses the next word from a list of 20 000. Before the first training step it reports an error of 38, measured
+A new model chooses the next word from a list of 20,000. Before the first training step it reports an error of 38, measured
 as the negative log of the chance it gave to the right word. You want to know at once whether that can be right.
 
 - [ ] Train for an hour and see whether the error falls :: It will probably fall, with or without a mistake in the code. That costs an hour and does not answer the question.
 - [ ] Count the parameters and compare them with the plan :: A useful check for missing or doubled layers. It says nothing about the scores that the layers produce.
 - [ ] Compare it with the error that a finished model of the same size and kind reaches :: That says how far there is to go, not whether the starting point is right.
-- [x] Compare it with the error of a model that gives every word the same chance :: That is the log of 20 000, about 9.9. An error of 38 means that the untrained model is very sure of wrong words, so its scores start out far too large.
+- [x] Compare it with the error of a model that gives every word the same chance :: That is the log of 20,000, about 9.9. An error of 38 means that the untrained model is very sure of wrong words, so its scores start out far too large.
 :::
 
 ::: pattern att4
@@ -109,7 +109,7 @@ every page there is a word that makes no sense at all. When the likeliest word i
 - [ ] Make the chances more equal before drawing :: Then the senseless words are drawn more often, and the good ones less often.
 - [x] Keep only the likeliest candidates at each step, and draw among those :: Thousands of words have a tiny chance each, and together they are drawn now and then. Cut them off, and there is still a choice among the good ones.
 - [ ] Carry on several stories at a time and keep the one with the highest total chance :: That searches for the likeliest story, and the likeliest stories are the ones that sound alike.
-- [ ] Draw every word twice and keep the likelier of the two :: Senseless words become rarer but remain possible, and at each step the model is pushed towards the likeliest word.
+- [ ] Draw every word twice and keep the likelier of the two :: Senseless words become rarer but remain possible, and at each step the model is pushed toward the likeliest word.
 :::
 
 ::: pattern att6

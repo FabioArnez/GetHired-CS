@@ -238,7 +238,7 @@ def test_level4_exactly_once_across_syncs():
     c, _ = make_client(db, max_retries=1)
     recs = make_records(3)
     report = c.sync(recs)
-    assert report.failed == ids(recs), f"the client never got an acknowledgement, report = {report}"
+    assert report.failed == ids(recs), f"the client never got an acknowledgment, report = {report}"
     assert db.rows == expected_rows(recs), "(sanity) the mock did apply the writes"
     report2 = c.sync(recs)
     assert report2 == m.SyncReport(pushed=ids(recs), failed=[]), f"second sync: {report2}"

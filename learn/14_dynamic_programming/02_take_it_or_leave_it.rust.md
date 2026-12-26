@@ -38,4 +38,4 @@ Three things to know:
 - `c - w` panics when the item does not fit. The test `w <= c` must come first, and with a range that starts at w it is
   not needed at all.
 - When the cells count ways and do not hold a best value, an `i32` is soon too small. Use `u64`. Many problems ask for
-  the count modulo 1 000 000 007 instead.
+  the count modulo 1,000,000,007 instead.

@@ -20,7 +20,7 @@ bool children_add_up(TreeNode* root) {
 // Notes
 // -----
 // Complexity: O(n) time, O(height) space for the waiting calls. && stops at the first false.
-// * root->left->val with a missing left child reads through a null pointer. That is undefined behaviour and not an
+// * root->left->val with a missing left child reads through a null pointer. That is undefined behavior and not an
 //   exception that you could catch: usually the program crashes, here the gym stops it.
 // * && between bools stops early, & does not: with & every subtree would be asked, whatever the node says.
 // * The sum of two int values can overflow. With values near the limits, compute it as (long long)a + b.

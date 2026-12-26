@@ -18,7 +18,7 @@ Before any explanation, try the question below. A wrong guess costs nothing, and
 explanation stick.
 
 ::: predict
-A lift goes up from the ground floor. Each ride is `[board, leave, people]`: a group that gets in at one
+An elevator goes up from the ground floor. Each ride is `[board, leave, people]`: a group that gets in at one
 floor and out at a higher one. The program makes two entries for every ride, sorts the entries, and adds them
 up one after the other. What does it print?
 
@@ -40,25 +40,25 @@ print(loads)
 The four entries are `(1, 4)`, `(5, -4)`, `(5, 3)` and `(8, -3)`, in that order: Python compares tuples by
 their first elements, and where those are equal by the second ones, and -4 is smaller than 3. So at floor 5
 the four people get out before the three get in. If you answered `[4, 7, 3, 0]`, you let the three in first,
-and for a moment the lift held seven people, which it never did. The order of two entries at the same floor
+and for a moment the elevator held seven people, which it never did. The order of two entries at the same floor
 is what the first half of this lesson turns on.
 :::
 
 ## "How many at once?" needs a count
 
 The sweep of the last lesson answers "is anything going on at this moment?". Many questions ask how much is
-going on: how many people are in the lift, how many machines draw power, how many guards are on duty. The
+going on: how many people are in the elevator, how many machines draw power, how many guards are on duty. The
 furthest end so far cannot tell. It knows that a group goes on, not how many intervals are running inside it.
 
-The problem of this half of the lesson: *A lift goes up from the ground floor. `rides` lists the groups that
-use it, each as `[board, leave, people]`. The lift may carry at most `limit` people. Is the limit ever
+The problem of this half of the lesson: *An elevator goes up from the ground floor. `rides` lists the groups that
+use it, each as `[board, leave, people]`. The elevator may carry at most `limit` people. Is the limit ever
 exceeded?* People who leave at a floor get out before the people who board there get in.
 
 The obvious way goes through the floors one by one and adds up, at each floor, the groups that are in the
-lift: floors times groups. That works for a building. With times in seconds in place of floors it is the
+elevator: floors times groups. That works for a building. With times in seconds in place of floors it is the
 ticking of the last lesson again: the work grows with the length of the intervals.
 
-Now look at what the load does. The last line of the drawing is the number of people in the lift after each
+Now look at what the load does. The last line of the drawing is the number of people in the elevator after each
 stop at which that number changes:
 
 ```text
@@ -97,7 +97,7 @@ def over_limit(rides, limit):
 
 Here are the four rides of the drawing, `[[2, 6, 3], [1, 4, 2], [4, 9, 4], [6, 8, 2]]`, as sorted events:
 
-| event | what happens | `load` afterwards |
+| event | what happens | `load` afterward |
 |---|---|---|
 | `(1, 2)` | 2 people board | 2 |
 | `(2, 3)` | 3 board | 5 |
@@ -147,7 +147,7 @@ is worth seeing why. Tuples are compared element by element, so where two positi
 change comes first, and a negative change is smaller than a positive one: **ends before starts**.
 
 That is the right order whenever an interval is over at its end, as in the last lesson: the people who get
-out at floor 6 are no longer in the lift when the others get in, and a meeting that ends at 10 has left the
+out at floor 6 are no longer in the elevator when the others get in, and a meeting that ends at 10 has left the
 room for the meeting that starts at 10.
 
 It is the wrong order when both ends count as part of the interval. *A library lends tablets for whole days:
@@ -193,7 +193,7 @@ print(over_limit([[1, 5, 4], [5, 8, 3]], 6), over_limit([[5, 8, 3], [1, 5, 4]], 
 
 Python's sort is stable: events with equal keys stay in the order in which they were appended. In the first
 call `(5, -4)` was appended before `(5, 3)`, so the four people leave first and the load never passes 4. In
-the second call `(5, 3)` was appended first: the load goes to 4 + 3 = 7, and the function reports a lift that
+the second call `(5, 3)` was appended first: the load goes to 4 + 3 = 7, and the function reports an elevator that
 was never too full. An answer that depends on the order of the input is a bug that most tests miss, because
 most test data has no two events at the same position.
 :::
@@ -216,7 +216,7 @@ for night, change in events:
 
 - [ ] Append the end event of each booking before its start event :: `sort()` puts the events in order whatever the order of the appends. Two events on the same night are ordered by their changes, and -1 still comes before 1.
 - [x] Make the end event `(last_night + 1, -1)` :: Right. A guest who stays on night 5 frees the room for night 6. With the end event on night 6 the count goes 1, 2, 1, 0, and the plain sort needs no special rule for ties.
-- [ ] Sort the events from the last night to the first, with `events.sort(reverse=True)` :: That does put 1 before -1 on night 5, but it also walks the nights backwards: the first event is then a guest leaving, and the count starts at -1.
+- [ ] Sort the events from the last night to the first, with `events.sort(reverse=True)` :: That does put 1 before -1 on night 5, but it also walks the nights backward: the first event is then a guest leaving, and the count starts at -1.
 - [ ] Nothing: 1, 0, 1, 0 is right, because the first guest leaves before the second arrives :: That would be so if a booking were over at its last number. This statement says that both nights are included, so on night 5 two rooms are in use.
 :::
 
@@ -382,7 +382,7 @@ come. The other interval ends later and may reach into the next interval of the 
 `[1, 10]` and `[6, 7]`.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think **events and a running count** when a problem about intervals asks how much is going on at the same
 moment: "how many at once", "at the same time", "enough rooms", "capacity", "limit", "is it ever above".

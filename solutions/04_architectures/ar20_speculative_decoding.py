@@ -12,7 +12,7 @@ we keep a prefix of the proposals so that the output is distributed EXACTLY as i
 Implement three functions (all probabilities are float tensors, rows sum to 1, dtype float32):
 
   * `residual_distribution(p, q) -> Tensor (V,)`
-      normalise(max(0, p - q)) for two distributions p, q of shape (V,).
+      normalize(max(0, p - q)) for two distributions p, q of shape (V,).
       If p == q (the residual is all zeros) return p.
 
   * `expected_acceptance(p, q) -> float`
@@ -103,7 +103,7 @@ def speculative_step(
 # Why the output law is exactly p (one position; the multi-token case follows by induction):
 #   1. Emit x with probability q(x) * min(1, p(x)/q(x)) = min(p(x), q(x)) via "draft then accept".
 #   2. The rejection probability is 1 - sum_x min(p, q) = sum_x max(0, p - q) (both sides are 1 - alpha).
-#   3. On rejection we emit x with probability max(0, p(x) - q(x)) / sum max(0, p - q): the alpha-cancelling term.
+#   3. On rejection we emit x with probability max(0, p(x) - q(x)) / sum max(0, p - q): the alpha-canceling term.
 #   4. Total: min(p, q) + max(0, p - q) = p(x). Everywhere q > p we accept less than the draft proposes and the
 #      residual is zero; everywhere p > q the shortfall is exactly filled by the residual.
 #

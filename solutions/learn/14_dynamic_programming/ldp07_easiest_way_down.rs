@@ -38,7 +38,7 @@ pub fn easiest_way_down(slope: &[Vec<i32>]) -> i32 {
 // * c - 1 with c = 0 panics, because a usize cannot be negative. The bug this exercise is built around, a silent read
 //   of the last cell, becomes a loud one.
 // * min on an iterator gives an Option, because a list can be empty. min between two numbers is a method: a.min(b).
-// * The three cells are neighbours, so a slice works as well: dp[r - 1][c.saturating_sub(1)..cols.min(c +
+// * The three cells are neighbors, so a slice works as well: dp[r - 1][c.saturating_sub(1)..cols.min(c +
 //   2)].iter().min().
 // * dp[r][c] = .. while a reference into dp[r - 1] is alive does not compile. Copy the number out first, as here, or
 //   take the rows apart with split_at_mut.

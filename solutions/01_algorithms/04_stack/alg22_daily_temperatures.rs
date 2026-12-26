@@ -25,7 +25,7 @@ pub fn daily_temperatures(temps: &[i32]) -> Vec<usize> {
 // -----
 // Complexity: O(n) time (every index is pushed once and popped at most once), O(n) space.
 // * `Some(&j) = stack.last()` copies the index out. With `Some(j)` the reference would still borrow the stack, and
-//   stack.pop() would not compile while j is used afterwards.
+//   stack.pop() would not compile while j is used afterward.
 // * The same loop with less nesting: while stack.last().is_some_and(|&j| temps[j] < t) with the pop inside. The index
 //   then comes from pop, as an Option that has to be unwrapped.
 // * i - j cannot go below 0: j was pushed before i.

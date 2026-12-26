@@ -1,6 +1,6 @@
 """ar05 · Tiny GPT  (hard · 45 min)
 
-Skills: embeddings, weight tying, initialisation, next-token loss       Similar: nanoGPT, GPT-2
+Skills: embeddings, weight tying, initialization, next-token loss       Similar: nanoGPT, GPT-2
 Why it matters: "build a small GPT and train it on a toy sequence" is a common take-home and
 live-coding task at LLM labs, and a good test of whether you know the whole pipeline, from
 token ids to a loss, including the details people get wrong: tied embeddings, the final
@@ -19,7 +19,7 @@ Implement `GPT(vocab_size, block_size, d_model, n_layers, n_heads)` with these a
   * `ln_f    = nn.LayerNorm(d_model)`                  final norm (needed with pre-LN blocks)
   * `lm_head = nn.Linear(d_model, vocab_size, bias=False)`, with its weight TIED to the
     token embedding: `lm_head.weight` must be the same Parameter as `tok_emb.weight`.
-  * Initialisation (GPT-2 style): every nn.Linear and nn.Embedding weight ~ N(0, 0.02^2),
+  * Initialization (GPT-2 style): every nn.Linear and nn.Embedding weight ~ N(0, 0.02^2),
     every nn.Linear bias = 0, LayerNorms left at their defaults (weight 1, bias 0).
 
 `forward(idx, targets=None) -> (logits, loss)`:
@@ -35,7 +35,7 @@ Examples
 --------
     model = GPT(vocab_size=64, block_size=16, d_model=32, n_layers=2, n_heads=4)
     logits, loss = model(torch.randint(64, (3, 10)), targets=torch.randint(64, (3, 10)))
-    logits.shape -> (3, 10, 64);  loss -> about log(64) = 4.16 at initialisation
+    logits.shape -> (3, 10, 64);  loss -> about log(64) = 4.16 at initialization
 
 Shapes
 ------
@@ -82,7 +82,7 @@ class GPT(nn.Module):
     def __init__(self, vocab_size: int, block_size: int, d_model: int, n_layers: int, n_heads: int):
         super().__init__()
         # TODO: store vocab_size / block_size; create tok_emb, pos_emb, blocks, ln_f, lm_head;
-        #       tie lm_head.weight to tok_emb.weight; initialise weights N(0, 0.02^2), biases 0.
+        #       tie lm_head.weight to tok_emb.weight; initialize weights N(0, 0.02^2), biases 0.
         raise NotImplementedError
 
     def forward(

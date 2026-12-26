@@ -549,7 +549,7 @@ STEPS = [
     ("clarify", "Clarify", "Restate the problem in your own words. Ask about input sizes, edge cases (empty, duplicates, negatives) and the exact output."),
     ("examples", "Examples", "Work one or two small examples by hand, including an edge case."),
     ("brute", "Brute force", "Describe the simplest correct approach and its time and space complexity."),
-    ("optimise", "Optimise", "Which pattern fits? What repeated work can you remove? Name the target complexity."),
+    ("optimize", "Optimize", "Which pattern fits? What repeated work can you remove? Name the target complexity."),
     ("code", "Code", "Write it while narrating what each part does and why."),
     ("test", "Test by hand", "Trace your code on an example and an edge case before running the tests."),
     ("complexity", "Complexity", "State the final time and space complexity, and one follow-up question you would expect."),
@@ -955,7 +955,7 @@ def progress_summary() -> dict:
     # Activity, speed and practice time count in every language; the totals above are those of the language in use.
     for ex in _other_versions(catalog):
         passes_all += [(ex, k, p) for k, p in enumerate(state["exercises"].get(ex.id, {}).get("passes", []))]
-    # Lesson exercises count as activity (streak, last 4 weeks) but not towards solved totals or speed.
+    # Lesson exercises count as activity (streak, last 4 weeks) but not toward solved totals or speed.
     lesson_dates = [
         _dt(p["date"])
         for ex in load_catalog()[0]

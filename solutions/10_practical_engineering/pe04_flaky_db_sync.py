@@ -86,7 +86,7 @@ HINTS = [
     "Level 2-3: filter first, then walk the changed list in slices of batch_size. Wrap one "
     "batch in a loop over attempts 0..max_retries; sleep(backoff_delay(attempt)) before every "
     "attempt except the first; `except TransientError` only.",
-    "Level 4: a retry must be recognisable as the SAME write. Build the key from what defines "
+    "Level 4: a retry must be recognizable as the SAME write. Build the key from what defines "
     "the write, not from when you send it: f'{id}@{version}' is stable across retries, syncs "
     "and restarts, while uuid4() per attempt, per sync or per client is not.",
 ]
@@ -290,7 +290,7 @@ class SyncClient:
 # The one idea: after a timeout the client cannot know whether the write happened. So either
 #   (a) never retry (at-most-once: you lose data), or (b) retry (at-least-once: you may
 #   duplicate). Exactly-once EFFECTS = at-least-once delivery + idempotent application. The
-#   idempotency key is how the server recognises "I have seen this write". It must be a
+#   idempotency key is how the server recognizes "I have seen this write". It must be a
 #   function of the write itself (id, version), so it survives retries, later syncs and
 #   client restarts. Keys from uuid4() per attempt deduplicate nothing; per sync() or per
 #   client they break as soon as a batch is given up on and re-sent later.
@@ -309,7 +309,7 @@ class SyncClient:
 #
 # Why jitter: if 1000 robots lose the link at the same moment, plain exponential backoff makes
 #   them all retry at 0.1 s, 0.2 s, 0.4 s ... in lockstep, hammering the recovering server
-#   (the "thundering herd"). Randomising each delay spreads the load. Full jitter
+#   (the "thundering herd"). Randomizing each delay spreads the load. Full jitter
 #   (uniform(0, cap)) gives the lowest total load; "equal jitter" (cap/2 + uniform(0, cap/2))
 #   keeps a minimum wait. Always cap the delay (and the exponent).
 #
@@ -317,7 +317,7 @@ class SyncClient:
 #   * "The batch partially fails?" Real stores often apply batches item by item and return
 #     per-item statuses; then retry only the failed items (and keep batching them).
 #     Idempotency keys make re-sending the whole batch harmless anyway.
-#   * "Two clients write the same id?" Last-write-wins can go backwards in time. Use
+#   * "Two clients write the same id?" Last-write-wins can go backward in time. Use
 #     conditional writes (write only if remote version < mine; compare-and-set / ETags) or a
 #     server-assigned version, and decide who wins on conflict.
 #   * "Keys are kept forever?" Servers expire them (Stripe: 24 h). Our key includes the

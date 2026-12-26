@@ -5,7 +5,7 @@ Kind: complete the missing lines. The table, the base cases and the loops are gi
 
 Problem
 -------
-`slope` is a grid of whole numbers from 0 upwards: `slope[r][c]` is the effort of crossing the cell in row `r`
+`slope` is a grid of whole numbers from 0 upward: `slope[r][c]` is the effort of crossing the cell in row `r`
 and column `c`. A skier starts on any cell of the top row and stops on any cell of the bottom row. Every move
 goes one row down: straight down, or down and one column to the left, or down and one column to the right, and
 never outside the grid.
@@ -83,7 +83,7 @@ def easiest_way_down(slope: list[list[int]]) -> int:
 #   the row above. Python raises nothing and the result is too small. `c + 1 == cols` does raise an IndexError.
 #   Test the column before you read the cell.
 # Another way to avoid both tests: give the table one extra column on each side, filled with float("inf").
-#   An infinite neighbour never wins a `min`, the same idea as the extra row and column of a table for two
+#   An infinite neighbor never wins a `min`, the same idea as the extra row and column of a table for two
 #   strings.
 # Similar: LeetCode 931.
 # <<< HIDE

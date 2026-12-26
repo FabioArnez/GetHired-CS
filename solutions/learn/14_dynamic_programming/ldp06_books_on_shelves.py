@@ -41,7 +41,7 @@ HINTS = [
     "first i books, and `cost[0] = 0`.",
     "Look at the LAST shelf of the first i books. It holds the books j to i - 1 for some j, and the books "
     "before it are a shorter prefix, whose answer `cost[j]` is in the table already.",
-    "Walk j from i - 1 downwards and keep two running values for the last shelf: the thickness used so far and "
+    "Walk j from i - 1 downward and keep two running values for the last shelf: the thickness used so far and "
     "the tallest book so far. Stop (`break`) as soon as the thickness is more than `width`.",
     "Inside that loop: `cost[i] = min(cost[i], cost[j] + tallest)`. Start every `cost[i]` at `float('inf')` "
     "and return `cost[n]`.",

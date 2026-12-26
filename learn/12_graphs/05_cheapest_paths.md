@@ -34,7 +34,7 @@ it the cheapest one?
 
 - [ ] S, T with a toll of 10, and nothing is cheaper: breadth-first search finds shortest routes :: It finds the routes with the fewest edges. Add up the tolls along S, A, B, T and compare.
 - [x] S, T with a toll of 10, but S, A, B, T costs only 6 :: Right. Breadth-first search counts roads, and one road is fewer than three. It never looks at the tolls, so it cannot notice that the long way round is cheaper.
-- [ ] S, A, B, T with a toll of 6: the search takes the cheaper road at every town :: Breadth-first search does not look at the numbers at all. It meets `T` as a neighbour of `S`, one road away, long before it gets to `B`.
+- [ ] S, A, B, T with a toll of 6: the search takes the cheaper road at every town :: Breadth-first search does not look at the numbers at all. It meets `T` as a neighbor of `S`, one road away, long before it gets to `B`.
 :::
 
 ## Edges with a cost
@@ -43,7 +43,7 @@ So far every edge of a graph counted the same: one step. On a road map the edges
 a toll, a travel time. A graph whose edges carry a number is a **weighted graph**, and the number is called
 the **weight** or the **cost** of the edge. The cost of a route is the sum of the costs of its edges.
 
-In code, every neighbour comes with the cost of the edge that leads to it. These are the four towns:
+In code, every neighbor comes with the cost of the edge that leads to it. These are the four towns:
 
 ```python
 roads = {
@@ -52,7 +52,7 @@ roads = {
     "B": [("A", 3), ("T", 1)],
     "T": [("S", 10), ("B", 1)],
 }
-for nb, w in roads["S"]:        # nb is a neighbour of S, and w is the cost of the road to it
+for nb, w in roads["S"]:        # nb is a neighbor of S, and w is the cost of the road to it
     print(nb, w)
 ```
 
@@ -72,8 +72,8 @@ The method is called **Dijkstra's algorithm**, after the Dutch computer scientis
 1. **Keep the best cost known so far for every node**: 0 for the start, and "nothing known" for all the
    others.
 2. **Settle the unsettled node with the smallest known cost.** To settle a node is to declare its cost final.
-3. **Relax the edges that leave it.** The route to a neighbour through the settled node costs the node's cost
-   plus the cost of the edge. If that is less than the best cost known for the neighbour, write it down.
+3. **Relax the edges that leave it.** The route to a neighbor through the settled node costs the node's cost
+   plus the cost of the edge. If that is less than the best cost known for the neighbor, write it down.
 4. **Repeat** until the target is settled, or until no unsettled node has a known cost.
 
 To **relax** an edge is to ask that one question: does this edge give the node at its end a cheaper route than
@@ -81,7 +81,7 @@ the best one known so far?
 
 On the four towns, from `S` to `T`:
 
-| settled | its cost | relaxations that improve a cost | best costs known afterwards |
+| settled | its cost | relaxations that improve a cost | best costs known afterward |
 |---|---|---|---|
 | S | 0 | A: 0 + 2 = 2. T: 0 + 10 = 10 | A 2, T 10 |
 | A | 2 | B: 2 + 3 = 5 | B 5, T 10 |
@@ -211,8 +211,8 @@ Now you are the heap.
 Run Dijkstra's algorithm by hand on this map, from `S`. The number on a road is its cost, and every road can
 be used in both directions. A settled node is filled and shows its final cost; the other nodes show nothing.
 For every node that is not settled and has a road to a settled node, work out what it costs to reach it
-through a settled neighbour: the cost of that neighbour plus the cost of the road, and the smallest such sum
-if it has several settled neighbours. Then click the node with the smallest cost to settle it. Start by
+through a settled neighbor: the cost of that neighbor plus the cost of the road, and the smallest such sum
+if it has several settled neighbors. Then click the node with the smallest cost to settle it. Start by
 clicking `S`, whose cost is 0. No two nodes ever tie on this map. Press Done when all six nodes are settled.
 
 ```python
@@ -238,7 +238,7 @@ while heap:
             heapq.heappush(heap, (cost + w, nb))
 ```
 
-The order was S, B, A, D, C, E, with the costs 0, 2, 5, 6, 7, 9: they never fall. `A` is a neighbour of `S`,
+The order was S, B, A, D, C, E, with the costs 0, 2, 5, 6, 7, 9: they never fall. `A` is a neighbor of `S`,
 but that road costs 6, and the way round through `B` costs 5. After `A` you had to choose between `C`, at the
 end of a road that costs 2, and `D`, at the end of a road that costs 4. `D` was right: what counts is the cost
 from the start, 6 against 7, not the cost of the last road. And `E` was known at 10 through `D` before `C`
@@ -261,7 +261,7 @@ what does the shortened version return for the route from `S` to `T`?
 
 - [ ] 6, the cheapest cost: the first cost that a node gets is its final one :: That holds for breadth-first search, where the first visit comes by a shortest route. Here the first cost is only the best one known so far.
 - [x] 10: `T` gets that cost while `S` is settled, and the correction to 6 would come later :: Right. Relaxing the road from `S` to `T` writes 10 on `T`. The route through `A` and `B` is found two rounds later. A cost is final when its node is settled, not when it is first written.
-- [ ] 2: the search follows the cheapest road out of `S` :: 2 is the cost of reaching `A`. The question is which number `T` gets first, and `T` is a neighbour of `S`.
+- [ ] 2: the search follows the cheapest road out of `S` :: 2 is the cost of reaching `A`. The question is which number `T` gets first, and `T` is a neighbor of `S`.
 :::
 
 ## Why a settled cost is final, and when it is not
@@ -382,7 +382,7 @@ ends the search, and the relaxation.
 
 ::: exercise lgraph10 write
 Now the whole search on your own, on a graph that nobody hands you: a grid in which every cell has a price.
-Decide first what a node is, what its neighbours are, and what it costs to move to one.
+Decide first what a node is, what its neighbors are, and what it costs to move to one.
 :::
 
 ::: explain
@@ -397,7 +397,7 @@ fails: a route through a node that looks more expensive can become cheaper furth
 has been settled with a cost that is too high.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for Dijkstra's algorithm when the steps of a problem have **different costs** (minutes, distance,
 money, effort) and the question asks for the **cheapest, fastest or shortest total** from one starting point.

@@ -129,7 +129,7 @@ items = [9, 4, 3, 5, 2, 6, 7, 1]            8 items: indices 4 to 7 have no chil
 ```
 
 The direction is what makes this correct. Sift down only repairs a tree whose two subtrees are heaps already.
-The children of index i have larger indices than i, so when the loop arrives at i, going backwards, both
+The children of index i have larger indices than i, so when the loop arrives at i, going backward, both
 subtrees under it are finished. Do it on the list of the drawing.
 
 ::: hand show=h heap=h
@@ -232,13 +232,13 @@ repaired along a single path.
 
 ::: quiz
 A bottom-up `heapify` sifts down every item that has a child, starting with the last such item and going
-backwards to index 0. Someone runs the same sift downs forwards, from index 0 to the last item that has a
+backward to index 0. Someone runs the same sift downs forward, from index 0 to the last item that has a
 child. On `[5, 4, 3, 2, 1]` that gives `[3, 1, 5, 2, 4]`, which is not a heap. Why does the direction matter?
 
-- [ ] It does not matter for the result: going backwards only saves swaps :: Check the list from the question: the 3 at index 0 is the parent of the 1 at index 1. Something went wrong, and no swap was saved.
-- [x] A sift down is only right when both subtrees under the item are heaps already, and only the backward order makes sure of that :: Right. The children of index i have larger indices, so going backwards they are finished first. Going forwards, the 5 sinks into subtrees that are still in disorder, and the 1 can then rise by one level only: nothing ever looks at index 0 again.
+- [ ] It does not matter for the result: going backward only saves swaps :: Check the list from the question: the 3 at index 0 is the parent of the 1 at index 1. Something went wrong, and no swap was saved.
+- [x] A sift down is only right when both subtrees under the item are heaps already, and only the backward order makes sure of that :: Right. The children of index i have larger indices, so going backward they are finished first. Going forward, the 5 sinks into subtrees that are still in disorder, and the 1 can then rise by one level only: nothing ever looks at index 0 again.
 - [ ] The items without children have to be sifted down first, and the forward order skips them :: Both orders skip them, and rightly so: an item without children has nowhere to sink. The difference is in the order of the items that do have children.
-- [ ] Going forwards breaks the shape rule, because the swaps leave gaps in the list :: A swap exchanges two values and leaves every slot filled. The shape cannot change. Look at which parent and child are out of order in the result.
+- [ ] Going forward breaks the shape rule, because the swaps leave gaps in the list :: A swap exchanges two values and leaves every slot filled. The shape cannot change. Look at which parent and child are out of order in the result.
 :::
 
 ::: predict
@@ -269,7 +269,7 @@ the smallest item, a push, a pop, replacing the smallest item by a new one, and 
 items into a heap.
 ---
 Reading the smallest item is O(1): it is at index 0. A push is O(log n): the new item is appended and climbs
-along one path towards the root, at most one swap per level, and a tree of n items in this shape has about
+along one path toward the root, at most one swap per level, and a tree of n items in this shape has about
 log₂ n levels. A pop is O(log n): the last item moves to the top and sinks along one path. Replacing the
 smallest item is O(log n) too: the new item is written at the top and sinks along one path, which is one
 repair where a pop and a push would make two. Building a heap bottom-up is O(n): half of the items have no

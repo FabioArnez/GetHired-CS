@@ -1,14 +1,14 @@
 """alg90 · Palindromic Substrings: Count and Longest  (medium · 25 min)
 
-Pattern: expand around the 2n - 1 centres (interval DP alternative)   Similar: LeetCode 647, 5
+Pattern: expand around the 2n - 1 centers (interval DP alternative)   Similar: LeetCode 647, 5
 Why it matters: palindromes are the textbook interval DP (the state is a substring s[i..j]),
-and expanding around centres reaches the same O(n^2) time with O(1) memory and less code.
+and expanding around centers reaches the same O(n^2) time with O(1) memory and less code.
 Presenting both, and explaining why they cost the same time, is what the question tests.
 
 Problem
 -------
 A substring of `s` is a contiguous, non-empty slice s[i:j] (i < j). It is a palindrome if it
-reads the same backwards (characters are compared exactly). Write two functions.
+reads the same backward (characters are compared exactly). Write two functions.
 
   * count_palindromes(s) -> int
       Return the number of palindromic substrings of s. Substrings at different positions
@@ -36,7 +36,7 @@ Constraints
 
 Aim for
 -------
-O(n^2) time and O(1) extra space: expand around each of the 2n - 1 centres. Checking every
+O(n^2) time and O(1) extra space: expand around each of the 2n - 1 centers. Checking every
 substring on its own is O(n^3): a test times both functions on a 2500-character string and
 fails it, even when each check compares fast slices (s[i:j] == s[i:j][::-1]). An O(n^2)
 table passes the timing test, but uses O(n^2) memory.

@@ -40,8 +40,8 @@ private:
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(1) per operation (push is amortised: the vector sometimes grows), O(n) space.
+// Complexity: O(1) per operation (push is amortized: the vector sometimes grows), O(n) space.
 // * pop_back returns nothing, so read back() first. std::stack works the same way: top(), then pop().
-// * back() on an empty vector is undefined behaviour, not an exception. Here the problem rules it out.
+// * back() on an empty vector is undefined behavior, not an exception. Here the problem rules it out.
 // * No constructor is needed: the vector starts empty.
 // <<< HIDE

@@ -28,6 +28,6 @@ int longest_repeat(const string& s) {
 //   with the index i * (n + 1) + j is faster for large tables.
 // * An array on the stack, int dp[601][601], takes 1.4 MB of about 8 MB. It is not filled with zeros, and a larger
 //   one stops the program.
-// * With one row: walk j downwards and write row[j] = equal ? row[j - 1] + 1 : 0. The else is needed then, because
+// * With one row: walk j downward and write row[j] = equal ? row[j - 1] + 1 : 0. The else is needed then, because
 //   the cell still holds the value of the row above.
 // <<< HIDE

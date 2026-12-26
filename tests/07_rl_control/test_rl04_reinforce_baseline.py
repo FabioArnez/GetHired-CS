@@ -49,7 +49,7 @@ def test_normalized_advantages():
     want = -(((adv - adv.mean()) / (adv.std() + 1e-8)) * lp).mean()
     torch.testing.assert_close(m.reinforce_loss(lp, G, b, normalize=True), want,
                                msg="normalize: (adv - adv.mean()) / (adv.std() + 1e-8), torch's default std")
-    # normalised advantages are invariant to shifting and rescaling the returns
+    # normalized advantages are invariant to shifting and rescaling the returns
     torch.testing.assert_close(m.reinforce_loss(lp, 10 * G + 100, 10 * b, normalize=True),
                                m.reinforce_loss(lp, G, b, normalize=True), rtol=1e-4, atol=1e-5)
 

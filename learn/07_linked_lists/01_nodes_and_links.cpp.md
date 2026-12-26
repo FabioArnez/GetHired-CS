@@ -34,7 +34,7 @@ While you work, `cout << show(head)` prints a whole list: `5 -> 8 -> 2 -> 6 -> n
 
 Four things to know:
 
-- `cur->next` with `cur == nullptr` is not an exception that you can catch. It is undefined behaviour, and usually the
+- `cur->next` with `cur == nullptr` is not an exception that you can catch. It is undefined behavior, and usually the
   program crashes. Every arrow needs a reason why the pointer on its left is a node.
 - `ListNode node(4);` lives until the end of its block. A node that must stay in a list after the function has
   returned is made with `new ListNode(4)`.

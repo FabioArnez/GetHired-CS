@@ -20,7 +20,7 @@ int search(const vector<int>& nums, int target) {
 // Notes
 // -----
 // Complexity: O(log n) time, O(1) space.
-// * (lo + hi) / 2 overflows once lo + hi passes 2^31 - 1, and signed overflow is undefined behaviour.
+// * (lo + hi) / 2 overflows once lo + hi passes 2^31 - 1, and signed overflow is undefined behavior.
 //   lo + (hi - lo) / 2 is safe, and so is std::midpoint(lo, hi) from <numeric> (C++20).
 // * With size_t for hi, an empty vector gives nums.size() - 1 = 2^64 - 1, and hi = mid - 1 wraps when mid is 0.
 //   Use a signed type here, or a half-open range [lo, hi), which never subtracts.

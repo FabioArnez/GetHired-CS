@@ -40,7 +40,7 @@ Four things to know:
 - `(lo + hi) / 2` is wrong for very large ranges: `lo + hi` can overflow an `int`. Interviewers listen for
   `lo + (hi - lo) / 2`. C++20 also has `midpoint(lo, hi)`.
 - "No position passes" is `nums.end()` in the library. Compare with it before you write `*it`: reading the end is
-  undefined behaviour, not an exception. `nums[-1]` is undefined behaviour too, and never the last element.
+  undefined behavior, not an exception. `nums[-1]` is undefined behavior too, and never the last element.
 - `partition_point(nums.begin(), nums.end(), test)` is the general template, but it wants the answers the other way
   round: yes first, then no. It returns the first position that says **no**.
 - `binary_search(nums.begin(), nums.end(), x)` returns only `true` or `false`. It does not tell you where `x` is.

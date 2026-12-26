@@ -1,6 +1,6 @@
 # Deep Learning and LLMs
 
-Architectures and training of modern networks: normalisation, attention and its efficient variants, LLM training and post-training, adaptation and quantisation, generative models (VAEs, diffusion, flows), and ViT, CLIP and vision-language connectors.
+Architectures and training of modern networks: normalization, attention and its efficient variants, LLM training and post-training, adaptation and quantization, generative models (VAEs, diffusion, flows), and ViT, CLIP and vision-language connectors.
 Expect "why" follow-ups on every design choice: why $\sqrt d$, why pre-LN, why GQA, why the KL penalty. Rehearse the one-sentence reason first.
 
 ## Building blocks
@@ -19,12 +19,12 @@ It stores the forward activations needed by each vector–Jacobian product; acti
 
 <details><summary>Answer</summary>
 
-- Sigmoid and tanh saturate (sigmoid's derivative is at most $1/4$), so deep stacks suffer vanishing gradients; sigmoid is also not zero-centred. They remain useful as gates.
+- Sigmoid and tanh saturate (sigmoid's derivative is at most $1/4$), so deep stacks suffer vanishing gradients; sigmoid is also not zero-centered. They remain useful as gates.
 - ReLU $\max(0,x)$: cheap, non-saturating for $x > 0$, sparse; units can "die" if pushed permanently negative.
 - GELU $x\Phi(x)$ and SiLU $x\sigma(x)$: smooth, non-monotone near zero, standard in transformers.
 - GLU variants: $\operatorname{SwiGLU}(x) = (\operatorname{SiLU}(xW_1)\odot xV)W_2$; a multiplicative gate improves quality at matched compute, and the hidden width is usually reduced (about $\frac83d$) to keep the parameter count equal to a $4d$ MLP.
 
-*Practise: ar07*
+*Practice: ar07*
 
 </details>
 
@@ -34,9 +34,9 @@ It stores the forward activations needed by each vector–Jacobian product; acti
 
 They add an identity path, $x_{l+1} = x_l + F_l(x_l)$, so gradients reach early layers without passing through every nonlinearity.
 $\frac{\partial x_L}{\partial x_l} = \prod_{k=l}^{L-1}\Big(I + \frac{\partial F_k}{\partial x_k}\Big)$ contains the identity term, so the gradient does not vanish even if each $\partial F_k/\partial x_k$ is small.
-Other views: the network behaves like an ensemble of many paths of different lengths; each block learns a small correction. Initialising the last layer of each branch to zero (or small) makes every block start as the identity, which stabilises deep training (e.g. AdaLN-zero, scaled residual projections).
+Other views: the network behaves like an ensemble of many paths of different lengths; each block learns a small correction. Initializing the last layer of each branch to zero (or small) makes every block start as the identity, which stabilizes deep training (e.g. AdaLN-zero, scaled residual projections).
 
-*Practise: ar16*
+*Practice: ar16*
 
 </details>
 
@@ -47,10 +47,10 @@ Other views: the network behaves like an ensemble of many paths of different len
 They differ in which axis the statistics are computed over.
 - BatchNorm: per feature, across the batch (and spatial positions). Great for CNNs; depends on batch size, behaves differently at train and eval, leaks information across samples, needs SyncBN when per-GPU batches are small, and is awkward with variable-length sequences and autoregressive decoding.
 - LayerNorm: per token, across features: $y = g\odot\frac{x - \mu}{\sqrt{\sigma^2+\epsilon}} + b$. Batch-independent, identical at train and test; standard in transformers.
-- RMSNorm: drops mean-centring and bias, $y = g\odot x/\sqrt{\frac1d\sum_ix_i^2 + \epsilon}$. Cheaper and empirically as good in LLMs.
+- RMSNorm: drops mean-centering and bias, $y = g\odot x/\sqrt{\frac1d\sum_ix_i^2 + \epsilon}$. Cheaper and empirically as good in LLMs.
 - GroupNorm: per sample over channel groups; a batch-independent choice for vision with small batches.
 
-*Practise: np14, pt13, ar07*
+*Practice: np14, pt13, ar07*
 
 </details>
 
@@ -60,13 +60,13 @@ They differ in which axis the statistics are computed over.
 
 Its cell state is updated additively through gates, so gradients can flow over many steps when the forget gate is near 1.
 $f_t, i_t, o_t = \sigma(\cdot)$, $\tilde c_t = \tanh(\cdot)$, $c_t = f_t\odot c_{t-1} + i_t\odot\tilde c_t$, $h_t = o_t\odot\tanh(c_t)$.
-$\partial c_t/\partial c_{t-1} = \operatorname{diag}(f_t)$ (plus indirect terms), so the product over time is controlled by learned gates rather than a fixed weight matrix's spectrum. Initialising the forget-gate bias positive (e.g. 1) helps early training. Exploding gradients are still handled by clipping.
+$\partial c_t/\partial c_{t-1} = \operatorname{diag}(f_t)$ (plus indirect terms), so the product over time is controlled by learned gates rather than a fixed weight matrix's spectrum. Initializing the forget-gate bias positive (e.g. 1) helps early training. Exploding gradients are still handled by clipping.
 
-*Practise: ar17*
+*Practice: ar17*
 
 </details>
 
-### Q6. What should the cross-entropy loss be at initialisation for a $V$-class model, and why check it? `[core]`
+### Q6. What should the cross-entropy loss be at initialization for a $V$-class model, and why check it? `[core]`
 
 <details><summary>Answer</summary>
 
@@ -74,7 +74,7 @@ About $\log V$ (e.g. $\ln 50{,}000\approx10.8$ for a 50k vocabulary; $\ln 10\app
 With small initial logits the softmax is near uniform, so the NLL of any label is $\log V$. A much larger value means logits are too large at init (poor output-layer scaling), which wastes early steps; a much smaller one suggests leakage (e.g. a causal mask bug lets the model see the target).
 Pair it with "overfit one batch" as the first two sanity checks of any training script.
 
-*Practise: db01*
+*Practice: db01*
 
 </details>
 
@@ -85,14 +85,14 @@ Pair it with "overfit one batch" as the first two sanity checks of any training 
 *Generic canon: deep-learning training checklists. The "debug a broken training loop" variant is reported by a secondary source for NVIDIA.*
 
 Go from cheap to expensive and from data to model, changing one thing at a time.
-1. Sanity checks: the loss at initialisation should be about $\log C$ for $C$ classes; the model must overfit one small batch to near-zero loss (if it cannot, it is a bug, not a hyperparameter).
-2. The training loop: `zero_grad()` every step; `backward()` before `step()`; `train()` versus `eval()` modes (dropout, BatchNorm); the scheduler stepping per step or per epoch as intended; the optimiser actually holding the model's parameters (e.g. created before the model was replaced or wrapped); no stray `detach()` or `no_grad`.
-3. Data: look at inputs and labels after the full pipeline (augmentation, normalisation); labels still aligned with inputs after shuffling; the right loss inputs (a softmax before `CrossEntropyLoss` is a classic); shapes and dtypes of targets (silent broadcasting between shapes $(N,)$ and $(N,1)$ in MSE); leakage if the result looks too good.
-4. Optimisation: a learning-rate range test, warm-up, per-layer gradient norms (zero suggests dead units or a detached graph; exploding suggests a learning rate that is too high, so clip), the update-to-weight ratio; NaNs usually come from $\log 0$, division by zero or fp16 overflow (use fused stable losses, bf16 or loss scaling).
-5. Architecture and initialisation: normalisation layers, residual connections, initialisation scale, the output layer's scale.
+1. Sanity checks: the loss at initialization should be about $\log C$ for $C$ classes; the model must overfit one small batch to near-zero loss (if it cannot, it is a bug, not a hyperparameter).
+2. The training loop: `zero_grad()` every step; `backward()` before `step()`; `train()` versus `eval()` modes (dropout, BatchNorm); the scheduler stepping per step or per epoch as intended; the optimizer actually holding the model's parameters (e.g. created before the model was replaced or wrapped); no stray `detach()` or `no_grad`.
+3. Data: look at inputs and labels after the full pipeline (augmentation, normalization); labels still aligned with inputs after shuffling; the right loss inputs (a softmax before `CrossEntropyLoss` is a classic); shapes and dtypes of targets (silent broadcasting between shapes $(N,)$ and $(N,1)$ in MSE); leakage if the result looks too good.
+4. Optimization: a learning-rate range test, warm-up, per-layer gradient norms (zero suggests dead units or a detached graph; exploding suggests a learning rate that is too high, so clip), the update-to-weight ratio; NaNs usually come from $\log 0$, division by zero or fp16 overflow (use fused stable losses, bf16 or loss scaling).
+5. Architecture and initialization: normalization layers, residual connections, initialization scale, the output layer's scale.
 6. Only then tune hyperparameters, and compare against a known-good baseline on the same data.
 
-*Practise: db01, db03, db07, db10, pt07*
+*Practice: db01, db03, db07, db10, pt07*
 
 </details>
 
@@ -103,9 +103,9 @@ Go from cheap to expensive and from data to model, changing one thing at a time.
 <details><summary>Answer</summary>
 
 $\operatorname{Attention}(Q,K,V) = \operatorname{softmax}\Big(\frac{QK^\top}{\sqrt{d_k}} + M\Big)V$, with an additive mask $M$ of $0$ or $-\infty$.
-If the components of $q$ and $k$ are independent with mean 0 and variance 1, then $q^\top k = \sum_{i=1}^{d_k}q_ik_i$ has variance $d_k$. Without scaling, logits grow like $\sqrt{d_k}$, the softmax saturates towards one-hot, and its Jacobian $\operatorname{diag}(p) - pp^\top$ becomes nearly zero, so gradients vanish. Dividing by $\sqrt{d_k}$ keeps logit variance about 1 at initialisation.
+If the components of $q$ and $k$ are independent with mean 0 and variance 1, then $q^\top k = \sum_{i=1}^{d_k}q_ik_i$ has variance $d_k$. Without scaling, logits grow like $\sqrt{d_k}$, the softmax saturates toward one-hot, and its Jacobian $\operatorname{diag}(p) - pp^\top$ becomes nearly zero, so gradients vanish. Dividing by $\sqrt{d_k}$ keeps logit variance about 1 at initialization.
 
-*Practise: ar01*
+*Practice: ar01*
 
 </details>
 
@@ -127,7 +127,7 @@ Each head attends with its own projections in a $d/h$-dimensional subspace, so t
 Implementation: project to $Q,K,V$ of width $d$, reshape to $(B, h, n, d/h)$, attend per head, concatenate, apply the output projection $W_O$.
 A single softmax can only produce one weighted average per query; multiple heads allow several. Many heads are prunable after training, suggesting redundancy.
 
-*Practise: ar02*
+*Practice: ar02*
 
 </details>
 
@@ -142,7 +142,7 @@ Masks set disallowed logits to $-\infty$ (or a large negative number) before the
 - Know your convention: some APIs use True = "may attend", others True = "masked out".
 - Large negative constants must respect the dtype: $-10^9$ overflows fp16; use the dtype's minimum.
 
-*Practise: ar03*
+*Practice: ar03*
 
 </details>
 
@@ -150,10 +150,10 @@ Masks set disallowed logits to $-\infty$ (or a large negative number) before the
 
 <details><summary>Answer</summary>
 
-Post-LN (original transformer) normalises after the residual addition, $x \leftarrow \operatorname{LN}(x + F(x))$; pre-LN normalises the branch input, $x\leftarrow x + F(\operatorname{LN}(x))$, keeping a clean identity path.
-- Post-LN: gradients near the output are large at initialisation, so it needs careful warm-up and becomes unstable in deep models; when it trains, final quality can be good.
+Post-LN (original transformer) normalizes after the residual addition, $x \leftarrow \operatorname{LN}(x + F(x))$; pre-LN normalizes the branch input, $x\leftarrow x + F(\operatorname{LN}(x))$, keeping a clean identity path.
+- Post-LN: gradients near the output are large at initialization, so it needs careful warm-up and becomes unstable in deep models; when it trains, final quality can be good.
 - Pre-LN: stable, trains without long warm-up, standard in LLMs. Downsides: the residual stream's norm grows with depth, so later layers contribute relatively less; a final LayerNorm before the output head is required.
-- Variants address both: sandwich norm, scaled initialisation, QK-norm (normalising queries and keys to stop attention-logit growth).
+- Variants address both: sandwich norm, scaled initialization, QK-norm (normalizing queries and keys to stop attention-logit growth).
 
 </details>
 
@@ -175,7 +175,7 @@ Vision and multimodal models mix these: ViT encoders, VLMs that project image to
 Self-attention is permutation-equivariant: permuting input tokens permutes the outputs identically, so without positions "dog bites man" equals "man bites dog".
 - Sinusoidal (added to inputs): $PE_{(p,2i)} = \sin(p/10000^{2i/d})$, $PE_{(p,2i+1)} = \cos(p/10000^{2i/d})$. Multiple frequencies; a fixed offset corresponds to a rotation of each frequency pair, a linear map, so relative positions are easy to express. No parameters.
 - Learned absolute embeddings: flexible, but undefined beyond the trained length and poor at extrapolation.
-- Relative schemes (T5 bias, RoPE, ALiBi) inject positions into the attention scores and generalise better across lengths.
+- Relative schemes (T5 bias, RoPE, ALiBi) inject positions into the attention scores and generalize better across lengths.
 
 </details>
 
@@ -188,7 +188,7 @@ For pair $i$ with frequency $\theta_i = b^{-2i/d}$ (commonly $b = 10000$), posit
 - Applied to $q$ and $k$ only, not to $v$; no parameters; long-range scores decay on average.
 - Context extension: position interpolation (rescale positions to fit the trained range), or increasing the base / frequency-dependent scaling (NTK-aware, YaRN), usually with a short fine-tune on long sequences.
 
-*Practise: ar06*
+*Practice: ar06*
 
 </details>
 
@@ -197,7 +197,7 @@ For pair $i$ with frequency $\theta_i = b^{-2i/d}$ (commonly $b = 10000$), posit
 <details><summary>Answer</summary>
 
 Attention with Linear Biases adds $-m_h\cdot(i - j)$ to the logit of query $i$ and key $j\le i$, with a fixed head-specific slope $m_h$ (a geometric sequence across heads) and no positional embeddings.
-Closer tokens are favoured with a different recency scale per head. It was proposed for train-short, test-long extrapolation, and it is simple and parameter-free. RoPE with scaling became the more common choice in large LLMs.
+Closer tokens are favored with a different recency scale per head. It was proposed for train-short, test-long extrapolation, and it is simple and parameter-free. RoPE with scaling became the more common choice in large LLMs.
 
 </details>
 
@@ -208,7 +208,7 @@ Closer tokens are favoured with a different recency scale per head. It was propo
 *Reported: Google DeepMind research-scientist loop, "explain transformers in the context of LLMs" (candidate report on Glassdoor). The parameter count is the check expected when you code the block.*
 
 Tokens, embeddings, $L$ identical pre-norm blocks, a final norm, the unembedding, then logits over the vocabulary; trained with next-token cross-entropy under a causal mask.
-1. A BPE tokeniser maps text to ids; an embedding table $E\in\mathbb R^{V\times d}$ gives vectors; positions enter through RoPE inside attention, with no learned position table.
+1. A BPE tokenizer maps text to ids; an embedding table $E\in\mathbb R^{V\times d}$ gives vectors; positions enter through RoPE inside attention, with no learned position table.
 2. Each block: $h\leftarrow h+\operatorname{Attn}(\operatorname{RMSNorm}(h))$, then $h\leftarrow h+\operatorname{MLP}(\operatorname{RMSNorm}(h))$. Attention projects to $Q, K, V$, applies the causal mask and $\operatorname{softmax}(QK^\top/\sqrt{d_h})V$ per head, then an output projection. The MLP is SwiGLU: $W_{\text{down}}\big(\operatorname{SiLU}(W_{\text{gate}}h)\odot W_{\text{up}}h\big)$.
 3. A final RMSNorm, then logits $hE^\top$ (tied) or $hW_{\text{out}}^\top$; the softmax sits inside the loss at training time and inside the sampler at inference.
 
@@ -219,7 +219,7 @@ Parameter count, ignoring norms and biases:
 - Training compute is about $6ND$; the KV cache holds $2Ln_{kv}d_h$ values per token.
 Design choices to justify: pre-norm for stability, RMSNorm for cost, SwiGLU for quality at equal parameter count, RoPE for relative positions and context extension, GQA for KV-cache size.
 
-*Practise: ar04, ar05, ar07*
+*Practice: ar04, ar05, ar07*
 
 </details>
 
@@ -232,9 +232,9 @@ Design choices to justify: pre-norm for stability, RMSNorm for cost, SwiGLU for 
 During autoregressive decoding, the keys and values of all previous tokens for every layer, so each new token computes only its own $q, k, v$ instead of recomputing the prefix.
 Memory per token $= 2\times n_{\text{layers}}\times n_{\text{kv heads}}\times d_{\text{head}}\times$ bytes per element.
 Example: 32 layers, 32 KV heads of dimension 128 (full MHA, $d = 4096$), fp16: $2\times32\times4096\times2 = 512$ KiB per token, so a 4k-token sequence needs 2 GiB, and a batch of 32 such sequences needs 64 GiB, more than the weights of a 7B model.
-Levers: GQA/MQA, KV-cache quantisation, sliding windows, paged allocation, prefix sharing.
+Levers: GQA/MQA, KV-cache quantization, sliding windows, paged allocation, prefix sharing.
 
-*Practise: ar09, ds01*
+*Practice: ar09, ds01*
 
 </details>
 
@@ -246,7 +246,7 @@ They share key/value heads across query heads: MQA uses one KV head for all quer
 The KV cache and the memory traffic per decoded token shrink by $h/g$, which speeds memory-bound decoding. GQA keeps quality close to full MHA; MQA can lose some quality. An existing MHA checkpoint can be converted by mean-pooling the KV heads within each group and briefly continuing training.
 Implementation: repeat (or broadcast) each KV head across its group of query heads before the attention product.
 
-*Practise: ar08*
+*Practice: ar08*
 
 </details>
 
@@ -257,7 +257,7 @@ Implementation: repeat (or broadcast) each KV head across its group of query hea
 Prefill processes many prompt tokens in parallel, so each weight loaded from memory is used for many tokens (high arithmetic intensity); decoding produces one token per sequence per step, so every weight and the whole KV cache are read to do very little compute.
 - Decode latency lower bound per step $\approx$ (bytes of weights + KV cache read) / memory bandwidth.
 - Batching many sequences reuses each weight read, raising throughput until compute or KV-cache memory limits.
-- Hence: weight-only quantisation speeds decoding; GQA and KV quantisation cut cache traffic; speculative decoding turns sequential steps into a parallel verification.
+- Hence: weight-only quantization speeds decoding; GQA and KV quantization cut cache traffic; speculative decoding turns sequential steps into a parallel verification.
 
 </details>
 
@@ -275,13 +275,13 @@ Attention sinks: trained LLMs put large attention mass on the first few tokens r
 
 <details><summary>Answer</summary>
 
-It computes exact attention without materialising the $n\times n$ score matrix in GPU main memory (HBM), by tiling $Q$, $K$, $V$ into on-chip SRAM and using an online softmax.
-Online softmax for a query row, processing key blocks one at a time with running maximum $m$, normaliser $\ell$ and output $o$:
+It computes exact attention without materializing the $n\times n$ score matrix in GPU main memory (HBM), by tiling $Q$, $K$, $V$ into on-chip SRAM and using an online softmax.
+Online softmax for a query row, processing key blocks one at a time with running maximum $m$, normalizer $\ell$ and output $o$:
 $m' = \max(m, \max_js_j)$, $\ell' = \ell e^{m - m'} + \sum_je^{s_j - m'}$, $o' = oe^{m - m'} + \sum_je^{s_j - m'}v_j$; at the end divide $o$ by $\ell$.
 - Memory is $O(n)$; speed comes from far fewer HBM reads and writes (attention is memory-bound), not fewer FLOPs.
 - The backward pass recomputes attention blocks from $Q$, $K$, $V$ and the saved per-row log-sum-exp instead of storing the probabilities.
 
-*Practise: ar01*
+*Practice: ar01*
 
 </details>
 
@@ -301,7 +301,7 @@ Together they let a server fit many more concurrent sequences in the same memory
 <details><summary>Answer</summary>
 
 A cheap draft model proposes $k$ tokens; the target model scores all of them in one parallel forward pass; tokens are accepted left to right by a rejection rule that makes the result exactly distributed as the target.
-Rule: for a drafted token $x\sim q$, accept with probability $\min(1, p(x)/q(x))$; on the first rejection, sample a replacement from the normalised residual $\max(0, p - q)$ and stop. If all $k$ are accepted, sample one extra token from $p$.
+Rule: for a drafted token $x\sim q$, accept with probability $\min(1, p(x)/q(x))$; on the first rejection, sample a replacement from the normalized residual $\max(0, p - q)$ and stop. If all $k$ are accepted, sample one extra token from $p$.
 The speed-up depends on the acceptance rate (how well $q$ matches $p$) and on the draft being much cheaper; the saving comes from turning sequential memory-bound steps into one parallel verification.
 
 </details>
@@ -318,7 +318,7 @@ The speed-up depends on the acceptance rate (how well $q$ matches $p$) and on th
 - Min-p: keep tokens with probability at least $p_{\min}$ times that of the top token.
 - Also repetition/frequency penalties, and constrained decoding for structured output (grammars, JSON).
 
-*Practise: ar10*
+*Practice: ar10*
 
 </details>
 
@@ -336,11 +336,11 @@ Exact attention costs $O(n^2d)$ FLOPs; FlashAttention removes the $O(n^2)$ memor
 - KV compression: evicting or merging cache entries (keeping attention sinks and heavily attended tokens), low-rank latent caches (MLA), retrieval over past chunks.
 Say which regime you are in: attention dominates a block's FLOPs only when $n\gtrsim6d$; below that the MLP costs more.
 
-*Practise: ar03*
+*Practice: ar03*
 
 </details>
 
-### Q27. How does beam search work, and why does it need length normalisation? `[core]`
+### Q27. How does beam search work, and why does it need length normalization? `[core]`
 
 <details><summary>Answer</summary>
 
@@ -348,24 +348,24 @@ Say which regime you are in: attention dominates a block's FLOPs only when $n\gt
 
 Keep the $B$ best partial sequences; at each step extend each by every token ($B\cdot V$ candidates), score by cumulative log-probability, keep the top $B$; move hypotheses that emit EOS to a finished list; stop when the best finished hypotheses cannot be beaten by any live one, or at a maximum length.
 - Cost per step: a batched forward pass over $B$ sequences and a top-$B$ over $B\cdot V$ scores; after each step the KV cache must be reordered (gathered) by the parent-beam indices.
-- Length bias: every token adds a negative log-probability, so shorter hypotheses win. Normalise the score by $\lvert y\rvert^\alpha$ with $\alpha\in[0,1]$ tuned on validation data, or use the GNMT penalty $\big((5+\lvert y\rvert)/6\big)^\alpha$, or add a per-token bonus.
+- Length bias: every token adds a negative log-probability, so shorter hypotheses win. Normalize the score by $\lvert y\rvert^\alpha$ with $\alpha\in[0,1]$ tuned on validation data, or use the GNMT penalty $\big((5+\lvert y\rvert)/6\big)^\alpha$, or add a per-token bonus.
 - Beam search approximates the most likely sequence, which suits tasks with one correct output (translation, speech recognition, constrained decoding). In open-ended generation the most likely sequence is bland and repetitive, and larger beams can make quality worse.
-- Diverse beam search penalises similarity between groups of beams.
+- Diverse beam search penalizes similarity between groups of beams.
 
 </details>
 
 ## LLM training
 
-### Q28. How does byte-pair encoding work, and what artefacts does tokenisation cause? `[core]`
+### Q28. How does byte-pair encoding work, and what artifacts does tokenization cause? `[core]`
 
 <details><summary>Answer</summary>
 
 Start from bytes (or characters) and repeatedly merge the most frequent adjacent pair into a new token until the vocabulary reaches its target size; encoding applies the learned merges in order.
 - Byte-level BPE has no unknown tokens.
 - Vocabulary size trades sequence length (compute) against embedding/softmax size and rare-token training signal.
-- Artefacts: digits split inconsistently (arithmetic), words split differently with or without a leading space, poor compression for under-represented languages (more tokens per word means higher cost and shorter effective context), difficulty with character-level tasks such as spelling.
+- Artifacts: digits split inconsistently (arithmetic), words split differently with or without a leading space, poor compression for under-represented languages (more tokens per word means higher cost and shorter effective context), difficulty with character-level tasks such as spelling.
 
-*Practise: ar18*
+*Practice: ar18*
 
 </details>
 
@@ -386,7 +386,7 @@ Practice since then: models are often trained on far more tokens than compute-op
 Each parameter participates in one multiply–add per token in the forward pass (2 FLOPs), and the backward pass costs about twice the forward (4 FLOPs), giving $6$ FLOPs per parameter per token, so $C\approx6ND$.
 It ignores the attention score computation (about $4n d$ FLOPs per token per layer forward, significant only for long contexts), embeddings, and recomputation from activation checkpointing (which adds another forward, giving about $8ND$ in hardware FLOPs). Inference costs about $2N$ FLOPs per generated token.
 
-*Practise: ds01*
+*Practice: ds01*
 
 </details>
 
@@ -394,13 +394,13 @@ It ignores the attention score computation (about $4n d$ FLOPs per token per lay
 
 <details><summary>Answer</summary>
 
-A router picks, for each token, the top-$k$ of $E$ expert MLPs and combines their outputs weighted by the router's (renormalised) probabilities; total parameters grow with $E$ while active compute per token grows with $k$.
+A router picks, for each token, the top-$k$ of $E$ expert MLPs and combines their outputs weighted by the router's (renormalized) probabilities; total parameters grow with $E$ while active compute per token grows with $k$.
 - Load balancing: without it, the router collapses onto a few experts. Typical auxiliary loss: $\alpha E\sum_if_iP_i$, where $f_i$ is the fraction of tokens dispatched to expert $i$ and $P_i$ the mean router probability for it. Some recent designs use bias-adjusted routing instead of an auxiliary loss.
 - Capacity: each expert processes at most (capacity factor $\times$ tokens/$E$); overflow tokens are dropped (passed through the residual), which makes outputs depend on other tokens in the batch.
-- Stability: router z-loss penalises large router logits; routing in fp32.
+- Stability: router z-loss penalizes large router logits; routing in fp32.
 - Systems: expert parallelism needs all-to-all communication for dispatch and combine; imbalance creates stragglers; inference needs all expert weights in memory.
 
-*Practise: ar11*
+*Practice: ar11*
 
 </details>
 
@@ -408,10 +408,10 @@ A router picks, for each token, the top-$k$ of $E$ expert MLPs and combines thei
 
 <details><summary>Answer</summary>
 
-- Pretraining: next-token prediction on huge unlabelled corpora; learns knowledge and general capabilities.
+- Pretraining: next-token prediction on huge unlabeled corpora; learns knowledge and general capabilities.
 - SFT: next-token loss on curated prompt–response demonstrations (loss usually only on response tokens); teaches format and instruction following.
-- RLHF: fit a reward model on human preference pairs with the Bradley–Terry model $P(y_w\succ y_l) = \sigma(r(x,y_w) - r(x,y_l))$, then optimise the policy (e.g. PPO) to maximise reward minus $\beta \mathrm{KL}(\pi\Vert\pi_{\text{ref}})$.
-- DPO: optimises the same KL-regularised objective directly on preference pairs, with no reward model or RL loop:
+- RLHF: fit a reward model on human preference pairs with the Bradley–Terry model $P(y_w\succ y_l) = \sigma(r(x,y_w) - r(x,y_l))$, then optimize the policy (e.g. PPO) to maximize reward minus $\beta \mathrm{KL}(\pi\Vert\pi_{\text{ref}})$.
+- DPO: optimizes the same KL-regularized objective directly on preference pairs, with no reward model or RL loop:
 
 $$\mathcal L_{\text{DPO}} = -\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\text{ref}}(y_w\mid x)} - \beta\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\text{ref}}(y_l\mid x)}\Big).$$
 
@@ -421,8 +421,8 @@ $$\mathcal L_{\text{DPO}} = -\log\sigma\Big(\beta\log\frac{\pi_\theta(y_w\mid x)
 
 <details><summary>Answer</summary>
 
-The reward model is only accurate near the data it was trained on, so unconstrained optimisation finds outputs that exploit its errors (reward over-optimisation); the KL term keeps the policy near the reference model, preserves fluency and diversity, and limits drift.
-The KL-regularised objective $\max_\pi\mathbb E[r(x,y)] - \beta \mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ has the closed-form optimum $\pi^\star(y\mid x) = \pi_{\text{ref}}(y\mid x)e^{r(x,y)/\beta}/Z(x)$.
+The reward model is only accurate near the data it was trained on, so unconstrained optimization finds outputs that exploit its errors (reward over-optimization); the KL term keeps the policy near the reference model, preserves fluency and diversity, and limits drift.
+The KL-regularized objective $\max_\pi\mathbb E[r(x,y)] - \beta \mathrm{KL}(\pi\Vert\pi_{\text{ref}})$ has the closed-form optimum $\pi^\star(y\mid x) = \pi_{\text{ref}}(y\mid x)e^{r(x,y)/\beta}/Z(x)$.
 Inverting gives $r(x,y) = \beta\log\frac{\pi^\star(y\mid x)}{\pi_{\text{ref}}(y\mid x)} + \beta\log Z(x)$; substituting into Bradley–Terry, $Z(x)$ cancels in the difference between the two responses, which gives the DPO loss.
 
 </details>
@@ -431,8 +431,8 @@ Inverting gives $r(x,y) = \beta\log\frac{\pi^\star(y\mid x)}{\pi_{\text{ref}}(y\
 
 <details><summary>Answer</summary>
 
-RL with verifiable rewards trains on tasks whose outcome can be checked automatically (unit tests, exact maths answers), avoiding a learned reward model and its exploitation.
-GRPO (group relative policy optimisation) samples a group of $G$ responses per prompt, scores them, and uses the group-normalised reward $(r_i - \operatorname{mean}(r))/\operatorname{std}(r)$ as each response's advantage, with a PPO-style clipped objective and a KL term; no value network is needed.
+RL with verifiable rewards trains on tasks whose outcome can be checked automatically (unit tests, exact math answers), avoiding a learned reward model and its exploitation.
+GRPO (group relative policy optimization) samples a group of $G$ responses per prompt, scores them, and uses the group-normalized reward $(r_i - \operatorname{mean}(r))/\operatorname{std}(r)$ as each response's advantage, with a PPO-style clipped objective and a KL term; no value network is needed.
 Issues: sparse rewards on hard prompts (all-zero groups give no signal), length biases, reward hacking of weak verifiers, and entropy collapse.
 
 </details>
@@ -442,7 +442,7 @@ Issues: sparse rewards on hard prompts (all-zero groups give no signal), length 
 <details><summary>Answer</summary>
 
 Teacher forcing trains an autoregressive model by conditioning each step on the ground-truth prefix, so all positions train in parallel.
-Exposure bias: at inference the model conditions on its own (possibly wrong) outputs, a distribution it never saw in training, so errors can compound. It is the sequence-model analogue of covariate shift in behaviour cloning and of compounding error in world-model rollouts.
+Exposure bias: at inference the model conditions on its own (possibly wrong) outputs, a distribution it never saw in training, so errors can compound. It is the sequence-model analogue of covariate shift in behavior cloning and of compounding error in world-model rollouts.
 Mitigations: scheduled sampling, sequence-level training (RL fine-tuning), multi-step rollout losses for dynamics models.
 
 </details>
@@ -451,16 +451,16 @@ Mitigations: scheduled sampling, sequence-level training (RL fine-tuning), multi
 
 <details><summary>Answer</summary>
 
-*Secondary source, unverified: Mistral-focused prep sites, turned into a maths question.*
+*Secondary source, unverified: Mistral-focused prep sites, turned into a math question.*
 
 The discrete choice of experts gets no gradient; the router learns through the continuous gate values that weight the selected experts' outputs, plus auxiliary losses.
 - Output $y = \sum_{i\in\operatorname{TopK}(x)}g_i(x)E_i(x)$ with $g$ the softmax of the router logits. Since $\partial y/\partial g_i = E_i(x)$ for selected experts, the task gradient raises the gates of experts whose outputs reduce the loss and lowers the others; when the softmax is taken over all experts before selection, its Jacobian also moves the logits of unselected experts.
 - The selected set is piecewise constant in the logits: its derivative is zero almost everywhere and undefined at ties, so the gradient says nothing about switching to an expert that was not chosen.
-- Edge case: with $k = 1$ and gates renormalised over the chosen expert only, $g = 1$ exactly and the router receives no task gradient at all; Switch Transformer therefore scales the chosen expert's output by its full softmax probability.
+- Edge case: with $k = 1$ and gates renormalized over the chosen expert only, $g = 1$ exactly and the router receives no task gradient at all; Switch Transformer therefore scales the chosen expert's output by its full softmax probability.
 - Auxiliary signals: the load-balancing loss $\alpha E\sum_if_iP_i$ is differentiable through the mean router probabilities $P_i$ (the dispatch fractions $f_i$ are treated as constants); the router z-loss; or bias-adjusted routing without an auxiliary loss.
 - Alternatives: noisy top-$k$ gating for exploration, straight-through or Gumbel-softmax estimators, soft MoE (each expert slot processes a weighted mixture of tokens), expert-choice routing (experts pick tokens).
 
-*Practise: ar11, pt05*
+*Practice: ar11, pt05*
 
 </details>
 
@@ -484,32 +484,32 @@ The common thread: these designs attack inference memory bandwidth (the KV cache
 
 <details><summary>Answer</summary>
 
-LoRA freezes the pretrained weight $W_0$ and learns a low-rank update: $W = W_0 + \frac{\alpha}{r}BA$, with $A\in\mathbb R^{r\times d_{\text{in}}}$ randomly initialised and $B\in\mathbb R^{d_{\text{out}}\times r}$ initialised to zero so training starts from the pretrained function.
-- Trainable parameters drop from $d_{\text{out}}d_{\text{in}}$ to $r(d_{\text{in}} + d_{\text{out}})$; optimiser state shrinks accordingly; adapters are small and swappable.
+LoRA freezes the pretrained weight $W_0$ and learns a low-rank update: $W = W_0 + \frac{\alpha}{r}BA$, with $A\in\mathbb R^{r\times d_{\text{in}}}$ randomly initialized and $B\in\mathbb R^{d_{\text{out}}\times r}$ initialized to zero so training starts from the pretrained function.
+- Trainable parameters drop from $d_{\text{out}}d_{\text{in}}$ to $r(d_{\text{in}} + d_{\text{out}})$; optimizer state shrinks accordingly; adapters are small and swappable.
 - At deployment, merge $BA$ into $W_0$: no inference overhead.
 - Premise: fine-tuning updates have low intrinsic rank.
-- QLoRA: keep the frozen base in 4-bit (NormalFloat4) with double quantisation of the scales, backpropagate through it into bf16 LoRA adapters, and use paged optimisers to absorb memory spikes; this makes fine-tuning large models feasible on one GPU.
+- QLoRA: keep the frozen base in 4-bit (NormalFloat4) with double quantization of the scales, backpropagate through it into bf16 LoRA adapters, and use paged optimizers to absorb memory spikes; this makes fine-tuning large models feasible on one GPU.
 
-*Practise: ar13*
+*Practice: ar13*
 
 </details>
 
-### Q39. Explain quantisation basics: PTQ versus QAT, symmetric versus asymmetric, per-tensor versus per-channel. `[core]`
+### Q39. Explain quantization basics: PTQ versus QAT, symmetric versus asymmetric, per-tensor versus per-channel. `[core]`
 
 <details><summary>Answer</summary>
 
-Uniform quantisation maps $x$ to integers $q = \operatorname{clamp}(\operatorname{round}(x/s) + z, q_{\min}, q_{\max})$ and back to $\hat x = s(q - z)$, with scale $s$ and zero point $z$.
-- Symmetric ($z = 0$) suits roughly zero-centred weights; asymmetric suits one-sided activations (after ReLU).
+Uniform quantization maps $x$ to integers $q = \operatorname{clamp}(\operatorname{round}(x/s) + z, q_{\min}, q_{\max})$ and back to $\hat x = s(q - z)$, with scale $s$ and zero point $z$.
+- Symmetric ($z = 0$) suits roughly zero-centered weights; asymmetric suits one-sided activations (after ReLU).
 - Granularity: per-tensor (one scale), per-channel (one per output channel, standard for weights), per-group (blocks of e.g. 64–128 weights, common for 4-bit LLM weights). Finer granularity means less error and more scale overhead.
 - PTQ (post-training): calibrate scales on a small dataset; cheap; can fail at low bit-widths.
-- QAT: simulate quantisation in the forward pass (fake-quant) during training, pass gradients with the straight-through estimator; recovers accuracy at low bit-widths but costs training.
+- QAT: simulate quantization in the forward pass (fake-quant) during training, pass gradients with the straight-through estimator; recovers accuracy at low bit-widths but costs training.
 - Error sources: rounding error (about $s^2/12$ variance per element when the error is roughly uniform) versus clipping error; choosing the range trades one for the other.
 
-*Practise: un12*
+*Practice: un12*
 
 </details>
 
-### Q40. Why are LLM activations hard to quantise, and what are the fixes? `[deep]`
+### Q40. Why are LLM activations hard to quantize, and what are the fixes? `[deep]`
 
 <details><summary>Answer</summary>
 
@@ -518,17 +518,17 @@ Fixes:
 - Mixed-precision decomposition (LLM.int8()): keep outlier channels in fp16, the rest in int8.
 - SmoothQuant: move scale from activations into weights with a per-channel factor $s_j = \max\lvert X_j\rvert^\alpha/\max\lvert W_j\rvert^{1-\alpha}$, i.e. $XW = (X\operatorname{diag}(s)^{-1})(\operatorname{diag}(s)W)$.
 - Rotations (e.g. Hadamard transforms, as in QuaRot/SpinQuant-style methods): an orthogonal rotation spreads outlier energy across channels without changing the function.
-- Weight-side methods: GPTQ (quantise column by column using second-order information from calibration activations to compensate error); AWQ (protect salient weight channels identified by activation magnitude via scaling).
+- Weight-side methods: GPTQ (quantize column by column using second-order information from calibration activations to compensate error); AWQ (protect salient weight channels identified by activation magnitude via scaling).
 
 </details>
 
-### Q41. Weight-only versus weight-and-activation quantisation: which speeds up what? `[deep]`
+### Q41. Weight-only versus weight-and-activation quantization: which speeds up what? `[deep]`
 
 <details><summary>Answer</summary>
 
-Weight-only quantisation (e.g. 4-bit weights, bf16 activations) mainly speeds memory-bound decoding by cutting the bytes read per token; the matmul still runs in higher precision after dequantisation.
-Weight-and-activation quantisation (W8A8, FP8) lets the matmul itself run on low-precision tensor cores, which speeds compute-bound prefill and large-batch serving, but it is harder because of activation outliers.
-KV-cache quantisation is a third axis, important for long contexts and large batches.
+Weight-only quantization (e.g. 4-bit weights, bf16 activations) mainly speeds memory-bound decoding by cutting the bytes read per token; the matmul still runs in higher precision after dequantization.
+Weight-and-activation quantization (W8A8, FP8) lets the matmul itself run on low-precision tensor cores, which speeds compute-bound prefill and large-batch serving, but it is harder because of activation outliers.
+KV-cache quantization is a third axis, important for long contexts and large batches.
 
 </details>
 
@@ -537,9 +537,9 @@ KV-cache quantisation is a third axis, important for long contexts and large bat
 <details><summary>Answer</summary>
 
 A surrogate gradient for non-differentiable operations such as rounding: use the true operation in the forward pass but treat it as the identity (often only inside the clipping range) in the backward pass.
-Rounding has zero derivative almost everywhere, so exact gradients would stop learning. STE is biased but works well in QAT, binary networks and VQ-VAEs (where codebook lookups pass encoder gradients straight through). Learned step-size methods also learn the quantisation scale with a similar surrogate.
+Rounding has zero derivative almost everywhere, so exact gradients would stop learning. STE is biased but works well in QAT, binary networks and VQ-VAEs (where codebook lookups pass encoder gradients straight through). Learned step-size methods also learn the quantization scale with a similar surrogate.
 
-*Practise: un12*
+*Practice: un12*
 
 </details>
 
@@ -547,10 +547,10 @@ Rounding has zero derivative almost everywhere, so exact gradients would stop le
 
 <details><summary>Answer</summary>
 
-Run matmuls and most activations in bf16 or fp16 on tensor cores, while keeping master weights, optimiser states and sensitive reductions in fp32.
-- fp16 needs loss scaling: multiply the loss by $S$ so small gradients do not underflow, unscale before clipping and the optimiser step, and use dynamic scaling (halve $S$ and skip the step on inf/NaN, grow it periodically).
+Run matmuls and most activations in bf16 or fp16 on tensor cores, while keeping master weights, optimizer states and sensitive reductions in fp32.
+- fp16 needs loss scaling: multiply the loss by $S$ so small gradients do not underflow, unscale before clipping and the optimizer step, and use dynamic scaling (halve $S$ and skip the step on inf/NaN, grow it periodically).
 - bf16 has fp32's exponent range, so loss scaling is usually unnecessary; its coarse mantissa is why master weights stay in fp32 (small updates would otherwise round away).
-- Keep softmax, normalisation statistics and the loss in fp32; autocast handles most of this.
+- Keep softmax, normalization statistics and the loss in fp32; autocast handles most of this.
 
 </details>
 
@@ -572,13 +572,13 @@ LLM variants: on-policy distillation (student generates, teacher scores), sequen
 
 Training on a new task or distribution overwrites parameters that encoded earlier capabilities, so performance on the old data drops sharply: gradient descent has no incentive to preserve anything the new loss does not measure.
 - Replay or co-training: mix old or generic data into the fine-tuning set (VLAs are co-trained with web vision-language data to keep language grounding). The most reliable remedy when old data are available.
-- Regularise towards the old model: L2 to the pretrained weights; EWC adds $\frac\lambda2\sum_iF_i(\theta_i-\theta_i^\star)^2$ with Fisher information $F_i$, so important parameters move less; distillation (a KL term to the old model's outputs, as in learning without forgetting).
+- Regularize toward the old model: L2 to the pretrained weights; EWC adds $\frac\lambda2\sum_iF_i(\theta_i-\theta_i^\star)^2$ with Fisher information $F_i$, so important parameters move less; distillation (a KL term to the old model's outputs, as in learning without forgetting).
 - Parameter isolation: freeze the backbone and train adapters, LoRA or task heads; LoRA has been reported to forget less than full fine-tuning but also to learn less.
-- Optimisation: a smaller learning rate, fewer steps, layer-wise learning-rate decay, early stopping on held-out old tasks.
+- Optimization: a smaller learning rate, fewer steps, layer-wise learning-rate decay, early stopping on held-out old tasks.
 - Weight interpolation between pretrained and fine-tuned weights (WiSE-FT-style) often recovers robustness.
 Measure it: keep an evaluation suite for the old capabilities and report the trade-off, not only new-task accuracy.
 
-*Practise: ar13, pt11*
+*Practice: ar13, pt11*
 
 </details>
 
@@ -593,9 +593,9 @@ For any $q(z\mid x)$:
 $$\log p(x) = \underbrace{\mathbb E_{q}[\log p(x\mid z)] - \mathrm{KL}\big(q(z\mid x)\Vert p(z)\big)}_{\text{ELBO}} + \mathrm{KL}\big(q(z\mid x)\Vert p(z\mid x)\big).$$
 
 Since the last KL is non-negative, the ELBO is a lower bound, tight when $q$ equals the true posterior. (Alternatively, apply Jensen to $\log\mathbb E_q[p(x,z)/q(z\mid x)]$.)
-Training: encoder outputs $\mu,\sigma$; sample $z = \mu + \sigma\odot\epsilon$ (reparameterisation) for the reconstruction term; the Gaussian KL is closed-form. The ELBO equals reconstruction ("accuracy") minus complexity, the same structure as the negative variational free energy.
+Training: encoder outputs $\mu,\sigma$; sample $z = \mu + \sigma\odot\epsilon$ (reparameterization) for the reconstruction term; the Gaussian KL is closed-form. The ELBO equals reconstruction ("accuracy") minus complexity, the same structure as the negative variational free energy.
 
-*Practise: ar14*
+*Practice: ar14*
 
 </details>
 
@@ -605,7 +605,7 @@ Training: encoder outputs $\mu,\sigma$; sample $z = \mu + \sigma\odot\epsilon$ (
 
 Posterior collapse: $q(z\mid x)\approx p(z)$ for all $x$, so the latent carries no information; it happens when a powerful decoder (e.g. autoregressive) can model $x$ alone and the KL term pushes the posterior to the prior.
 Remedies: KL annealing (warm-up $\beta$ from 0), free bits (no penalty below a KL budget per dimension), weaker decoders, $\delta$-VAE-style constraints.
-$\beta$-VAE multiplies the KL by $\beta$: $\beta > 1$ encourages factorised, more disentangled latents at the cost of reconstruction; $\beta < 1$ keeps more information. It is a rate–distortion trade-off.
+$\beta$-VAE multiplies the KL by $\beta$: $\beta > 1$ encourages factorized, more disentangled latents at the cost of reconstruction; $\beta < 1$ keeps more information. It is a rate–distortion trade-off.
 
 </details>
 
@@ -614,11 +614,11 @@ $\beta$-VAE multiplies the KL by $\beta$: $\beta > 1$ encourages factorised, mor
 <details><summary>Answer</summary>
 
 Forward process: add Gaussian noise over $T$ steps with $q(x_t\mid x_{t-1}) = \mathcal N(\sqrt{1-\beta_t}x_{t-1},\beta_tI)$, which has the closed form $q(x_t\mid x_0) = \mathcal N(\sqrt{\bar\alpha_t}x_0,(1-\bar\alpha_t)I)$ with $\bar\alpha_t = \prod_{s\le t}(1-\beta_s)$.
-Training: sample $t$ and $\epsilon$, form $x_t = \sqrt{\bar\alpha_t}x_0 + \sqrt{1-\bar\alpha_t}\epsilon$, minimise $\Vert\epsilon - \epsilon_\theta(x_t,t)\Vert^2$ (a reweighted ELBO).
+Training: sample $t$ and $\epsilon$, form $x_t = \sqrt{\bar\alpha_t}x_0 + \sqrt{1-\bar\alpha_t}\epsilon$, minimize $\Vert\epsilon - \epsilon_\theta(x_t,t)\Vert^2$ (a reweighted ELBO).
 Sampling: from $x_T\sim\mathcal N(0,I)$, iterate $x_{t-1} = \frac{1}{\sqrt{\alpha_t}}\Big(x_t - \frac{\beta_t}{\sqrt{1-\bar\alpha_t}}\epsilon_\theta(x_t,t)\Big) + \sigma_tz$.
 Deterministic samplers (DDIM) and higher-order ODE solvers need far fewer steps.
 
-*Practise: ar15*
+*Practice: ar15*
 
 </details>
 
@@ -635,9 +635,9 @@ Denoising score matching shows that regressing onto this conditional score recov
 
 <details><summary>Answer</summary>
 
-Train one model both conditionally and unconditionally (drop the condition to a null token with some probability), then at sampling time extrapolate from the unconditional towards the conditional prediction:
+Train one model both conditionally and unconditionally (drop the condition to a null token with some probability), then at sampling time extrapolate from the unconditional toward the conditional prediction:
 $\tilde\epsilon = \epsilon_\theta(x_t,\varnothing) + w\big(\epsilon_\theta(x_t,c) - \epsilon_\theta(x_t,\varnothing)\big)$, where $w = 1$ is plain conditional sampling and $w > 1$ amplifies the condition.
-In score terms this samples approximately from $p(x)p(c\mid x)^w$, sharpening towards samples the implicit classifier finds typical of $c$: higher fidelity and prompt adherence, lower diversity, and oversaturation at large $w$. It costs two forward passes per step (batched). Conventions differ: some papers write the scale as $1 + w$.
+In score terms this samples approximately from $p(x)p(c\mid x)^w$, sharpening toward samples the implicit classifier finds typical of $c$: higher fidelity and prompt adherence, lower diversity, and oversaturation at large $w$. It costs two forward passes per step (batched). Conventions differ: some papers write the scale as $1 + w$.
 
 </details>
 
@@ -646,12 +646,12 @@ In score terms this samples approximately from $p(x)p(c\mid x)^w$, sharpening to
 <details><summary>Answer</summary>
 
 Learn a velocity field $v_\theta(x,t)$ whose ODE transports noise to data, by regressing onto the velocity of a simple interpolation path.
-With linear interpolation $x_t = (1-t)x_0 + tx_1$ (noise $x_0$, data $x_1$), the conditional target is $x_1 - x_0$: minimise $\mathbb E\Vert v_\theta(x_t,t) - (x_1 - x_0)\Vert^2$; the minimiser is the marginal velocity field that generates the right marginal densities.
+With linear interpolation $x_t = (1-t)x_0 + tx_1$ (noise $x_0$, data $x_1$), the conditional target is $x_1 - x_0$: minimize $\mathbb E\Vert v_\theta(x_t,t) - (x_1 - x_0)\Vert^2$; the minimizer is the marginal velocity field that generates the right marginal densities.
 Advantages: simulation-free training, straighter paths (fewer sampling steps, further straightened by reflow), a unified view with diffusion (which corresponds to particular paths and weightings). Used for images and increasingly for robot action heads.
 
 </details>
 
-### Q52. Compare GANs, VAEs, normalising flows and diffusion models. `[core]`
+### Q52. Compare GANs, VAEs, normalizing flows and diffusion models. `[core]`
 
 <details><summary>Answer</summary>
 
@@ -673,7 +673,7 @@ Split the image into $P\times P$ patches, flatten and linearly embed each, add p
 Token count is $HW/P^2$ (224×224 with $P = 16$ gives 196), so cost grows quadratically with resolution. Changing resolution at test time requires interpolating position embeddings.
 ViTs have weak spatial priors, so they need large datasets, strong augmentation, distillation or self-supervised pretraining (DINO, MAE, I-JEPA) to beat CNNs at small scale.
 
-*Practise: ar12*
+*Practice: ar12*
 
 </details>
 
@@ -682,7 +682,7 @@ ViTs have weak spatial priors, so they need large datasets, strong augmentation,
 <details><summary>Answer</summary>
 
 CNNs build in locality, weight sharing and translation equivariance (with pooling giving approximate invariance) and a hierarchy of receptive fields; ViTs learn spatial relations from data and have global receptive fields from the first layer.
-With little data, CNN biases generalise better; with large data or strong pretraining, ViTs match or exceed them and scale more smoothly. Hybrids add convolutional stems or local windows (Swin), and dense tasks (detection, segmentation) benefit from multi-scale features.
+With little data, CNN biases generalize better; with large data or strong pretraining, ViTs match or exceed them and scale more smoothly. Hybrids add convolutional stems or local windows (Swin), and dense tasks (detection, segmentation) benefit from multi-scale features.
 Robustness differs by model and training recipe, so claims such as "ViTs are more robust" must be checked for the specific shift.
 
 </details>
@@ -691,12 +691,12 @@ Robustness differs by model and training recipe, so claims such as "ViTs are mor
 
 <details><summary>Answer</summary>
 
-Two encoders (image and text) are trained on image–caption pairs with a symmetric contrastive loss: in a batch of $N$ pairs, the $N\times N$ matrix of cosine similarities times a learned logit scale (inverse temperature) is trained with cross-entropy towards the diagonal, in both directions.
+Two encoders (image and text) are trained on image–caption pairs with a symmetric contrastive loss: in a batch of $N$ pairs, the $N\times N$ matrix of cosine similarities times a learned logit scale (inverse temperature) is trained with cross-entropy toward the diagonal, in both directions.
 Zero-shot: embed prompts such as "a photo of a {class}" for each class and predict the class whose text embedding is most similar to the image embedding.
 - Large batches supply many negatives, so training is usually distributed with gathered embeddings.
-- Known weaknesses: compositionality and counting, a "modality gap" between image and text embeddings, sensitivity to prompt wording; the learned logit scale is large, so small perturbations of cosine similarity (e.g. from quantisation) can move probabilities noticeably.
+- Known weaknesses: compositionality and counting, a "modality gap" between image and text embeddings, sensitivity to prompt wording; the learned logit scale is large, so small perturbations of cosine similarity (e.g. from quantization) can move probabilities noticeably.
 
-*Practise: wm01, ds04*
+*Practice: wm01, ds04*
 
 </details>
 
@@ -705,9 +705,9 @@ Zero-shot: embed prompts such as "a photo of a {class}" for each class and predi
 <details><summary>Answer</summary>
 
 Each block's LayerNorm has no learned affine parameters; instead, an MLP on the conditioning vector (timestep and class/text embedding) regresses a shift, a scale and a gate for each sub-layer: $x\leftarrow x + g\odot F\big(\operatorname{LN}(x)\odot(1 + s) + b\big)$.
-"Zero": the regression layer is initialised to output zeros, so every gate is zero and every block starts as the identity, which stabilises training. It is cheaper than cross-attention for global conditioning and is also used for action or timestep conditioning in world models and policies.
+"Zero": the regression layer is initialized to output zeros, so every gate is zero and every block starts as the identity, which stabilizes training. It is cheaper than cross-attention for global conditioning and is also used for action or timestep conditioning in world models and policies.
 
-*Practise: ar16*
+*Practice: ar16*
 
 </details>
 
@@ -720,14 +720,14 @@ Each block's LayerNorm has no learned affine parameters; instead, an MLP on the 
 A pretrained vision encoder (a ViT, often CLIP- or SigLIP-trained) turns the image into patch features; a connector maps them into the LLM's input space; the LLM attends to them alongside the text.
 - Projection (LLaVA-style): a linear layer or small MLP maps each patch feature to a token embedding. Simple and strong, but the number of visual tokens equals the number of patches, so resolution drives context length and cost.
 - Learned-query resampling (BLIP-2's Q-Former, Flamingo's Perceiver Resampler): a fixed set of learned queries cross-attends to the patch features and outputs a small, fixed number of visual tokens. Cheaper, but fine detail (text, small objects) can be lost.
-- Cross-attention inside the LLM (Flamingo): new gated cross-attention layers are interleaved with frozen LLM layers; tanh gates initialised at zero make the model start as the unchanged LLM; visual features never occupy the context window.
-- Token budget versus resolution: tile high-resolution images into crops plus a thumbnail, merge neighbouring patches (pooling or pixel shuffle), or use native-resolution encoders with 2-D position encodings.
+- Cross-attention inside the LLM (Flamingo): new gated cross-attention layers are interleaved with frozen LLM layers; tanh gates initialized at zero make the model start as the unchanged LLM; visual features never occupy the context window.
+- Token budget versus resolution: tile high-resolution images into crops plus a thumbnail, merge neighboring patches (pooling or pixel shuffle), or use native-resolution encoders with 2-D position encodings.
 - Training: typically align the connector first with encoder and LLM frozen (captioning data), then instruction-tune more of the model.
 Reliability angle: visual hallucination, where the language prior overrides weak visual evidence.
 
 </details>
 
-### Q58. Build a network that outputs the sum of the digits in several MNIST images. How do you make it generalise to sums it has never seen? `[core]`
+### Q58. Build a network that outputs the sum of the digits in several MNIST images. How do you make it generalize to sums it has never seen? `[core]`
 
 <details><summary>Answer</summary>
 

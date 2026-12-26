@@ -35,7 +35,7 @@ int cheapest_walk(const vector<vector<int>>& grid) {
 // * `cost > best[r][c]` finds stale entries without a set of settled cells: an old entry holds a cost that has been
 //   improved since.
 // * INT_MAX is only compared. The sum `cost + grid[nr][nc]` starts from a real cost, so it cannot overflow: a walk
-//   visits at most 40 000 cells of at most 10^6 each, and the cheapest one far fewer.
+//   visits at most 40,000 cells of at most 10^6 each, and the cheapest one far fewer.
 // * greater<> with nothing between the brackets compares tuples as they are. The default, less, would put the largest
 //   cost on top.
 // * heap.top() is const, so the entry is copied and not moved out. For three ints that does not matter.

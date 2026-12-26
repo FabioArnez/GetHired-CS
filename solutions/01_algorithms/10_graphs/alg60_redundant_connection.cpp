@@ -51,9 +51,9 @@ vector<int> find_redundant_connection(const vector<vector<int>>& edges) {
 // Complexity: O(n alpha(n)) time, practically linear; O(n) space.
 // * iota fills parent with 0, 1, 2, ... A constructor with one argument should be explicit: otherwise an int could be
 //   converted to a DisjointSets without anybody noticing.
-// * Members are initialised in the order of their declaration in the class, not in the order of the initialiser list.
+// * Members are initialized in the order of their declaration in the class, not in the order of the initializer list.
 // * find is not const, because it shortens the paths. That also means that two threads must not call it at once.
 // * A recursive find with path compression is three lines, but without union by size a long path can make it 10^5
 //   calls deep. A stack overflow is a crash, not an exception.
-// * A function that must return a value has to end in return or throw: running off its end is undefined behaviour.
+// * A function that must return a value has to end in return or throw: running off its end is undefined behavior.
 // <<< HIDE

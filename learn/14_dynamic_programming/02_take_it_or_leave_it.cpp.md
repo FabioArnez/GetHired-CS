@@ -31,7 +31,7 @@ for (int c = w; c <= cap; ++c) dp[c] = max(dp[c], dp[c - w] + v);   // each item
 Three things to know:
 
 - Keep `c`, `w` and `cap` as `int`. A loop down with a `size_t` never becomes negative: `c >= 0` is always true.
-- The full table needs (n + 1) * (cap + 1) numbers of 4 bytes. For 1000 items and a capacity of 100 000 that is 400 MB,
+- The full table needs (n + 1) * (cap + 1) numbers of 4 bytes. For 1000 items and a capacity of 100,000 that is 400 MB,
   and one row is 0.4 MB. Say this when you go from the table to the row.
 - When the cells count ways and do not hold a best value, an `int` is soon too small. Use `long long` for the row and
-  for the return type. Many problems ask for the count modulo 1 000 000 007 instead.
+  for the return type. Many problems ask for the count modulo 1,000,000,007 instead.

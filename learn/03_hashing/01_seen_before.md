@@ -5,10 +5,10 @@ minutes = 40
 tier = "core"
 requires = ["cost1", "pyds3"]
 leads_to = ["alg02", "alg01"]
-summary = "Replace a loop that searches backwards with a set or dict that remembers what you have passed."
+summary = "Replace a loop that searches backward with a set or dict that remembers what you have passed."
 +++
 
-**After this lesson you can** recognise a nested loop that only asks "is this value somewhere in the part I have
+**After this lesson you can** recognize a nested loop that only asks "is this value somewhere in the part I have
 already walked past?", and replace it with one pass and a set or a dict.
 
 ## Start with a guess
@@ -42,8 +42,8 @@ a list of n values with no repeat needs about n²/2 comparisons:
 
 | n | comparisons when nothing repeats |
 |---|---|
-| 1 000 | about 500 000 |
-| 100 000 | about 5 000 000 000 |
+| 1,000 | about 500,000 |
+| 100,000 | about 5,000,000,000 |
 
 Look at what the inner loop is for. It asks one question, again and again: **have I seen this value before?**
 It answers by re-reading, and re-reading costs up to n steps each time.
@@ -101,7 +101,7 @@ def first_repeat(nums):
 
 Here is the loop on `[4, 7, 1, 7, 4]`, one row per round:
 
-| `x` | is `x` in `seen`? | `seen` afterwards |
+| `x` | is `x` in `seen`? | `seen` afterward |
 |---|---|---|
 | 4 | no | {4} |
 | 7 | no | {4, 7} |
@@ -293,7 +293,7 @@ single value is reported as a repeat or paired with itself. For example `first_r
 and a pair search on `[3]` for two values adding up to 6 would pair position 0 with itself.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for this pattern when the slow solution has an inner loop that searches earlier elements for something
 you can name in advance: the same value, a partner such as `target - x`, or a value seen at a certain distance.

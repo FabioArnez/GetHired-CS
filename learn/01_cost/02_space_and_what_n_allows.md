@@ -9,7 +9,7 @@ summary = "Count extra memory as you count steps, trade one for the other, and r
 +++
 
 **After this lesson you can** say how much extra memory a function uses, say what "in place", "worst case" and
-"amortised" mean, and read from the limit on n in a problem statement which growth class is fast enough.
+"amortized" mean, and read from the limit on n in a problem statement which growth class is fast enough.
 
 A reminder of the two words this lesson builds on: **n** is the size of the input, usually the length of a list,
 and a class such as **O(n)** or **O(n²)** names how a count grows as n grows.
@@ -124,7 +124,7 @@ def missing_fast(nums):
 
 Here is `present` on `[3, 0, 1]`, one row per round of the fill loop:
 
-| `x` | `present` afterwards |
+| `x` | `present` afterward |
 |---|---|
 | (start) | `[False, False, False, False]` |
 | 3 | `[False, False, False, True]` |
@@ -134,10 +134,10 @@ Here is `present` on `[3, 0, 1]`, one row per round of the fill loop:
 The read loop finds the first `False` at position 2 and returns 2. Making the flags and two passes in a row
 are about 3n steps: O(n) time. One list of n + 1 flags: O(n) extra space.
 
-| version | time | extra space | at n = 100 000 |
+| version | time | extra space | at n = 100,000 |
 |---|---|---|---|
-| search the list again each time | O(n²) | O(1) | up to about 5 000 000 000 comparisons, no extra memory |
-| one flag for each number | O(n) | O(n) | about 300 000 steps, and 100 001 flags (under 1 MB) |
+| search the list again each time | O(n²) | O(1) | up to about 5,000,000,000 comparisons, no extra memory |
+| one flag for each number | O(n) | O(n) | about 300,000 steps, and 100,001 flags (under 1 MB) |
 
 This is the most common trade in interviews: **pay memory to remember, so that you do not have to search again**.
 Later modules make the same trade with sets and dicts. Now and then an idea gets both: here, the sum of 0 to n
@@ -214,7 +214,7 @@ def find(nums, target):
 - [ ] There is no answer until you know the input :: The count for one input depends on that input, yes. A complexity is a statement about every input of size n. Which case gives a promise that holds for all of them?
 :::
 
-## Amortised cost: expensive only now and then
+## Amortized cost: expensive only now and then
 
 The last lesson called `some_list.append(x)` "O(1) on average". Here is what that means.
 
@@ -240,7 +240,7 @@ for i in range(100):
 ```
 
 A hundred appends, and only about a dozen of them made the block grow. Between two printed lines every append
-used room that was already there. Now change `100` to `10_000`: fewer than 50 of the 10 000 appends grow the
+used room that was already there. Now change `100` to `10_000`: fewer than 50 of the 10,000 appends grow the
 list, and the growing ones get further apart. That is the point. The new block is larger than the old one **in
 proportion to its size** (by about an eighth in the usual Python), so the longer the list, the longer the
 stretch of cheap appends before the next expensive one.
@@ -267,13 +267,13 @@ and it is 1024 writes and 1023 copies. The single most expensive append gets mor
 and the average does not.
 :::
 
-In this model, n appends never cost more than 3n steps together, wherever you stop. That is what **amortised
+In this model, n appends never cost more than 3n steps together, wherever you stop. That is what **amortized
 O(1)** means: one append can cost O(n), but n appends to a list that starts empty cost O(n) together, so the cost per
 append, spread over the whole run, is constant. A real Python list grows by a smaller factor than 2. It copies more
 often, and the same argument holds with a larger constant.
 
-Amortised is not the same as average case. The average case assumes something about which inputs are likely.
-The amortised cost assumes nothing: it is a promise about the total. In an interview say "`append` is amortised
+Amortized is not the same as average case. The average case assumes something about which inputs are likely.
+The amortized cost assumes nothing: it is a promise about the total. In an interview say "`append` is amortized
 O(1)", and count a loop of n appends as O(n).
 
 ## What n allows
@@ -302,30 +302,30 @@ Take a second or two as the time you have. Then:
 
 | limit on n in the statement | a class that is fast enough | steps at that limit |
 |---|---|---|
-| up to about 20 | O(2ⁿ), exponential: the work doubles each time n grows by 1, as when you try every subset | 2²⁰ is about 1 000 000 |
-| up to a few hundred | O(n³), three nested loops | 300³ = 27 000 000 |
-| up to about 5 000 | O(n²) | 5 000² = 25 000 000 |
-| 10⁵ to 10⁶ | O(n log n) or O(n) | 10⁶ × 20 = 20 000 000 |
+| up to about 20 | O(2ⁿ), exponential: the work doubles each time n grows by 1, as when you try every subset | 2²⁰ is about 1,000,000 |
+| up to a few hundred | O(n³), three nested loops | 300³ = 27,000,000 |
+| up to about 5,000 | O(n²) | 5,000² = 25,000,000 |
+| 10⁵ to 10⁶ | O(n log n) or O(n) | 10⁶ × 20 = 20,000,000 |
 | 10⁷ to 10⁸ | O(n), with very little work for each item | 10⁷ to 10⁸ |
 | beyond, such as 10⁹ or 10¹⁸ | O(log n) or O(1) | log₂ of 10¹⁸ is about 60 |
 
-Use the table in both directions. It rules plans out: all pairs with n = 100 000 is about 5 × 10⁹ pair checks,
+Use the table in both directions. It rules plans out: all pairs with n = 100,000 is about 5 × 10⁹ pair checks,
 which is minutes, so do not start writing it. And it tells you what is expected: a limit of n ≤ 20 suggests that
 trying every combination is the intended solution, and a limit of 10⁵ says that the intended solution is O(n) or
 O(n log n).
 
 ::: quiz
-A problem statement says `1 <= n <= 200 000`. Your first idea compares every pair of items. What do you
+A problem statement says `1 <= n <= 200,000`. Your first idea compares every pair of items. What do you
 conclude?
 
-- [ ] It is fine: a computer performs billions of steps per second :: A processor does, counted in machine instructions. Python gets through roughly 10⁷ to 10⁸ simple steps per second. Work out the number of pairs for n = 200 000 and divide.
+- [ ] It is fine: a computer performs billions of steps per second :: A processor does, counted in machine instructions. Python gets through roughly 10⁷ to 10⁸ simple steps per second. Work out the number of pairs for n = 200,000 and divide.
 - [ ] It depends on the input, so write it and time it :: The limit tells you that inputs of that size will be tried, and the worst one counts. The estimate takes ten seconds and you can do it before you write anything.
-- [ ] Too slow in Python only; in a faster language the same idea passes :: A faster language buys a constant factor, perhaps 50 times. Work out the number of pair checks for n = 200 000 and divide it by 50: does that fit into a second or two?
+- [ ] Too slow in Python only; in a faster language the same idea passes :: A faster language buys a constant factor, perhaps 50 times. Work out the number of pair checks for n = 200,000 and divide it by 50: does that fit into a second or two?
 - [x] Too slow: about 2 × 10¹⁰ pair checks, so look for O(n log n) or O(n) :: Right. n²/2 is 2 × 10¹⁰, which is several minutes at best. The limit is telling you that a quadratic solution is not the intended one.
 :::
 
 ::: note Coming from Java or C++
-A Python `list` grows as `ArrayList` and `std::vector` do, and `append` has the same amortised O(1) cost as `add`
+A Python `list` grows as `ArrayList` and `std::vector` do, and `append` has the same amortized O(1) cost as `add`
 and `push_back`. Arguments are passed as in Java: the function receives a reference to the caller's list, so
 writing `nums[i] = ...` changes the caller's list, and assigning `nums = ...` does not. Memory is larger than you
 expect: a list holds 8-byte references, and every number is an object of its own, so `sys.getsizeof(lst)` counts
@@ -364,9 +364,9 @@ which direction to walk. One of the tests measures the memory your function allo
 ::: explain
 You have two correct solutions to a problem. The first uses two nested loops: O(n²) time and O(1) extra space.
 The second first fills a list of n flags: O(n) time and O(n) extra space. The statement says n can be
-1 000 000. Which one do you choose, and why? Name one situation in which the other is the better choice.
+1,000,000. Which one do you choose, and why? Name one situation in which the other is the better choice.
 ---
-The second. At n = 1 000 000 the first needs about 10¹² steps, which is hours in Python, and the second needs a
+The second. At n = 1,000,000 the first needs about 10¹² steps, which is hours in Python, and the second needs a
 few million steps and a list of a million flags, about 8 MB. Memory of that size is cheap, and time of that size
 is not. The first is the better choice when n is small, a few thousand at most: it is fast enough there and needs
 no extra memory. It is also the only choice when memory is so tight that a second list does not fit.
@@ -379,7 +379,7 @@ place", "without extra memory" or "O(1) extra space", you may keep a few variabl
 no second list, no slice.
 
 Read the limit on n first, and let the table choose the class you aim for. Give the worst case unless you say
-otherwise, and say "amortised" when you count `append`.
+otherwise, and say "amortized" when you count `append`.
 
 The table does not apply when n is small in every test: then all classes are fast enough, and the clearest code
 wins. And it is about time only. With n = 10⁸ numbers, an O(n) list of extra memory may itself be too much.

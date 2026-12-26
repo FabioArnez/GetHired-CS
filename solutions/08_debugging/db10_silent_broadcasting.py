@@ -11,14 +11,14 @@ Three small utilities from a tabular-regression and classification codebase:
 
   * `class_probabilities(logits)`: logits (N, C) -> probabilities (N, C); every ROW is a softmax over
     the C classes.
-  * `normalise_features(x, eps=1e-5)`: x (N, D) -> (N, D); every ROW (one example) is centred and scaled
+  * `normalize_features(x, eps=1e-5)`: x (N, D) -> (N, D); every ROW (one example) is centered and scaled
     to unit variance across its D features: (x - row mean) / sqrt(row variance + eps), population
     variance. This is F.layer_norm(x, (D,)) without the affine parameters.
   * `fit_linear_regression(x, y, steps=300, lr=0.1, seed=0)`: x (N, D), y (N, 1); fits nn.Linear(D, 1)
     by full-batch gradient descent on the mean squared error and returns (model, losses).
 
 Observed: nothing ever crashes, whatever the shapes, and every output has the expected shape. But the
-predicted probabilities for a batch of one example are all exactly 1.0, the normalised features of a
+predicted probabilities for a batch of one example are all exactly 1.0, the normalized features of a
 single example are all 0, and the regression, trained on noiseless linear data, converges to
 predicting the mean of y for every input: weights ~0, final loss equal to var(y) instead of ~0.
 There are exactly 3 bugs, one per function.
@@ -26,7 +26,7 @@ There are exactly 3 bugs, one per function.
 What the tests check
 --------------------
   * class_probabilities against torch.softmax, with N != C and N = 1.
-  * normalise_features against F.layer_norm, with N != D and N = 1.
+  * normalize_features against F.layer_norm, with N != D and N = 1.
   * fit_linear_regression recovers the true weights and bias of noiseless linear data.
 """
 
@@ -55,7 +55,7 @@ def class_probabilities(logits: torch.Tensor) -> torch.Tensor:
     # <<< SOLUTION
 
 
-def normalise_features(x: torch.Tensor, eps: float = 1e-5) -> torch.Tensor:
+def normalize_features(x: torch.Tensor, eps: float = 1e-5) -> torch.Tensor:
     # >>> SOLUTION
     mu = x.mean(dim=-1, keepdim=True)  # (N, 1): one mean per example
     var = x.var(dim=-1, unbiased=False, keepdim=True)  # (N, 1)
@@ -107,17 +107,17 @@ def fit_linear_regression(
 # 1 (or missing). The result takes the larger size. Nothing checks that the aligned axes MEAN the same.
 #
 # The three bugs
-# 1. softmax(dim=0) normalises each COLUMN (each class across the batch). Each output is still in
+# 1. softmax(dim=0) normalizes each COLUMN (each class across the batch). Each output is still in
 #    (0, 1), so nothing looks wrong, but rows do not sum to one, the "probability" of an example
 #    depends on the other examples in the batch, and for N = 1 every entry is exactly 1.0.
 #    Find it: assert torch.allclose(p.sum(-1), torch.ones(N)); test with N = 1. Fix: dim=-1.
-# 2. Statistics over dim=0: per-FEATURE normalisation across the batch (that is BatchNorm's job), not
+# 2. Statistics over dim=0: per-FEATURE normalization across the batch (that is BatchNorm's job), not
 #    per example (LayerNorm's). Typical history: someone wrote x - x.mean(dim=1), got a shape error for
 #    (N, D) - (N,) (or, worse, no error because N == D), and "fixed" it by switching to dim=0, which
 #    broadcasts. With N = 1 the variance is 0 and every feature becomes 0.
 #    Find it: test N != D and N = 1; compare with F.layer_norm. Fix: dim=-1 with keepdim=True.
 # 3. pred.squeeze(-1) is (N,), y is (N, 1): pred - y is (N, N), and the loss is the mean over ALL pairs
-#    (i, j) of (pred_i - y_j)^2. Its minimiser is pred_i = mean(y) for every i: the model learns only
+#    (i, j) of (pred_i - y_j)^2. Its minimizer is pred_i = mean(y) for every i: the model learns only
 #    the bias, the weights go to ~0, and the loss plateaus at var(y). F.mse_loss would at least warn
 #    ("Using a target size that is different to the input size"); a hand-written loss is silent.
 #    Find it: print (pred - y).shape once; assert pred.shape == y.shape before every loss.

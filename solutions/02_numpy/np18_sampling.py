@@ -3,7 +3,7 @@
 Skills: uniforms to other distributions, cumsum + searchsorted, Gumbel-max    Similar: Devroye, Non-Uniform Random Variates
 Why it matters: sampling sits under every generative model, every RL policy and every Monte Carlo
 estimate. "Sample from a categorical / a Gaussian using only uniforms" is a common quick question,
-and Gumbel-max leads straight into Gumbel-softmax, top-k sampling and reparameterisation.
+and Gumbel-max leads straight into Gumbel-softmax, top-k sampling and reparameterization.
 
 Problem
 -------
@@ -35,7 +35,7 @@ Examples
 
 Aim for
 -------
-Vectorised: no Python loop over samples. Know which uniform endpoint each formula can hit.
+Vectorized: no Python loop over samples. Know which uniform endpoint each formula can hit.
 """
 
 from __future__ import annotations
@@ -117,7 +117,7 @@ def box_muller(n: int, rng: np.random.Generator) -> np.ndarray:
 #     sample), or Gumbel-top-k for k samples without replacement: take the k largest l + G.
 #   - "Gumbel-softmax / Concrete?": replace argmax by softmax((l + G) / tau): a differentiable
 #     relaxation for discrete latents; tau -> 0 recovers one-hot samples.
-#   - "Reparameterisation trick?": z = mu + sigma * eps with eps ~ N(0, 1): the randomness does not
+#   - "Reparameterization trick?": z = mu + sigma * eps with eps ~ N(0, 1): the randomness does not
 #     depend on the parameters, so gradients flow through mu and sigma (VAEs, stochastic policies).
 #   - "Temperature / top-k / top-p sampling in LLMs?": scale logits by 1/T, or set logits outside the
 #     top-k (or outside the smallest set with mass p) to -inf, then sample.

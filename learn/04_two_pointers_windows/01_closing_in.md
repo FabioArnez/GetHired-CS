@@ -5,11 +5,11 @@ minutes = 40
 tier = "core"
 requires = ["cost1", "pyds6"]
 leads_to = ["alg10", "alg09"]
-summary = "Replace 'try every pair' on sorted data with two positions that start at the ends and move towards each other."
+summary = "Replace 'try every pair' on sorted data with two positions that start at the ends and move toward each other."
 +++
 
 **After this lesson you can** replace "try every pair" on sorted data, or on a sequence that is compared end
-against end, with two positions that start at the two ends and move towards each other, in O(n) time and O(1)
+against end, with two positions that start at the two ends and move toward each other, in O(n) time and O(1)
 extra space, and say why no answer is skipped.
 
 ## Start with a guess
@@ -50,8 +50,8 @@ of them, so this is O(n²).
 
 | n | pairs to add up |
 |---|---|
-| 1 000 | 499 500 |
-| 100 000 | about 5 000 000 000 |
+| 1,000 | 499,500 |
+| 100,000 | about 5,000,000,000 |
 
 Nothing in these two loops uses the fact that the list is sorted. They would do the same work on a shuffled
 list. Sorted order is information, and the opening question showed what it is worth: one addition settled five
@@ -131,7 +131,7 @@ steps:
 
 1. **Look at the two ends.** Add `nums[lo]` and `nums[hi]`.
 2. **Move the one that is finished.** The look shows that one of the two positions cannot be part of any
-   better answer. Move that pointer one step inwards. The other pointer stays where it is.
+   better answer. Move that pointer one step inward. The other pointer stays where it is.
 
 The loop runs `while lo < hi`, because a pair needs two different positions.
 
@@ -165,7 +165,7 @@ was left behind, and at that moment the loop knew that the position could not im
 Here is the loop on `[1, 3, 4, 6, 9, 12]` with `limit = 10`, one row per round. It is the walk through the
 table above.
 
-| `lo` | `hi` | `nums[lo] + nums[hi]` | decision | `best` afterwards |
+| `lo` | `hi` | `nums[lo] + nums[hi]` | decision | `best` afterward |
 |---|---|---|---|---|
 | 0 | 5 | 1 + 12 = 13 | too much: `hi` moves | `None` |
 | 0 | 4 | 1 + 9 = 10 | fits: note it, `lo` moves | 10 |
@@ -261,7 +261,7 @@ it finds 12. As with binary search, the walk on unsorted data gives a wrong answ
 
 ## What it costs
 
-- **Time:** every round moves exactly one pointer one step inwards. The pointers start n − 1 steps apart and
+- **Time:** every round moves exactly one pointer one step inward. The pointers start n − 1 steps apart and
   the loop ends when they meet, so the loop runs n − 1 times: **O(n)**.
 - **Space:** two positions and one sum, whatever the length of the list: **O(1)** extra memory.
 
@@ -316,7 +316,7 @@ the largest sum of two of the values that is at most a given limit. Which plan f
 
 - [ ] One pass with a set of the values seen so far :: A set of 5 million values is the memory you do not have. And what would you ask it? "At most" does not name one exact partner to look up.
 - [ ] Two nested loops that stop early when a sum is over the limit :: Stopping early saves some work. But when most pairs fit, the loops still add up about n² / 2 of them, which is more than 10¹³ additions here.
-- [x] One pointer at each end, moving one of them inwards per step :: Yes. The order is already there, so the walk costs O(n) time and O(1) extra space.
+- [x] One pointer at each end, moving one of them inward per step :: Yes. The order is already there, so the walk costs O(n) time and O(1) extra space.
 :::
 
 ## Ends that belong together: no sorting needed
@@ -346,7 +346,7 @@ right condition again: when the length is odd, the middle item has no partner an
 **What it costs.** The loop runs at most n // 2 times: O(n) time and O(1) extra space. `seq == seq[::-1]`
 gives the same answer in one line, but the slice builds a reversed copy: O(n) extra space. In an interview,
 say the one-liner and write the loop when you are asked for O(1) extra space. The cost lesson reversed a list
-in place with the same walk: swap the two ends, move both pointers inwards.
+in place with the same walk: swap the two ends, move both pointers inward.
 
 ::: predict
 This version also counts its looks. What does the program print?
@@ -411,7 +411,7 @@ what one look at the two ends tells you about all the pairs of one position.
 
 ::: explain
 A sorted list is searched with one pointer at each end for the largest sum of two values that is at most
-`limit`. The sum of the two ends is over the limit, and the loop moves `hi` one step inwards. Why can no
+`limit`. The sum of the two ends is over the limit, and the loop moves `hi` one step inward. Why can no
 answer be lost by that move? And why does the same reasoning fail on a list that is not sorted?
 ---
 `nums[lo]` is the smallest value between the pointers. If `nums[hi]` is over the limit with that partner, it
@@ -420,7 +420,7 @@ leaving it loses nothing. In an unsorted list `nums[lo]` need not be the smalles
 further in could still fit with `nums[hi]`, and the move would skip that pair.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think "one pointer at each end" when the input is sorted, or you are allowed to sort it, and the question is
 about two values together: a sum that is at most, at least or closest to something, or a count of such pairs.

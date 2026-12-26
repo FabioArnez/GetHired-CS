@@ -41,7 +41,7 @@ pub fn cheapest_walk(grid: &[Vec<i32>]) -> i32 {
 // * `cost > best[r][c]` finds stale entries without a set of settled cells: an old entry holds a cost that has been
 //   improved since.
 // * i32::MAX is only compared. The sum starts from a real cost, so it cannot overflow with these limits.
-// * wrapping_sub keeps the four neighbours in one line with usize. A plain r - 1 panics for r = 0. Calculating in i32
+// * wrapping_sub keeps the four neighbors in one line with usize. A plain r - 1 panics for r = 0. Calculating in i32
 //   and converting after the test is just as good.
 // * Reverse is part of the entry: it is put around the tuple at push and taken off by the pattern at pop.
 // <<< HIDE

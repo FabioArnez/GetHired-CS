@@ -31,5 +31,5 @@ Three things to know:
   the result is a huge number, and valid positions are dropped.
 - `queue<T>` is the plain queue: `push`, `front()`, `pop()`. It has no way to remove from the back, so it is enough for
   "first come, first served", but not for the best of a window.
-- `pop_front()` returns nothing, and `front()` on an empty deque is undefined behaviour. A `vector` has no `pop_front`:
+- `pop_front()` returns nothing, and `front()` on an empty deque is undefined behavior. A `vector` has no `pop_front`:
   `v.erase(v.begin())` moves all the other elements, O(n) each time.

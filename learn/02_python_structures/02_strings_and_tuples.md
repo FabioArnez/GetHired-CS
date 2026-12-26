@@ -68,8 +68,8 @@ total:
 
 | characters in the final string | characters copied on the way, about n²/2 |
 |---|---|
-| 1 000 | 500 000 |
-| 100 000 | 5 000 000 000 |
+| 1,000 | 500,000 |
+| 100,000 | 5,000,000,000 |
 
 This is the string version of `insert(0, x)` in a loop: every round pays for everything built so far.
 
@@ -151,7 +151,7 @@ def without_spaces(text):
 
 - [ ] O(n): one loop, and `+=` adds one character per round :: That is the cost for a list, which grows in place. A string cannot change, so think about what `result += ch` has to build.
 - [x] O(n²) in the worst case, because each `+=` may copy the string :: Right. Each `+=` may copy everything built so far. CPython sometimes avoids the copy, but that is a shortcut of one interpreter, not a promise of the language. A list of pieces and one `join` make it O(n).
-- [ ] O(n) always, because Python optimises `+=` on strings :: CPython can sometimes extend a string in place, but only while nothing else refers to it, and other Pythons do not. The question asks for the worst case.
+- [ ] O(n) always, because Python optimizes `+=` on strings :: CPython can sometimes extend a string in place, but only while nothing else refers to it, and other Pythons do not. The question asks for the worst case.
 - [ ] O(n log n): a string keeps spare room at its end, as a list does :: A list keeps spare slots because it can change in place. A string has none: a longer string is always a new string.
 :::
 
@@ -243,22 +243,22 @@ it copies the whole string for a single change: O(n) each time, O(n × m) for m 
 3. **Join once**: `"".join(chars)`, O(n).
 
 ```python
-def capitalise_at(text, positions):
+def capitalize_at(text, positions):
     chars = list(text)                 # 1. split into a list
     for i in positions:
         chars[i] = chars[i].upper()    # 2. change slots
     return "".join(chars)              # 3. join once
 ```
 
-`capitalise_at("hello world", [0, 6])` returns `"Hello World"`, in O(n + m) for a text of n characters and m
+`capitalize_at("hello world", [0, 6])` returns `"Hello World"`, in O(n + m) for a text of n characters and m
 positions.
 
 ## Tuples: small fixed records
 
-A **tuple** is an immutable row of values, written with commas and usually round brackets: `point = (3, 4)`.
+A **tuple** is an immutable row of values, written with commas and usually parentheses: `point = (3, 4)`.
 Reading costs what it costs for a list: `point[0]` and `len(point)` are O(1). Changing is not allowed: no
 `append`, no assignment to a slot. A tuple with a single value needs a comma at the end, `(5,)`, because `(5)`
-is the number 5 in brackets.
+is the number 5 in parentheses.
 
 Use a list for many things of one kind, whose number changes. Use a tuple for a fixed number of parts that each
 have their own meaning: `(x, y)`, `(name, score)`, `(row, column)`.
@@ -374,7 +374,7 @@ each character once. CPython sometimes avoids the copy for `+=`, but only while 
 string, so you cannot count on it.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - "Build a string piece by piece": collect the pieces in a list, join once.
 - "Change some characters of a text": split it into a list, change slots, join once.

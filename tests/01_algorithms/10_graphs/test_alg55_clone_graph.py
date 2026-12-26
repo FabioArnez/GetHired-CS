@@ -49,7 +49,7 @@ def random_connected_adj(rng, n, extra):
         adj[u - 1].append(v)
         adj[v - 1].append(u)
     for nbrs in adj:
-        rng.shuffle(nbrs)  # neighbour order must be preserved, whatever it is
+        rng.shuffle(nbrs)  # neighbor order must be preserved, whatever it is
     return adj
 
 
@@ -71,7 +71,7 @@ def test_star_and_complete_graph():
     check([[j for j in range(1, n + 1) if j != i] for i in range(1, n + 1)])
 
 
-def test_neighbour_order_is_preserved():
+def test_neighbor_order_is_preserved():
     check([[4, 2, 3], [3, 1], [1, 2, 4], [3, 1]])
 
 

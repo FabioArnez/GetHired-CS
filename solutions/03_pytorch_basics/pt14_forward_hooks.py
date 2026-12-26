@@ -25,7 +25,7 @@ Problem
         "Copy": later in-place operations (e.g. a following nn.ReLU(inplace=True)) must not
         change what you stored.
       - `__exit__`: remove every hook it registered (also when the with-block raised), and
-        do not swallow the exception. `self.features` stays readable afterwards.
+        do not swallow the exception. `self.features` stays readable afterward.
   * `extract_features(model, x, layer_names) -> dict[str, Tensor]`: run model(x) once in
     eval mode, without building a graph, capturing the named layers; restore the model's
     previous train/eval mode before returning; return the features dict.
@@ -117,7 +117,7 @@ def extract_features(model: nn.Module, x: torch.Tensor, layer_names: list[str]) 
 #   be confident and discards most information about the input; intermediate representations
 #   keep it. Feature-space detectors fit a density or distance on in-distribution features and
 #   score test inputs: Mahalanobis distance to class means on penultimate features (Lee et al.
-#   2018), KNN distance in normalised feature space (Sun et al. 2022), energy/entropy scores,
+#   2018), KNN distance in normalized feature space (Sun et al. 2022), energy/entropy scores,
 #   and LaREx-style scores on the entropy of latent representations. All of them start with
 #   exactly this FeatureExtractor, run over a calibration set with extract_features.
 # * The in-place trap: detach() returns a tensor that SHARES MEMORY with the output. If the

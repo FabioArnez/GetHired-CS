@@ -58,7 +58,7 @@ def test_points_behind_camera_flagged():
     X = np.array([[0.0, 0, 5], [0, 0, -5], [1, 1, 0.5], [1, 1, -0.5]])
     _, front = m.project(K, np.eye(3), np.zeros(3), X)
     assert list(front) == [True, False, True, False], f"in_front = {front}"
-    # rotated pose: camera centre C = -R^T t, optical axis in world = R^T [0, 0, 1]
+    # rotated pose: camera center C = -R^T t, optical axis in world = R^T [0, 0, 1]
     C, axis = -R2.T @ t2, R2.T @ np.array([0.0, 0, 1])
     _, f2 = m.project(K, R2, t2, np.stack([C + 3 * axis, C - 3 * axis]))
     assert list(f2) == [True, False], f"in_front = {f2}"

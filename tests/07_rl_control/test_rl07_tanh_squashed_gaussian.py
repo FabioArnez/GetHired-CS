@@ -36,7 +36,7 @@ def test_log_prob_matches_torch_transformed_distribution():
                                msg="log_prob must include the tanh Jacobian correction and be summed over action dims")
 
 
-def test_reparameterised_sample_uses_the_generator():
+def test_reparameterized_sample_uses_the_generator():
     mu, log_std = params(2)
     action, _ = m.sample_action(mu, log_std, generator=torch.Generator().manual_seed(5))
     eps = torch.randn(mu.shape, generator=torch.Generator().manual_seed(5), dtype=mu.dtype)
@@ -49,7 +49,7 @@ def test_gradients_flow_through_the_sample():
     action, log_prob = m.sample_action(mu, log_std, generator=torch.Generator().manual_seed(0))
     (action.sum() + log_prob.sum()).backward()
     for name, p in (("mu", mu), ("log_std", log_std)):
-        assert p.grad is not None and p.grad.abs().sum() > 0, f"no gradient reached {name}: use the reparameterisation"
+        assert p.grad is not None and p.grad.abs().sum() > 0, f"no gradient reached {name}: use the reparameterization"
 
 
 def test_rescaled_actions():

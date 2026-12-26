@@ -56,13 +56,13 @@ def climb(parent, x):
         x = parent[x]
         steps += 1
         assert steps <= len(parent), (
-            f"following self.parent upwards from item {start} never arrives at a root: self.parent is {list(parent)}"
+            f"following self.parent upward from item {start} never arrives at a root: self.parent is {list(parent)}"
         )
     return x, steps
 
 
 def check_forest(d, n, after):
-    """`d.parent` is a list of n ints from 0 to n - 1, and every walk upwards ends at a root."""
+    """`d.parent` is a list of n ints from 0 to n - 1, and every walk upward ends at a root."""
     assert isinstance(d.parent, list), f"self.parent must be a list, but it is a {type(d.parent).__name__}"
     assert len(d.parent) == n, f"after {after}: self.parent has {len(d.parent)} cells, expected {n}"
     for x, p in enumerate(d.parent):
@@ -355,17 +355,17 @@ def unions_in_rounds(d, n):
         roots = [x for x in roots if d.parent[x] == x]
 
 
-@pytest.mark.parametrize("order", ["upwards", "downwards", "backwards", "rounds", "random"])
+@pytest.mark.parametrize("order", ["upward", "downward", "backward", "rounds", "random"])
 def test_step3_the_trees_stay_shallow(order):
     n = 64
     d = m.DisjointSets(n)
-    if order == "upwards":
+    if order == "upward":
         for i in range(n - 1):
             d.union(i, i + 1)
-    elif order == "downwards":
+    elif order == "downward":
         for i in range(n - 1):
             d.union(i + 1, i)
-    elif order == "backwards":
+    elif order == "backward":
         for i in range(n - 1, 0, -1):
             d.union(i - 1, i)
     elif order == "rounds":
@@ -391,12 +391,12 @@ def test_step3_the_trees_stay_shallow(order):
 @only_python
 def test_step3_find_is_short_in_a_large_structure():
     n = 4096  # 2 ** 12
-    for order in ("upwards", "downwards", "rounds"):
+    for order in ("upward", "downward", "rounds"):
         d = m.DisjointSets(n)
-        if order == "upwards":
+        if order == "upward":
             for i in range(n - 1):
                 d.union(i, i + 1)
-        elif order == "downwards":
+        elif order == "downward":
             for i in range(n - 1):
                 d.union(i + 1, i)
         else:

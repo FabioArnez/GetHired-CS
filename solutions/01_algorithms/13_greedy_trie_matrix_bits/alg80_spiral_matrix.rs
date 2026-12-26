@@ -10,7 +10,7 @@ pub fn spiral_order(matrix: &[Vec<i32>]) -> Vec<i32> {
         out.extend(&matrix[top][left..right]); // top row, to the right
         top += 1;
         right -= 1;
-        out.extend(matrix[top..bottom].iter().map(|row| row[right])); // right column, downwards
+        out.extend(matrix[top..bottom].iter().map(|row| row[right])); // right column, downward
         if top < bottom {
             bottom -= 1; // a row is left: walk it back
             out.extend(matrix[bottom][left..right].iter().rev());

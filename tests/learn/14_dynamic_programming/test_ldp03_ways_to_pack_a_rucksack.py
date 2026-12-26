@@ -44,7 +44,7 @@ def test_nothing_always_counts():
 
 
 def test_an_item_is_packed_at_most_once():
-    # walking the capacities upwards would pack the single item two or three times
+    # walking the capacities upward would pack the single item two or three times
     check([2], 6)
     check([1], 3)
     check([2, 3], 6)

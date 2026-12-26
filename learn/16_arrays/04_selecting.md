@@ -261,7 +261,7 @@ print(x[by_sorting].round(6).tolist())                            # falling
 print(x[by_parts].round(6).tolist())                              # the same numbers, not in order
 ```
 
-If the ten must come out in order, sort those ten afterwards: they are few, so it costs next to nothing.
+If the ten must come out in order, sort those ten afterward: they are few, so it costs next to nothing.
 
 ::: quiz
 `x` holds a million different numbers. What is in `top` after `top = np.argpartition(-x, 9)[:10]`?
@@ -313,7 +313,7 @@ listed by athlete: entry 0 is the place of athlete 0. The two agree only for spe
 athletes are already sorted, so a small test can miss the mistake.
 :::
 
-## How to recognise it
+## How to recognize it
 
 "All values that ..." is a mask, and the result has one axis. "Replace ... where ..." is `np.where`, and the shape stays.
 "For every row, the entry given by ..." is one pick per row: the score of the true class, the price of the chosen offer.
@@ -322,5 +322,5 @@ others?" is a rank. Before you run a selection, say the shape: count of `True`, 
 
 These tools do not help when many items must be **added up** in the cell they point to: that needs more care, and is
 the subject of the next lesson. In the gym this lesson leads to "Indexing Drills: Gather, Top-k, Ranks" (np04), where you
-write these tools for whole tables, and to the "k-Nearest-Neighbours Classifier" (np11), which needs the k smallest
+write these tools for whole tables, and to the "k-Nearest-Neighbors Classifier" (np11), which needs the k smallest
 distances of every row.

@@ -18,14 +18,14 @@ TEXTS = {
 **`gym.hpp` is a small file of this gym, not a part of C++.** Every C++ exercise starts with `#include "gym.hpp"`, and the
 programs in the lessons have it too, although they do not show the line. It gives you:
 
-- **The usual standard headers** and `using namespace std;`, so `vector` and `sort` work straight away. Add any other header
+- **The usual standard headers** and `using namespace std;`, so `vector` and `sort` work right away. Add any other header
   yourself, such as `#include <ranges>`.
 - **Node types** for linked lists, trees and graphs: `ListNode`, `TreeNode` and `GraphNode`.
 - **`show(x)`**, which turns a value into text while you look for a mistake: `cout << show(nums) << "\\n";`
 - **`NotImplemented`**, which the parts you have not written yet throw.
 
 **Without the gym**, in a plain editor, you write the headers yourself: `#include <vector>`, `#include <unordered_map>`. Many
-teams also prefer `std::vector` to `using namespace std;`. You can practise both here, but the gym does not notice when you
+teams also prefer `std::vector` to `using namespace std;`. You can practice both here, but the gym does not notice when you
 forget a header.
 """,
     "rust": """

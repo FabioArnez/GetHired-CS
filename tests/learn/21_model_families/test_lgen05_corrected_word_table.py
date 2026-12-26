@@ -12,7 +12,7 @@ def make(words=7, width=4, rank=2, seed=0):
 
 
 def train(layer, ids, steps=20, seed=5):
-    """A few steps of Adam towards random vectors, on the words in `ids` only."""
+    """A few steps of Adam toward random vectors, on the words in `ids` only."""
     want = torch.randn(*ids.shape, layer.table.shape[1], generator=torch.Generator().manual_seed(seed))
     opt = torch.optim.Adam(layer.parameters(), lr=0.05)
     losses = []

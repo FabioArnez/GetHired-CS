@@ -17,9 +17,9 @@ applied to new predictions. Do not modify the inputs and do not let gradients fl
 Implement
 
   * fit_sigma_scale(mu, sigma, y) -> float
-        Sigma scaling: the s > 0 that minimises the mean Gaussian NLL of y under N(mu, (s * sigma)^2).
+        Sigma scaling: the s > 0 that minimizes the mean Gaussian NLL of y under N(mu, (s * sigma)^2).
         The recalibrated prediction is N(mu, (s * sigma)^2). There is a closed form (derive it);
-        optimising log s with LBFGS as in un02 is also accepted.
+        optimizing log s with LBFGS as in un02 is also accepted.
   * class QuantileRecalibrator
         Learns a monotone map R: [0, 1] -> [0, 1] such that R(F_i(y)) is calibrated, where
         F_i(y) = Phi((y - mu_i) / sigma_i) is the base model's predicted CDF.

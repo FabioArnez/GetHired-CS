@@ -154,4 +154,4 @@ def test_sigreg_prevents_collapse_that_happens_without_it():
     std_with = run_training(lam=0.09)
     # initial per-dimension std is about 0.2
     assert std_without < 0.15, f"sanity: with lam = 0 and no stop-gradient the embeddings shrink (std {std_without:.3f})"
-    assert std_with > 0.5, f"with SIGReg (lam = 0.09) the embeddings should spread towards std 1, got {std_with:.3f}"
+    assert std_with > 0.5, f"with SIGReg (lam = 0.09) the embeddings should spread toward std 1, got {std_with:.3f}"

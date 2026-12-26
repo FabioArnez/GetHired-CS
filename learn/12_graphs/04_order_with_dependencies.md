@@ -70,7 +70,7 @@ adj = {
 }
 ```
 
-An order of all the nodes in which every arrow points forwards, from an earlier node to a later one, is called
+An order of all the nodes in which every arrow points forward, from an earlier node to a later one, is called
 a **topological order**. `boil, chop, grate, cook, fry, mix, serve` is one. So is
 `chop, fry, grate, boil, cook, mix, serve`. There are usually several, because the arrows say nothing about
 pairs such as `boil` and `chop`. That is also why `sorted` cannot do this job: sorting must be able to compare
@@ -129,7 +129,7 @@ back, so the nodes it points to wait for one thing fewer. That may set some of t
 
 For the pasta, with the free nodes waiting in a queue:
 
-| node taken | counts lowered | free afterwards (front on the left) |
+| node taken | counts lowered | free afterward (front on the left) |
 |---|---|---|
 | (start) | | boil, chop, grate |
 | boil | cook: 1 → 0 | chop, grate, cook |
@@ -181,7 +181,7 @@ while free:
 
 `D` waited for two nodes: taking `B` lowered its count to 1, and only `E` set it free. `G` was free early and
 was still taken late, because the rule preferred `C` and `D`. With another rule for choosing among the free
-nodes you would have got another order, and every arrow would still point forwards.
+nodes you would have got another order, and every arrow would still point forward.
 :::
 
 ## A circle of arrows: nothing is free
@@ -441,12 +441,12 @@ at it from nodes not yet taken, and it takes a node only when that count is 0. W
 nodes are taken respect every arrow? And why is a node that lies on a cycle never taken?
 ---
 The count of a node reaches 0 only when every node that points to it has been taken, so the node comes after
-all of them, and every arrow points forwards in the order. On a cycle every node has an arrow from the node
+all of them, and every arrow points forward in the order. On a cycle every node has an arrow from the node
 before it on the cycle. Whichever of them you hope to take first still has that arrow coming in from a node
 that is not taken, so none of them is ever first, and their counts never reach 0.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for this procedure when a problem gives you things and rules of the form **"x before y"**: tasks and what
 they depend on, courses and what they require, steps of a build, an order that must agree with a set of

@@ -32,13 +32,13 @@ print(sums)
 
 `total` starts as the sum of the first three values, 4 + 2 + 7 = 13. Each round adds one value and subtracts
 the value three places before it: 13 + 1 - 4 = 10, then 10 + 8 - 2 = 16. Those are the sums of 2, 7, 1 and of
-7, 1, 8. The program has the sum of every three neighbours, and after the first sum it never added three
+7, 1, 8. The program has the sum of every three neighbors, and after the first sum it never added three
 values up again.
 :::
 
 ## The slow way: add every stretch up again
 
-A **stretch** of a list is a run of neighbouring values, what a slice `nums[i:j]` gives you. Interviewers call
+A **stretch** of a list is a run of neighboring values, what a slice `nums[i:j]` gives you. Interviewers call
 it a contiguous subarray. A **window** is a stretch that you move along the list, and in this lesson its
 length is fixed: always k values.
 
@@ -50,11 +50,11 @@ The first start is 0 and the last is n - k, so there are **n - k + 1** stretches
 
 | n values | k | stretches (n - k + 1) | additions |
 |---|---|---|---|
-| 1 000 | 10 | 991 | 9 910 |
-| 100 000 | 1 000 | 99 001 | 99 001 000 |
-| 100 000 | 50 000 | 50 001 | 2 500 050 000 |
+| 1,000 | 10 | 991 | 9,910 |
+| 100,000 | 1,000 | 99,001 | 99,001,000 |
+| 100,000 | 50,000 | 50,001 | 2,500,050,000 |
 
-That is O(n × k), and with k near half of n it is about n²/4. Most of the work is repeated. Two neighbouring
+That is O(n × k), and with k near half of n it is about n²/4. Most of the work is repeated. Two neighboring
 stretches share k - 1 of their k values:
 
 ```text
@@ -175,7 +175,7 @@ def best_window_sum(nums, k):
 print(best_window_sum([4, 2, 7, 1, 8], 2), best_window_sum([4, 2, 7], 5))
 ```
 
-The first call is the normal case: a list of five values has 5 - 2 + 1 = 4 pairs of neighbours, with the sums
+The first call is the normal case: a list of five values has 5 - 2 + 1 = 4 pairs of neighbors, with the sums
 6, 9, 8 and 9. In the second call no five values in a row exist. But `nums[:5]` on a list of three values
 returns all three, so `total` starts at 13, the loop `range(5, 3)` is empty, and 13 comes back as if it were
 an answer.
@@ -215,7 +215,7 @@ for f in (best_sum_slow, best_sum_fast):
   slides. That is fewer than 2n steps whatever k is: **O(n)**.
 - **Space:** one number. **O(1)** extra memory.
 
-In an interview: "adding every window up again is O(n × k). Neighbouring windows differ by one item at each
+In an interview: "adding every window up again is O(n × k). Neighboring windows differ by one item at each
 end, so I update the sum in O(1) per step: O(n) time, O(1) extra space."
 
 There is another way to get the sum of a stretch: a table of running totals (prefix sums), in which entry j
@@ -279,7 +279,7 @@ def distinct_in_windows(nums, k):
 
 Here it is on `[5, 2, 5, 5, 3, 2]` with `k = 3`:
 
-| `i` | enters | leaves | `counts` afterwards | `len(counts)` |
+| `i` | enters | leaves | `counts` afterward | `len(counts)` |
 |---|---|---|---|---|
 | (first window) | | | {5: 2, 2: 1} | 2 |
 | 3 | 5 | 5 | {5: 2, 2: 1} | 2 |
@@ -388,7 +388,7 @@ each value are 0, 2, 3, 7, 16 and 19, so 2, 4, 9 and 20 count, and 1 and 3 do no
 ::: note Coming from Java or C++
 The technique is the same in every language. The traps are Python's. A slice past the end of a list returns
 what is there and raises nothing, so `nums[:k]` with `k` too large is a shorter list. A Java loop over the
-first k elements of a shorter array stops with an exception, and in C++ it is undefined behaviour. A negative
+first k elements of a shorter array stops with an exception, and in C++ it is undefined behavior. A negative
 index counts from the end, so `nums[i - k]` with `i < k` reads a value from the far end of the list and no
 error tells you. `sum(nums[i:i + k])` is one expression and k
 steps, plus a copy of k values. And Python integers never overflow, so a running total needs no `long`.
@@ -429,7 +429,7 @@ A list has n values, and you need the sum of every stretch of k values in a row.
 need fewer than 2n steps where adding each stretch up needs about n × k? And what must be true of the summary
 you keep for "take off the leaving item" to be possible?
 ---
-Two neighbouring stretches share k - 1 of their k values: the later one has one more value on the right and
+Two neighboring stretches share k - 1 of their k values: the later one has one more value on the right and
 one fewer on the left. So its sum is the earlier sum plus the entering value minus the leaving value, two
 steps for each window, where adding it up again costs k steps. That works when the summary can be corrected
 for one leaving item without looking at the others: a sum by subtracting, a dict of counts by lowering one
@@ -437,7 +437,7 @@ count. The largest value of the window cannot be corrected like that, because on
 summary does not say which value is the largest now.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a window of fixed size when a problem asks about **every k items in a row**: "any k consecutive
 days", "each window of size k", "the last k readings". The slow solution has an inner loop, or a `sum` of a

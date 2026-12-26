@@ -33,7 +33,7 @@ Up to 10^5 calls; size up to 10^4.
 
 Aim for
 -------
-O(1) amortised time per call and O(window) memory. Do not re-sum the whole window on every call.
+O(1) amortized time per call and O(window) memory. Do not re-sum the whole window on every call.
 """
 
 from __future__ import annotations

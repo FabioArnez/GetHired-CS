@@ -12,10 +12,10 @@ Problem
 
 Implement `clone_graph(node: Node | None) -> Node | None`: return a deep copy of the
 connected, undirected graph that contains `node`, i.e. the copy of `node` in a graph made
-entirely of NEW Node objects with the same values and the same neighbour lists (same
+entirely of NEW Node objects with the same values and the same neighbor lists (same
 order). The original graph must be left unchanged. `clone_graph(None)` returns None.
 
-The tests build graphs with `build_graph(adj)`, where node i + 1 has the neighbours adj[i]
+The tests build graphs with `build_graph(adj)`, where node i + 1 has the neighbors adj[i]
 (values are 1..n, LeetCode style), and read your copy back with `to_adj_list`.
 
 Examples
@@ -55,7 +55,7 @@ class Node:
 
 
 def build_graph(adj: list[list[int]]) -> Node | None:
-    """Node i + 1 gets the neighbours adj[i] (values 1..n). Returns node 1, or None if adj is empty."""
+    """Node i + 1 gets the neighbors adj[i] (values 1..n). Returns node 1, or None if adj is empty."""
     if not adj:
         return None
     nodes = [Node(i + 1) for i in range(len(adj))]

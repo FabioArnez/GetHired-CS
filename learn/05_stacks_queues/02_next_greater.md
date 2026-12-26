@@ -47,8 +47,8 @@ list: (n - 1) + (n - 2) + ... + 1 comparisons, which is about n²/2.
 
 | n | comparisons when the values only fall |
 |---|---|
-| 1 000 | about 500 000 |
-| 100 000 | about 5 000 000 000 |
+| 1,000 | about 500,000 |
+| 100,000 | about 5,000,000,000 |
 
 Run both versions on a falling list. The second function is the subject of this lesson. Then change `3000` to
 `6000` and run again: the slow one takes about four times as long, the fast one about twice.
@@ -92,7 +92,7 @@ every one of you that is smaller than me."
 Here is `[6, 2, 5, 3, 7, 1]` again, one row per arrival:
 
 ```text
-arrives    waiting before    it answers            waiting afterwards
+arrives    waiting before    it answers            waiting afterward
    6       nobody            nobody                6
    2       6                 nobody                6 2
    5       6 2               2                     6 5
@@ -145,7 +145,7 @@ difference `j - i` says how far away it was, which some problems ask for in plac
 
 The same list once more, as the code sees it:
 
-| `j` | `x` | positions popped (each gets the answer `x`) | `stack` afterwards | the values that wait |
+| `j` | `x` | positions popped (each gets the answer `x`) | `stack` afterward | the values that wait |
 |---|---|---|---|---|
 | 0 | 6 | | [0] | 6 |
 | 1 | 2 | | [0, 1] | 6 2 |
@@ -252,7 +252,7 @@ So a list of n values causes at most n pushes and n pops, 2n stack operations in
 spread over the rounds. The test of the `while` loop succeeds once per pop and fails once per round, which is
 at most 2n tests. All together that is O(n).
 
-This is the **amortised** argument from the lesson on space and trade-offs: one step can be expensive, but the
+This is the **amortized** argument from the lesson on space and trade-offs: one step can be expensive, but the
 total over n steps is bounded, so the cost per step, spread over the run, is O(1).
 
 ## What it costs
@@ -291,7 +291,7 @@ def previous_smaller(nums):
 
 On `[5, 3, 8, 6, 2, 7]`:
 
-| `x` | popped | the answer for `x` | stack afterwards |
+| `x` | popped | the answer for `x` | stack afterward |
 |---|---|---|---|
 | 5 | | `None` | 5 |
 | 3 | 5 | `None` | 3 |
@@ -372,7 +372,7 @@ You have working code for the next greater value. Its loop is
 `while stack and nums[stack[-1]] < x:` and it pops the positions that `x` answers. Which change makes it find
 the next **smaller** value of every item?
 
-- [ ] Walk the list from right to left :: The direction of the walk decides between next and previous. Walking backwards with the same comparison finds the nearest larger value on the left.
+- [ ] Walk the list from right to left :: The direction of the walk decides between next and previous. Walking backward with the same comparison finds the nearest larger value on the left.
 - [x] Turn the comparison round: pop while `nums[stack[-1]] > x` :: Right. Now `x` answers every waiting item that is larger than it, and the values that wait never fall from the bottom to the top.
 - [ ] Push `j` before the `while` loop, not after it :: Then the top is `j` itself when the loop tests it, and a value is never smaller or larger than itself. Nothing would ever be popped.
 - [ ] Take items from the bottom of the stack, not from the top :: The bottom holds the item that has waited longest. With the comparison unchanged it is the largest of those that wait, the last one that `x` could answer.
@@ -429,7 +429,7 @@ can only pop items that earlier rounds pushed and left, so an expensive round is
 rounds before it.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a stack kept in order when a problem asks, for every item, about the **nearest** item on one side
 that is larger or smaller: "the first later bid that is higher", "the nearest taller building to the left",

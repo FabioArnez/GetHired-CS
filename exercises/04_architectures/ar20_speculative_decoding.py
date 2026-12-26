@@ -12,7 +12,7 @@ we keep a prefix of the proposals so that the output is distributed EXACTLY as i
 Implement three functions (all probabilities are float tensors, rows sum to 1, dtype float32):
 
   * `residual_distribution(p, q) -> Tensor (V,)`
-      normalise(max(0, p - q)) for two distributions p, q of shape (V,).
+      normalize(max(0, p - q)) for two distributions p, q of shape (V,).
       If p == q (the residual is all zeros) return p.
 
   * `expected_acceptance(p, q) -> float`

@@ -1,6 +1,6 @@
 # Algorithms cheat sheet
 
-How to recognise the pattern a problem needs, where each pattern is used outside interviews, and one template per
+How to recognize the pattern a problem needs, where each pattern is used outside interviews, and one template per
 pattern, ready to adapt. The interview method, the Big-O tables and the longer per-pattern explanations live in the
 track guide and the pattern guides (`exercises/01_algorithms/`). Every snippet assumes these imports:
 
@@ -41,17 +41,17 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 
 ### 2. What the statement asks for
 
-| Signal in the statement | Reach for | Why it works | Practise |
+| Signal in the statement | Reach for | Why it works | Practice |
 |---|---|---|---|
 | "contains duplicate", "seen before?", a pair with a given sum, on **unsorted** data | hash set / map | an O(1) lookup replaces the inner loop of the O(n^2) brute force | alg01, alg02 |
 | "anagram", "group by", "same pattern", "isomorphic" | map from a canonical key (sorted string, count tuple) to a list | equal keys mean the same group | alg03, alg04 |
 | "most frequent", "top k frequent" | `Counter`, then a heap or buckets indexed by count | a count is at most n, so the buckets give O(n) | alg05 |
 | "subarray sum equals k", "divisible by k", values may be **negative** | prefix sums + `Counter` of earlier prefixes | sum(a[i:j]) = P[j] - P[i], so look up P - k | alg08 |
-| "encode a list of strings into one string", "serialise" | length-prefixed framing: `f"{len(s)}#{s}"` | the decoder reads the length first, so any character is safe inside | alg84 |
+| "encode a list of strings into one string", "serialize" | length-prefixed framing: `f"{len(s)}#{s}"` | the decoder reads the length first, so any character is safe inside | alg84 |
 | "product / sum of everything except self" | a prefix pass and a suffix pass | the answer at i combines what lies left and right of i | alg06 |
 | "longest consecutive run" in O(n), unsorted | set; count only from run starts (`x - 1` absent) | each number is visited at most twice | alg07 |
 | sorted array, "pair / triplet with sum", "closest sum" | two pointers from both ends | moving the smaller side discards a whole row of pairs | alg10, alg11 |
-| "palindrome", "reverse", "from both ends", "container", "trap water" | two pointers moving inwards | the structure is symmetric, or the shorter side bounds the answer | alg09, alg12, alg13 |
+| "palindrome", "reverse", "from both ends", "container", "trap water" | two pointers moving inward | the structure is symmetric, or the shorter side bounds the answer | alg09, alg12, alg13 |
 | "remove / move / dedupe in place", "O(1) extra space" | a read pointer and a write pointer | `a[:w]` is the answer so far | template below |
 | longest / shortest **contiguous** part "with at most k ...", "without repeats", "containing all of" | variable sliding window | the condition is monotone: shrinking a valid window keeps it valid | alg15, alg16, alg17 |
 | "every window of size k", "max of each window", moving average | fixed window; monotonic deque for max / min | one element enters and one leaves per step | alg18 |
@@ -62,7 +62,7 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 | "visible from the right", "leaders", "ocean view" | scan from the right with a running max (or a monotonic stack) | an element survives only if it beats everything after it | alg83 |
 | "get min in O(1)" next to push / pop | stack of `(value, min so far)` | the minimum is a property of each prefix of the stack | alg20 |
 | "sorted", "rotated", "first / last position", "in O(log n)" | binary search on the index | a yes/no question halves the range | alg25 to alg28 |
-| "minimum speed / capacity / days such that ...", "minimise the maximum", "maximise the minimum" | binary search on the **answer** + a greedy feasibility check | feasibility is monotone in the answer | alg29 |
+| "minimum speed / capacity / days such that ...", "minimize the maximum", "maximize the minimum" | binary search on the **answer** + a greedy feasibility check | feasibility is monotone in the answer | alg29 |
 | "pick at random with weights" | prefix sums + `bisect` | a uniform number lands in each item's slice of the CDF | alg30 |
 | "reverse / reorder / merge / remove nodes", "middle", "cycle", "L0, Ln, L1, Ln-1, ..." | dummy head, `prev / cur / nxt`, fast and slow pointers | save `next` before rewiring; fast moves twice as far | alg31 to alg34, alg85 |
 | "least recently used", "O(1) get and put with eviction" | hash map + doubly linked list (`OrderedDict`) | the map finds a node, the list keeps the recency order | alg35 |
@@ -71,7 +71,7 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 | "valid BST", "k-th smallest in a BST", "in sorted order" | pass bounds down / in-order traversal | the in-order traversal of a BST is sorted | alg42, alg44 |
 | "same tree", "subtree of another tree", "symmetric" | a DFS over two trees in lock-step | two trees match when the roots match and both pairs of children match | alg86 |
 | "lowest common ancestor" | DFS that returns what it found | the LCA is where p and q come from different sides | alg43 |
-| "serialise", "encode / decode a tree", "columns", "diagonals" | pre-order with null markers / traversal with coordinates | a traversal with nulls is unambiguous | alg45, alg46 |
+| "serialize", "encode / decode a tree", "columns", "diagonals" | pre-order with null markers / traversal with coordinates | a traversal with nulls is unambiguous | alg45, alg46 |
 | "k-th largest", "top k", "k closest" | heap of size k (a min-heap keeps the k largest) | O(n log k); the root is the k-th best | alg47, alg48 |
 | "median of a stream" | two heaps (max-heap low half, min-heap high half) | the median sits on the two tops | alg49 |
 | "merge k sorted", "smallest of k streams" | heap holding the head of each list | the next output is the smallest head | alg36 |
@@ -80,7 +80,7 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 | "max non-overlapping", "fewest to remove", "minimum arrows" | greedy: sort by **end**, keep what ends first | ending earliest leaves the most room | alg50 (Notes) |
 | "intersection of two interval lists" | two pointers; advance the one that ends first | it cannot overlap anything later in the other list | alg53 |
 | "islands", "regions", "connected", "flood fill" on a grid | DFS / BFS from each unvisited cell | each cell is visited once | alg54 |
-| "which cells can reach the edge / both oceans", "surrounded regions" | search backwards from the border cells, then intersect | one search per border instead of one per cell | alg87 |
+| "which cells can reach the edge / both oceans", "surrounded regions" | search backward from the border cells, then intersect | one search per border instead of one per cell | alg87 |
 | "minimum steps / moves / transformations", every move costs 1 | BFS | the first time BFS reaches a node is along a shortest path | alg58, alg61 |
 | "distance to the nearest ...", "minutes until all rot" | multi-source BFS | every source starts in the queue at distance 0 | alg57 |
 | "cheapest / fastest path", non-negative weights | Dijkstra (heap) | the popped minimum distance is final | alg59 |
@@ -93,7 +93,7 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 | "longest increasing subsequence" | DP in O(n^2), or patience sorting + `bisect` | `tails[k]` is the smallest end of an increasing run of length k + 1 | alg70 |
 | two strings: "common subsequence", "edit distance", "interleave", "match a pattern" | 2-D DP over prefixes | the last characters either match or one of them is dropped | alg71, alg74 |
 | "segment into words", "decode ways" | DP over prefixes of the string | `ok[i]` depends only on shorter prefixes | alg72, alg91 |
-| "count / longest palindromic substrings" | expand around each of the 2n - 1 centres (or an interval DP table) | every palindrome has a centre; growing stops at the first mismatch | alg90 |
+| "count / longest palindromic substrings" | expand around each of the 2n - 1 centers (or an interval DP table) | every palindrome has a center; growing stops at the first mismatch | alg90 |
 | "subset with sum", "partition into equal halves", "target sum" | 0/1 knapsack on sums | the capacity is the target sum | alg75 |
 | "maximum subarray sum / product" | Kadane: best run ending here | extend the run or restart at x | alg76 |
 | "can you reach the end", "minimum jumps" | greedy furthest reach | only how far you can get matters, not how | alg77 |
@@ -121,9 +121,9 @@ patterns both seem to fit. Still stuck: the questions at the end of this page.
 | intervals `[start, end]` | sort by start (merge) or by end (greedy), sweep +1 / -1 events | do touching endpoints overlap? half-open or closed? |
 | a stream, or queries after every element | heap, two heaps, deque, running aggregates | answer per element; you cannot look ahead |
 | values in a small range (0..n, 26 letters, digits) | counting array instead of a dict, buckets, bitmask | use the value as an index |
-| items with weights and a budget | knapsack DP (0/1 or unbounded) | 0/1: loop the capacity backwards |
+| items with weights and a budget | knapsack DP (0/1 or unbounded) | 0/1: loop the capacity backward |
 | a yes/no check that flips once as a parameter grows | binary search on that parameter | define the search range and the check before coding |
-| states and moves (a lock, a puzzle, words one letter apart) | BFS on an implicit graph | generate neighbours on the fly; store visited states as tuples or strings |
+| states and moves (a lock, a puzzle, words one letter apart) | BFS on an implicit graph | generate neighbors on the fly; store visited states as tuples or strings |
 
 ### 4. How big n is, and other constraints
 
@@ -134,9 +134,9 @@ CPython does about 10^7 simple operations per second; aim for well under a secon
 | n <= 10 | O(n! · n) | all permutations, brute force |
 | n <= 20 | O(2^n · n) | subsets, backtracking, bitmask DP |
 | n <= 500 | O(n^3) | interval DP, Floyd-Warshall, triple loops |
-| n <= 5 000 | O(n^2) | 2-D DP, all pairs, DP over two strings |
+| n <= 5,000 | O(n^2) | 2-D DP, all pairs, DP over two strings |
 | n <= 10^6 | O(n log n) or O(n) | sort, heap, binary search, hashing, two pointers, sliding window |
-| n or values up to 10^9 and more | O(log n) or O(1) | binary search on the answer, maths |
+| n or values up to 10^9 and more | O(log n) or O(1) | binary search on the answer, math |
 | "O(1) extra space" | | two pointers, swaps in place, XOR, fast and slow pointers, use the array as its own hash |
 | "O(n) without sorting" | | hash set, counting / bucket sort |
 | "values between 1 and n" | | index marking (negate `a[v - 1]`), cyclic sort, Floyd on `i -> a[i]` |
@@ -148,7 +148,7 @@ CPython does about 10^7 simple operations per second; aim for well under a secon
 
 ### 5. Disguises: looks like X, is really Y
 
-| Looks like | Is really | Practise |
+| Looks like | Is really | Practice |
 |---|---|---|
 | "subarray sum equals k" (feels like a sliding window) | prefix sums + hash map, because negatives break the window | alg08 |
 | "minimum capacity / speed / days to finish" (feels like greedy or DP) | binary search on the answer + a greedy check | alg29 |
@@ -184,7 +184,7 @@ CPython does about 10^7 simple operations per second; aim for well under a secon
 | BFS vs Dijkstra | every edge costs the same | weights differ (non-negative); 0/1 weights: deque-based 0-1 BFS |
 | union-find vs DFS components | edges arrive one at a time, or "the first edge that closes a cycle" | the graph is fixed and you also need paths or an order |
 | greedy vs DP | an exchange argument shows the local choice never hurts | you find a counterexample in two minutes (try coins `[1, 3, 4]`, amount 6) |
-| backtracking vs DP | you must list every solution | you only count them or want the best one: memoise the recursion |
+| backtracking vs DP | you must list every solution | you only count them or want the best one: memoize the recursion |
 | top-down vs bottom-up DP | the recursion is easy to write, or many states are never reached | recursion depth is a problem, or you want to roll the table into O(row) memory |
 | recursion vs explicit stack | depth stays small (balanced trees, n <= 1000) | depth can reach 10^4 and more (Python's limit is about 1000) |
 
@@ -193,7 +193,7 @@ CPython does about 10^7 simple operations per second; aim for well under a secon
 - **Use it when** the data is unsorted and you keep asking "have I seen x?", "how many x?" or "which group does x
   belong to?": a dict or set answers in O(1) on average and turns an O(n^2) search into one pass. Prefix sums
   are the companion trick for "sum over a contiguous range", including negative values.
-- **In real systems:** caches and memoisation, database hash joins and hash indexes, deduplication by content hash
+- **In real systems:** caches and memoization, database hash joins and hash indexes, deduplication by content hash
   (pe06), interpreters' symbol tables (Python objects keep their attributes in dicts), event counting in
   analytics, consistent hashing to spread keys over servers, Bloom filters.
 - **In ML code:** token-to-id vocabularies, n-gram and label counts, exact and MinHash deduplication of training
@@ -234,7 +234,7 @@ exactly that many characters, so `#` and digits inside the strings are harmless.
 ## Two pointers (alg09 to alg13)
 
 - **Use it when** the input is sorted (or symmetric) and you are looking at pairs: two indices that only move
-  forwards check every useful pair in O(n), because each move rules out a whole row of pairs. Also for in-place
+  forward check every useful pair in O(n), because each move rules out a whole row of pairs. Also for in-place
   filtering (a read and a write index) and for merging two sorted sequences.
 - **In real systems:** the merge step of merge sort and of external sorts of files too big for memory, sort-merge
   joins in databases, intersecting sorted posting lists in a search engine, quicksort's partition, `diff`-style
@@ -266,7 +266,7 @@ def dedupe_sorted_in_place(a: list[int]) -> int:
     return w
 ```
 
-3Sum: sort, fix `i`, run `pair_with_sum` on the rest, and skip equal neighbours (`if i > 0 and a[i] == a[i - 1]`)
+3Sum: sort, fix `i`, run `pair_with_sum` on the rest, and skip equal neighbors (`if i > 0 and a[i] == a[i - 1]`)
 to avoid duplicate triplets. Container / rain water: move the pointer at the **shorter** side.
 
 ## Sliding window (alg14 to alg18)
@@ -365,7 +365,7 @@ def days_until_warmer(temps: list[int]) -> list[int]:   # "next greater element"
     return res
 ```
 
-RPN: pop `b` then `a` (order matters for `-` and `/`), and truncate division towards zero with `int(a / b)`.
+RPN: pop `b` then `a` (order matters for `-` and `/`), and truncate division toward zero with `int(a / b)`.
 Min stack: push `(x, min(x, current_min))` pairs.
 
 ## Binary search (alg25 to alg30)
@@ -373,7 +373,7 @@ Min stack: push `(x, min(x, current_min))` pairs.
 - **Use it when** the data is sorted, or when a yes/no question about a number flips exactly once (False ... False
   True ... True): then O(log n) checks find the boundary. "Binary search on the answer" applies to any "smallest X
   such that check(X)" with a cheap, monotone check, even when nothing in the input is sorted.
-- **In real systems:** database indexes (B-trees generalise it to many keys per node), `git bisect` to find the
+- **In real systems:** database indexes (B-trees generalize it to many keys per node), `git bisect` to find the
   commit that broke a test, finding the largest load a service sustains, looking up the version or snapshot that
   was current at time t, `bisect` for percentile and bucket lookups.
 - **In ML code:** inverse-CDF sampling with `searchsorted` (alg30, np18), bucketing values (`torch.bucketize`),
@@ -499,7 +499,7 @@ half, then merge the two halves alternately.
 - **In real systems:** file systems, the HTML DOM, abstract syntax trees in compilers and linters, B-tree indexes
   in databases, sorted maps (balanced BSTs), k-d trees and quadtrees for spatial queries, Merkle trees in git and
   blockchains, org charts and category taxonomies, nested JSON.
-- **In ML code:** decision trees, random forests and gradient boosting, k-d and ball trees for nearest neighbours,
+- **In ML code:** decision trees, random forests and gradient boosting, k-d and ball trees for nearest neighbors,
   hierarchical clustering, Monte Carlo tree search in game-playing and planning agents, parse trees in NLP,
   nested configs and model `named_modules()` trees.
 
@@ -572,7 +572,7 @@ two-sided path through the node. Right side view: last value of each level in `l
 - **In real systems:** job schedulers and priority queues, timers in event loops (asyncio keeps a heap of
   deadlines), Dijkstra and A* in route planners, k-way merges in external sorting and log-structured databases,
   leaderboards, Huffman coding.
-- **In ML code:** beam search (ar19) and top-k sampling (ar10), keeping the k nearest neighbours of a query, A*
+- **In ML code:** beam search (ar19) and top-k sampling (ar10), keeping the k nearest neighbors of a query, A*
   and Dijkstra in robot motion planning, keeping the best checkpoints or trials in a hyperparameter search,
   streaming quantiles of a metric.
 
@@ -663,7 +663,7 @@ def intersections(a: list[list[int]], b: list[list[int]]) -> list[list[int]]:   
 
 ## Graphs (alg54 to alg61, alg87 to alg89)
 
-- **Use it when** things are related to other things: explicit edges, grid cells with neighbours, or states and the
+- **Use it when** things are related to other things: explicit edges, grid cells with neighbors, or states and the
   moves between them (an implicit graph). Then pick the tool: BFS for fewest steps, DFS for reachability and
   components, topological sort for dependency order, Dijkstra for weighted shortest paths, union-find for
   connectivity as edges arrive.
@@ -776,8 +776,8 @@ class DSU:                                     # union-find with path halving an
 ```
 
 - Course schedule: prerequisite `[a, b]` usually means **b before a**, so the edge is `(b, a)`.
-- Cycle detection with DFS on a directed graph needs three colours (unvisited, on the stack, done), not a seen set.
-- Word ladder: BFS over words; generate neighbours by wildcard patterns (`h*t`) built once.
+- Cycle detection with DFS on a directed graph needs three colors (unvisited, on the stack, done), not a seen set.
+- Word ladder: BFS over words; generate neighbors by wildcard patterns (`h*t`) built once.
 - Clone a graph: a dict `old -> new` doubles as the visited set.
 - Pacific Atlantic (alg87): BFS from each ocean's border cells moving **uphill** (`>=`), then intersect the sets.
 - Valid tree (alg88): exactly `n - 1` edges and every `union` succeeds (or one BFS reaches all n nodes).
@@ -853,13 +853,13 @@ def combination_sum(candidates: list[int], target: int) -> list[list[int]]:
 ```
 
 Duplicates in the input: sort, then `if i > start and cands[i] == cands[i - 1]: continue`. Word search on a grid:
-mark the cell (`board[r][c] = "#"`), recurse into the four neighbours, restore it.
+mark the cell (`board[r][c] = "#"`), recurse into the four neighbors, restore it.
 
 ## Dynamic programming (alg67 to alg75, alg90, alg91)
 
 - **Use it when** the problem asks for a count, a best value or a yes/no over a sequence of choices, and the same
   subproblem would be solved again and again (overlapping subproblems), and the best answer is built from best
-  answers to smaller parts (optimal substructure). If you can write the brute-force recursion, memoise it.
+  answers to smaller parts (optimal substructure). If you can write the brute-force recursion, memoize it.
 - **In real systems:** `diff` and spell checkers (LCS, edit distance), DNA and protein alignment, line breaking in
   text layout, shortest paths with negative edges (Bellman-Ford) and all-pairs (Floyd-Warshall), budget and
   resource allocation (knapsack), compilers choosing instructions or the order of a chain of matrix products.
@@ -882,7 +882,7 @@ def climb(n: int) -> int:                      # top-down: plain recursion + @ca
 def rob(nums: list[int]) -> int:               # 1-D with two rolling variables
     best = prev = 0                            # best for nums[:i] / best for nums[:i-1]
     for x in nums:
-        best, prev = max(best, prev + x), best # skip x, or take x on top of the best without its neighbour
+        best, prev = max(best, prev + x), best # skip x, or take x on top of the best without its neighbor
     return best
 
 
@@ -916,12 +916,12 @@ def edit_distance(a: str, b: str) -> int:
 def knapsack_01(weights: list[int], values: list[int], capacity: int) -> int:
     dp = [0] * (capacity + 1)
     for w, v in zip(weights, values):
-        for c in range(capacity, w - 1, -1):   # BACKWARDS: each item used at most once
+        for c in range(capacity, w - 1, -1):   # BACKWARD: each item used at most once
             dp[c] = max(dp[c], dp[c - w] + v)
     return dp[capacity]
 
 
-def min_coins(coins: list[int], amount: int) -> int:   # unbounded: forwards
+def min_coins(coins: list[int], amount: int) -> int:   # unbounded: forward
     dp = [0] + [inf] * amount
     for c in range(1, amount + 1):
         for coin in coins:
@@ -957,10 +957,10 @@ def word_break(s: str, words: list[str]) -> bool:
     return ok[-1]
 
 
-def count_palindromic_substrings(s: str) -> int:   # expand around the 2n - 1 centres: O(n^2) time, O(1) space
+def count_palindromic_substrings(s: str) -> int:   # expand around the 2n - 1 centers: O(n^2) time, O(1) space
     count = 0
-    for centre in range(2 * len(s) - 1):
-        lo, hi = centre // 2, (centre + 1) // 2      # odd-length centre: lo == hi; even-length: hi == lo + 1
+    for center in range(2 * len(s) - 1):
+        lo, hi = center // 2, (center + 1) // 2      # odd-length center: lo == hi; even-length: hi == lo + 1
         while lo >= 0 and hi < len(s) and s[lo] == s[hi]:
             count += 1                              # s[lo:hi + 1] is a palindrome; track the longest here too
             lo, hi = lo - 1, hi + 1
@@ -974,7 +974,7 @@ def count_palindromic_substrings(s: str) -> int:   # expand around the 2n - 1 ce
 | `dp[r][c]`: grid cell | unique paths, minimum path sum |
 | `dp[c]`: capacity or amount | knapsack, coin change, partition equal subset sum |
 | `dp[i][j]`: interval `i..j` | palindromic substrings (alg90), burst balloons, matrix-chain |
-| `dp[mask]`: subset of n <= 20 items | travelling salesman, assignment |
+| `dp[mask]`: subset of n <= 20 items | traveling salesman, assignment |
 
 Partition equal subset sum = 0/1 knapsack on booleans with capacity `sum // 2` (odd sum: impossible).
 Decode ways (alg91) is `climb` with checks: one digit counts if it is not `0`, two digits if they read 10 to 26.
@@ -986,7 +986,7 @@ Decode ways (alg91) is `climb` with checks: one digit counts if it is not `0`, t
   interval scheduling, change-making with standard coins. ML: greedy decoding, BPE merges (ar18), non-maximum
   suppression (np16), forward feature selection.
 - **Trie, use it when** you look things up by prefix, or match many words against one text or grid. Real systems:
-  autocomplete, spell checkers, longest-prefix matching in IP routing, word games. ML: longest-match tokenisers,
+  autocomplete, spell checkers, longest-prefix matching in IP routing, word games. ML: longest-match tokenizers,
   constrained decoding to a fixed set of names, prefix trees that share the KV cache of common prompt prefixes
   in LLM servers.
 - **Matrix traversal, use it when** the task is index arithmetic on a grid (rotate, transpose, spiral, diagonals).
@@ -994,7 +994,7 @@ Decode ways (alg91) is `climb` with checks: one digit counts if it is not `0`, t
   index algebra (pt02).
 - **Bits, use it when** values are small sets (a mask per subset, n <= 20), or XOR cancels pairs. Real systems: Unix
   permission flags, feature flags, bitmap indexes in databases, Bloom filters, subnet masks, checksums, chess
-  bitboards. ML: packing low-bit quantised weights into bytes, binary hash codes compared by Hamming distance
+  bitboards. ML: packing low-bit quantized weights into bytes, binary hash codes compared by Hamming distance
   (popcount), subset enumeration in bitmask DP.
 
 ```python
@@ -1108,4 +1108,4 @@ then row 0 and column 0 last.
 3. Is the answer monotone in some parameter (binary search on the answer)?
 4. Would the answer for a prefix (or a smaller n) help compute the next one (DP)?
 5. Is this a graph in disguise (states as nodes, moves as edges)?
-6. Can I solve the special case (k = 1, all positive, n tiny) first and generalise?
+6. Can I solve the special case (k = 1, all positive, n tiny) first and generalize?

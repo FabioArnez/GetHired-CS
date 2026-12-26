@@ -1,10 +1,10 @@
 """pt11 · Parameter Groups: No-Decay Sets, LR Multipliers, Freezing  (medium · 20 min)
 
 Skills: named_modules / named_parameters, optimizer param groups, requires_grad   Similar: minGPT configure_optimizers
-Why it matters: every serious training script builds its optimiser from parameter groups:
+Why it matters: every serious training script builds its optimizer from parameter groups:
 no weight decay on biases, norm gains and embeddings; a smaller LR for a pretrained backbone
 when fine-tuning; frozen encoders for linear probing (standard for SSL / JEPA evaluation).
-It is a favourite "extend this training script" task, and name-matching bugs here are silent.
+It is a favorite "extend this training script" task, and name-matching bugs here are silent.
 
 Problem
 -------
@@ -19,7 +19,7 @@ A parameter name MATCHES a prefix if it equals the prefix or starts with prefix 
 
   * `split_decay(model) -> tuple[list[str], list[str]]`: names of the trainable
     (requires_grad) parameters, split into (decay, no_decay). NO decay for: every parameter
-    named "bias", every parameter of a normalisation layer (nn.LayerNorm, nn.RMSNorm,
+    named "bias", every parameter of a normalization layer (nn.LayerNorm, nn.RMSNorm,
     nn.BatchNorm1d/2d/3d, nn.GroupNorm), every nn.Embedding weight. Everything else decays.
   * `freeze_by_prefix(model, prefixes) -> list[str]`: set requires_grad=False on every
     parameter whose name matches any of the prefixes; return the frozen names.

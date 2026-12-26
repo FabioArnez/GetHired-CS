@@ -37,8 +37,8 @@ from __future__ import annotations
 HINTS = [
     "The last move into cell (r, c) came either from above (r - 1, c) or from the left (r, c - 1).",
     "paths[r][c] = 0 if the cell is blocked, else paths[r - 1][c] + paths[r][c - 1] (treat "
-    "out-of-grid neighbours as 0). paths[0][0] = 1 if the start is free.",
-    "Fill the table row by row, left to right, so both neighbours are ready. Return the last cell.",
+    "out-of-grid neighbors as 0). paths[0][0] = 1 if the start is free.",
+    "Fill the table row by row, left to right, so both neighbors are ready. Return the last cell.",
 ]
 # <<< HIDE
 
@@ -77,7 +77,7 @@ def unique_paths_with_obstacles(grid: list[list[int]]) -> int:
 #   Only the current row and the one above are ever read: that is the whole trick.
 #
 # Common bugs:
-#   * Initialising the whole first row and column to 1: wrong as soon as an obstacle sits in
+#   * Initializing the whole first row and column to 1: wrong as soon as an obstacle sits in
 #     them (everything after the obstacle is unreachable).
 #   * Forgetting the blocked start (answer 0) or blocked goal.
 #   * Writing into `grid` to save memory: the problem said not to (and interviewers notice).

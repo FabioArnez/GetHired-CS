@@ -21,7 +21,7 @@ long long climb_stairs(int n) {
 // -----
 // Complexity: O(n) time, O(1) space.
 // * int holds the answer up to n = 45, long long up to n = 91. Say the limit before you choose the type.
-// * Signed overflow is undefined behaviour: the program may do anything, not only wrap around. For a count modulo
+// * Signed overflow is undefined behavior: the program may do anything, not only wrap around. For a count modulo
 //   10^9 + 7, reduce after every addition.
 // * Plain recursion with a cache needs a vector<long long> or an unordered_map that you pass along; there is nothing
 //   like lru_cache in the standard library.

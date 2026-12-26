@@ -16,7 +16,7 @@ p = sigmoid(z) with logits z = X @ w + b, w (D,), b scalar. Implement
     logistic_loss(w, b, X, y, l2=0.0) -> float
         L = mean_i [ log(1 + exp(z_i)) - y_i * z_i ] + (l2 / 2) * ||w||^2
         which is the mean binary cross-entropy -[y log p + (1 - y) log(1 - p)] rewritten in
-        terms of the logits. The bias is not regularised. Must stay finite for |z| ~ 1000.
+        terms of the logits. The bias is not regularized. Must stay finite for |z| ~ 1000.
 
     logistic_grad(w, b, X, y, l2=0.0) -> (grad_w (D,), grad_b float), the gradient of L.
 
@@ -34,7 +34,7 @@ Examples
 
 Aim for
 -------
-Vectorised loss and gradient (O(N D) each); np.logaddexp(0, z) is a stable log(1 + exp(z)).
+Vectorized loss and gradient (O(N D) each); np.logaddexp(0, z) is a stable log(1 + exp(z)).
 """
 
 from __future__ import annotations

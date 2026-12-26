@@ -62,7 +62,7 @@ PICTURES = {
 
 
 def made_up_progress(copy: Path) -> None:
-    """Six weeks of somebody who practises most days: solved exercises, a few redos, finished lessons."""
+    """Six weeks of somebody who practices most days: solved exercises, a few redos, finished lessons."""
     rng = random.Random(7)
     now = datetime.now().replace(microsecond=0)
     minutes = {}

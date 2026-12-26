@@ -1,13 +1,13 @@
 Items for the mixed "which pattern?" practice. Each belongs to the lesson named after `::: pattern`.
 
 ::: pattern arr1
-A camera delivers a picture as height x width x 3, three colour values for each pixel. A library wants the colours
+A camera delivers a picture as height x width x 3, three color values for each pixel. A library wants the colors
 first: 3 x height x width. A program reshapes the array to exactly that shape. No error appears, but the picture on the
 screen is a garbled pattern.
 
 - [ ] Reshape again and write -1 for one of the three lengths :: The -1 only saves you from working out a length. The numbers are cut in the same order, so the picture is garbled in the same way.
 - [ ] Copy the picture first, then reshape the copy :: A copy has its numbers in the same order as the original. Memory is not what went wrong here.
-- [x] Move the colour axis to the front by swapping axes :: The right shape with mixed-up numbers is the sign of a reshape that did the work of a transpose. The numbers must change places, not only be cut differently.
+- [x] Move the color axis to the front by swapping axes :: The right shape with mixed-up numbers is the sign of a reshape that did the work of a transpose. The numbers must change places, not only be cut differently.
 - [ ] Turn the numbers into floats before the reshape :: The type says how a number is stored, not where it stands.
 :::
 
@@ -66,7 +66,7 @@ arrays of that size should need.
 A sensor writes the value -999 whenever a reading fails. From a long recording, the average of the readings that did
 not fail is wanted.
 
-- [ ] Replace every -999 by 0, then take the average of everything :: The failed readings would then count as measurements of 0 and pull the average towards 0.
+- [ ] Replace every -999 by 0, then take the average of everything :: The failed readings would then count as measurements of 0 and pull the average toward 0.
 - [ ] Sort the recording, drop the first ten numbers and take the average :: That works only if exactly ten readings failed. Nobody knows the number in advance.
 - [ ] Take the average of everything and add 999 :: Each failed reading pulls the average down by an amount that depends on how many of them there are.
 - [x] Mark the readings that differ from -999 and take the average of the marked ones only :: "Only those that ..." is a condition on every number. An array of True and False picks exactly the numbers for which it holds.
@@ -83,7 +83,7 @@ no particular order, and is computed again every minute.
 :::
 
 ::: pattern arr5
-A city has read 80 000 electricity meters, street by street. Each reading comes with the number of its district, 0 to
+A city has read 80,000 electricity meters, street by street. Each reading comes with the number of its district, 0 to
 24, and the electricity used. The total for every district is wanted.
 
 - [ ] Make 25 zeros, use the district numbers as an index, and add the readings there with `+=` :: This looks right and is the classic trap. When a district occurs many times in the index, only one of its readings is kept.
@@ -93,11 +93,11 @@ A city has read 80 000 electricity meters, street by street. Each reading comes 
 :::
 
 ::: pattern arr5
-Each review of a film service consists of a film number and one to five stars. There are 200 films and 90 000 reviews.
+Each review of a film service consists of a film number and one to five stars. There are 200 films and 90,000 reviews.
 The average number of stars of each film is wanted, and 0 for a film that nobody has reviewed yet.
 
 - [x] Add up the stars per film, count the reviews per film, and divide by the count or by 1 if it is 0 :: Two sums over the same labels. The count is different for every film, and a film without reviews needs a divisor that is not 0.
 - [ ] Turn the reviews into a table of 200 rows and average along each row :: A table needs the same number of reviews for every film. Popular films have thousands, others none.
-- [ ] Add up the stars per film and divide every sum by 90 000 :: That divides by the reviews of all films together. Each film has to be divided by the number of its own reviews.
+- [ ] Add up the stars per film and divide every sum by 90,000 :: That divides by the reviews of all films together. Each film has to be divided by the number of its own reviews.
 - [ ] Pick the reviews with a film number below 200 and take their average :: That picks all of them, and it gives one average for the whole service.
 :::

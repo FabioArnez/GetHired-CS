@@ -104,7 +104,7 @@ def test_new_directions_on_every_call():
     assert float(a) != float(b), "directions must be resampled on every call (do not cache A)"
 
 
-def test_differentiable_and_optimisable_from_collapse():
+def test_differentiable_and_optimizable_from_collapse():
     torch.manual_seed(0)
     z = (torch.ones(128, 8) + 1e-2 * torch.randn(128, 8, generator=gen(8))).requires_grad_()
     opt = torch.optim.Adam([z], lr=0.1)
@@ -117,4 +117,4 @@ def test_differentiable_and_optimisable_from_collapse():
         assert z.grad is not None and torch.isfinite(z.grad).all(), "SIGReg must be differentiable"
         opt.step()
     end = float(m.sigreg(z.detach(), num_proj=64, generator=gen(123)))
-    assert end < 0.2 * start, f"minimising SIGReg from a collapsed start should spread the samples: {start:.1f} -> {end:.1f}"
+    assert end < 0.2 * start, f"minimizing SIGReg from a collapsed start should spread the samples: {start:.1f} -> {end:.1f}"

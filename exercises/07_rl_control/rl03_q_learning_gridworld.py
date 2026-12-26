@@ -16,7 +16,7 @@ into the outer wall leave you where you are. `reset() -> s`, `step(a) -> (s_next
 Implement:
 
 1. `epsilon_greedy(q_row, epsilon, rng) -> int`: with probability epsilon a uniformly random action,
-   otherwise a greedy action, breaking ties UNIFORMLY AT RANDOM among the maximisers.
+   otherwise a greedy action, breaking ties UNIFORMLY AT RANDOM among the maximizers.
    `rng` is a `np.random.Generator`; use it for every random draw.
 2. `q_update(Q, s, a, r, s_next, done, alpha, gamma) -> float`: one in-place Q-learning update
        target = r                                  if done

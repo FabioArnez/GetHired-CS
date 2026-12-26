@@ -31,7 +31,7 @@ ListNode* merge_k_lists(const vector<ListNode*>& lists) {
 // * A comparator says whether a comes before b, and priority_queue shows the element that comes last. For a min-heap
 //   the comparator is therefore "greater".
 // * It must be a strict weak ordering: with >= instead of >, two equal values would each come before the other, which
-//   is undefined behaviour.
+//   is undefined behavior.
 // * Equal values need no tie-breaker here, because the comparator never looks at anything but the value. The merge is
 //   then not stable; add the index of the list to the comparison if that matters.
 // * pop returns nothing: read top first. Since C++20, a lambda without captures needs no argument in the constructor.

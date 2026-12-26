@@ -28,6 +28,6 @@ Three things to know:
   `Option<usize>` and begin with `let mut hi = nums.len().checked_sub(1)?;`.
 - The pair `hi = mid` and `lo = mid + 1` never subtracts, so it is safe with `usize`. The other common loop, with
   `hi = mid - 1`, panics when `mid` is 0.
-- `partition_point` hands your closure one **value**, not its position. A question that also looks at a neighbour
+- `partition_point` hands your closure one **value**, not its position. A question that also looks at a neighbor
   needs your own loop. A wrong index in it panics with the position and the length, so you see at once where it went
   wrong.

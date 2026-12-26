@@ -34,7 +34,7 @@ Constraints
 
 Aim for
 -------
-A backtracking search from every possible start: mark the cell, explore its neighbours, unmark it. Say why the
+A backtracking search from every possible start: mark the cell, explore its neighbors, unmark it. Say why the
 cost can be exponential in the number of cells, and why the small limit makes that acceptable.
 
 Similar: LeetCode 1219

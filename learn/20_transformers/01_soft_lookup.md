@@ -52,7 +52,7 @@ they point in opposite directions. Size counts as well: if all numbers of a key 
 
 **The shares** come from softmax, `share_j = exp(score_j) / sum over all keys of exp(score)`. (The lesson "Numbers too
 large, too small, too close" shows how to compute it safely; the library does.) One property is enough for this lesson:
-**only differences count.** A score that is higher by 1 gets 2.7 times the share, one that is higher by 10 gets 22 000
+**only differences count.** A score that is higher by 1 gets 2.7 times the share, one that is higher by 10 gets 22,000
 times the share, and equal scores get equal shares.
 
 ::: trace
@@ -203,7 +203,7 @@ for length in (4, 64, 1024):
 
 The spread (the standard deviation) of the scores is about 2, 8 and 32: **the square root of the length**. That is how
 random sums behave: d independent terms with standard deviation 1 give a sum with standard deviation sqrt(d), because
-some of the terms cancel. At length 1024 one key takes 97 per cent on average, although all vectors are random and no key
+some of the terms cancel. At length 1024 one key takes 97 percent on average, although all vectors are random and no key
 deserves it.
 
 This harms training. The derivative of a share with respect to its own score is `share * (1 - share)`, which is about 0
@@ -218,7 +218,7 @@ deviation 1. Later, training may make the scores as large as it likes. Then a sh
 The queries and keys of a model have length 64. A colleague divides the scores by 64 and not by 8, "to be on the safe
 side". What do the shares look like at the start of training?
 
-- [x] Nearly equal for all keys, whatever the query :: The spread is about 8 before the division, so afterwards it is 8 / 64. Differences of about 0.1 give almost equal shares.
+- [x] Nearly equal for all keys, whatever the query :: The spread is about 8 before the division, so afterward it is 8 / 64. Differences of about 0.1 give almost equal shares.
 - [ ] One key gets nearly everything :: That needs large differences between the scores. Which way does a division by a larger number move them?
 - [ ] The same as with 8, because softmax ignores a common factor :: Softmax ignores a common summand. A factor changes the differences.
 - [ ] They no longer add up to 1 :: Softmax divides by its own sum, so its result adds up to 1 for any scores.
@@ -265,14 +265,14 @@ With T queries, S keys and vectors of length d, the scores need T * S * d multip
 as many again if they have length d too. The table of shares holds T * S numbers. In self-attention S is T:
 
 - **Time grows with the square of the sequence length**: twice as many positions, four times the work.
-- **The memory for the table does too.** For 8 000 positions it has 64 million cells, 256 MB in `float32`. Good
+- **The memory for the table does too.** For 8,000 positions it has 64 million cells, 256 MB in `float32`. Good
   implementations compute it in tiles and never store all of it. That removes the quadratic memory, not the quadratic
   time.
 
 In return, every position reaches every other one in a single step, and all lookups can run at the same time.
 
 ::: quiz
-A self-attention layer is fed sequences of 1 000 positions, then of 4 000. The length of the vectors stays the same. What
+A self-attention layer is fed sequences of 1,000 positions, then of 4,000. The length of the vectors stays the same. What
 happens?
 
 - [ ] The layer has 4 times as many parameters, because there are more positions :: The parameters are the matrices that make queries, keys and values. Is the number of positions one of their lengths?
@@ -317,7 +317,7 @@ add up to 1 and depend only on differences between scores. So when all keys fit 
 still returns a mixture, led by the least bad key.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of a soft lookup whenever a result should be collected **from many places, with amounts that depend on the
 content**: which words matter for this word, which past days resemble today. If the amounts are known beforehand, a plain

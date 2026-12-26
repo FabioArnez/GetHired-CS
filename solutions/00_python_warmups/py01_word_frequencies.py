@@ -93,6 +93,6 @@ def top_k_words(text: str, k: int) -> list[tuple[str, int]]:
 #     O(vocabulary). Still too big: hash words into shards on disk, count each shard.
 #   * Approximate top-k over an endless stream? Count-Min sketch + a size-k heap, or the
 #     Misra-Gries / Space-Saving algorithms (O(k) memory).
-#   * Unicode text? Use re.findall(r"\w+", text.casefold()) and think about normalisation.
+#   * Unicode text? Use re.findall(r"\w+", text.casefold()) and think about normalization.
 # Related: alg05 (top k frequent numbers with bucket sort), py05 (heaps), py08 (sort keys).
 # <<< HIDE

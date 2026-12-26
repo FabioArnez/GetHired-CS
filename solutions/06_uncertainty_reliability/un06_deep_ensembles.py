@@ -21,7 +21,7 @@ PyTorch. 1-D (or low-dimensional) regression, x (N, in_dim), y (N, 1).
         do not call it).
   * train_ensemble(x, y, n_members=5, steps=300, lr=1e-2, seed=0) -> list[GaussianMLP]
         For member k: torch.manual_seed(seed + k), build a GaussianMLP(x.shape[1]), train it with
-        full-batch Adam(lr) on gaussian_nll for `steps` steps. Different initialisations are the only
+        full-batch Adam(lr) on gaussian_nll for `steps` steps. Different initializations are the only
         source of diversity here (no bootstrap).
   * ensemble_predict(models, x) -> (mean, aleatoric, epistemic, total), each (N, 1), no grad
         Treat the ensemble as a uniform mixture of the M Gaussians N(mu_m, var_m):
@@ -99,7 +99,7 @@ def train_ensemble(
     # >>> SOLUTION
     members = []
     for k in range(n_members):
-        torch.manual_seed(seed + k)  # a different initialisation per member: the source of diversity
+        torch.manual_seed(seed + k)  # a different initialization per member: the source of diversity
         model = GaussianMLP(x.shape[1])
         opt = torch.optim.Adam(model.parameters(), lr=lr)
         for _ in range(steps):
@@ -155,9 +155,9 @@ def ensemble_predict(
 #     - "Why do random inits give diversity?" Different basins of a non-convex loss; functional
 #       diversity is what matters (Fort et al. 2019). Bootstrapping the data usually hurts deep nets.
 #     - "Classification?" Average the probabilities, then un04's entropy/MI decomposition.
-#     - "Calibrate the intervals?" Ensembles are often still miscalibrated: conformalise them
-#       (split conformal on |y - mean| / sqrt(total), a normalised score) as in un08/un09.
+#     - "Calibrate the intervals?" Ensembles are often still miscalibrated: conformalize them
+#       (split conformal on |y - mean| / sqrt(total), a normalized score) as in un08/un09.
 #     - "World models?" Ensembles of dynamics models (PETS, MBPO) use epistemic disagreement to
-#       penalise or explore uncertain regions; the same decomposition applies per predicted step.
+#       penalize or explore uncertain regions; the same decomposition applies per predicted step.
 # * Related: un04 (classification analogue), un05 (MC dropout), un09 (conformal on rollouts).
 # <<< HIDE

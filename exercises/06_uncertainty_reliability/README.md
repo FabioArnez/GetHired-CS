@@ -31,7 +31,7 @@ follow-up questions. This page gives the map, the precise definitions, and how t
                      (un04 entropy / MI, un05 MC dropout, un06 deep ensembles)
                                             │
                      does it survive deployment? robustness to compression
-                     (un12 fake quantisation / STE / SQNR, un13 spectral view of the noise)
+                     (un12 fake quantization / STE / SQNR, un13 spectral view of the noise)
                                             │
                      is the difference real? statistics of evaluation (un10)
 ```
@@ -43,7 +43,7 @@ follow-up questions. This page gives the map, the precise definitions, and how t
   **canonical** calibration asks it of the whole vector. The three are increasingly hard to estimate.
 * **ECE** = Σ_b (n_b / n) · |acc_b − conf_b| over equal-width bins; **MCE** = max_b |acc_b − conf_b|.
   State the bin convention (here (lo, hi], with 0 in the first bin) and say that empty bins are skipped.
-* **Proper scoring rules** (NLL, Brier) are minimised only by the true distribution. ECE is not proper:
+* **Proper scoring rules** (NLL, Brier) are minimized only by the true distribution. ECE is not proper:
   a model that always predicts its average accuracy has ECE = 0. Always report ECE next to accuracy and NLL.
 * **Pitfalls:**
   * *Binning bias* pulls both ways. Finite samples push ECE up (a perfect model has ECE > 0 on 100
@@ -69,8 +69,8 @@ follow-up questions. This page gives the map, the precise definitions, and how t
     global scale error only. Under heavy tails it matches the variance and can worsen quantile ECE.
   * **Quantile recalibration** maps u through the empirical CDF of the calibration PITs. Kuleshov's isotonic
     step changes nothing here, because those pairs are already monotone. It fixes the shape. For a
-    location-scale model it is the same as using the empirical quantiles of the standardised residuals,
-    which is normalised conformal without the finite-sample index.
+    location-scale model it is the same as using the empirical quantiles of the standardized residuals,
+    which is normalized conformal without the finite-sample index.
 * **Pitfall:** both methods give marginal calibration only. Neither can make an uninformative σ informative.
   Coverage on the noisiest slice stays wrong.
 
@@ -89,7 +89,7 @@ follow-up questions. This page gives the map, the precise definitions, and how t
   95% of ID inputs are accepted. Some papers flip the roles and keep the name. Read the footnote.
 * **Pitfalls:**
   * Sign conventions. Write "higher = more OoD" and convert every score to it.
-  * Ties. Quantised or verbalised confidences produce large tie groups.
+  * Ties. Quantized or verbalized confidences produce large tie groups.
   * Near-OoD and far-OoD results must be reported separately.
   * Tuning the detector on the test OoD set is test-set leakage.
 
@@ -115,9 +115,9 @@ follow-up questions. This page gives the map, the precise definitions, and how t
   so a hard subgroup can be under-covered while the average is exact. Mondrian (group-wise) conformal
   helps for known groups. Exact conditional coverage is impossible without assumptions.
 * **LAC** (s = 1 − p_y) gives the smallest sets on average but can return empty sets. **APS** (the mass
-  ranked at or above y) adapts set size to difficulty. The randomised variants give exact coverage.
+  ranked at or above y) adapts set size to difficulty. The randomized variants give exact coverage.
 * **Multi-step rollouts:** the whole trajectory is the exchangeable unit. Per-horizon radii give
-  per-step coverage. Joint coverage needs Bonferroni (α/H), or a single max-over-horizons normalised score.
+  per-step coverage. Joint coverage needs Bonferroni (α/H), or a single max-over-horizons normalized score.
 
 ### Epistemic vs aleatoric uncertainty (un04, un05, un06)
 
@@ -137,14 +137,14 @@ follow-up questions. This page gives the map, the precise definitions, and how t
 
 ### Robustness to compression (un12, un13)
 
-* **Affine quantisation:** x ≈ (q − z)·s with q ∈ [0, 2^b − 1]. The range must include 0.
+* **Affine quantization:** x ≈ (q − z)·s with q ∈ [0, 2^b − 1]. The range must include 0.
 * Per-channel scales protect channels with a small range. Aggregate SQNR hides the damage per channel.
 * **SQNR** = 10 log10(Σx² / Σ(x − x_q)²), which gives about 6.02 dB per bit for full-range uniform data.
-* **Straight-through estimator (STE):** the forward pass uses the quantised value, the backward pass
+* **Straight-through estimator (STE):** the forward pass uses the quantized value, the backward pass
   uses the identity. The clipped STE zeroes the gradient outside the range.
 * **Spectral view:** rounding noise is roughly white, so SQNR_k = λ_k / σ_q² follows the eigen-spectrum,
-  and quantisation acts as a low-pass filter on the representation.
-* After quantising, measure more than accuracy: also calibration (ECE, NLL), OoD AUROC and selective risk.
+  and quantization acts as a low-pass filter on the representation.
+* After quantizing, measure more than accuracy: also calibration (ECE, NLL), OoD AUROC and selective risk.
 
 ### Statistics of evaluation (un10)
 
@@ -197,13 +197,13 @@ These are typical formats, not claims about any particular company.
   conformal risk control cover this. Say what they assume (exchangeability) and what they do not give
   (conditional coverage, validity under shift).
 * **Research deep dive.** Expect probing of your own results. Common angles: OoD and hallucination detectors (why feature
-  space, how evaluated, how an adaptive adversary would break them), quantisation (the spectral argument of un13
+  space, how evaluated, how an adaptive adversary would break them), quantization (the spectral argument of un13
   and its limits), and uncertainty for world models (calibrated imagination, un09).
 * **World-model / robotics labs.** Uncertainty-aware planning: ensembles of dynamics models
   (disagreement as a penalty or an exploration bonus), conformal tubes around imagined rollouts, and
   safe fallbacks.
-* **LLM labs.** Calibration of verbalised versus token probabilities, semantic entropy, abstention, and
-  what quantised deployment does to calibration and refusal behaviour.
+* **LLM labs.** Calibration of verbalized versus token probabilities, semantic entropy, abstention, and
+  what quantized deployment does to calibration and refusal behavior.
 
 ---
 
@@ -220,10 +220,10 @@ These are typical formats, not claims about any particular company.
 | un07 | OoD Scores: MSP, Energy, Mahalanobis | medium | 30 | NumPy | stable logsumexp; tied covariance; Cholesky solves |
 | un08 | Split Conformal Classification (LAC and APS) | medium | 30 | NumPy | k = ⌈(n+1)(1−α)⌉; score ≤ q̂ sets |
 | un09 | Conformal Intervals for Multi-Step Rollouts | medium | 30 | NumPy | per-horizon quantiles; Bonferroni for joint coverage |
-| un10 | Bootstrap Confidence Intervals and Seed Budgets | medium | 25 | NumPy | vectorised resampling; pairing; Wilson; n for a width |
+| un10 | Bootstrap Confidence Intervals and Seed Budgets | medium | 25 | NumPy | vectorized resampling; pairing; Wilson; n for a width |
 | un11 | Selective Prediction: Risk–Coverage Curve and AURC | medium | 20 | NumPy | sort + cumsum; expected risk inside tie groups |
-| un12 | Fake Quantisation, SQNR and the Straight-Through Estimator | medium | 30 | PyTorch | scale/zero-point; per-channel; clipped STE |
-| un13 | A Spectral View of Quantisation Noise | hard | 30 | NumPy | project signal and noise on the PCs; SQNR_k decays |
+| un12 | Fake Quantization, SQNR and the Straight-Through Estimator | medium | 30 | PyTorch | scale/zero-point; per-channel; clipped STE |
+| un13 | A Spectral View of Quantization Noise | hard | 30 | NumPy | project signal and noise on the PCs; SQNR_k decays |
 | un14 | Regression Calibration: PIT, Quantile ECE and ENCE | medium | 25 | PyTorch | PIT = Φ(z); searchsorted counts; equal-mass σ-bins |
 | un15 | Recalibrating Regression: Sigma Scaling and Quantile Recalibration | medium | 30 | PyTorch | s² = mean(z²); empirical CDF of PITs; marginal ≠ conditional |
 

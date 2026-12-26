@@ -17,7 +17,7 @@ Examples
 --------
     count_drops(from_list([5, 3, 4, 1]))   ->  2     (3 comes after 5, and 1 comes after 4)
     count_drops(from_list([1, 2, 2, 7]))   ->  0     (equal values are not a drop)
-    count_drops(from_list([9]))            ->  0     (one node has no neighbour)
+    count_drops(from_list([9]))            ->  0     (one node has no neighbor)
     count_drops(None)                      ->  0
 
 Aim for
@@ -97,7 +97,7 @@ def count_drops(head: ListNode | None) -> int:
 #   `while cur:` would let the last round read `None.val`.
 # `cur is not None` comes first for the empty list: `and` stops at the first false part, so `cur.next` is never
 #   read on `None`.
-# The loop runs n - 1 times for n nodes: there are n - 1 pairs of neighbours.
+# The loop runs n - 1 times for n nodes: there are n - 1 pairs of neighbors.
 # In a Python list the same walk is `for a, b in zip(nums, nums[1:])`. A linked list has no slice, so the pair
 #   is the node you stand on and the one its link leads to.
 # <<< HIDE

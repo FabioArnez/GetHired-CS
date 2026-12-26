@@ -24,7 +24,7 @@ Examples
     knight_moves(8, (0, 0), (0, 1))   ->  3      (the square next door is three moves away)
     knight_moves(8, (0, 0), (7, 7))   ->  6
     knight_moves(8, (3, 3), (3, 3))   ->  0
-    knight_moves(3, (0, 0), (1, 1))   ->  -1     (on a 3 x 3 board no move lands on the centre)
+    knight_moves(3, (0, 0), (1, 1))   ->  -1     (on a 3 x 3 board no move lands on the center)
 
 Constraints
 -----------
@@ -44,9 +44,9 @@ from collections import deque
 # >>> HIDE
 HINTS = [
     "Nobody hands you a graph. What describes the situation completely? The square the knight stands on. That is "
-    "a state, and its neighbours are the squares one move away.",
+    "a state, and its neighbors are the squares one move away.",
     "Write the eight moves as a table of pairs `(dr, dc)`: (-2, -1), (-2, 1), (-1, -2), (-1, 2), (1, -2), (1, 2), "
-    "(2, -1), (2, 1). A neighbour is `(r + dr, c + dc)` if it lies on the board.",
+    "(2, -1), (2, 1). A neighbor is `(r + dr, c + dc)` if it lies on the board.",
     "Breadth-first search from `start`: `dist = {start: 0}`, a deque with `start`. Take a square from the front; "
     "if it is `goal`, return its distance.",
     "For each of the eight moves: if the new square is on the board (`0 <= row < n and 0 <= column < n`) and is "
@@ -65,7 +65,7 @@ def knight_moves(n: int, start: tuple[int, int], goal: tuple[int, int]) -> int:
         if square == goal:  # the first time the goal leaves the queue, its distance is final
             return dist[square]
         r, c = square
-        for dr, dc in jumps:  # the rule that makes the neighbours
+        for dr, dc in jumps:  # the rule that makes the neighbors
             nxt = (r + dr, c + dc)
             if 0 <= nxt[0] < n and 0 <= nxt[1] < n and nxt not in dist:
                 dist[nxt] = dist[square] + 1
@@ -77,13 +77,13 @@ def knight_moves(n: int, start: tuple[int, int], goal: tuple[int, int]) -> int:
 # >>> HIDE
 # Notes
 # -----
-# Complexity: O(n^2) time and space. There are n^2 states, and each has at most 8 neighbours.
+# Complexity: O(n^2) time and space. There are n^2 states, and each has at most 8 neighbors.
 # The twist: no graph is given. The state is the square, the rule is the table of eight jumps, and the bounds
 #   test throws out the jumps that leave the board. Everything else is the loop of the lesson.
 # A square is a tuple so that it can be a key of `dist`. A list `[r, c]` cannot: it is not hashable.
 # Why not depth first? A walk with a stack reaches the goal along some sequence of jumps, usually a long one.
 #   And recursion that tries every sequence of jumps without a memory never ends: the knight can jump back.
-# When can the answer be -1? Only on tiny boards: n = 2 (no move fits at all) and the centre of n = 3. On every
+# When can the answer be -1? Only on tiny boards: n = 2 (no move fits at all) and the center of n = 3. On every
 #   board with n >= 4 the knight reaches every square.
 # Follow-ups an interviewer may ask: "what if some squares are blocked?" (add one test to the `if`); "what if
 #   the board has no edge?" (LeetCode 1197: use symmetry to stay in one quarter, or search from both ends).

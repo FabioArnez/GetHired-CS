@@ -25,7 +25,7 @@ Problem
         "Copy": later in-place operations (e.g. a following nn.ReLU(inplace=True)) must not
         change what you stored.
       - `__exit__`: remove every hook it registered (also when the with-block raised), and
-        do not swallow the exception. `self.features` stays readable afterwards.
+        do not swallow the exception. `self.features` stays readable afterward.
   * `extract_features(model, x, layer_names) -> dict[str, Tensor]`: run model(x) once in
     eval mode, without building a graph, capturing the named layers; restore the model's
     previous train/eval mode before returning; return the features dict.

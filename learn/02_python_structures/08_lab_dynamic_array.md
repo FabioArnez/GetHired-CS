@@ -16,7 +16,7 @@ summary = "Write your first class: a growable array on a fixed block of slots, a
 
 The lesson on lists (pyds1) said that a Python list is a **dynamic array**: one block of numbered slots, with a
 few spare slots at the end. The lesson on space and trade-offs (cost2) said that a full list moves to a larger
-block, and that this is why `append` is "amortised O(1)". You took both on trust.
+block, and that this is why `append` is "amortized O(1)". You took both on trust.
 
 In this lab you build that structure yourself, in six steps, from the one thing that a computer's memory
 really offers: a block with a fixed number of slots. Your class is called `DynamicArray`. When it is finished,
@@ -143,7 +143,7 @@ Much of the class follows from these rules:
   In the drawing, `block[3]` exists, so reading it is not an error, and `block[-1]` is Python's way of saying
   "the last slot", which is that same spare slot. Your methods must compare the index with `size` themselves
   and raise `IndexError`. Your array does not support negative indices: it refuses them.
-- Rule 2 also says what `pop` owes: the slot it empties must be spare again afterwards.
+- Rule 2 also says what `pop` owes: the slot it empties must be spare again afterward.
 
 ## When the block is full: move to a block twice as large
 
@@ -159,7 +159,7 @@ new block:   |  5  |  7  |  8  |  9  |     |     |     |     |
                                             3. from now on the array uses the new block
                                             4. there is room again: the ordinary append goes ahead
 
-afterwards:  |  5  |  7  |  8  |  9  |  6  |     |     |     |        size = 5, capacity = 8
+afterward:  |  5  |  7  |  8  |  9  |  6  |     |     |     |        size = 5, capacity = 8
 ```
 
 Part 3 is one assignment to the field that holds the block. Nothing refers to the old block after that, and
@@ -170,7 +170,7 @@ is the subject of the questions at the end.
 
 `insert(i, x)` has to free slot `i`, so every value from index `i` on moves one slot to the right. `delete(i)`
 leaves a gap at slot `i`, so every value after it moves one slot to the left. A value moves by being copied
-into the neighbouring slot, and a copy overwrites what that slot held. So the copies must happen in the right
+into the neighboring slot, and a copy overwrites what that slot held. So the copies must happen in the right
 order. Do both by hand before you write them.
 
 ::: hand show=slots
@@ -256,7 +256,7 @@ print(copies(32, True), copies(32, False))
 
 With doubling the block is full at lengths 4, 8 and 16, so 4 + 8 + 16 = 28 values are copied. With 4 more slots
 each time it is full at 4, 8, 12, 16, 20, 24 and 28, and those add up to 112. The gap widens fast: for 320
-appends the two counts are 508 and 12 640. With doubling the copies stay below twice the number of appends,
+appends the two counts are 508 and 12,640. With doubling the copies stay below twice the number of appends,
 however many there are. With a fixed step they grow like the square of it.
 :::
 
@@ -266,7 +266,7 @@ A dynamic array keeps n values packed at the front of a block that still has spa
 
 - [ ] O(1): there are spare slots, so nothing has to be copied :: The spare slots are at the end of the block, and the new value has to go into slot 0, which is taken. What must happen to the value that is there, and to the one after it?
 - [x] O(n): each of the n values moves one slot to the right :: Right. Slot 0 is only free once every value has moved, last one first. Spare room saves the move to a new block, not the shift. At the other end, `insert(n, x)` moves nothing.
-- [ ] O(1) amortised, as for `append`: the expensive calls are rare :: Averaging helps `append` because only a few appends copy anything. Here every single call moves all n values, so there is nothing cheap to average with.
+- [ ] O(1) amortized, as for `append`: the expensive calls are rare :: Averaging helps `append` because only a few appends copy anything. Here every single call moves all n values, so there is nothing cheap to average with.
 - [ ] O(n), but only when the block is full and has to grow :: Growing is one O(n) cost, and it is rare. Look for the cost that is paid on every call, even with spare slots.
 :::
 
@@ -293,7 +293,7 @@ extra slots, say 4 more, would waste less memory. Why is doubling the right choi
 number of copies that n appends cause in each case.
 ---
 With doubling, the blocks that are copied hold 4, 8, 16, ... values, and for n appends those sizes add up to
-less than 2n. So n appends cost O(n) together, which is O(1) for each one on average: amortised O(1). With 4
+less than 2n. So n appends cost O(n) together, which is O(1) for each one on average: amortized O(1). With 4
 extra slots, a copy happens every 4 appends and copies everything stored so far: 4 + 8 + 12 + ... is about
 n²/8, which is O(n²) together and O(n) for each append on average. The price of doubling is memory: straight
 after a move, half of the block is spare.
@@ -321,7 +321,7 @@ for x in range(70):
 
 ::: note What Python's list does differently
 It grows by about an eighth of its length, not by doubling. That copies more often and wastes less memory, and
-because the step is still a fixed share of the length, `append` stays amortised O(1). It also shrinks: when a
+because the step is still a fixed share of the length, `append` stays amortized O(1). It also shrinks: when a
 list falls below half of its block, the block is made smaller. It accepts negative indices by adding the length
 to them, which your array refuses. And its shifts are done by one fast memory move, so `insert(0, x)` on a list
 is O(n) with a small constant. It is still O(n).

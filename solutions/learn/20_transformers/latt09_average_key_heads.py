@@ -9,7 +9,7 @@ An attention layer with `heads` heads makes its keys with one table of weights, 
 (heads * head_size, width). Head h owns the rows h * head_size to (h + 1) * head_size - 1: they turn a token of `width`
 numbers into the key of that head, which has `head_size` numbers.
 
-To make the KV cache smaller, neighbouring heads are going to share one key: the heads are divided into `groups` groups of
+To make the KV cache smaller, neighboring heads are going to share one key: the heads are divided into `groups` groups of
 equal size, the first group being the first heads, and so on. The new table starts as the average of the old ones: for each
 group, the weights of its heads are averaged, row by row (first row with first row, second row with second row).
 
@@ -68,7 +68,7 @@ def average_key_heads(weight: torch.Tensor, heads: int, groups: int) -> torch.Te
 # -----
 # Complexity: O(heads * head_size * width), one pass over the table.
 # The twist: two axes hide in the rows, and only one of them is averaged. reshape(groups, head_size, per_group, width) with a
-#   mean over dim 2 gives the right shape and wrong numbers: it averages neighbouring rows of one head.
+#   mean over dim 2 gives the right shape and wrong numbers: it averages neighboring rows of one head.
 # The extremes: groups == heads returns the table as it was (ordinary multi-head attention), groups == 1 leaves a single
 #   head for all queries (multi-query attention).
 # The table for the values is averaged in the same way. The tables for the queries and for the output keep their size, so the

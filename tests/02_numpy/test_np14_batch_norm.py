@@ -28,7 +28,7 @@ def test_docstring_example():
                                err_msg="running_var must use the UNBIASED batch variance (divide by N - 1)")
 
 
-def test_training_output_is_normalised_per_feature():
+def test_training_output_is_normalized_per_feature():
     x = np.random.default_rng(1).normal(loc=5.0, scale=3.0, size=(64, 4))
     out = m.BatchNorm1d(4).forward(x)
     assert out.shape == x.shape

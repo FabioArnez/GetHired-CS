@@ -49,7 +49,7 @@ pub fn last_k_to_front(head: Option<Box<ListNode>>, k: usize) -> Option<Box<List
 // * take() is the cut and the saved name in one step: the link becomes None, and the k nodes belong to new_head. The
 //   order cannot go wrong as it can with raw pointers.
 // * The last walk compiles because every round gives `end` a new value. With a `break` or a condition inside the
-//   loop, the borrow checker refuses to use `end` afterwards (E0499), and you test with is_some() and step with
+//   loop, the borrow checker refuses to use `end` afterward (E0499), and you test with is_some() and step with
 //   as_mut().
 // * A real single pass needs a raw pointer to the last node and unsafe code. In an interview, say so and take the
 //   second walk: it is still O(n).

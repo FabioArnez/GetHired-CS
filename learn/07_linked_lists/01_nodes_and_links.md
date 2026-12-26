@@ -76,7 +76,7 @@ That is all of classes this module uses.
 ## A linked list: every node knows the next one
 
 A **node** is one such object: a value, and a **link** to the node that follows it, kept in the field `next`. A
-**singly linked list** is a chain of nodes with one link each, pointing forwards. Three things make up the list:
+**singly linked list** is a chain of nodes with one link each, pointing forward. Three things make up the list:
 
 - The **head** is the first node. The program keeps a name for it, usually `head`. It keeps no other name: every
   other node is reached through the links.
@@ -122,7 +122,7 @@ def total(head):
 
 Here it is on the list 7 → 4 → 9, one row per round:
 
-| round | `cur` is the node | `result` afterwards | `cur` after the step |
+| round | `cur` is the node | `result` afterward | `cur` after the step |
 |---|---|---|---|
 | 1 | 7 | 7 | the node 4 |
 | 2 | 4 | 11 | the node 9 |
@@ -331,7 +331,7 @@ print(head.val, head.next.val, head.next.next.val)
 
 The value that arrives last ends up first: the list is 3 → 2 → 1. The node 1 was made while `head` was `None`,
 so its `next` is `None` and it is the tail. To get the values in the order of a Python list, feed them in
-backwards: `for x in reversed(values):`. The helper `from_list` in the exercises of this module does exactly
+backward: `for x in reversed(values):`. The helper `from_list` in the exercises of this module does exactly
 that.
 :::
 
@@ -380,7 +380,7 @@ This keeps the order of arrival: 3 → 1 → 4. Each value costs O(1), because `
 
 ::: trace
 Watch the two names. `head` is set once and stays. Lines 13 and 14 both mention `tail`, and before each of them
-the view asks what `tail.val` will be afterwards: one of the two lines changes a node, the other moves a name.
+the view asks what `tail.val` will be afterward: one of the two lines changes a node, the other moves a name.
 
 ```python
 class ListNode:
@@ -474,7 +474,7 @@ these takes the same small amount of work however long the list is?
 - [ ] Reading the value of the last node :: In a Python list `nums[-1]` is computed. Here the program holds only the first node, and the only way to the last one is through every node in between.
 - [x] Putting a new node in front of the first one :: Right. The new node's `next` is tied to the old first node and `head` moves to the new node. No other node is read or changed: O(1).
 - [ ] Counting the nodes :: A Python list stores its length. Nothing in a chain of nodes stores how many there are, so counting is a walk to the end.
-- [ ] Reading the value at position 500 000 :: A position is not an address here. Getting there means following 500 000 links, one at a time.
+- [ ] Reading the value at position 500,000 :: A position is not an address here. Getting there means following 500,000 links, one at a time.
 :::
 
 ## Where linked lists matter
@@ -495,13 +495,13 @@ In everyday Python you will seldom write a linked list yourself. A `list` or a `
 `ListNode` is the `struct Node { int val; Node* next; }` you know, and `None` is the null pointer. Three things
 differ. There is no `->` and no `*`: every Python name is already a reference, so `cur.next` follows the link.
 There is no `delete` or `free`: a node disappears when nothing refers to it any more. And following a null
-link is not undefined behaviour: it raises `AttributeError`, as a `NullPointerException` would in Java.
+link is not undefined behavior: it raises `AttributeError`, as a `NullPointerException` would in Java.
 :::
 
 ## Your turn
 
 ::: arrange
-Build a program that counts the nodes of a list with a walk, and still has its head afterwards.
+Build a program that counts the nodes of a list with a walk, and still has its head afterward.
 
 ```python
 class ListNode:
@@ -546,7 +546,7 @@ arithmetic: reaching position i means following i links, which is O(n), and ever
 which takes several times the memory of a slot.
 :::
 
-## How to recognise it
+## How to recognize it
 
 A problem is about a linked list when it hands you a `head` and speaks of nodes and `next`. Start from the four
 parts of the walk, and before you write a dot ask whether the thing on its left can be `None`. Reach for a

@@ -24,11 +24,11 @@ vector<vector<int>> split_commands(const vector<int>& stream, const unordered_ma
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forwards.
+// Complexity: O(n) time and O(n) space for n integers: every integer is copied once, and `i` only moves forward.
 // * emplace_back passes its arguments to the constructor of the new element. Here that is vector<int>(first, last), a
 //   copy of the range [first, last).
 // * In a damaged stream `end` may lie behind the end of the vector. Python's slice is then too short, and here it is
-//   undefined behaviour. A careful reader checks end <= ssize(stream) first.
+//   undefined behavior. A careful reader checks end <= ssize(stream) first.
 // * at throws out_of_range for an unknown kind.
 // * span<const int>(stream).subspan(i, n) is a view of the command and copies nothing (from <span>, C++20). It is only
 //   valid as long as the stream lives and does not change its size.

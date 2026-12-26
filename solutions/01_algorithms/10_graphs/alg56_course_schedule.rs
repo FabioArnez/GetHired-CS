@@ -27,7 +27,7 @@ fn has_cycle(course: usize, graph: &[Vec<usize>], state: &mut [State]) -> bool {
 // <<< HIDE
 pub fn can_finish(num_courses: usize, prerequisites: &[[usize; 2]]) -> bool {
     // >>> SOLUTION
-    // DFS with three colours. (Kahn's algorithm, as in find_order, works just as well.)
+    // DFS with three colors. (Kahn's algorithm, as in find_order, works just as well.)
     let mut graph = vec![vec![]; num_courses];
     for &[course, before] in prerequisites {
         graph[before].push(course);
@@ -67,7 +67,7 @@ pub fn find_order(num_courses: usize, prerequisites: &[[usize; 2]]) -> Vec<usize
 // -----
 // Complexity: O(V + E) time and space for both functions.
 // * A closure cannot call itself, so the DFS is a function, and graph and state are passed on: one shared borrow, one
-//   mutable borrow. A &mut [State] can be handed to the recursive call and used again afterwards (a reborrow).
+//   mutable borrow. A &mut [State] can be handed to the recursive call and used again afterward (a reborrow).
 // * An enum for the three states reads better than 0, 1, 2, and the compiler refuses a fourth one. PartialEq allows
 //   ==, Clone allows vec![State::Unseen; n].
 // * Recursion is fine for chains of 500 courses. For chains of any length prefer Kahn: a stack overflow aborts the

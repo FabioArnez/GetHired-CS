@@ -43,7 +43,7 @@ impl MinStack {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(1) per operation (push is amortised: the vector sometimes grows), O(n) space.
+// Complexity: O(1) per operation (push is amortized: the vector sometimes grows), O(n) space.
 // * Vec::pop and Vec::last return an Option, because the stack may be empty. The problem rules that out, so unwrap
 //   is fine; a library would return Option<i32> itself.
 // * Methods that only read take &self, those that change the stack take &mut self.

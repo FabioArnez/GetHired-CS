@@ -16,14 +16,14 @@ A knock-out tournament is a binary tree: every leaf is a player with a rating, a
 between the winners of the two matches (or players) below it. The player with the higher rating always wins.
 Report the rating of the winner of every match.
 
-- [ ] A heap of all the ratings, popped from the best downwards :: A heap hands you the best rating overall, which is the winner of the final. The winners of the other matches depend on who meets whom.
+- [ ] A heap of all the ratings, popped from the best downward :: A heap hands you the best rating overall, which is the winner of the final. The winners of the other matches depend on who meets whom.
 - [x] Recursion over the tree: each call returns the best rating in its subtree :: The winner of a match is the better of the winners of the two matches below it: two answers from the subtrees, combined with `max`.
 - [ ] Sort the ratings, then binary search for each match's winner :: Sorting the ratings forgets the draw: which players are in which half of the tree.
 - [ ] A breadth-first walk with a queue, starting with the final :: The final is the last match to be decided. A walk from the top reaches every match before the matches that feed it.
 :::
 
 ::: pattern tree2
-A file manager shows a folder tree as an indented list: each folder on a line of its own, followed straight away
+A file manager shows a folder tree as an indented list: each folder on a line of its own, followed right away
 by everything inside it, indented one step further.
 
 - [x] A depth-first walk in pre-order that passes the depth down :: A folder's line must come before its contents, and all of its contents before the next folder on the same level: node first, then each subtree in full.
@@ -33,7 +33,7 @@ by everything inside it, indented one step further.
 :::
 
 ::: pattern tree2
-A company's organisation chart is a tree with the director at the top. Find a person with a first-aid
+A company's organization chart is a tree with the director at the top. Find a person with a first-aid
 certificate who is as few levels below the director as possible.
 
 - [ ] Recursion over the tree: ask both subtrees and combine :: It works, but it has to visit the whole company and compare depths, even when a certified person sits two levels from the top.
@@ -59,7 +59,7 @@ requested minute, decide whether an existing appointment starts within 15 minute
 - [ ] Recursion over the tree: ask both subtrees whether they hold such an appointment :: That visits every appointment. The order of the tree lets one comparison at a node rule out one of its subtrees.
 - [x] Walk down one path from the root and keep the closest minute passed on each side :: The nearest appointments below and above the requested minute both lie on the search path for it, so about log n comparisons are enough.
 - [ ] A breadth-first walk that stops at the first appointment within 15 minutes :: Breadth first orders the appointments by depth in the tree, not by time, so it may look at nearly all of them.
-- [ ] A fixed-size window that slides over the appointments :: A window slides over a row of items in order. The data here is in a tree, and one path of comparisons already finds the neighbours.
+- [ ] A fixed-size window that slides over the appointments :: A window slides over a row of items in order. The data here is in a tree, and one path of comparisons already finds the neighbors.
 :::
 
 ::: pattern tree4

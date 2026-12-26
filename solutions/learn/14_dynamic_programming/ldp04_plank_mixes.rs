@@ -9,7 +9,7 @@ pub fn count_mixes(lengths: &[usize], n: usize) -> u64 {
     // Plank lengths outside: a mix is built one length after the other.
     for &plank in lengths {
         for c in plank..=n {
-            ways[c] += ways[c - plank]; // upwards: ways[c - plank] may already contain this length
+            ways[c] += ways[c - plank]; // upward: ways[c - plank] may already contain this length
         }
     }
     ways[n]

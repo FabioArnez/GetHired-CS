@@ -36,7 +36,7 @@ Up to 10^5 operations in total.
 
 Aim for
 -------
-O(1) per operation (not amortised, not "min() over the list"), O(n) space.
+O(1) per operation (not amortized, not "min() over the list"), O(n) space.
 """
 
 from __future__ import annotations
@@ -99,6 +99,6 @@ class MinStack:
 # Follow-ups interviewers ask:
 #   * Max stack with pop_max (LeetCode 716)?  Needs more than this: a sorted structure or heap with
 #     lazy deletion plus a doubly linked list.
-#   * Min of a QUEUE in O(1) amortised?  Two min-stacks (inbox/outbox): the "two stacks make a queue"
+#   * Min of a QUEUE in O(1) amortized?  Two min-stacks (inbox/outbox): the "two stacks make a queue"
 #     trick; the same idea gives a sliding-window minimum (compare with the deque in alg18).
 # <<< HIDE

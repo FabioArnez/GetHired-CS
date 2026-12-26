@@ -92,7 +92,7 @@ def test_random_against_every_starting_minute():
 
 
 def test_long_lists_in_one_walk():
-    # 40 000 slots each; the only common time comes at the very end. Comparing all pairs is 1.6 * 10^9 looks.
+    # 40,000 slots each; the only common time comes at the very end. Comparing all pairs is 1.6 * 10^9 looks.
     n = 40_000
     free_a = [[10 * k, 10 * k + 4] for k in range(n)]
     free_b = [[10 * k + 5, 10 * k + 9] for k in range(n)]

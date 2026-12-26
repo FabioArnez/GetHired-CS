@@ -2,7 +2,7 @@
 
 Pattern: top-k with a size-k min-heap                           Similar: LeetCode 215
 Why it matters: "keep the k best of a stream" is everywhere in ML engineering: top-k
-logits for sampling, nearest neighbours, the hardest negatives in a batch, the k most
+logits for sampling, nearest neighbors, the hardest negatives in a batch, the k most
 uncertain samples for active learning. Interviewers expect the O(n log k) heap and a
 sentence about quickselect.
 

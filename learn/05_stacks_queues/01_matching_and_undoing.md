@@ -8,7 +8,7 @@ leads_to = ["alg19", "alg21", "alg23", "alg20", "alg24"]
 summary = "Match nested starts and ends, undo, and evaluate nested input in one pass, with a stack of what is still open."
 +++
 
-**After this lesson you can** recognise a problem in which the most recent unfinished thing must be finished
+**After this lesson you can** recognize a problem in which the most recent unfinished thing must be finished
 first (nesting, undo, evaluating as you go), and solve it in one pass with a stack that holds what is still
 open.
 
@@ -65,8 +65,8 @@ more entries than the one before it.
 
 | entries in the log | entries walked over, for n/2 starts and then n/2 ends |
 |---|---|
-| 1 000 | about 250 000 |
-| 100 000 | about 2 500 000 000 |
+| 1,000 | about 250,000 |
+| 100,000 | about 2,500,000,000 |
 
 Look at what the walk back is for. It asks one question, again and again: **which task started most recently
 and is still open?** Everything it passes on the way is finished business. A stack holds only the open tasks,
@@ -144,7 +144,7 @@ def durations(log):
 
 Here it is on a log of four tasks, one row per event:
 
-| event | action | stack afterwards (top on the right) | added to `done` |
+| event | action | stack afterward (top on the right) | added to `done` |
 |---|---|---|---|
 | start `load`, 0 | push | (load, 0) | |
 | start `parse`, 2 | push | (load, 0) (parse, 2) | |
@@ -289,7 +289,7 @@ when everything nests".
 A log has n events, and every task that starts also ends. A function walks the log once and keeps the tasks
 that are still open on a stack. How much extra memory can the stack need, at worst?
 
-- [ ] O(1): every push is followed by a pop, so the stack stays small :: Every push is followed by a pop in the end, not straight away. Think of a log in which all the starts come first.
+- [ ] O(1): every push is followed by a pop, so the stack stays small :: Every push is followed by a pop in the end, not right away. Think of a log in which all the starts come first.
 - [x] O(n): half of the events can be starts that are all open at once :: Right. If the first n/2 events are starts, n/2 tasks are on the stack before the first end arrives.
 - [ ] O(log n): each level of nesting halves what is left :: Nothing is halved here. A task can start inside a task inside a task, as deep as the log is long.
 :::
@@ -299,7 +299,7 @@ that are still open on a stack. How much extra memory can the stack need, at wor
 So far a closer only looked at its opener. Often a closer has to **finish a piece of work** that the opener
 interrupted. Then the thing that waits on the stack is the unfinished work.
 
-A worked example. *A short notation for repeated text: a digit in front of a group in round brackets means
+A worked example. *A short notation for repeated text: a digit in front of a group in parentheses means
 "repeat the group that many times". So `2(ab)c` stands for `ababc`. Groups nest: `2(a3(b))` stands for
 `abbbabbb`. Every `(` has exactly one digit in front of it. Expand such a code.*
 
@@ -332,7 +332,7 @@ print(expand("2(a3(b))"))
 
 On `2(a3(b))`, one row per character:
 
-| character | action | stack afterwards (top on the right) | `text` afterwards |
+| character | action | stack afterward (top on the right) | `text` afterward |
 |---|---|---|---|
 | `2` | remember the count 2 | empty | `""` |
 | `(` | push `("", 2)`, start a new text | `("", 2)` | `""` |
@@ -408,8 +408,8 @@ while the first inner box was counted.
 In Java you would use an `ArrayDeque` or the older `Stack`, in C++ a `std::stack`. In Python a list does the
 job: `append` is push, `pop()` is pop, and `stack[-1]` is `peek()` or `top()`. Two differences matter. `pop()`
 returns the item that it removes, where C++ needs `top()` followed by `pop()`. And popping an empty list
-raises `IndexError` at once; it is never undefined behaviour. If you would rather write these functions with
-recursion: Python stops at about 1 000 nested calls with `RecursionError`, so for input that can nest deeply a
+raises `IndexError` at once; it is never undefined behavior. If you would rather write these functions with
+recursion: Python stops at about 1,000 nested calls with `RecursionError`, so for input that can nest deeply a
 loop with a stack of your own is the safer choice.
 :::
 
@@ -456,11 +456,11 @@ its top is the only task that may end next. A counter is enough when there is on
 you need is how many are open, for example to find how deeply one kind of bracket is nested.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a stack when the input has things that open and things that close, and a closer always belongs to
 the most recent opener that is still open. The signal words are "nested", "matching", "balanced", "inside",
-"undo", "go back" and "evaluate". A second signal is in your own slow solution: a loop that walks backwards to
+"undo", "go back" and "evaluate". A second signal is in your own slow solution: a loop that walks backward to
 find the nearest thing that is not finished yet.
 
 It does not apply when a closer may belong to any open item and not only to the most recent one. If people

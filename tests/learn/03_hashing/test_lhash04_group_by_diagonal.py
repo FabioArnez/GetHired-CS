@@ -22,7 +22,7 @@ def brute(points):
     return groups
 
 
-def normalise(groups):
+def normalize(groups):
     return sorted(sorted(tuple(p) for p in g) for g in groups)
 
 
@@ -32,7 +32,7 @@ def check(points):
         f"group_by_diagonal({points}) returned {got!r}, expected a list of lists of points"
     )
     want = brute(points)
-    assert normalise(got) == normalise(want), (
+    assert normalize(got) == normalize(want), (
         f"group_by_diagonal({points}) returned {got!r}, expected the groups {want!r} (in any order)"
     )
 
@@ -85,4 +85,4 @@ def test_large_input_in_one_pass():
     assert isinstance(got, list), f"expected a list of groups, got {type(got).__name__}"
     assert len(got) == n, f"{2 * n} points on {n} diagonals: expected {n} groups, got {len(got)}"
     want = [[(0, c), (7, c + 7)] for c in range(n)]
-    assert normalise(got) == want, "each group must hold the two points (0, c) and (7, c + 7) of one diagonal"
+    assert normalize(got) == want, "each group must hold the two points (0, c) and (7, c + 7) of one diagonal"

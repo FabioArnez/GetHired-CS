@@ -18,7 +18,7 @@ Try this first. A wrong guess is fine: the point is to see how much a search bui
 
 ::: predict
 Stones lie in a river at the positions 0, 3, 4, 7 and 9. A frog crosses from the first stone to the last and
-never hops backwards. `extend` builds every route: every choice of stones in between. Only when a route is
+never hops backward. `extend` builds every route: every choice of stones in between. Only when a route is
 complete does the program test it: the route is kept if its longest hop is at most 4. Work out the two numbers
 this program prints.
 
@@ -54,7 +54,7 @@ after it can save the route, and still the search builds it to the end before it
 ## Check before you go down
 
 With five stones the waste is small. It doubles with every stone: for 18 stones the search above builds
-65 536 routes, however far the frog can hop.
+65,536 routes, however far the frog can hop.
 
 Cutting a branch off the tree of choices before the search goes down it is called **pruning**, the word you
 met with the rucksack in the lesson on recursion that branches. It puts a fourth step in front of the three
@@ -135,7 +135,7 @@ for name, count in calls.items():
     print(f"{name}: {count} calls")
 ```
 
-Both find the same 48 routes: one in 131 072 calls, the other in 283.
+Both find the same 48 routes: one in 131,072 calls, the other in 283.
 
 ### Sorted candidates: the first one that is too large ends the loop
 
@@ -271,7 +271,7 @@ place(0)
 
 Eight queens were put down for four that stand. With the first queen in the corner, row 2 or row 3 had no free
 square whatever row 1 did, so the search went all the way back and moved the first queen. It never put a queen
-on an attacked square: a search that fills the board first and tests afterwards would have 256 boards to look
+on an attacked square: a search that fills the board first and tests afterward would have 256 boards to look
 at.
 :::
 
@@ -284,8 +284,8 @@ and always walks its whole tree.
 
 ## A path on a grid: mark, explore, unmark
 
-A reminder from the lesson "Grids are graphs: flood fill": a cell is a pair `(r, c)`, its neighbours come
-from a table of four directions, and a neighbour counts only if it lies inside the grid. A flood fill puts
+A reminder from the lesson "Grids are graphs: flood fill": a cell is a pair `(r, c)`, its neighbors come
+from a table of four directions, and a neighbor counts only if it lies inside the grid. A flood fill puts
 every cell it reaches into a set `seen` and never takes one out.
 
 A worked example. *`grid` is a list of strings in which `"#"` is a wall. Count the routes from the top-left
@@ -293,7 +293,7 @@ cell to the bottom-right cell, neither of which is a wall, that move one cell up
 time and never use a cell twice.*
 
 Here the path of the search is a route, and what the check needs is the set of cells on that route. Stepping
-on a cell is a choice, so it follows the same four steps: **check** the neighbour, **mark** the cell you step
+on a cell is a choice, so it follows the same four steps: **check** the neighbor, **mark** the cell you step
 on (choose), **explore** from there, and **unmark** it when you step back (undo).
 
 ```python
@@ -385,10 +385,10 @@ case few can be cut. The routes of the worked example on a grid without walls:
 
 | grid | 2 × 2 | 3 × 3 | 4 × 4 | 5 × 5 |
 |---|---|---|---|---|
-| routes from corner to corner | 2 | 12 | 184 | 8 512 |
+| routes from corner to corner | 2 | 12 | 184 | 8,512 |
 
-The queens are similar. For n = 8 the search above makes 2 057 calls, where filling the board first and testing
-afterwards would look at 8⁸ = 16 777 216 boards. For n = 10 it is 35 539 calls, and the count goes on growing
+The queens are similar. For n = 8 the search above makes 2,057 calls, where filling the board first and testing
+afterward would look at 8⁸ = 16,777,216 boards. For n = 10 it is 35,539 calls, and the count goes on growing
 by a factor of about four or five with every row. So say both things in an interview: "exponential in the
 worst case, and the checks keep the tree far smaller than that on inputs of this size". Pruning changes what
 is practical. It does not change the worst case.
@@ -396,10 +396,10 @@ is practical. It does not change the worst case.
 ::: quiz
 The n queens puzzle asks for n queens on a board of n rows and n columns, no two in one row, column or
 diagonal. A search places the queens row by row and checks every square against the queens above before it
-goes down. For n = 8 it makes about 2 000 calls, where a search that tests only complete boards looks at more
+goes down. For n = 8 it makes about 2,000 calls, where a search that tests only complete boards looks at more
 than 16 million. What does that say about the cost of the search with the check as n grows?
 
-- [ ] It is polynomial now, about n³ calls: the check removed the exponential part :: 2 000 calls for n = 8 looks tame. For n = 10 it is about 35 000 and for n = 12 about 860 000. Is that the growth of a polynomial?
+- [ ] It is polynomial now, about n³ calls: the check removed the exponential part :: 2,000 calls for n = 8 looks tame. For n = 10 it is about 35,000 and for n = 12 about 860,000. Is that the growth of a polynomial?
 - [ ] The check costs time in every call, so for large n the search without it is faster :: The check is three lookups in sets. Each failed check saves a whole subtree of calls, which is worth far more than it costs.
 - [x] Still exponential: what the check leaves over goes on multiplying with every row :: Right. The check cuts only the branches that cannot be completed. Pruning made n = 8 instant and n = 12 comfortable: it moved the wall, and the wall is still there.
 - [ ] A check can also cut a branch that holds a solution, so the count of calls says little :: A check that is written correctly refuses only choices that can never be completed. Every solution is still found: `queens(8)` returns all 92.
@@ -409,8 +409,8 @@ than 16 million. What does that say about the cost of the search with the check 
 
 ::: arrange
 The same mark, explore, unmark on a graph that is not a grid: count the routes from A to D that use no node
-twice. `adj` gives the neighbours of every node. The line with `sum` adds up the routes that go on through
-each neighbour that is not on the path.
+twice. `adj` gives the neighbors of every node. The line with `sum` adds up the routes that go on through
+each neighbor that is not on the path.
 
 ```python
 def routes(node, on_path):
@@ -449,11 +449,11 @@ stays blocked, also for the routes that need it. A flood fill that removed its m
 asked for, and it would walk into the same cells again and again, along every path that leads to them.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for the check when a problem asks for every result, or for one, under rules that tie the choices
 together: "no two in the same row or column", "must add up to", "at most", "each one different from its
-neighbours". Ask after every choice: can this path still be completed? If the answer needs all the earlier
+neighbors". Ask after every choice: can this path still be completed? If the answer needs all the earlier
 choices, keep it ready in a set or in counts, and undo that state with the path. If the candidates can be
 sorted and the check says "too large", the first failure ends the loop.
 

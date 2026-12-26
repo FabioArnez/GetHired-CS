@@ -7,7 +7,7 @@ m = load_for(__file__)
 
 
 def peel(matrix):
-    """Reference: take the top row, rotate the rest counter-clockwise, repeat."""
+    """Reference: take the top row, rotate the rest counterclockwise, repeat."""
     out, rest = [], [list(r) for r in matrix if r]
     while rest:
         out += rest[0]

@@ -1,6 +1,6 @@
 """lcpp04 · Count the Drops  (easy · 8 min)
 
-Lesson: Pointers, numbers and undefined behaviour (learn/00c_how_cpp_runs)
+Lesson: Pointers, numbers and undefined behavior (learn/00c_how_cpp_runs)
 Kind: write it yourself.
 
 Problem

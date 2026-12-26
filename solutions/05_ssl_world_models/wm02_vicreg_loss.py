@@ -1,8 +1,8 @@
 """wm02 · VICReg Loss  (medium · 25 min)
 
 Skills: per-dimension statistics, covariance matrices, off-diagonal masks     Similar: VICReg (Bardes et al., 2022)
-Why it matters: VICReg is the standard non-contrastive anti-collapse regulariser and the
-direct ancestor of the regularisers used in JEPA world models (VICReg-style terms in PLDM;
+Why it matters: VICReg is the standard non-contrastive anti-collapse regularizer and the
+direct ancestor of the regularizers used in JEPA world models (VICReg-style terms in PLDM;
 SIGReg in LeJEPA / LeWM replaces it). Expect to write it from memory and to say which collapse mode
 each term prevents.
 
@@ -16,7 +16,7 @@ z_a, z_b of shape (N, D) (row i of each is a view of the same item):
   * Variance, per branch z: std_d = sqrt(Var_d(z) + eps) with the UNBIASED variance over the
     batch (divide by N - 1); v(z) = mean over d of max(0, gamma - std_d).
     var = (v(z_a) + v(z_b)) / 2.
-  * Covariance, per branch z: centre z over the batch, C = z_c.T @ z_c / (N - 1), shape (D, D);
+  * Covariance, per branch z: center z over the batch, C = z_c.T @ z_c / (N - 1), shape (D, D);
     c(z) = (sum of the squared OFF-diagonal entries of C) / D.
     cov = c(z_a) + c(z_b)   (a sum, as in the reference implementation).
   * total = sim_w * inv + var_w * var + cov_w * cov.
@@ -93,22 +93,22 @@ def vicreg_loss(
 # -----
 # * Cost: O(N D^2) time and O(D^2) memory for the covariance matrices. With D = 8192 (the
 #   paper's expander) the D x D matrix is the bottleneck, which is one practical argument for
-#   sliced regularisers such as SIGReg (O(N D M) with M projections, no D x D matrix).
+#   sliced regularizers such as SIGReg (O(N D M) with M projections, no D x D matrix).
 # * What each term prevents:
-#     - invariance: none; it is the "prediction" term that collapse would trivially minimise.
+#     - invariance: none; it is the "prediction" term that collapse would trivially minimize.
 #     - variance: COMPLETE collapse (every embedding the same point) - each dimension must keep
 #       std >= gamma across the batch.
 #     - covariance: DIMENSIONAL collapse (embeddings spread along only a few directions, so the
 #       covariance has low rank) - it decorrelates the dimensions so information spreads out.
 # * Pitfalls: hinge on the variance instead of the std (the gradient of max(0, 1 - var)
-#   w.r.t. z goes to 0 as z collapses, while the std hinge keeps pushing); forgetting to centre
+#   w.r.t. z goes to 0 as z collapses, while the std hinge keeps pushing); forgetting to center
 #   before the covariance; including the diagonal; biased vs unbiased variance; dividing the
-#   covariance sum by D^2 instead of D; forgetting that both branches are regularised.
+#   covariance sum by D^2 instead of D; forgetting that both branches are regularized.
 # * Relation to SIGReg (wm03): VICReg constrains only the first two moments (a covariance
 #   close to a diagonal matrix with std >= 1). SIGReg matches the WHOLE distribution of every
 #   1-D projection to N(0, 1) via its characteristic function, so by Cramér-Wold it targets the
 #   full isotropic Gaussian - including higher moments VICReg ignores - with no D x D matrix.
-# * In JEPA world models the regulariser is usually applied per time step (each frame's
+# * In JEPA world models the regularizer is usually applied per time step (each frame's
 #   batch of embeddings should be spread out), as LeWM does with SIGReg (wm08).
 # * Follow-ups: "Why not whiten directly (W-MSE, Barlow Twins)?" (Barlow Twins pushes the
 #   cross-correlation matrix to the identity - a similar decorrelation idea); "Is the loss

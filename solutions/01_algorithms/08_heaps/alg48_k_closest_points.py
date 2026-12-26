@@ -1,7 +1,7 @@
 """alg48 · k Closest Points to the Origin  (medium · 20 min)
 
 Pattern: top-k smallest with a size-k max-heap (negated keys)    Similar: LeetCode 973
-Why it matters: k-nearest-neighbour retrieval in miniature (embedding search, kNN-based
+Why it matters: k-nearest-neighbor retrieval in miniature (embedding search, kNN-based
 OoD scores, prototype methods). It also checks two habits: compare squared distances (no
 sqrt, exact integers) and {{simulate a max-heap with Python's min-heap :: know which way round the library's heap is}}.
 
@@ -79,7 +79,7 @@ def k_closest(points: list[list[int]], k: int) -> list[list[int]]:
 # Follow-ups interviewers like:
 #   * Points arrive as a stream, answer "k closest so far" at any time? Keep this heap as state.
 #   * Millions of points and many queries (the ML version)? A k-d tree / ball tree for low
-#     dimensions; for embeddings, approximate nearest neighbours (IVF, HNSW, product quantisation,
+#     dimensions; for embeddings, approximate nearest neighbors (IVF, HNSW, product quantization,
 #     e.g. FAISS). Exact search on a GPU is a single matrix multiply plus top-k.
 #   * Distance to an arbitrary query point q? Same code with (x - qx)^2 + (y - qy)^2.
 # Related: alg47 (min-heap for the k LARGEST), alg49 (two heaps).

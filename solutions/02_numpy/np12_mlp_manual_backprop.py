@@ -33,7 +33,7 @@ Implement:
         full-batch gradient descent (p -= lr * grad for every parameter). `losses` is the list
         of the n_steps losses, each computed before its update.
 
-`init_params` is given (He initialisation for W1, zero biases).
+`init_params` is given (He initialization for W1, zero biases).
 
 Examples
 --------
@@ -59,7 +59,7 @@ import numpy as np
 
 # >>> HIDE
 HINTS = [
-    "Work backwards from the loss. For mean softmax cross-entropy the gradient w.r.t. the logits "
+    "Work backward from the loss. For mean softmax cross-entropy the gradient w.r.t. the logits "
     "is (p - onehot(y)) / N, where p = softmax(logits). Don't forget the 1/N from the mean.",
     "A linear layer out = inp @ W + b sends dout back as: dW = inp.T @ dout, db = dout.sum(0), "
     "dinp = dout @ W.T. Check each shape against the parameter's shape.",
@@ -72,7 +72,7 @@ HINTS = [
 
 
 def init_params(d_in: int, hidden: int, n_classes: int, rng: np.random.Generator) -> dict[str, np.ndarray]:
-    """He-initialised weights, zero biases (given)."""
+    """He-initialized weights, zero biases (given)."""
     return {
         "W1": rng.normal(0.0, np.sqrt(2.0 / d_in), size=(d_in, hidden)),
         "b1": np.zeros(hidden),

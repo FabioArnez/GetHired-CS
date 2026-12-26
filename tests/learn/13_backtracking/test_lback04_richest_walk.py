@@ -63,7 +63,7 @@ def test_a_cell_is_needed_by_more_than_one_walk():
     check([[5, 1, 1], [0, 0, 1], [7, 1, 1]])
 
 
-def test_the_richest_neighbour_is_not_always_the_way():
+def test_the_richest_neighbor_is_not_always_the_way():
     check([[1, 6, 1], [1, 1, 1]])
     check([[2, 9], [3, 1]])
     check([[1, 8, 1, 1], [1, 0, 0, 1], [1, 1, 1, 1]])

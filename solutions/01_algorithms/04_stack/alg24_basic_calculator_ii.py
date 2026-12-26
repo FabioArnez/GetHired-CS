@@ -1,7 +1,7 @@
 """alg24 · Basic Calculator II  (medium · 30 min)
 
 Pattern: single-pass parser with a stack of pending terms           Similar: LeetCode 227
-Why it matters: a small parser written live. It checks tokenising (multi-digit numbers, spaces),
+Why it matters: a small parser written live. It checks tokenizing (multi-digit numbers, spaces),
 operator precedence without building a tree, and {{the truncating-division trap in Python :: integer division}}. The
 "remember the previous operator" trick is reusable for any two-level precedence grammar.
 

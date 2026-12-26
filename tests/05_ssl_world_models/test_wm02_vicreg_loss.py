@@ -66,7 +66,7 @@ def test_custom_weights():
     assert abs(total - want[0]) < 1e-4 and abs(var - want[2]) < 1e-5, "use the weights and gamma arguments"
 
 
-def test_collapse_maximises_variance_term():
+def test_collapse_maximizes_variance_term():
     collapsed = torch.ones(16, 6) * 0.3
     _, _, var_c, cov_c = as_floats(m.vicreg_loss(collapsed, collapsed.clone()))
     assert abs(var_c - (1 - 0.01)) < 1e-6, f"complete collapse: std = sqrt(eps) = 0.01, var term 0.99; got {var_c}"

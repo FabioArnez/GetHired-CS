@@ -1,7 +1,7 @@
 """np01 · Pairwise Distances Without Loops  (easy · 15 min)
 
 Skills: broadcasting, the ||a - b||^2 expansion, one matmul for all pairs     Similar: scipy cdist
-Why it matters: the classic "vectorise this double loop" warm-up of ML coding screens, and the
+Why it matters: the classic "vectorize this double loop" warm-up of ML coding screens, and the
 kernel inside k-NN, k-means, RBF kernels, contrastive losses and retrieval. Interviewers look
 for the expansion trick, the memory argument, and whether you know about tiny negative values.
 

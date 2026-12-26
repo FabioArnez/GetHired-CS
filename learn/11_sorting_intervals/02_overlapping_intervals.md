@@ -32,7 +32,7 @@ how many hours was somebody in the workshop?
 
 An **interval** is a stretch between two numbers: a **start** and an **end**, with the start before the end.
 In code it is usually a list of two numbers, `[9, 11]`, and a problem hands you a list of such lists. The
-numbers are often times, as in this lesson, but they can be anything that lies along a line: kilometres of a
+numbers are often times, as in this lesson, but they can be anything that lies along a line: kilometers of a
 road, line numbers of a file, positions in a string.
 
 One thing has to be settled once: do the two ends belong to the interval? In this lesson an interval is a
@@ -93,17 +93,17 @@ The problem of this lesson: *`bookings` is a list of intervals in no particular 
 For how long is the workshop in use, that is, how much time is covered by at least one booking?*
 
 - **Add up the lengths.** That gave 14 in the opening question. Time that two bookings share is counted twice.
-- **Tick off every hour.** Keep a set of the hours in which somebody is there, add every hour of every
+- **Check off every hour.** Keep a set of the hours in which somebody is there, add every hour of every
   booking, and count the set. That is correct. But its work grows with the length of the bookings, not with
   their number:
 
 | the same five bookings, written in | calls of `add` on the set |
 |---|---|
 | hours | 15 |
-| seconds | 54 000 |
-| milliseconds | 54 000 000 |
+| seconds | 54,000 |
+| milliseconds | 54,000,000 |
 
-And a booking that starts at half past nine cannot be ticked off in hours at all.
+And a booking that starts at half past nine cannot be checked off in hours at all.
 
 Run both versions on five bookings given in seconds. Then change `3600` to `360_000` (hundredths of a second)
 and run again: ticking takes about a hundred times as long, and the other function does not notice. The next
@@ -201,7 +201,7 @@ but it leaves no gap, so the stretch goes on.
 
 Here is the sweep on the five bookings of the drawing:
 
-| booking | `far` before | gap? | what happens | `first`, `far` afterwards | `total` |
+| booking | `far` before | gap? | what happens | `first`, `far` afterward | `total` |
 |---|---|---|---|---|---|
 | `[1, 4]` | | | opens the first group | 1, 4 | 0 |
 | `[3, 9]` | 4 | no: 3 ≤ 4 | extend | 1, 9 | 0 |
@@ -345,7 +345,7 @@ closed                |--------------------|
 
 1. **Entirely before:** the intervals that are over when the newcomer begins, `end <= new_start`. They come
    first in the list.
-2. **Overlapping the newcomer:** a run of neighbours in the middle. It may be empty.
+2. **Overlapping the newcomer:** a run of neighbors in the middle. It may be empty.
 3. **Entirely after:** the intervals that begin when the newcomer is over, `start >= new_end`. They come
    last.
 
@@ -373,12 +373,12 @@ keeps its first hour, `[14, 17]` disappears, and `[18, 20]` keeps its last hour.
 because the three parts come in order, the result is tidy again without any sorting.
 
 ::: quiz
-A list holds 1000 intervals. It is sorted by start, and there is a gap between any two neighbours. One new
+A list holds 1000 intervals. It is sorted by start, and there is a gap between any two neighbors. One new
 interval overlaps the intervals at positions 412 and 430 of the list. What do you know about the intervals at
 positions 413 to 429?
 
 - [ ] Nothing yet: each of them has to be tested against the new interval :: The list is in order. The interval at 413 starts after the one at 412 has ended, and the one at 429 is over before the one at 430 begins. Where does that put them relative to the new interval, which reaches from inside 412 to inside 430?
-- [x] Every one of them lies entirely inside the new interval :: Right. The new interval is still running when 412 ends, and it has not ended when 430 starts. Everything between those two moments is covered by it. The intervals that a newcomer overlaps are always a run of neighbours.
+- [x] Every one of them lies entirely inside the new interval :: Right. The new interval is still running when 412 ends, and it has not ended when 430 starts. Everything between those two moments is covered by it. The intervals that a newcomer overlaps are always a run of neighbors.
 - [ ] None of them overlaps it: a new interval can overlap at most two, one at each of its ends :: It can stick out into two at most, one at each end. Any number of short intervals can lie inside it as well.
 - [ ] They overlap it only if they are longer than the gaps between them :: Their lengths do not matter. What matters is where they lie: after the end of 412 and before the start of 430.
 :::
@@ -434,7 +434,7 @@ closes the group `[1, 2]`, then meets `[0, 9]`, which covers both earlier interv
 it returns 1 + 4 = 5 where 9 is right.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think "sort by start and sweep" when a problem gives you intervals in no particular order and asks about what
 they cover together: the words "overlap", "merge", "union", "covered", "busy", "free" or "gap" are the

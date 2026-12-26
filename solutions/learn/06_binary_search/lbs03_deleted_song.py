@@ -32,7 +32,7 @@ from __future__ import annotations
 HINTS = [
     "Write `after` under `before` for the first example. Up to the deleted song the two lists show the same "
     "id at the same position. What do they show from there on?",
-    "From the deleted song onwards, `after` is shifted by one position, and all ids are different, so the two "
+    "From the deleted song onward, `after` is shifted by one position, and all ids are different, so the two "
     "lists disagree at every position from there on. 'Do the lists disagree at position i?' runs no, ..., no, "
     "yes, ..., yes.",
     "Part 1: the answer is a position of `before`, from 0 to len(before) - 1, which is len(after). Start with "
@@ -67,7 +67,7 @@ def deleted_position(before: list[int], after: list[int]) -> int:
 # -----
 # Complexity: O(log n) time, O(1) space. Each round reads one id of each list.
 # The property that makes the question exist: the two lists agree at every position before the deletion, and
-#   from the deletion onwards `after[i]` is `before[i + 1]`. The ids are all different, so the lists disagree at
+#   from the deletion onward `after[i]` is `before[i + 1]`. The ids are all different, so the lists disagree at
 #   every one of those positions. "Do they disagree at i?" switches once, and its first yes is the answer.
 # Why the ids must be different: with [1, 2, 3, 3, 4] and the 2 deleted, the lists are [1, 2, 3, 3, 4] and
 #   [1, 3, 3, 4]. They disagree at position 1, agree again at position 2 (3 and 3) and disagree at position 3.

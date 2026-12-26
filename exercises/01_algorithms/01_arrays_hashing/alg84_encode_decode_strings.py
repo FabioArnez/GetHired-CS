@@ -22,7 +22,7 @@ Rules:
   * `encode` must return a str and must not modify its input list.
   * The encoded string must carry all the information: no globals or caches that remember
     lists between calls (decode may be called much later, on a different machine).
-  * Design the format yourself: do not use json, pickle, repr/eval or similar serialisers.
+  * Design the format yourself: do not use json, pickle, repr/eval or similar serializers.
 
 Examples
 --------

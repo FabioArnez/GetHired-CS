@@ -1,4 +1,4 @@
-// alg46 · Serialise and Deserialise a Binary Tree
+// alg46 · Serialize and Deserialize a Binary Tree
 #include "gym.hpp"
 
 string serialize(TreeNode* root) {

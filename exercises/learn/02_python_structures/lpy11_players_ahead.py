@@ -9,7 +9,7 @@ Problem
 how many scores are strictly greater than `new`. That number is also the index at which `new` would enter the
 board, in front of any scores equal to it.
 
-The loop is the binary search of the lesson. The list runs downwards here, so decide again which half can be
+The loop is the binary search of the lesson. The list runs downward here, so decide again which half can be
 thrown away.
 
 Examples

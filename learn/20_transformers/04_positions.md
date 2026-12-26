@@ -96,7 +96,7 @@ sum                          (time, dim)       the input of the first layer
 ```
 
 The same word at two places is now two different vectors, so its queries and keys can differ. But nothing in the table says
-that rows 17 and 18 are neighbours: the model has to learn every row from examples. And the table has an end.
+that rows 17 and 18 are neighbors: the model has to learn every row from examples. And the table has an end.
 
 ::: quiz
 A model adds a trained vector for each position. The vectors are kept in `nn.Embedding(512, 64)`, one row per position. It
@@ -127,8 +127,8 @@ height twice, once on the way up and once on the way down. Two hands, starting a
 | 3 | (0, -1) | (0.38, 0.92) |
 | 4 | (1, 0) | (0.00, 1.00) |
 
-The fast hand separates neighbours clearly, but it shows the same at places 0 and 4. The slow hand separates 0 and 4, but
-moves little between neighbours. So one takes **several speeds**, each slower than the one before: a vector of dim numbers
+The fast hand separates neighbors clearly, but it shows the same at places 0 and 4. The slow hand separates 0 and 4, but
+moves little between neighbors. So one takes **several speeds**, each slower than the one before: a vector of dim numbers
 has room for dim / 2 hands. The speeds are a choice, usually made so that the slowest hand needs many thousands of places
 for one turn.
 
@@ -167,7 +167,7 @@ after". Then a longer text needs no new numbers.
 `added` holds what is added to the score of each query (row) with each key (column), for a text of 4 tokens. It depends
 only on the distance, which is the place of the key minus the place of the query. A key **directly before** its query
 (distance -1) gets a 5. All keys that stand **2 or more places before** their query share one number, 2. Everything else
-stays 0. First click all cells that get the 5, from the top row downwards. Then click all cells that get the 2 in reading
+stays 0. First click all cells that get the 5, from the top row downward. Then click all cells that get the 2 in reading
 order: upper rows first, and from left to right within a row. Each number is written into the table as you go. You are
 finished when no such cell is left.
 
@@ -261,7 +261,7 @@ This is called a **rotary position embedding**, or RoPE. In a model:
 - **Queries and keys are turned, in every layer; values are not.** The place should decide who is heard, not change what
   is said.
 - **Nothing is trained and nothing grows.** A turn leaves the length of every arrow as it was.
-- **Which two numbers form a pair is a convention**: two neighbours, or one from the first half and one from the second. Both
+- **Which two numbers form a pair is a convention**: two neighbors, or one from the first half and one from the second. Both
   work. A model trained with one and run with the other gives nonsense, without an error.
 
 The same with a slower hand, for all places at once. Read the table along its diagonals:
@@ -343,7 +343,7 @@ queries and keys of the text are turned further by the same angle. Their dot pro
 scores between them stay as they were.
 :::
 
-## How to recognise it
+## How to recognize it
 
 A model that cannot tell "a before b" from "b before a" lacks positions: shuffle the input and see whether the output
 changes. If the input is a set, such as the articles in a basket, leave positions out. They would add an order that means

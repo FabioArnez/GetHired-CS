@@ -39,6 +39,6 @@ Four things to know:
   that only asks. Use `find` or `contains` there, and mark those methods `const`: then the compiler refuses
   `children[ch]`.
 - After you erase a child, every pointer to it or to a node below it is invalid. Do not read `passes` from it
-  afterwards.
+  afterward.
 - `add("")` throws `invalid_argument`. Throw before the first change, so that a refused word leaves the trie as it was.
 - A class with a `unique_ptr` inside can be moved, not copied. `CountingTrie b = a;` does not compile.

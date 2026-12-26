@@ -180,13 +180,13 @@ def test_temperature_one_matches_model_probabilities():
 def test_top_k_sampling_frequencies():
     f = sample_freqs(top_k=2)
     assert f[2] == 0 and f[3] == 0, f"tokens outside the top-2 were sampled: {f.tolist()}"
-    assert_freqs(f, [0.5 / 0.8, 0.3 / 0.8, 0.0, 0.0], what="top_k=2 (renormalised)")
+    assert_freqs(f, [0.5 / 0.8, 0.3 / 0.8, 0.0, 0.0], what="top_k=2 (renormalized)")
 
 
 def test_top_p_sampling_frequencies():
     f = sample_freqs(top_p=0.85)
     assert f[3] == 0, f"token 3 is outside the 0.85-nucleus but was sampled: {f.tolist()}"
-    assert_freqs(f, [0.5 / 0.95, 0.3 / 0.95, 0.15 / 0.95, 0.0], what="top_p=0.85 (renormalised)")
+    assert_freqs(f, [0.5 / 0.95, 0.3 / 0.95, 0.15 / 0.95, 0.0], what="top_p=0.85 (renormalized)")
 
 
 @pytest.mark.parametrize("T", [0.5, 100.0])

@@ -33,6 +33,6 @@ vector<pair<string, int>> own_times(const vector<tuple<string, string, int>>& lo
 // * A struct inside the function gives the two numbers names. pair<int, int> works too, but first and second say
 //   nothing about what they hold.
 // * const auto& in the loop avoids a copy of two strings per event.
-// * An explicit stack also survives 50 000 levels of nesting. Recursion that deep needs much more memory per level and
+// * An explicit stack also survives 50,000 levels of nesting. Recursion that deep needs much more memory per level and
 //   can overflow the call stack.
 // <<< HIDE

@@ -69,7 +69,7 @@ def rotate(matrix: list[list[int]]) -> None:
 # -----
 # Deriving it: clockwise rotation sends (r, c) -> (c, n - 1 - r). Transpose gives (c, r); then
 #   mirroring the columns gives (c, n - 1 - r). Other rotations by the same algebra:
-#     counter-clockwise: transpose, then reverse the ORDER of the rows (matrix.reverse()).
+#     counterclockwise: transpose, then reverse the ORDER of the rows (matrix.reverse()).
 #     180 degrees:       reverse the order of the rows and reverse each row.
 #
 # Four-way cycle version (one pass, the same O(1) memory): for each layer and each offset,
@@ -89,7 +89,7 @@ def rotate(matrix: list[list[int]]) -> None:
 #   * `matrix = [list(r) for r in zip(*matrix[::-1])]`: correct values, but it rebinds a local
 #     name; the caller's matrix is unchanged. `matrix[:] = ...` fixes that but allocates a new
 #     n x n matrix, which is not "in place" in the memory sense.
-#   * Rotating counter-clockwise by accident: always check one corner, e.g. the top-left
+#   * Rotating counterclockwise by accident: always check one corner, e.g. the top-left
 #     element must end up in the top-right corner.
 #
 # Follow-ups interviewers ask:

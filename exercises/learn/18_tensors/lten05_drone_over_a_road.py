@@ -27,7 +27,7 @@ posts, distances (n,)  ->  a float
 
 Aim for
 -------
-`backward()`, no gradient by hand and no optimiser. x is one and the same leaf from the first step to the last.
+`backward()`, no gradient by hand and no optimizer. x is one and the same leaf from the first step to the last.
 """
 
 from __future__ import annotations

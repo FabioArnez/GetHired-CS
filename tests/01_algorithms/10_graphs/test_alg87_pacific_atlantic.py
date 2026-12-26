@@ -8,7 +8,7 @@ m = load_for(__file__)
 
 
 def brute_both_oceans(heights):
-    """Reference: from EVERY cell, search downhill (to neighbours <= current) and note which
+    """Reference: from EVERY cell, search downhill (to neighbors <= current) and note which
     ocean borders the search touches. O((R * C)^2), fine for small grids."""
     rows, cols = len(heights), len(heights[0])
     out = []

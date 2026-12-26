@@ -34,7 +34,7 @@ optional<int> first_failing(int n, const function<bool(int)>& passes) {
 // -----
 // Complexity: O(log n) calls of passes, O(1) space.
 // * lo + (hi - lo) / 2 is the point of the well-known version of this problem: with n close to 2^31 - 1, the sum lo +
-//   hi overflows an int, which is undefined behaviour. Here n + 1 has the same limit: say it, or use long long.
+//   hi overflows an int, which is undefined behavior. Here n + 1 has the same limit: say it, or use long long.
 // * `lo <= n ? lo : nullopt` does not compile, because the two sides have different types. Write two returns, or
 //   `optional(lo)`.
 // * A std::function costs an indirect call each time. A template parameter (`auto&& passes`) lets the compiler inline

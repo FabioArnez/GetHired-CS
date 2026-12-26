@@ -27,7 +27,7 @@ from __future__ import annotations
 # >>> HIDE
 HINTS = [
     "Part 3: standing at x, which value completes an answer? Ask whether that value is in `seen`.",
-    "The question is `if -x in seen:`, and then you can return x straight away.",
+    "The question is `if -x in seen:`, and then you can return x right away.",
     "Part 4 is `seen.add(x)`. It must come after the question, or a single 0 would find itself.",
 ]
 # <<< HIDE

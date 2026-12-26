@@ -86,17 +86,17 @@ def momentum_schedule(step: int, total_steps: int, m0: float = 0.996, m1: float 
 # * Why an EMA target works (BYOL, SimSiam, I-JEPA / V-JEPA): the online network chases a
 #   slowly moving target. With stop-gradient (the target gets no gradient), the collapsed
 #   solution is not an easy descent direction: the online branch cannot drag the target
-#   towards a constant. It is a training-dynamics argument, not a loss that collapse violates -
-#   which is why the LeJEPA / LeWM lineage replaces it with an explicit regulariser (wm03, wm08).
+#   toward a constant. It is a training-dynamics argument, not a loss that collapse violates -
+#   which is why the LeJEPA / LeWM lineage replaces it with an explicit regularizer (wm03, wm08).
 # * Time scale: an EMA with momentum m averages over about 1 / (1 - m) steps
 #   (m = 0.996 -> ~250 steps, m = 0.9999 -> ~10k). Ramping m -> 1 freezes the target at the
-#   end of training, which stabilises the final phase. BYOL and DINO use this cosine ramp; the
+#   end of training, which stabilizes the final phase. BYOL and DINO use this cosine ramp; the
 #   I-JEPA and V-JEPA reference code uses a linear ramp between two values.
 # * Order in the training step: zero_grad -> forward -> backward -> optimizer.step() -> EMA.
 #   Updating before the step makes the target lag one extra step behind (it averages in the
 #   pre-step weights); with gradient accumulation, update only on real optimizer steps.
 # * Why _foreach: a Python loop issues one small kernel per tensor (hundreds for a ViT);
-#   torch._foreach_mul_ / _foreach_add_ launch fused multi-tensor kernels. Same maths, fewer
+#   torch._foreach_mul_ / _foreach_add_ launch fused multi-tensor kernels. Same math, fewer
 #   launches - V-JEPA's training loop does exactly this.
 # * Pitfalls: forgetting no_grad (the update builds an autograd graph and memory grows);
 #   target = online (an alias, not a copy); passing target params to the optimizer; EMA in

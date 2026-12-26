@@ -80,11 +80,11 @@ def count_triangles(lengths: list[int]) -> int:
 #   length is at least 1, so a[lo] + a[k] > a[hi] and a[hi] + a[k] > a[lo] hold on their own.
 # `>` and not `>=`: sticks of 1, 2 and 3 lie flat on each other and enclose nothing.
 # Nothing is skipped for equal lengths, because sticks are counted by position. To LIST each distinct triple
-#   of lengths once you would skip equal neighbours, and you could no longer count hi - lo answers in one step.
+#   of lengths once you would skip equal neighbors, and you could no longer count hi - lo answers in one step.
 # Follow-ups:
-#   * "Can any three sticks form a triangle?" After sorting, look at neighbours only: if any triple works, so
+#   * "Can any three sticks form a triangle?" After sorting, look at neighbors only: if any triple works, so
 #     does some a[k - 2], a[k - 1], a[k]. O(n log n).
-#   * The largest perimeter: the same neighbours, checked from the right end.
+#   * The largest perimeter: the same neighbors, checked from the right end.
 #   * Count the triples with a sum of at most a limit: fix the leftmost value and count pairs to its right,
 #     as in ltwo02.
 # <<< HIDE

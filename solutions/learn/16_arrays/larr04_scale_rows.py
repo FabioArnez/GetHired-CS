@@ -59,7 +59,7 @@ def scale_rows(x: np.ndarray) -> np.ndarray:
 # -----
 # Complexity: O(n) time and memory for n numbers: two reductions, one subtraction, one division.
 # The twist is the row of equal numbers. (x - low) / span would give 0 / 0, which is nan and a warning. Replacing the
-#   zero before the division is cleaner than repairing the nan afterwards: np.nan_to_num would also hide a nan that
+#   zero before the division is cleaner than repairing the nan afterward: np.nan_to_num would also hide a nan that
 #   was in the data.
 # Adding a small constant to the span is common as well, but the largest reading then no longer becomes exactly 1.
 # Scaling each column instead (one feature over many examples) is the same code with axis=0. For new data one then

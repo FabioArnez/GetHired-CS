@@ -1,7 +1,7 @@
 """rl16 · Pinhole Cameras: Projection and Triangulation  (medium · 30 min)
 
 Skills: homogeneous coordinates, K [R|t], DLT via SVD, batched linear algebra     Similar: multiple-view geometry
-Why it matters: camera geometry is the bridge between pixels and metres in robotics and
+Why it matters: camera geometry is the bridge between pixels and meters in robotics and
 world-model work (UAV navigation, wrist cameras, 3D-aware encoders). It is a plausible
 follow-up in robotics research-engineer loops, and DLT
 triangulation is a compact test of "can you turn geometry into a null-space problem".
@@ -43,7 +43,7 @@ Inputs are float64 arrays; outputs are float64 (bool for the mask).
 
 Aim for
 -------
-Fully vectorised (batched einsum / matmul, batched SVD). Say out loud: intrinsics map
+Fully vectorized (batched einsum / matmul, batched SVD). Say out loud: intrinsics map
 camera frame to pixels, extrinsics map world to camera frame, and P = K [R|t].
 """
 
@@ -115,16 +115,16 @@ def reprojection_error(P: np.ndarray, X: np.ndarray, uv: np.ndarray) -> np.ndarr
 # Notes
 # -----
 # * Intrinsics K (focal lengths, principal point, skew) are properties of the camera and lens;
-#   extrinsics (R, t) are the camera pose (t = -R @ camera_centre). Lens distortion is applied
+#   extrinsics (R, t) are the camera pose (t = -R @ camera_center). Lens distortion is applied
 #   before K in real pipelines (undistort first, then this model).
 # * Homogeneous coordinates turn the perspective division into a linear map: x ~ P X_h.
 #   "~" means up to scale, which is why triangulation is a null-space problem, not a solve.
-# * DLT is algebraic, not geometric: it minimises ||A X_h|| (weighted by depth), not the pixel
-#   error. Follow-ups: the "optimal" method minimises reprojection error (Gauss-Newton refine
-#   from the DLT start), and pixel coordinates should be normalised (Hartley) for stability
+# * DLT is algebraic, not geometric: it minimizes ||A X_h|| (weighted by depth), not the pixel
+#   error. Follow-ups: the "optimal" method minimizes reprojection error (Gauss-Newton refine
+#   from the DLT start), and pixel coordinates should be normalized (Hartley) for stability
 #   when using the 8-point algorithm; here float64 makes plain DLT fine.
 # * Epipolar geometry in one paragraph: a pixel in view 1 constrains its match in view 2 to a
-#   line (the epipolar line). In normalised coordinates x2^T E x1 = 0 with E = [t]_x R the
+#   line (the epipolar line). In normalized coordinates x2^T E x1 = 0 with E = [t]_x R the
 #   essential matrix (relative pose, 5 DoF); in pixels x2^T F x1 = 0 with F = K2^-T E K1^-1
 #   (rank 2, 7 DoF). Estimating E/F from matches (8-point + RANSAC) and decomposing E gives
 #   R and t up to a positive scale, which you then triangulate with.

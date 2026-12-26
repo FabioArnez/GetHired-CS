@@ -9,7 +9,7 @@ bool can_partition(const vector<int>& nums) {
     vector<bool> reach(target + 1);  // reach[s]: some subset of the numbers seen so far sums to s
     reach[0] = true;                 // the empty subset
     for (int x : nums)
-        for (int s = target; s >= x; --s)  // downwards: reach[s - x] is still the value from before x
+        for (int s = target; s >= x; --s)  // downward: reach[s - x] is still the value from before x
             if (reach[s - x]) reach[s] = true;
     return reach[target];
     // <<< SOLUTION

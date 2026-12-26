@@ -406,7 +406,7 @@ def _trace_options(args: str, where: str, hand: bool = False) -> dict:
     keep=c (not drawn itself, but the nodes it reaches are).
 
     Drawings of whole variables: grid=g (a list of rows as a grid), table=dp (a list, or a grid, that also shows
-    which cells the next line reads and writes), graph=adj (a dict or list of neighbours as nodes and edges),
+    which cells the next line reads and writes), graph=adj (a dict or list of neighbors as nodes and edges),
     forest=parent (a list of parents as trees), intervals=xs (pairs as bars on one scale). More about a drawn
     variable: cell=g[r][c] (a position in a grid), shade=g[seen,queue] (the cells or nodes these collections
     hold), values=adj[dist] (a number at every node), labels=dp[a,b] (the letters of a beside the rows and of b
@@ -733,7 +733,7 @@ def arrange_order(block: dict) -> list[int]:
     return order[1:] + order[:1]
 
 
-def normalise_output(text: str) -> str:
+def normalize_output(text: str) -> str:
     """How printed output is compared with a prediction: ignore trailing spaces and blank lines at the ends."""
     return "\n".join(line.rstrip() for line in text.strip().splitlines())
 
@@ -741,7 +741,7 @@ def normalise_output(text: str) -> str:
 def loose_output(text: str) -> str:
     """Output with the differences that do not matter removed: spacing around brackets and commas, quote style."""
     lines = []
-    for line in normalise_output(text).splitlines():
+    for line in normalize_output(text).splitlines():
         line = re.sub(r"\s+", " ", line.strip()).replace('"', "'")
         lines.append(re.sub(r" ?([,:()\[\]{}]) ?", r"\1", line))
     return "\n".join(lines)
@@ -920,7 +920,7 @@ def _run_checks(at: str, b: dict) -> list[str]:
         return [f"{at}: the code raises ({last}); catch the exception and print it if that is the point"]
     if kind == "run":
         return _same_as_python(at, b, first["stdout"]) if "python" in b else []
-    out = normalise_output(first["stdout"])
+    out = normalize_output(first["stdout"])
     if not out:
         return [f"{at}: the code prints nothing, so there is nothing to predict or compare"]
     found = []
@@ -929,7 +929,7 @@ def _run_checks(at: str, b: dict) -> list[str]:
     if kind == "predict" and len(out.splitlines()) > MAX_PREDICT_LINES:
         found.append(f"{at}: prints {len(out.splitlines())} lines; keep predictions to {MAX_PREDICT_LINES} lines or fewer")
     second = run_snippet(code, VALIDATION_TIMEOUT_S, hash_seed="2", lang=lang)
-    if normalise_output(second["stdout"]) != out:
+    if normalize_output(second["stdout"]) != out:
         found.append(f"{at}: the output changes between runs (set order, hashing, time or randomness)")
     return found
 
@@ -943,9 +943,9 @@ def language_free(text: str) -> str:
 def _same_as_python(at: str, b: dict, out: str) -> list[str]:
     """A companion's program must print what the program of the lesson prints that it repeats (`like=`)."""
     ran = run_snippet(b["python"], VALIDATION_TIMEOUT_S)
-    if ran["ok"] and normalise_output(ran["stdout"]) and language_free(ran["stdout"]) == language_free(out):
+    if ran["ok"] and normalize_output(ran["stdout"]) and language_free(ran["stdout"]) == language_free(out):
         return []
-    return [f"{at}: prints {normalise_output(out)[:200]!r}, but {b['like']} of the lesson prints {normalise_output(ran['stdout'])[:200]!r}"]
+    return [f"{at}: prints {normalize_output(out)[:200]!r}, but {b['like']} of the lesson prints {normalize_output(ran['stdout'])[:200]!r}"]
 
 
 def _recorded(at: str, b: dict) -> tuple[dict, list[str]]:
@@ -1038,11 +1038,11 @@ def _drawing_checks(at: str, opts: dict, steps: list[dict], names: set[str]) -> 
                 elif kind == "graph":
                     g = tracer.graph_of(e)
                     if g is None:
-                        bad(name, f"cannot be drawn as a graph (graph={name}): write it as a dict from a node to its neighbours, or a list of lists")
+                        bad(name, f"cannot be drawn as a graph (graph={name}): write it as a dict from a node to its neighbors, or a list of lists")
                     elif len(g["nodes"]) > MAX_GRAPH_NODES:
                         bad(name, f"has {len(g['nodes'])} nodes; keep a drawn graph within {MAX_GRAPH_NODES}")
                     elif e["t"] == "dict" and any(v not in {tracer._key(k) for k, _ in e["items"]} for _, v, _ in g["edges"]):
-                        bad(name, "has a neighbour that is not a key of the dict: give every node its own entry, an empty list if nothing leaves it")
+                        bad(name, "has a neighbor that is not a key of the dict: give every node its own entry, an empty list if nothing leaves it")
                 elif kind == "forest" and not tracer.forest_ok(e):
                     bad(name, f"cannot be drawn as a forest (forest={name}): it must be a list in which cell i holds the parent of i")
                 elif kind == "intervals" and not tracer.intervals_ok(e):

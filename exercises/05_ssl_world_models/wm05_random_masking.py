@@ -1,7 +1,7 @@
 """wm05 · Random Token Masking with argsort and gather  (medium · 25 min)
 
 Skills: per-sample random permutations, argsort, torch.gather, inverse permutations    Similar: MAE, I-JEPA, V-JEPA
-Why it matters: every masked-modelling pipeline (MAE, the JEPA family) starts by dropping a
+Why it matters: every masked-modeling pipeline (MAE, the JEPA family) starts by dropping a
 random subset of tokens per sample, processing only the kept ones, and later putting tokens
 back in their original positions. Doing it batched, without a loop over samples, is a
 standard indexing drill - and the argsort trick is worth knowing by heart.

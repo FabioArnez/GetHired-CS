@@ -100,19 +100,19 @@ for T in (0.5, 0.7, 1.0, 1.5, 2.0):
     print(f"T = {T}: a bad token {bad:.3f}, at least one in 100 tokens {1 - (1 - bad) ** 100:.3f}")
 ```
 
-At T = 1 only 3 per cent of the draws go wrong, yet a text of 100 tokens very probably contains one. So the tail is removed
+At T = 1 only 3 percent of the draws go wrong, yet a text of 100 tokens very probably contains one. So the tail is removed
 before drawing. Two rules are common:
 
 - **By number** (top-k): keep the k most probable tokens.
-- **By share** (top-p): go from the most probable token downwards and keep the smallest set whose probabilities **reach** the
+- **By share** (top-p): go from the most probable token downward and keep the smallest set whose probabilities **reach** the
   share p. The token that crosses the line is still in, so at least one token is always kept.
 
 Then **share out again**: divide what is kept by its sum, so that it adds up to 1. (In scores: set the removed ones to `-inf`
 before the softmax.) Usually the temperature comes first, which changes how many tokens the second rule keeps.
 
 ::: hand show=sure,unsure,from_sure,from_unsure labels=sure[word] labels=unsure[word]
-Two rows of probabilities in per cent: in one place the model is `sure`, in the other `unsure`. From each row, keep the
-smallest set of tokens whose shares add up to 80 per cent or more. Click the tokens to keep, the most probable first. Start
+Two rows of probabilities in percent: in one place the model is `sure`, in the other `unsure`. From each row, keep the
+smallest set of tokens whose shares add up to 80 percent or more. Click the tokens to keep, the most probable first. Start
 with `sure`. As soon as its set is complete, go on with `unsure`. You are finished when the second set is complete.
 
 ```python
@@ -211,7 +211,7 @@ to `ad` to `add`, with a total of -7. The winner `bcc` has -4, so it is 2 to the
 
 It is still no guarantee: a sequence whose beginning is not among the best k is lost for good.
 
-**Length matters.** Every further token adds a log below 0, so a plain sum favours short sequences. When sequences of different
+**Length matters.** Every further token adds a log below 0, so a plain sum favors short sequences. When sequences of different
 length compete, one divides the sum by the length, or by a power of it.
 
 ::: predict
@@ -311,7 +311,7 @@ enough to bring it down to the large model's probability, and the second draw su
 speed: fewer proposals are accepted, so each pass of the large model yields fewer tokens.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Interviewers ask three things. **What does temperature do, and how do the two cuts differ?** It raises ratios to the power
 1 / T; one cut fixes the number of tokens, the other the share of probability. **Why not beam search for a chat?** It looks for

@@ -23,7 +23,7 @@ Implement `SparseMoE(d_model, d_hidden, n_experts, top_k=2)`:
     Return y: (B, T, d_model) and router_logits: (B, T, n_experts) (needed for the auxiliary loss).
   * Sparsity requirement: call each expert ONCE per forward pass, on a (n_e, d_model) batch holding
     exactly the n_e tokens routed to it (skip experts with no tokens). Running every expert on every
-    token and masking afterwards is numerically fine but defeats the purpose; the tests count the
+    token and masking afterward is numerically fine but defeats the purpose; the tests count the
     rows each expert processes.
 
 Also implement the Switch-Transformer load-balancing loss
@@ -113,7 +113,7 @@ class SparseMoE(nn.Module):
         flat = x.reshape(-1, D)  # (N, D)
         router_logits = self.router(flat)  # (N, E)
         top_vals, top_idx = router_logits.topk(self.top_k, dim=-1)  # (N, k), (N, k)
-        weights = top_vals.softmax(dim=-1)  # (N, k): renormalised over the chosen experts only
+        weights = top_vals.softmax(dim=-1)  # (N, k): renormalized over the chosen experts only
 
         out = torch.zeros_like(flat)
         for e, expert in enumerate(self.experts):
@@ -146,8 +146,8 @@ def load_balancing_loss(router_logits: torch.Tensor, top_k: int) -> torch.Tensor
 #   router's D * E. Parameters grow with E, compute with k. Mixtral 8x7B: 8 experts, top-2, ~47B total
 #   parameters but ~13B "active" per token.
 # * top-k then softmax over the selected logits (Mixtral) is the same as softmax over all experts
-#   followed by renormalising the k selected probabilities. Switch Transformer (k = 1) instead
-#   multiplies the expert output by the un-renormalised probability, otherwise the router would get
+#   followed by renormalizing the k selected probabilities. Switch Transformer (k = 1) instead
+#   multiplies the expert output by the un-renormalized probability, otherwise the router would get
 #   no gradient (softmax over a single logit is always 1).
 # * The router only gets gradient through the mixing weights of the experts it chose; top-k itself is
 #   not differentiable. That is why an unbalanced router can collapse: popular experts get trained
@@ -167,7 +167,7 @@ def load_balancing_loss(router_logits: torch.Tensor, top_k: int) -> torch.Tensor
 #     an all-to-all sends each token to the device that hosts its expert, experts run, and a second
 #     all-to-all brings the outputs back: two all-to-alls per MoE layer. Load imbalance shows up as
 #     stragglers and overflowing buffers, which is another reason to balance.
-#   - Router z-loss (ST-MoE)? Penalise mean(logsumexp(router_logits)^2) to keep router logits small;
+#   - Router z-loss (ST-MoE)? Penalize mean(logsumexp(router_logits)^2) to keep router logits small;
 #     improves stability, especially in low precision.
 #   - DeepSeek-MoE / V3? Many small fine-grained experts plus always-on shared experts, and an
 #     aux-loss-free balancing scheme that adds a per-expert bias to the routing scores only for the

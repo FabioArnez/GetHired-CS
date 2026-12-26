@@ -153,16 +153,16 @@ one more pass at the end to find the best cell.
 :::
 
 **What it costs.** Cell `i` looks at `i` earlier cells, so n boxes need 0 + 1 + ... + (n − 1) = n(n − 1) / 2
-looks: **O(n²) time**, and **O(n) space** for the table. That is 499 500 looks for 1000 boxes, which is fine,
-and about 5 000 million for 100 000 boxes, which is not. In an interview: "one cell for each item, and each
+looks: **O(n²) time**, and **O(n) space** for the table. That is 499,500 looks for 1000 boxes, which is fine,
+and about 5,000 million for 100,000 boxes, which is not. In an interview: "one cell for each item, and each
 cell looks back at all earlier ones: O(n²) time, O(n) space".
 
 ## Which boxes? Remember where each value came from
 
 The table holds heights, not towers. To get the tower itself, keep a second list: `prev[i]` (for "previous") is
 the box directly under box `i` in the tallest tower with `i` on top, or `None` when box `i` stands on the
-floor. It is written at the moment `best[i]` improves, and afterwards it is followed from the best cell
-backwards.
+floor. It is written at the moment `best[i]` improves, and afterward it is followed from the best cell
+backward.
 
 ```python
 def boxes_of_tallest_tower(weights, heights):
@@ -396,7 +396,7 @@ box extends need not be the tallest one so far: a lower tower with a heavier top
 cells, O(n²) in total, and that the answer is the largest cell, not the last one.
 :::
 
-## How to recognise it
+## How to recognize it
 
 - **Shape one: a best chain.** Items come in a fixed order, some may be left out, and a rule says whether a
   chosen item may follow the chosen item before it: heavier, later, matching ends. The question is the longest

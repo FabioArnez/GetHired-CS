@@ -6,7 +6,7 @@ m = load_for(__file__)
 
 
 def brute(points, leads_to):
-    """Build each trail backwards: from every clue that leads nowhere, look for the clue before it by scanning."""
+    """Build each trail backward: from every clue that leads nowhere, look for the clue before it by scanning."""
     scores = []
     for last in points:
         if last in leads_to:

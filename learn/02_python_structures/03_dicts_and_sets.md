@@ -18,13 +18,13 @@ Before any explanation, try the question below. A wrong guess costs nothing, and
 explanation stick.
 
 ::: quiz
-A program receives a list of 100 000 blocked user names. Then, for each of a million messages, it must decide
+A program receives a list of 100,000 blocked user names. Then, for each of a million messages, it must decide
 whether the sender is blocked. What is the best way to hold the blocked names?
 
-- [ ] Keep the list and write `sender in blocked` :: On a list, `in` compares the sender with one name after another: up to 100 000 comparisons for each of the million messages.
+- [ ] Keep the list and write `sender in blocked` :: On a list, `in` compares the sender with one name after another: up to 100,000 comparisons for each of the million messages.
 - [ ] Sort the list once, so that `sender in blocked` becomes fast :: `in` does not know that a list is sorted. It still walks from the left, one name at a time.
 - [x] Build `set(blocked)` once and ask the set :: Yes. A set computes from the name where that name would be stored, and looks only there: about one step per message, however many names there are.
-- [ ] It makes no difference: `in` costs the same on every container :: The word is the same, the work behind it is not. Count what `in` has to do on a list of 100 000 names.
+- [ ] It makes no difference: `in` costs the same on every container :: The word is the same, the work behind it is not. Count what `in` has to do on a list of 100,000 names.
 :::
 
 ## The problem: a list has to search
@@ -34,8 +34,8 @@ compares the value with slot 0, then slot 1, and so on. `x in nums` and `nums.in
 
 | values in the list | comparisons for one `x in nums` when `x` is not there |
 |---|---|
-| 1 000 | 1 000 |
-| 1 000 000 | 1 000 000 |
+| 1,000 | 1,000 |
+| 1,000,000 | 1,000,000 |
 
 One scan is harmless. A scan inside a loop is where solutions become too slow: m questions cost n × m
 comparisons.
@@ -270,7 +270,7 @@ key and `hat` is not, which makes four keys.
 
 ### Two conveniences: `defaultdict` and `Counter`
 
-Both live in the `collections` module. Both are dicts with one extra behaviour, and every operation costs what
+Both live in the `collections` module. Both are dicts with one extra behavior, and every operation costs what
 it costs on a dict.
 
 ```python
@@ -396,7 +396,7 @@ On your own, and this time you need both structures. Decide which questions go t
 
 ::: explain
 A list cannot be a dict key, but a tuple with the same contents can. In your own words: what would go wrong
-inside the hash table if Python accepted a list as a key, and the list was changed afterwards?
+inside the hash table if Python accepted a list as a key, and the list was changed afterward?
 ---
 A dict finds a key by computing a slot from the key's contents. If a list were stored as a key and then
 changed, its hash would be different, and so would the slot that a lookup computes. The lookup would go to the
@@ -404,7 +404,7 @@ new slot and miss the entry, which still sits in the old one. A tuple cannot cha
 slot is always the same.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a set or a dict when a problem says "look up", "is it one of", "distinct", "in both", or "how many
 of each", and whenever a slow solution searches a list inside a loop. Build the table once and ask it many
@@ -414,7 +414,7 @@ A hash table does not help when the question is about order: the smallest key, t
 everything between two bounds. The slots say nothing about which key is bigger. Sorting, binary search and
 heaps, later in this module, answer those questions.
 
-In this lesson the table was always built first and questioned afterwards. The next module, on hashing, starts
+In this lesson the table was always built first and questioned afterward. The next module, on hashing, starts
 with the lesson "Have I seen this before?": it fills the table *while* it walks through the input, and that
 turns many nested loops into a single pass.
 

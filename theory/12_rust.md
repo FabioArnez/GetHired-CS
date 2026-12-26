@@ -134,7 +134,7 @@ fn main() {
 
 **It does not compile** (E0502).
 
-`push` needs the vector for itself, and `first` still borrows it, since it is printed afterwards. The rule prevents a real bug: `push` may move the elements to a new block. Copy the number (`let first = xs[0];`) or keep the index.
+`push` needs the vector for itself, and `first` still borrows it, since it is printed afterward. The rule prevents a real bug: `push` may move the elements to a new block. Copy the number (`let first = xs[0];`) or keep the index.
 
 </details>
 
@@ -313,7 +313,7 @@ fn main() {
 
 **It prints** `-3 -1 1`
 
-Division rounds towards zero and `%` keeps the sign of the left side. `rem_euclid` is never negative, as Python's `%` with a positive divisor, so it is the one for an index that goes round a ring.
+Division rounds toward zero and `%` keeps the sign of the left side. `rem_euclid` is never negative, as Python's `%` with a positive divisor, so it is the one for an index that goes round a ring.
 
 </details>
 

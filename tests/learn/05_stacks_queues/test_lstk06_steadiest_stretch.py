@@ -58,9 +58,9 @@ def test_random_against_max_and_min_of_every_stretch():
 def test_large_input_whatever_k_is():
     n = 100_000
     k = 40_000
-    readings = [(i * 7919) % 10_007 for i in range(n)]  # scattered values between 0 and 10 006
+    readings = [(i * 7919) % 10_007 for i in range(n)]  # scattered values between 0 and 10,006
     for i in range(30_000, 30_000 + k):
-        readings[i] = 5_000 + i % 2  # one stretch of exactly k readings that are all 5 000 or 5 001
+        readings[i] = 5_000 + i % 2  # one stretch of exactly k readings that are all 5,000 or 5,001
     start = time.perf_counter()
     got = m.smallest_spread(readings, k)
     elapsed = time.perf_counter() - start

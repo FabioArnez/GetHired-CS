@@ -14,7 +14,7 @@ def all_nodes(root):
     return out
 
 
-def serialise(node):
+def serialize(node):
     """Pre-order tokens with '#' for every missing child, as a tuple (iterative)."""
     out, stack = [], [node]
     while stack:
@@ -28,10 +28,10 @@ def serialise(node):
 
 
 def brute_is_subtree(root, sub):
-    """Reference: serialise every subtree of root and look for sub's serialisation among them."""
+    """Reference: serialize every subtree of root and look for sub's serialization among them."""
     if sub is None:
         return True
-    return serialise(sub) in {serialise(node) for node in all_nodes(root)}
+    return serialize(sub) in {serialize(node) for node in all_nodes(root)}
 
 
 def ref_same(p, q):
@@ -227,10 +227,10 @@ def test_deep_and_large_trees():
 
     rng = random.Random(3)
     big = random_tree(rng, 2000, [0, 1, 2])
-    big_subtrees = {serialise(x) for x in all_nodes(big)}
+    big_subtrees = {serialize(x) for x in all_nodes(big)}
     candidates = [x for x in all_nodes(big) if 30 <= len(all_nodes(x)) <= 300]
     for _ in range(5):
         node = rng.choice(candidates)
         check_subtree(big, copy_tree(node), True)
         near_miss = mutated_copy(rng, node)
-        check_subtree(big, near_miss, serialise(near_miss) in big_subtrees)
+        check_subtree(big, near_miss, serialize(near_miss) in big_subtrees)

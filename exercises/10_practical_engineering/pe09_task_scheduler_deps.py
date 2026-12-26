@@ -3,7 +3,7 @@
 Skills: topological sort, cycle reporting, ThreadPoolExecutor, event loop over futures, failure propagation    Similar: LeetCode 210
 Why it matters: "run these jobs in dependency order, in parallel" is the core of pipeline orchestrators (Airflow DAGs,
 Slurm `--dependency=afterok`, Makefiles, ML data/eval pipelines). Graph questions (topological sort) are reported as
-a popular coding topic in Google DeepMind loops, and concurrency-flavoured practical-engineering rounds
+a popular coding topic in Google DeepMind loops, and concurrency-flavored practical-engineering rounds
 (Google DeepMind, Anthropic-style live coding, CodeSignal-style assessments as used by Mistral) grow this kind of
 task level by level. This exact task is illustrative, not a confirmed question.
 

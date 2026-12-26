@@ -107,7 +107,7 @@ class WeightedPicker:
 #   float convention so the tests can feed known values of u.
 # Follow-ups interviewers ask:
 #   * O(1) per pick?  Walker's alias method: O(n) setup, then one uniform index + one biased coin.
-#   * Weights change over time (prioritised replay)?  A Fenwick tree / sum-tree: O(log n) update
+#   * Weights change over time (prioritized replay)?  A Fenwick tree / sum-tree: O(log n) update
 #     and O(log n) sample by descending the tree with the residual mass.
 #   * Sample k items without replacement?  Remove and update in a sum-tree, or Efraimidis-Spirakis
 #     keys u^(1/w) and take the k largest.

@@ -95,7 +95,7 @@ def test_large_list_with_constant_extra_space():
         if not was_tracing:
             tracemalloc.stop()
     assert nums == want, f"a list of {n} items is not rotated: it starts with {nums[:3]} and ends with {nums[-3:]}"
-    limit = 20_000  # bytes; a second list or a slice of 50 000 items needs about 400 000
+    limit = 20_000  # bytes; a second list or a slice of 50,000 items needs about 400,000
     assert extra < limit, (
         f"rotate_right_one allocated about {extra // 1000} kB while rotating {n} items, expected under "
         f"{limit // 1000} kB. In place means O(1) extra space: a slice or a second list of n items is O(n)"

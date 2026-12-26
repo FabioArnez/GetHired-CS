@@ -34,7 +34,7 @@ class AlwaysZero(UniformOnly):
 
 
 def ks_distance(samples, cdf):
-    """Kolmogorov-Smirnov distance between the empirical CDF of samples and a vectorised cdf."""
+    """Kolmogorov-Smirnov distance between the empirical CDF of samples and a vectorized cdf."""
     x = np.sort(samples)
     n = len(x)
     F = cdf(x)

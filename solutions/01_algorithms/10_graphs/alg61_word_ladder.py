@@ -1,8 +1,8 @@
 """alg61 · Word Ladder  (hard · 35 min)
 
-Pattern: BFS on an implicit graph, neighbours via wildcard buckets   Similar: LeetCode 127
+Pattern: BFS on an implicit graph, neighbors via wildcard buckets   Similar: LeetCode 127
 Why it matters: the graph is never given; you must decide what the nodes and edges are and
-how to generate neighbours cheaply. That modelling step (states + transitions, then BFS)
+how to generate neighbors cheaply. That modeling step (states + transitions, then BFS)
 is the core of search and planning questions, from puzzles to discrete planners.
 
 Problem
@@ -42,7 +42,7 @@ from collections import defaultdict, deque
 HINTS = [
     "Model it as a graph: words are nodes, and an edge joins two words that differ in one letter. "
     "The shortest ladder is a shortest path in an unweighted graph. Which algorithm?",
-    "BFS from begin_word. The expensive part is finding neighbours. Comparing against every word "
+    "BFS from begin_word. The expensive part is finding neighbors. Comparing against every word "
     "is O(N) per word; instead, words that differ only at position i share the pattern "
     "w[:i] + '*' + w[i+1:].",
     "Build buckets: pattern -> list of words. BFS: for each popped word and each position, look up "
@@ -106,7 +106,7 @@ def ladder_length(begin_word: str, end_word: str, word_list: list[str]) -> int:
 #           if len(front) > len(back): front, back = back, front
 #           nxt = set()
 #           for w in front:
-#               for each neighbour u of w (26 letters x L positions, u in words):
+#               for each neighbor u of w (26 letters x L positions, u in words):
 #                   if u in back: return steps + 1
 #                   if u not in visited: visited.add(u); nxt.add(u)
 #           front, steps = nxt, steps + 1

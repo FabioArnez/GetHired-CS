@@ -87,5 +87,5 @@ def three_way(nums: list[int], pivot: int) -> tuple[int, int]:
 #   partition, and only the two outer groups are sorted further.
 # Follow-up: can it be done so that every group keeps its original order? Not with O(1) extra space in one
 #   pass of swaps. Building three lists and joining them keeps the order and costs O(n) extra space.
-# The problem is known as the Dutch national flag problem (three colours in the order of the flag).
+# The problem is known as the Dutch national flag problem (three colors in the order of the flag).
 # <<< HIDE

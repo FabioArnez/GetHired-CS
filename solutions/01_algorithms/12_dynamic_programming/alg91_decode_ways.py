@@ -32,7 +32,7 @@ in 64 bits.}}
 Aim for
 -------
 O(n) time and O(1) extra space. Trying both piece lengths recursively is exponential, and a
-memoised recursion is O(n) but {{too deep for Python :: very deep}} on 10^4 digits.
+memoized recursion is O(n) but {{too deep for Python :: very deep}} on 10^4 digits.
 """
 
 from __future__ import annotations
@@ -86,7 +86,7 @@ def num_decodings(s: str) -> int:
 #   are not really O(1) each (irrelevant at n = 10^4).
 #
 # Common bugs:
-#   * ways(0) = 0 instead of 1, or initialising from s[0] and then mishandling s = "0".
+#   * ways(0) = 0 instead of 1, or initializing from s[0] and then mishandling s = "0".
 #   * Accepting "0" as a single piece, or "06" as a two-digit piece.
 #   * Top-down recursion with @cache on 10^4 digits: RecursionError (see the notes of alg68).
 #

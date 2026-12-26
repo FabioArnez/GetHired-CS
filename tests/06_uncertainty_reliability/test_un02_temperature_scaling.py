@@ -47,7 +47,7 @@ def test_calibrated_model_gets_temperature_near_one():
     assert abs(T - 1.0) < 0.1, f"an already calibrated model should get T close to 1, got {T:.3f}"
 
 
-def test_minimises_nll_compared_with_a_grid():
+def test_minimizes_nll_compared_with_a_grid():
     z, labels = calibrated_data(n=2000, seed=3)
     logits = 3.0 * z
     T = m.fit_temperature(logits, labels)

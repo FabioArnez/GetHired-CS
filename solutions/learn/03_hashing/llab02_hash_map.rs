@@ -105,7 +105,7 @@ impl HashMap {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: put, get, contains and remove are O(1) on average and O(n) if all keys share a bucket. put is amortised:
+// Complexity: put, get, contains and remove are O(1) on average and O(n) if all keys share a bucket. put is amortized:
 //   growing costs O(n), after 6, 12, 24, ... pairs. Memory: O(n).
 // * -7 % 8 is -7 in Rust, and as usize it becomes a huge number. rem_euclid gives a remainder from 0 to 7.
 // * The index is computed before the bucket is borrowed: self.buckets[self.index_of(key)].push(..) does not compile,

@@ -1,7 +1,7 @@
-"""ar18 · Byte-Pair Encoding Tokeniser  (medium · 35 min)
+"""ar18 · Byte-Pair Encoding Tokenizer  (medium · 35 min)
 
-Skills: counting with dicts, careful list rewriting, UTF-8 bytes vs characters    Similar: minbpe, GPT-2 tokeniser
-Why it matters: every LLM starts with a tokeniser, and many of its quirks (arithmetic, spelling, cost of
+Skills: counting with dicts, careful list rewriting, UTF-8 bytes vs characters    Similar: minbpe, GPT-2 tokenizer
+Why it matters: every LLM starts with a tokenizer, and many of its quirks (arithmetic, spelling, cost of
 non-English text, glitch tokens) come from BPE. Writing a byte-level BPE from scratch is a common live
 exercise because it is short, stateful and easy to get subtly wrong (overlaps, merge order, ties).
 
@@ -50,7 +50,7 @@ Examples
 Aim for
 -------
 Correctness first: training O(num_merges * n) with a full recount per merge is fine here. Be ready to
-say how production tokenisers make training and encoding fast (see the Notes).
+say how production tokenizers make training and encoding fast (see the Notes).
 """
 
 from __future__ import annotations
@@ -112,7 +112,7 @@ class BPETokenizer:
                 break
             pair = max(counts, key=counts.get)  # first maximal key = leftmost first occurrence
             if counts[pair] < 2:
-                break  # merging a pair seen once only memorises the text
+                break  # merging a pair seen once only memorizes the text
             ids = merge(ids, pair, new_id)
             self.merges[pair] = new_id
             self.vocab[new_id] = self.vocab[pair[0]] + self.vocab[pair[1]]
@@ -148,7 +148,7 @@ class BPETokenizer:
 #   encode is O(n^2) in the worst case. Production BPE (HF tokenizers, sentencepiece, tiktoken) keeps pair
 #   counts incrementally (only pairs next to a merge change) with a priority queue, trains on a
 #   word-frequency table instead of raw text, and caches the encoding of each pre-token.
-# * Pre-tokenisation: GPT-2/GPT-4 first split text with a regex (letters, numbers, punctuation,
+# * Pre-tokenization: GPT-2/GPT-4 first split text with a regex (letters, numbers, punctuation,
 #   whitespace runs; GPT-4 splits digits into chunks of at most 3) and run BPE inside each chunk only.
 #   Otherwise merges cross word boundaries and you get tokens like "dog." and "dog!" as separate
 #   words, wasting vocabulary.
@@ -164,11 +164,11 @@ class BPETokenizer:
 #   bytes first, then decode); forgetting errors="replace"; applying merges by frequency at encode time.
 # * Follow-ups an interviewer may ask:
 #   - BPE vs unigram LM (sentencepiece)? Unigram starts from a large vocabulary and prunes tokens that
-#     least reduce the corpus likelihood; it can sample segmentations (subword regularisation).
+#     least reduce the corpus likelihood; it can sample segmentations (subword regularization).
 #   - Why do LLMs struggle with spelling or counting letters? They see token ids, not characters.
-#   - Glitch tokens (" SolidGoldMagikarp")? Tokens frequent in the tokeniser corpus but nearly absent from
+#   - Glitch tokens (" SolidGoldMagikarp")? Tokens frequent in the tokenizer corpus but nearly absent from
 #     the model's training data, so their embeddings are barely trained.
-#   - Tokeniser-free models? Byte-level models (ByT5, MegaByte, Meta's Byte Latent Transformer) group
+#   - Tokenizer-free models? Byte-level models (ByT5, MegaByte, Meta's Byte Latent Transformer) group
 #     bytes into dynamic patches instead of a fixed vocabulary.
 # * Related: ar10 (decoding: sampling over this vocabulary), ar05 (tiny GPT).
 # <<< HIDE

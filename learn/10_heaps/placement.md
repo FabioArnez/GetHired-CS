@@ -7,7 +7,7 @@ the parent of the item at index 4?
 
 - [ ] Children at indices 8 and 9, parent at index 2 :: Those are the formulas for a list that is numbered from 1: children at 2i and 2i + 1, parent at i // 2. A Python list starts at index 0, which shifts everything by one.
 - [x] Children at indices 9 and 10, parent at index 1 :: Right. The children of index i are at 2i + 1 and 2i + 2, and its parent is at (i - 1) // 2, rounded down.
-- [ ] Children at indices 5 and 6, parent at index 3 :: Those are its neighbours in the list. The list holds the tree level by level, so the children of an item lie about twice as far from the start as the item itself.
+- [ ] Children at indices 5 and 6, parent at index 3 :: Those are its neighbors in the list. The list holds the tree level by level, so the children of an item lie about twice as far from the start as the item itself.
 - [ ] Children at indices 9 and 10, parent at index 2 :: The children are right. For the parent, (4 - 1) / 2 is 1.5, and the division rounds down, not up.
 :::
 

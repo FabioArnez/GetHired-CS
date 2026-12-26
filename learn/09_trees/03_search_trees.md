@@ -358,7 +358,7 @@ interview the tree is handed to you as a `TreeNode`, and you are asked to use it
 
 ::: quiz
 The values 1, 2, 3, ..., 1000 are inserted in this order into an empty binary search tree, with a plain insert
-that never rearranges anything. How many nodes does a search for 1000 compare with afterwards?
+that never rearranges anything. How many nodes does a search for 1000 compare with afterward?
 
 - [ ] About 10, because log₂ 1000 is about 10 :: That would be the height of a bushy tree. Draw the tree for 1, 2, 3, 4: where does each new value go, and what shape appears?
 - [x] 1000, one for every value in the tree :: Right. Every new value is larger than all the earlier ones and becomes the right child of the last one. The tree is one path of 1000 nodes, and 1000 is at its end.
@@ -417,7 +417,7 @@ def smallest(root):                  # the tree is not empty
 
 ## A walk that remembers a candidate
 
-Often the value you ask about is not in the tree, and you want its nearest neighbour. *The floor of `x` is the
+Often the value you ask about is not in the tree, and you want its nearest neighbor. *The floor of `x` is the
 largest value in the tree that is not larger than `x`.* Walk down as in a search. A node whose value is at most
 `x` is a candidate. Anything better than it must lie between the two, so it is larger than the node and can only
 be in the right subtree. A node whose value is larger than `x` is no candidate, and neither is anything in its
@@ -438,7 +438,7 @@ def floor(root, x):
 
 The floor of 5 in the first tree of this lesson:
 
-| node | comparison | `best` afterwards | go |
+| node | comparison | `best` afterward | go |
 |---|---|---|---|
 | 8 | 8 > 5 | none | left |
 | 3 | 3 <= 5 | 3 | right |
@@ -541,7 +541,7 @@ sorted order each hang below the last one and form a single path of height n - 1
 rearrange links after an insert to keep the height near log₂ n whatever the order.
 :::
 
-## How to recognise it
+## How to recognize it
 
 The statement says "binary search tree" or "BST", or it tells you that smaller values are on the left. Then ask
 at every node: can one comparison rule out a whole subtree? If it can, follow one path, in O(height): a search,

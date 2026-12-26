@@ -14,7 +14,7 @@ pub fn ranks(nums: &[i32]) -> Vec<usize> {
 // Notes
 // -----
 // Complexity: O(n log n) for the sort, then n binary searches of O(log n) each: O(n log n) time, O(n) space.
-// * dedup only removes equal neighbours, so sort first.
+// * dedup only removes equal neighbors, so sort first.
 // * binary_search returns Ok(position), or Err(position where the value would go). Every x is in `distinct`, so unwrap
 //   cannot fail here.
 // * sort_unstable needs no extra memory and is usually faster than sort. Equal numbers cannot be told apart, so a

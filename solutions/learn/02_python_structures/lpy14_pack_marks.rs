@@ -33,7 +33,7 @@ pub fn unpack_marks(flat: &[i64]) -> Vec<(Vec<i64>, Vec<i64>)> {
 // >>> HIDE
 // Notes
 // -----
-// Complexity: O(n) time and space in both directions. `i` only moves forwards.
+// Complexity: O(n) time and space in both directions. `i` only moves forward.
 // * extend_from_slice appends a whole slice. extend does the same for any iterator.
 // * flat[a..b] is a view and to_vec copies it. flat = &flat[end..] would also be fine here: cutting off the front of a
 //   slice only moves its start, O(1). The same line on a Python list copies the rest, O(n) every time.

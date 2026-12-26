@@ -23,7 +23,7 @@ ListNode* remove_nth_from_end(ListNode* head, int n) {
 // -----
 // Complexity: O(L) time in one pass, O(1) space.
 // * Who frees the removed node? If the list owns its nodes: ListNode* gone = trail->next; trail->next = gone->next;
-//   delete gone. Read gone->next before the delete: afterwards it is undefined behaviour. Ask the interviewer.
+//   delete gone. Read gone->next before the delete: afterward it is undefined behavior. Ask the interviewer.
 // * The dummy is a local variable, so nothing has to be freed. Return dummy.next, not head: head may be the node that
 //   was removed.
 // * Without a dummy: ListNode** link = &head; move it along with link = &(*link)->next, then *link = (*link)->next.

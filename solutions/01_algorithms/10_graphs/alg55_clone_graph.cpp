@@ -35,5 +35,5 @@ GraphNode* clone_graph(GraphNode* node) {
 // * Do not write try_emplace(nb, new GraphNode(...)): the node would be created, and leaked, even if nb is known.
 // * Pointers can be keys of an unordered_map: they hash by address, that is by identity.
 // * Say who owns the new nodes. In production, a Graph object would hold vector<unique_ptr<GraphNode>>, and the
-//   neighbours would be plain pointers into it.
+//   neighbors would be plain pointers into it.
 // <<< HIDE

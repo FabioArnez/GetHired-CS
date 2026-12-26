@@ -1,6 +1,6 @@
 # Third-party notices
 
-GetHired-CS is released under the [MIT License](LICENSE). It contains or builds on the work below, whose licences stay in force.
+GetHired-CS is released under the [MIT License](LICENSE). It contains or builds on the work below, whose licenses stay in force.
 
 ## Tensor Puzzles
 
@@ -33,7 +33,7 @@ SOFTWARE.
 
 ## Libraries of the web page
 
-They are in `gymlib/web/vendor/`, each with its own licence file (all MIT):
+They are in `gymlib/web/vendor/`, each with its own license file (all MIT):
 
 - [CodeMirror 5](gymlib/web/vendor/codemirror/LICENSE), the editor
 - [marked](gymlib/web/vendor/marked/LICENSE.md), Markdown

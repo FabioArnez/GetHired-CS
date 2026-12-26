@@ -312,7 +312,7 @@ total and write to the same cell, so one result overwrites the other. `np.add.at
 each addition starts from what the last one has written, so nothing is lost.
 :::
 
-## How to recognise it
+## How to recognize it
 
 "Per", "by" and "for each" followed by a category: sales per shop, mean error by class, points for each cluster. The data
 holds one label per value, and the result has one cell per category. Ask three questions: how many groups are there, can
@@ -320,5 +320,5 @@ one be empty, and does the result go back to the values?
 
 If every group has the same number of values and they stand next to each other, you need none of this: a reshape and a
 sum along an axis do it. In the gym you meet labels as positions in "One-Hot, Cross-Entropy and Its Gradient" (np03),
-groups that can run empty in "k-Means with k-means++ Initialisation" (np09), and values that belong to several groups at
+groups that can run empty in "k-Means with k-means++ Initialization" (np09), and values that belong to several groups at
 once in "Gaussian Mixture Model with EM" (np20).

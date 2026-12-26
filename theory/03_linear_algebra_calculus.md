@@ -1,7 +1,7 @@
 # Linear Algebra and Calculus
 
-The mathematical toolkit behind every derivation in the other banks: spectral decompositions, least squares, matrix calculus, curvature, constrained optimisation and numerical stability.
-Practise writing shapes next to every expression; most errors in live derivations are shape errors.
+The mathematical toolkit behind every derivation in the other banks: spectral decompositions, least squares, matrix calculus, curvature, constrained optimization and numerical stability.
+Practice writing shapes next to every expression; most errors in live derivations are shape errors.
 
 ## Eigenvalues and the spectral view
 
@@ -9,8 +9,8 @@ Practise writing shapes next to every expression; most errors in live derivation
 
 <details><summary>Answer</summary>
 
-$A = V\Lambda V^{-1}$ exists iff $A$ has $n$ linearly independent eigenvectors (diagonalisable); the spectral theorem says every real symmetric matrix is orthogonally diagonalisable, $A = Q\Lambda Q^\top$ with real eigenvalues and orthonormal eigenvectors.
-- Non-diagonalisable example: the $2\times2$ Jordan block with ones on the diagonal and a one in the top-right corner (eigenvalue 1 twice, one eigenvector); such matrices have a Jordan form instead.
+$A = V\Lambda V^{-1}$ exists iff $A$ has $n$ linearly independent eigenvectors (diagonalizable); the spectral theorem says every real symmetric matrix is orthogonally diagonalizable, $A = Q\Lambda Q^\top$ with real eigenvalues and orthonormal eigenvectors.
+- Non-diagonalizable example: the $2\times2$ Jordan block with ones on the diagonal and a one in the top-right corner (eigenvalue 1 twice, one eigenvector); such matrices have a Jordan form instead.
 - Symmetric case consequences: $A^k = Q\Lambda^kQ^\top$, $f(A) = Qf(\Lambda)Q^\top$, and the quadratic form $x^\top Ax$ decouples into $\sum_i\lambda_i (q_i^\top x)^2$.
 - Covariances, Hessians, Gram matrices and graph Laplacians are symmetric, which is why this case dominates in ML.
 
@@ -36,25 +36,25 @@ The best rank-$k$ approximation of $A$, in both spectral and Frobenius norms, is
 Errors: $\Vert A - A_k\Vert_2 = \sigma_{k+1}$ and $\Vert A - A_k\Vert_F = \sqrt{\sum_{i>k}\sigma_i^2}$.
 Uses: PCA, low-rank compression of weight matrices, the motivation for LoRA (updates assumed low rank), denoising. The fraction $\sum_{i\le k}\sigma_i^2/\sum_i\sigma_i^2$ is the "energy" retained.
 
-*Practise: np10*
+*Practice: np10*
 
 </details>
 
-### Q4. How do you compute PCA with the SVD, and why must you centre the data? `[core]`
+### Q4. How do you compute PCA with the SVD, and why must you center the data? `[core]`
 
 <details><summary>Answer</summary>
 
-Centre $X$ ($n\times d$) column-wise, take $X = U\Sigma V^\top$; the principal directions are the columns of $V$, the scores are $U\Sigma$, and the variance along direction $i$ is $\sigma_i^2/(n-1)$.
+Center $X$ ($n\times d$) column-wise, take $X = U\Sigma V^\top$; the principal directions are the columns of $V$, the scores are $U\Sigma$, and the variance along direction $i$ is $\sigma_i^2/(n-1)$.
 - The covariance is $C = X^\top X/(n-1) = V\frac{\Sigma^2}{n-1}V^\top$, so SVD of the data avoids forming $C$ (which squares the condition number).
-- Without centring, the first component points towards the mean rather than along the direction of maximal variance.
-- PCA maximises retained variance, equivalently minimises squared reconstruction error (Eckart–Young).
+- Without centering, the first component points toward the mean rather than along the direction of maximal variance.
+- PCA maximizes retained variance, equivalently minimizes squared reconstruction error (Eckart–Young).
 - When $n \ll d$, the non-zero eigenvalues of $X^\top X$ ($d\times d$) and $XX^\top$ ($n\times n$) coincide, so work with the smaller one.
 
-*Practise: np10*
+*Practice: np10*
 
 </details>
 
-### Q5. Give equivalent characterisations of a positive semi-definite matrix. `[core]`
+### Q5. Give equivalent characterizations of a positive semi-definite matrix. `[core]`
 
 <details><summary>Answer</summary>
 
@@ -71,8 +71,8 @@ For symmetric $A$, the following are equivalent: $x^\top Ax \ge 0$ for all $x$; 
 
 $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ (for symmetric positive-definite $A$, $\lambda_{\max}/\lambda_{\min}$): the worst-case amplification of relative error when solving $Ax = b$.
 - Numerics: you can lose about $\log_{10}\kappa$ digits of precision; forming $X^\top X$ squares $\kappa$.
-- Optimisation: gradient descent on a quadratic with Hessian condition number $\kappa$ contracts by $\frac{\kappa-1}{\kappa+1}$ per step, so it needs $O(\kappa)$ iterations.
-- Remedies: feature standardisation, normalisation layers, preconditioning (Adam's diagonal scaling, Shampoo, K-FAC), ridge regularisation ($\kappa$ of $X^\top X + \lambda I$ is $(\sigma_{\max}^2+\lambda)/(\sigma_{\min}^2+\lambda)$).
+- Optimization: gradient descent on a quadratic with Hessian condition number $\kappa$ contracts by $\frac{\kappa-1}{\kappa+1}$ per step, so it needs $O(\kappa)$ iterations.
+- Remedies: feature standardization, normalization layers, preconditioning (Adam's diagonal scaling, Shampoo, K-FAC), ridge regularization ($\kappa$ of $X^\top X + \lambda I$ is $(\sigma_{\max}^2+\lambda)/(\sigma_{\min}^2+\lambda)$).
 
 </details>
 
@@ -83,17 +83,17 @@ $\kappa(A) = \sigma_{\max}/\sigma_{\min}$ (for symmetric positive-definite $A$, 
 $Q^\top Q = I$: columns are orthonormal, $Q^{-1} = Q^\top$, and $Q$ preserves inner products and norms.
 - $\det Q = \pm1$ (rotations have $+1$, reflections $-1$); eigenvalues lie on the unit circle; all singular values are 1, so $\kappa(Q) = 1$.
 - Products of orthogonal matrices are orthogonal.
-- ML uses: orthogonal initialisation for RNNs (preserves gradient norms), rotations in RoPE, Hadamard rotations to spread activation outliers before quantisation, whitening up to rotation.
+- ML uses: orthogonal initialization for RNNs (preserves gradient norms), rotations in RoPE, Hadamard rotations to spread activation outliers before quantization, whitening up to rotation.
 
 </details>
 
-### Q8. What is the Rayleigh quotient, and how does it characterise eigenvalues? `[deep]`
+### Q8. What is the Rayleigh quotient, and how does it characterize eigenvalues? `[deep]`
 
 <details><summary>Answer</summary>
 
 For symmetric $A$, $R(x) = \frac{x^\top Ax}{x^\top x}$ satisfies $\lambda_{\min}\le R(x)\le\lambda_{\max}$, with the extremes attained at the corresponding eigenvectors.
-Courant–Fischer generalises this: $\lambda_k = \max_{\dim S = k}\min_{x\in S, x\ne0}R(x)$.
-Uses: the first principal component maximises $u^\top Cu$ over unit $u$; sharpness is $\max_{\Vert v\Vert=1}v^\top Hv$; spectral clustering minimises a Rayleigh quotient of the graph Laplacian.
+Courant–Fischer generalizes this: $\lambda_k = \max_{\dim S = k}\min_{x\in S, x\ne0}R(x)$.
+Uses: the first principal component maximizes $u^\top Cu$ over unit $u$; sharpness is $\max_{\Vert v\Vert=1}v^\top Hv$; spectral clustering minimizes a Rayleigh quotient of the graph Laplacian.
 
 </details>
 
@@ -153,7 +153,7 @@ For a block matrix with blocks $A$ (top-left), $B$, $C$, $D$ and invertible $D$,
 
 $\lvert\det A\rvert$ is the factor by which $A$ scales volumes (the sign records orientation).
 For an invertible, differentiable $y = f(x)$: $p_Y(y) = p_X(f^{-1}(y)) \big\lvert\det J_{f^{-1}}(y)\big\rvert$, i.e. $\log p_Y(y) = \log p_X(x) - \log\lvert\det J_f(x)\rvert$.
-Normalising flows are built so that this log-determinant is cheap (triangular Jacobians in coupling layers). It is also why differential entropy changes under reparameterisation: $h(AX) = h(X) + \log\lvert\det A\rvert$.
+Normalizing flows are built so that this log-determinant is cheap (triangular Jacobians in coupling layers). It is also why differential entropy changes under reparameterization: $h(AX) = h(X) + \log\lvert\det A\rvert$.
 
 </details>
 
@@ -171,16 +171,16 @@ Vectors $v_1,\dots,v_k$ are linearly independent if $\sum_ic_iv_i = 0$ forces $c
 
 </details>
 
-### Q15. Evaluate the Gaussian integral, and use it to get the normalising constant and moments of a Gaussian. `[core]`
+### Q15. Evaluate the Gaussian integral, and use it to get the normalizing constant and moments of a Gaussian. `[core]`
 
 <details><summary>Answer</summary>
 
-*Reported: Google DeepMind research-engineer maths round, "compute a given integral" (candidate report on Glassdoor). The integral was not specified; Gaussian integrals, change of variables and integration by parts are the standard practice set.*
+*Reported: Google DeepMind research-engineer math round, "compute a given integral" (candidate report on Glassdoor). The integral was not specified; Gaussian integrals, change of variables and integration by parts are the standard practice set.*
 
 $I = \int_{-\infty}^{\infty}e^{-x^2/2}dx = \sqrt{2\pi}$.
 Square it and switch to polar coordinates, where $dx\,dy = r\,dr\,d\theta$ (the Jacobian determinant is $r$):
 $$I^2 = \int_0^{2\pi}\int_0^\infty e^{-r^2/2}r\,dr\,d\theta = 2\pi\Big[-e^{-r^2/2}\Big]_0^\infty = 2\pi.$$
-- Substituting $x = (y-\mu)/\sigma$ gives $\int e^{-(y-\mu)^2/(2\sigma^2)}dy = \sigma\sqrt{2\pi}$, the normaliser of $\mathcal N(\mu,\sigma^2)$; in $d$ dimensions it is $(2\pi)^{d/2}\lvert\Sigma\rvert^{1/2}$ (diagonalise $\Sigma$ and change variables).
+- Substituting $x = (y-\mu)/\sigma$ gives $\int e^{-(y-\mu)^2/(2\sigma^2)}dy = \sigma\sqrt{2\pi}$, the normalizer of $\mathcal N(\mu,\sigma^2)$; in $d$ dimensions it is $(2\pi)^{d/2}\lvert\Sigma\rvert^{1/2}$ (diagonalize $\Sigma$ and change variables).
 - Second moment by parts, with $u = x$ and $dv = xe^{-x^2/2}dx$: $\int x^2e^{-x^2/2}dx = \big[-xe^{-x^2/2}\big]+\int e^{-x^2/2}dx = \sqrt{2\pi}$, so $\mathbb E[X^2] = 1$ for $X\sim\mathcal N(0,1)$. Stein's identity $\mathbb E[Xf(X)] = \mathbb E[f'(X)]$ gives $\mathbb E[X^{2k}] = (2k-1)!!$.
 - $\mathbb E\lvert X\rvert = 2\int_0^\infty x\,\phi(x)\,dx = \sqrt{2/\pi}$.
 - Completing the square: $\int e^{-ax^2/2+bx}dx = \sqrt{2\pi/a}\,e^{b^2/(2a)}$ for $a>0$, which gives the moment-generating function $\mathbb E[e^{tX}] = e^{t^2/2}$ and underlies Gaussian conjugacy calculations.
@@ -194,11 +194,11 @@ Related staples: $\Gamma(1/2) = \sqrt\pi$, and Laplace's method for integrals of
 
 <details><summary>Answer</summary>
 
-Minimise $\Vert Xw - y\Vert^2$: the gradient $2X^\top(Xw - y) = 0$ gives the normal equations $X^\top Xw = X^\top y$, so $\hat w = (X^\top X)^{-1}X^\top y$ for full column rank.
+Minimize $\Vert Xw - y\Vert^2$: the gradient $2X^\top(Xw - y) = 0$ gives the normal equations $X^\top Xw = X^\top y$, so $\hat w = (X^\top X)^{-1}X^\top y$ for full column rank.
 Geometry: $X\hat w$ is the orthogonal projection of $y$ onto the column space of $X$; the residual $y - X\hat w$ is orthogonal to every column ($X^\top r = 0$).
 The objective is convex with Hessian $2X^\top X \succeq 0$, so any stationary point is a global minimum; it is unique iff $X$ has full column rank.
 
-*Practise: np07*
+*Practice: np07*
 
 </details>
 
@@ -208,7 +208,7 @@ The objective is convex with Hessian $2X^\top X \succeq 0$, so any stationary po
 
 $\hat w_\lambda = (X^\top X + \lambda I)^{-1}X^\top y$, which always exists for $\lambda > 0$.
 With $X = U\Sigma V^\top$: $\hat w_\lambda = V\operatorname{diag}\Big(\frac{\sigma_i}{\sigma_i^2+\lambda}\Big)U^\top y$, compared with $V\operatorname{diag}(1/\sigma_i)U^\top y$ for OLS.
-Directions with $\sigma_i^2 \gg \lambda$ are almost untouched; directions with $\sigma_i^2 \ll \lambda$ are shrunk towards zero instead of being amplified by $1/\sigma_i$. The effective degrees of freedom are $\sum_i\frac{\sigma_i^2}{\sigma_i^2+\lambda}$.
+Directions with $\sigma_i^2 \gg \lambda$ are almost untouched; directions with $\sigma_i^2 \ll \lambda$ are shrunk toward zero instead of being amplified by $1/\sigma_i$. The effective degrees of freedom are $\sum_i\frac{\sigma_i^2}{\sigma_i^2+\lambda}$.
 
 </details>
 
@@ -217,7 +217,7 @@ Directions with $\sigma_i^2 \gg \lambda$ are almost untouched; directions with $
 <details><summary>Answer</summary>
 
 $X^{+} = V\Sigma^{+}U^\top$, where $\Sigma^{+}$ inverts the non-zero singular values and leaves zeros.
-$X^{+}y$ is the minimum-norm least-squares solution: among all minimisers of $\Vert Xw - y\Vert$ it has the smallest $\Vert w\Vert$.
+$X^{+}y$ is the minimum-norm least-squares solution: among all minimizers of $\Vert Xw - y\Vert$ it has the smallest $\Vert w\Vert$.
 - Full column rank (tall): $X^{+} = (X^\top X)^{-1}X^\top$.
 - Full row rank (wide, under-determined): $X^{+} = X^\top(XX^\top)^{-1}$, which gives the exact interpolant of minimum norm.
 - Ridge with $\lambda\to0^+$ converges to $X^{+}y$, and gradient descent from zero on least squares converges to it too (relevant to double descent).
@@ -268,7 +268,7 @@ $\nabla_w\Vert Xw - y\Vert^2 = 2X^\top(Xw - y)$ and $\nabla_W\Vert XW - Y\Vert_F
 Shape check with $X$ of shape $n\times d$ and $W$ of shape $d\times k$: $X^\top$ is $d\times n$, the residual is $n\times k$, product $d\times k$, which matches $W$.
 Rule of thumb: the gradient of a scalar with respect to a matrix has the matrix's shape, and you can usually fix transposes by matching shapes.
 
-*Practise: np07*
+*Practice: np07*
 
 </details>
 
@@ -291,7 +291,7 @@ $\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij} - p_j)$, i.e. $J = \operato
 Derivation: $p_i = e^{z_i}/S$ with $S = \sum_k e^{z_k}$; the quotient rule gives $\delta_{ij}p_i - p_ip_j$.
 Properties: symmetric, PSD, and $J\mathbf 1 = 0$ (adding a constant to all logits changes nothing), so its rank is at most $K-1$. Backprop through softmax: $\bar z = J\bar p = p\odot(\bar p - (p^\top\bar p)\mathbf 1)$; combined with cross-entropy this collapses to $p - y$.
 
-*Practise: np02, np03*
+*Practice: np02, np03*
 
 </details>
 
@@ -304,13 +304,13 @@ Consequences: cross-entropy $\operatorname{LSE}(z) - z_y$ is convex in the logit
 
 </details>
 
-### Q26. What is the Jacobian of L2 normalisation $x \mapsto x/\Vert x\Vert$? `[deep]`
+### Q26. What is the Jacobian of L2 normalization $x \mapsto x/\Vert x\Vert$? `[deep]`
 
 <details><summary>Answer</summary>
 
 $J = \frac{1}{\Vert x\Vert}\big(I - \hat x\hat x^\top\big)$ with $\hat x = x/\Vert x\Vert$.
 The gradient is projected onto the tangent space of the sphere (radial components are removed) and scaled by $1/\Vert x\Vert$, so embeddings with small norms receive large gradients.
-Relevance: cosine-similarity losses (CLIP, InfoNCE with normalised embeddings); the effective learning rate on the sphere decreases as the raw norm grows, which interacts with weight decay.
+Relevance: cosine-similarity losses (CLIP, InfoNCE with normalized embeddings); the effective learning rate on the sphere decreases as the raw norm grows, which interacts with weight decay.
 
 </details>
 
@@ -323,7 +323,7 @@ For a composition $L = f_K\circ\dots\circ f_1(x)$ with scalar $L$, the gradient 
 - Price: memory, since forward activations must be stored (or recomputed) for the backward pass.
 - Forward mode wins when outputs outnumber inputs (e.g. Jacobians of small input spaces).
 
-*Practise: np12*
+*Practice: np12*
 
 </details>
 
@@ -335,11 +335,11 @@ With $X$: $N\times d_{\text{in}}$, $W$: $d_{\text{in}}\times d_{\text{out}}$ and
 $\partial L/\partial W = X^\top G$, $\partial L/\partial X = GW^\top$, $\partial L/\partial b = \sum_{n}G_{n,:}$.
 Every formula is forced by shape matching. For ReLU, multiply $G$ elementwise by $\mathbb 1[\text{pre-activation} > 0]$. Check with a finite-difference gradient test in float64.
 
-*Practise: np12*
+*Practice: np12*
 
 </details>
 
-### Q29. Write the backward pass of batch normalisation. `[deep]`
+### Q29. Write the backward pass of batch normalization. `[deep]`
 
 <details><summary>Answer</summary>
 
@@ -350,7 +350,7 @@ $$\frac{\partial L}{\partial x_i} = \frac{\gamma}{N\sigma}\Big(N g_i - \sum_j g_
 and $\partial L/\partial\gamma = \sum_ig_i\hat x_i$, $\partial L/\partial\beta = \sum_ig_i$.
 Interpretation: the input gradient is the upstream gradient with its mean and its component along $\hat x$ removed, because shifting or scaling the whole batch does not change $\hat x$. In SyncBN both sums must be all-reduced across devices.
 
-*Practise: np14, ds06*
+*Practice: np14, ds06*
 
 </details>
 
@@ -387,16 +387,16 @@ Compare the analytic gradient with a central finite difference on random coordin
 - Use float64 and $h$ around $10^{-5}$–$10^{-6}$: larger $h$ increases truncation error, smaller $h$ increases round-off, which scales like $\varepsilon_{\text{machine}}\lvert f\rvert/h$.
 - Report a relative error $\lvert g_a-g_n\rvert/\max(\lvert g_a\rvert,\lvert g_n\rvert,\text{tiny})$: around $10^{-7}$ or below is good in float64, around $10^{-4}$ is suspicious, larger means a bug.
 - For many parameters, check directions: compare $\frac{f(\theta+hv)-f(\theta-hv)}{2h}$ with $\nabla f\cdot v$ for random $v$.
-- Pitfalls: kinks (ReLU at 0, max, abs) give spurious mismatches when the perturbation crosses them; fix all randomness (dropout, sampling); BatchNorm in training mode couples the examples in a batch; test a small network, with and without regularisation.
+- Pitfalls: kinks (ReLU at 0, max, abs) give spurious mismatches when the perturbation crosses them; fix all randomness (dropout, sampling); BatchNorm in training mode couples the examples in a batch; test a small network, with and without regularization.
 - `torch.autograd.gradcheck` automates this in double precision.
 
-*Practise: np13, np12*
+*Practice: np13, np12*
 
 </details>
 
-## Curvature, convexity and optimisation
+## Curvature, convexity and optimization
 
-### Q33. How does the Hessian characterise convexity and stationary points? `[core]`
+### Q33. How does the Hessian characterize convexity and stationary points? `[core]`
 
 <details><summary>Answer</summary>
 
@@ -427,13 +427,13 @@ $w \leftarrow w - H^{-1}g$: jump to the minimum of the local quadratic model.
 
 </details>
 
-### Q36. Are saddle points or local minima the main obstacle in high-dimensional non-convex optimisation? `[deep]`
+### Q36. Are saddle points or local minima the main obstacle in high-dimensional non-convex optimization? `[deep]`
 
 <details><summary>Answer</summary>
 
 Saddle points (and flat regions) are far more common than poor local minima in high dimensions.
 Heuristic: at a random critical point each Hessian eigenvalue's sign is roughly a coin flip, so having all $p$ positive is exponentially unlikely unless the loss is low; empirical and random-matrix analyses support that critical points with high loss are mostly saddles.
-Gradient noise and perturbations let GD escape strict saddles, though it can slow down near them. In practice, plateaus, ill-conditioning and poor initialisation matter more than bad local minima.
+Gradient noise and perturbations let GD escape strict saddles, though it can slow down near them. In practice, plateaus, ill-conditioning and poor initialization matter more than bad local minima.
 
 </details>
 
@@ -446,9 +446,9 @@ Other symmetries: ReLU rescaling ($w_{\text{in}}\to cw_{\text{in}}$, $w_{\text{o
 
 </details>
 
-## Constrained optimisation
+## Constrained optimization
 
-### Q38. How do Lagrange multipliers work? Use them to maximise $x^\top Ax$ on the unit sphere. `[core]`
+### Q38. How do Lagrange multipliers work? Use them to maximize $x^\top Ax$ on the unit sphere. `[core]`
 
 <details><summary>Answer</summary>
 
@@ -477,7 +477,7 @@ KKT is necessary under constraint qualifications and sufficient for convex probl
 <details><summary>Answer</summary>
 
 It is the Gibbs (Boltzmann) distribution $p_i\propto e^{-\beta E_i}$, i.e. a softmax of negative energies.
-Maximise $-\sum_ip_i\log p_i$ subject to $\sum_ip_iE_i = \bar E$ and $\sum_ip_i = 1$. Stationarity of the Lagrangian gives $-\log p_i - 1 - \beta E_i - \nu = 0$, so $p_i = e^{-\beta E_i}/Z$; $\beta$ is chosen to match $\bar E$ and plays the role of an inverse temperature.
+Maximize $-\sum_ip_i\log p_i$ subject to $\sum_ip_iE_i = \bar E$ and $\sum_ip_i = 1$. Stationarity of the Lagrangian gives $-\log p_i - 1 - \beta E_i - \nu = 0$, so $p_i = e^{-\beta E_i}/Z$; $\beta$ is chosen to match $\bar E$ and plays the role of an inverse temperature.
 With constraints on the mean and variance of a continuous variable, the same argument yields a Gaussian. This is the link between energy-based models, softmax temperature, and MPPI's exponential weighting.
 
 </details>
@@ -489,7 +489,7 @@ With constraints on the mean and variance of a continuous variable, the same arg
 <details><summary>Answer</summary>
 
 Repeat $v\leftarrow Av/\Vert Av\Vert$; if $\lvert\lambda_1\rvert > \lvert\lambda_2\rvert$ and $v_0$ has a component along $u_1$, $v$ converges to $u_1$ with error shrinking like $\lvert\lambda_2/\lambda_1\rvert^k$; $v^\top Av$ estimates $\lambda_1$.
-Uses: spectral normalisation (one power step per training step on $W^\top W$ to estimate $\sigma_{\max}(W)$), top Hessian eigenvalue via Hessian–vector products, PageRank. Deflation or subspace (block) iteration gives further eigenvectors; Lanczos converges faster.
+Uses: spectral normalization (one power step per training step on $W^\top W$ to estimate $\sigma_{\max}(W)$), top Hessian eigenvalue via Hessian–vector products, PageRank. Deflation or subspace (block) iteration gives further eigenvectors; Lanczos converges faster.
 
 </details>
 
@@ -501,7 +501,7 @@ Subtract the maximum: $\operatorname{softmax}(z) = \operatorname{softmax}(z - \m
 Without it, $e^{z}$ overflows for large logits (fp16 overflows above about $e^{11}$ since its maximum is 65,504) and underflows for very negative ones, producing NaN or $\log 0$.
 Compute log-probabilities as $z - \operatorname{LSE}(z)$ directly; never take the log of a computed softmax. Fully masked attention rows (all $-\infty$) need special handling, since $\max$ is then $-\infty$.
 
-*Practise: np02*
+*Practice: np02*
 
 </details>
 
@@ -516,7 +516,7 @@ Work with logits and branch on the sign.
 - Use `log1p` and `expm1` for arguments near zero to avoid cancellation.
 This is why frameworks provide a fused "with logits" loss.
 
-*Practise: np03, pt12*
+*Practice: np03, pt12*
 
 </details>
 
@@ -536,8 +536,8 @@ Pitfalls: catastrophic cancellation when subtracting nearly equal numbers (e.g. 
 
 <details><summary>Answer</summary>
 
-To solve $Ax = b$, factorise (LU, or Cholesky for SPD) and use triangular solves; it is cheaper and more accurate than forming $A^{-1}$ and multiplying.
-Explicit inversion costs more, amplifies rounding error, and destroys structure (sparsity, bandedness). Use `solve`, `cho_solve`, `lstsq`; compute $\log\det$ from the factorisation, not from $\det$ (which overflows or underflows).
+To solve $Ax = b$, factorize (LU, or Cholesky for SPD) and use triangular solves; it is cheaper and more accurate than forming $A^{-1}$ and multiplying.
+Explicit inversion costs more, amplifies rounding error, and destroys structure (sparsity, bandedness). Use `solve`, `cho_solve`, `lstsq`; compute $\log\det$ from the factorization, not from $\det$ (which overflows or underflows).
 
 </details>
 
@@ -548,7 +548,7 @@ Explicit inversion costs more, amplifies rounding error, and destroys structure 
 Every symmetric positive-definite $A$ factors as $A = LL^\top$ with lower-triangular $L$ with positive diagonal; it costs about $n^3/3$ flops (half of LU) and is numerically stable without pivoting.
 Uses: sampling $\mathcal N(\mu,\Sigma)$ as $\mu + Lz$; $\log\det A = 2\sum_i\log L_{ii}$; solving SPD systems (GPs, Kalman filters, Newton steps). If it fails, the matrix is not numerically positive definite; add jitter $\epsilon I$.
 
-*Practise: np19*
+*Practice: np19*
 
 </details>
 
@@ -557,7 +557,7 @@ Uses: sampling $\mathcal N(\mu,\Sigma)$ as $\mu + Lz$; $\log\det A = 2\sum_i\log
 <details><summary>Answer</summary>
 
 $\Vert A\Vert_2 = \sigma_1$, $\Vert A\Vert_F = \sqrt{\sum_i\sigma_i^2}$, $\Vert A\Vert_{\ast} = \sum_i\sigma_i$, with $\Vert A\Vert_2\le\Vert A\Vert_F\le\sqrt{r}\Vert A\Vert_2$ for rank $r$.
-For $f = W_L\circ\phi\circ\dots\circ\phi\circ W_1$ with 1-Lipschitz activations (ReLU, tanh), $\operatorname{Lip}(f)\le\prod_l\Vert W_l\Vert_2$. The bound is usually very loose, but controlling it (spectral normalisation, Parseval networks) gives robustness certificates and distance-awareness for uncertainty (SNGP-style methods). The nuclear norm is the convex surrogate for rank.
+For $f = W_L\circ\phi\circ\dots\circ\phi\circ W_1$ with 1-Lipschitz activations (ReLU, tanh), $\operatorname{Lip}(f)\le\prod_l\Vert W_l\Vert_2$. The bound is usually very loose, but controlling it (spectral normalization, Parseval networks) gives robustness certificates and distance-awareness for uncertainty (SNGP-style methods). The nuclear norm is the convex surrogate for rank.
 
 </details>
 
@@ -579,10 +579,10 @@ Implications: random projections are cheap sketches (random features, sliced sta
 
 Leading-order costs for dense matrices:
 - Dot product $O(n)$; matrix–vector $O(n^2)$; an $(n\times k)$ by $(k\times m)$ product $O(nkm)$ ($2nkm$ flops), so $O(n^3)$ for square matrices. Strassen-type algorithms are asymptotically faster (about $n^{2.81}$) but rarely used in ML.
-- Factorisations of an $n\times n$ matrix: LU about $\frac23n^3$ flops, Cholesky about $\frac13n^3$, Householder QR about $\frac43n^3$; each later triangular solve costs $O(n^2)$.
+- Factorizations of an $n\times n$ matrix: LU about $\frac23n^3$ flops, Cholesky about $\frac13n^3$, Householder QR about $\frac43n^3$; each later triangular solve costs $O(n^2)$.
 - Explicit inverse about $2n^3$ flops; determinant and log-determinant via LU or Cholesky, $O(n^3)$.
 - Symmetric eigendecomposition and SVD: $O(n^3)$ with larger constants; the thin SVD of an $m\times n$ matrix ($m\ge n$) costs $O(mn^2)$.
-- Top-$k$ spectrum: power or Lanczos iterations, or randomised SVD, about $O(mnk)$ per pass for a few passes; they only need matrix–vector products, so sparse or implicit matrices (Hessians via Hessian–vector products) work.
+- Top-$k$ spectrum: power or Lanczos iterations, or randomized SVD, about $O(mnk)$ per pass for a few passes; they only need matrix–vector products, so sparse or implicit matrices (Hessians via Hessian–vector products) work.
 - Structure helps: triangular $O(n^2)$, banded with bandwidth $b$ $O(nb^2)$, diagonal $O(n)$; conjugate gradients on an SPD system costs $O(\text{nnz})$ per iteration for about $\sqrt\kappa\log(1/\epsilon)$ iterations.
 ML examples: attention scores $QK^\top$ cost $O(n^2d)$; exact GP regression needs one $O(n^3)$ Cholesky of the kernel matrix; PCA of $N\times d$ data costs $O(Nd^2)$ via the covariance or a thin SVD.
 
@@ -594,11 +594,11 @@ ML examples: attention scores $QK^\top$ cost $O(n^2d)$; exact GP regression need
 
 *Reported: Skild AI loop, "in-place matrix inversion; complexity" (candidate report on Glassdoor). It is also the follow-up to "how do you invert a matrix efficiently?" at Google DeepMind.*
 
-Gaussian elimination factorises $PA = LU$ ($P$ a permutation, $L$ unit lower triangular, $U$ upper triangular) by eliminating the entries below each pivot; partial pivoting first swaps in the row with the largest absolute entry in the current column.
+Gaussian elimination factorizes $PA = LU$ ($P$ a permutation, $L$ unit lower triangular, $U$ upper triangular) by eliminating the entries below each pivot; partial pivoting first swaps in the row with the largest absolute entry in the current column.
 - Why pivot: a zero pivot stops the algorithm, and a tiny one creates huge multipliers that amplify rounding error. With partial pivoting every multiplier satisfies $\lvert l_{ij}\rvert\le1$; the element growth can be exponential in the worst case, but that is rare in practice, and the method is backward stable for practical purposes.
-- Cost: about $\frac23n^3$ flops for the factorisation, then two $O(n^2)$ triangular solves per right-hand side.
+- Cost: about $\frac23n^3$ flops for the factorization, then two $O(n^2)$ triangular solves per right-hand side.
 - Gauss–Jordan in place: for each column $k$, pivot (swap rows and record the swap), scale the pivot row by $1/a_{kk}$, and eliminate column $k$ from every other row, storing the columns of the evolving inverse in the slots freed by the eliminated columns. It needs only $O(n)$ extra memory for the permutation record and about $2n^3$ flops. At the end, undo the recorded row swaps as column swaps in reverse order, because the loop has computed $(PA)^{-1} = A^{-1}P^{-1}$.
-- Do you need the inverse at all? Rarely: for $A^{-1}b$ or $A^{-1}B$, factorise once and solve. For symmetric positive-definite matrices use Cholesky (no pivoting, half the cost).
+- Do you need the inverse at all? Rarely: for $A^{-1}b$ or $A^{-1}B$, factorize once and solve. For symmetric positive-definite matrices use Cholesky (no pivoting, half the cost).
 - A pivot that is zero, or tiny relative to the matrix norm, means $A$ is singular to working precision.
 
 </details>

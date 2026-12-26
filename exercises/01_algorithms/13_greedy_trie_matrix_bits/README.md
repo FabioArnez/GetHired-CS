@@ -17,7 +17,7 @@ defend with a short argument.
 A greedy algorithm makes the locally best choice and never reconsiders it. It is fast and short,
 and **often wrong**, so the interview is about the justification.
 
-**Recognise it**: a one-pass scan where one number summarises everything seen so far, or a
+**Recognize it**: a one-pass scan where one number summarizes everything seen so far, or a
 choice where taking the "biggest / earliest / furthest" option provably never hurts.
 
 **Justify it** with one of:
@@ -40,7 +40,7 @@ variable, and it reads as the greedy rule "drop a negative running prefix".
 Template: the running-summary scan.
 
 ```python
-best = cur = nums[0]                  # initialise from the data, not from 0, when values can be negative
+best = cur = nums[0]                  # initialize from the data, not from 0, when values can be negative
 for x in nums[1:]:
     cur = max(x, cur + x)             # update the summary of "everything up to here"
     best = max(best, cur)             # and the answer
@@ -51,7 +51,7 @@ element, the left-to-right ocean view variant in alg83's notes). Group 04 covers
 
 ## Trie (prefix tree)
 
-**Recognise it**: many strings, and questions about **prefixes** (autocomplete, "does any word start
+**Recognize it**: many strings, and questions about **prefixes** (autocomplete, "does any word start
 with ...", longest match, many words searched on one grid).
 
 Each node represents a prefix. It holds its children (one per next character) and a flag saying
@@ -78,19 +78,19 @@ Every operation is O(L) for a string of length L, independent of how many words 
 Compact variant for interviews: nested dicts with a sentinel key, `node = node.setdefault(ch, {})`
 and `node["$"] = True` at the end of a word.
 
-Where tries show up in ML work: longest-match subword tokenisers, and constrained decoding (only the
+Where tries show up in ML work: longest-match subword tokenizers, and constrained decoding (only the
 children of the current trie node are allowed next tokens; mask the other logits).
 
 ## Matrix manipulation
 
-**Recognise it**: rotate, transpose, traverse in spiral or diagonal order, set rows or columns in
+**Recognize it**: rotate, transpose, traverse in spiral or diagonal order, set rows or columns in
 place. There is no clever algorithm; the skill is index bookkeeping without off-by-one errors.
 
 * **Derive the mapping first.** Rotating an n x n matrix clockwise sends (r, c) to (c, n - 1 - r).
   Write it down, check one corner, then decompose it into easy in-place steps (transpose, then
   reverse each row).
 * **Shrinking boundaries** for layer-by-layer traversal: `top, bottom, left, right`, inclusive; move
-  a boundary inwards after each side; guard the return passes when a single row or column remains
+  a boundary inward after each side; guard the return passes when a single row or column remains
   (alg80).
 * **Direction vectors** for walking: `DIRS = [(0, 1), (1, 0), (0, -1), (-1, 0)]`; turn with
   `d = (d + 1) % 4`.
@@ -103,7 +103,7 @@ not an error).
 
 ## Bit manipulation
 
-**Recognise it**: "every element appears twice except one", powers of two, subsets of a small set,
+**Recognize it**: "every element appears twice except one", powers of two, subsets of a small set,
 counting set bits, "O(1) extra space" on integer data.
 
 | Expression | Meaning |

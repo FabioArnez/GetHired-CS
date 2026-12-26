@@ -102,7 +102,7 @@ public:
 // * find changes the list (path compression), so it cannot be const, and neither can connected and size_of. Some
 //   people declare the list `mutable` to keep them const. Then two threads that only ask questions still write to it.
 // * exchange(up[x], root) writes root into the cell and returns the old value, so the way up is not lost.
-// * up[-1] raises nothing here, and does not read the last cell either: it is undefined behaviour. The test at the
+// * up[-1] raises nothing here, and does not read the last cell either: it is undefined behavior. The test at the
 //   top of find protects all the other methods.
 // * An unordered_map from root to list gives no order of the groups. The table `place` keeps them in the order in
 //   which they were met.

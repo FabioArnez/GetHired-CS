@@ -67,7 +67,7 @@ def last_real(h: torch.Tensor, mask: torch.Tensor, empty: torch.Tensor) -> torch
 # -----
 # Complexity: O(batch * time) to find the positions, O(batch * dim) to pick the vectors.
 # The twist: a row without real positions. Its "last position" is -1, and h[i, -1] is a legal index: it picks the last
-#   column, which is padding. No error appears, so the empty rows have to be replaced afterwards.
+#   column, which is padding. No error appears, so the empty rows have to be replaced afterward.
 # With padding on the right and no empty rows, mask.sum(dim=1) - 1 is the same position. With padding on the left it is
 #   wrong, and there h[:, -1] is right. Going by the mask works for both.
 # gather does the pick too: the index must have shape (batch, 1, dim), last[:, None, None].expand(-1, 1, dim), and it

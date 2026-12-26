@@ -143,7 +143,7 @@ def test_standardize_uses_buffers():
     mod = m.Standardize(torch.zeros(3), torch.ones(3))
     assert sorted(mod.state_dict()) == ["mean", "std"], "mean and std must be buffers (saved in state_dict)"
     assert sorted(n for n, _ in mod.named_buffers()) == ["mean", "std"]
-    assert list(mod.parameters()) == [], "buffers are not parameters (the optimiser must not see them)"
+    assert list(mod.parameters()) == [], "buffers are not parameters (the optimizer must not see them)"
 
     mod = mod.double()
     assert mod.mean.dtype == torch.float64 and mod.std.dtype == torch.float64, ".double() must cast the buffers"

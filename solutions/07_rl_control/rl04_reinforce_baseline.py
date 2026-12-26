@@ -2,7 +2,7 @@
 
 Skills: score-function surrogate loss, stop-gradient, variance reduction       Similar: Williams 1992; A2C, PPO
 Why it matters: "write the policy-gradient loss" is the standard RL coding question. The two things
-it tests are the sign (we MINIMISE a loss, so it is minus the objective) and the stop-gradient on
+it tests are the sign (we MINIMIZE a loss, so it is minus the objective) and the stop-gradient on
 the baseline; forgetting the latter makes the policy loss train the critic in the wrong direction.
 
 Problem
@@ -18,7 +18,7 @@ Problem
    Learn a softmax policy for the given `ContextualBandit`: one row of logits per context (a
    learnable (C, A) tensor, zeros at the start) and a learnable per-context baseline b (C,).
    Each step: draw `contexts = bandit.sample_contexts(batch_size)`, sample arms from
-   Categorical(logits=logits[contexts]), get `rewards = bandit.pull(contexts, arms)`, and minimise
+   Categorical(logits=logits[contexts]), get `rewards = bandit.pull(contexts, arms)`, and minimize
        reinforce_loss(log pi(arm | context), rewards, b[contexts]) + mean((b[contexts] - rewards)^2)
    with Adam(lr) over both tensors. Call torch.manual_seed(seed) first. Return the detached logits.
 
@@ -37,7 +37,7 @@ Shapes
 
 Aim for
 -------
-A loss whose gradient is the REINFORCE estimator: grad = -mean(adv * grad log pi). Vectorised over
+A loss whose gradient is the REINFORCE estimator: grad = -mean(adv * grad log pi). Vectorized over
 the batch; no Python loop inside a step.
 """
 
@@ -88,7 +88,7 @@ def reinforce_loss(
         adv = adv - baseline.detach()  # stop-gradient: the baseline is a constant for the policy loss
     if normalize:
         adv = (adv - adv.mean()) / (adv.std() + 1e-8)
-    return -(adv * log_probs).mean()  # minus: optimisers minimise, we want to ascend J
+    return -(adv * log_probs).mean()  # minus: optimizers minimize, we want to ascend J
     # <<< SOLUTION
 
 
@@ -125,11 +125,11 @@ def train_bandit(
 #   b(s) ~ V(s) is close to the variance-optimal choice. An ACTION-dependent baseline would bias it.
 # * Why detach: without it, d(loss)/d(b) = +mean(log_probs) pushes b to wherever makes the policy
 #   loss smaller, which has nothing to do with predicting returns. The critic has its own MSE loss.
-# * Advantage normalisation (per batch) rescales the step size and centres adv; it is standard in
+# * Advantage normalization (per batch) rescales the step size and centers adv; it is standard in
 #   PPO implementations, slightly biased, and it cannot be used with batch size 1 (std undefined).
 # * Pitfalls: sign error (the policy gets worse); summing over time without discounting correctly
 #   (use reward-to-go, rl01); log_probs from a different distribution than the sampled actions;
-#   calling .sample() and expecting gradients (use log_prob; rsample is for reparameterisable,
+#   calling .sample() and expecting gradients (use log_prob; rsample is for reparameterizable,
 #   continuous actions, see rl07).
 # * Follow-ups: "Variance is still high, what next?" -> learned critic + GAE (rl01), PPO's clipped
 #   ratio for multiple epochs per batch (rl05), entropy bonus to avoid premature collapse.

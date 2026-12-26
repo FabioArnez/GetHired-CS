@@ -3,14 +3,14 @@
 Skills: trapezoid quadrature in log space, 0 log 0 = 0, Monte Carlo with an error bar    Similar: torch.distributions.kl_divergence
 Why it matters: KL sits under maximum likelihood, VAEs and variational inference, the KL penalty of
 RLHF/GRPO, and many uncertainty and OoD scores, so "code it, then interpret it" makes a natural
-maths-flavoured coding question: one candidate report on interviewing.io lists "implement KL
+math-flavored coding question: one candidate report on interviewing.io lists "implement KL
 divergence for continuous distributions" among OpenAI's coding questions. What is being checked is
 numerics (log space, zero-density regions, infinite KL) and whether you know what each direction does.
 
 Problem
 -------
 KL(p || q) = integral p(x) (log p(x) - log q(x)) dx for 1-D densities p and q. Each density is given
-as a vectorised log-density function, x (N,) -> (N,), which returns -inf where the density is 0.
+as a vectorized log-density function, x (N,) -> (N,), which returns -inf where the density is 0.
 
   * gaussian_kl(mu0, s0, mu1, s1) -> float
         Closed form of KL(N(mu0, s0^2) || N(mu1, s1^2)). s0 and s1 are standard deviations (> 0):
@@ -24,7 +24,7 @@ as a vectorised log-density function, x (N,) -> (N,), which returns -inf where t
             yet log q(x) = -1250 is a perfectly good number.
           - f(x) = 0 wherever p(x) == 0 (the convention 0 log 0 = 0), even where q(x) is 0 too.
           - If some grid point has p(x) > 0 and log_q(x) = -inf, the KL is infinite: return np.inf.
-        The result is the integral over [lo, hi] only, and p is not renormalised. If q has lighter
+        The result is the integral over [lo, hi] only, and p is not renormalized. If q has lighter
         tails than p (p Cauchy, q Gaussian) the true KL is +inf, yet every finite window gives a
         finite number. The function does not try to detect this; the tell is that its value keeps
         growing as [lo, hi] widens instead of converging.
@@ -54,7 +54,7 @@ Examples
 
 Aim for
 -------
-Vectorised, O(n) density evaluations, no Python loops. Say out loud which direction of KL you are
+Vectorized, O(n) density evaluations, no Python loops. Say out loud which direction of KL you are
 computing, why you stay in log space, and how large the error of each estimator is.
 """
 

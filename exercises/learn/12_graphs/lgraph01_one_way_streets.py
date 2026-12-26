@@ -36,8 +36,8 @@ def one_way_reach(n: int, streets: list[tuple[int, int]], start: int) -> list[in
     stack = [start]
     while stack:  # 4. repeat until nothing waits
         node = stack.pop()  # 2. take a node
-        for nb in adj[node]:  # 3. look at each neighbour:
-            # a neighbour that has not been seen is marked and put on the stack
+        for nb in adj[node]:  # 3. look at each neighbor:
+            # a neighbor that has not been seen is marked and put on the stack
             # TODO: your code here
             raise NotImplementedError
     return sorted(seen)

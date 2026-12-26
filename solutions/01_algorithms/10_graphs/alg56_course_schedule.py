@@ -1,13 +1,13 @@
 """alg56 · Course Schedule: Cycles and Topological Order  (medium · 30 min)
 
-Pattern: topological sort (Kahn's BFS on in-degrees; DFS three-colour)   Similar: LeetCode 207, 210
+Pattern: topological sort (Kahn's BFS on in-degrees; DFS three-color)   Similar: LeetCode 207, 210
 Why it matters: dependency resolution is everywhere: build systems, package managers,
 task schedulers, the order in which autograd visits a computation graph. Interviewers want
 a correct cycle check and a valid order, and the two classic algorithms behind them.
 
 Problem
 -------
-There are `num_courses` courses labelled 0 .. num_courses - 1. Each pair [a, b] in
+There are `num_courses` courses labeled 0 .. num_courses - 1. Each pair [a, b] in
 `prerequisites` means "course b must be taken before course a" (an edge b -> a). Pairs may
 repeat; [a, a] (a course that requires itself) makes the schedule impossible.
 
@@ -49,7 +49,7 @@ HINTS = [
     "that reach 0. If some course is never taken, there is a cycle.",
     "find_order: build graph[b].append(a) and indegree[a] += 1; queue = courses with indegree 0; "
     "pop, append to order, relax successors. Return order if len(order) == num_courses else []. "
-    "can_finish: the same, or a DFS with three colours (unvisited / on the current path / done): "
+    "can_finish: the same, or a DFS with three colors (unvisited / on the current path / done): "
     "reaching an 'on the path' node means a cycle.",
 ]
 # <<< HIDE
@@ -57,7 +57,7 @@ HINTS = [
 
 def can_finish(num_courses: int, prerequisites: list[list[int]]) -> bool:
     # >>> SOLUTION
-    # DFS with three colours. (Kahn's algorithm, as in find_order, works just as well.)
+    # DFS with three colors. (Kahn's algorithm, as in find_order, works just as well.)
     graph: list[list[int]] = [[] for _ in range(num_courses)]
     for a, b in prerequisites:
         graph[b].append(a)  # b must come before a
@@ -110,12 +110,12 @@ def find_order(num_courses: int, prerequisites: list[list[int]]) -> list[int]:
 # Two algorithms, both worth knowing:
 #   * Kahn (BFS on in-degrees): iterative, gives the order directly, detects a cycle by counting
 #     the courses taken. Using a heap instead of a deque gives the lexicographically smallest order.
-#   * DFS three-colour: a node is UNSEEN, ON_PATH (on the recursion stack) or DONE. An edge to an
+#   * DFS three-color: a node is UNSEEN, ON_PATH (on the recursion stack) or DONE. An edge to an
 #     ON_PATH node is a back edge, i.e. a cycle. The reverse of the DFS POST-order (append u when
 #     it becomes DONE, reverse at the end) is a topological order.
 #
 # Pitfalls:
-#   * Two colours only (visited / not visited): a diamond 0->1, 0->2, 1->3, 2->3 reaches 3 twice
+#   * Two colors only (visited / not visited): a diamond 0->1, 0->2, 1->3, 2->3 reaches 3 twice
 #     and is wrongly reported as a cycle. You need to distinguish "on the current path" from
 #     "finished".
 #   * Edge direction: [a, b] means b BEFORE a (edge b -> a). Reversing it gives a reversed order,

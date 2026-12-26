@@ -276,7 +276,7 @@ def test_level3_independent_branches_still_run():
 
 
 def test_level3_failure_while_a_sibling_is_still_running():
-    # slow is still running when `bad` fails: its own dependents must still run afterwards.
+    # slow is still running when `bad` fails: its own dependents must still run afterward.
     gate = threading.Event()
 
     def slow():

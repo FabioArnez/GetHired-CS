@@ -3,7 +3,7 @@
 A stack answers one question in O(1): **what is the most recent thing that is still open / still
 waiting?** In Python a plain `list` is the stack: `append` pushes, `pop()` pops, `[-1]` peeks.
 
-## Recognise it
+## Recognize it
 
 - **Nesting and matching**: brackets, tags, "the closer must match the latest unmatched opener"
   (alg19, alg23). Push openers, pop on closers.

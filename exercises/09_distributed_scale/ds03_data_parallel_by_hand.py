@@ -7,7 +7,7 @@ when you go from 1 to 64 GPUs, and why the loss printed by rank 0 is not the tra
 
 Problem
 -------
-Each function is called on every rank of an initialised process group (torch.distributed as `dist`). Every
+Each function is called on every rank of an initialized process group (torch.distributed as `dist`). Every
 rank builds the same architecture and holds its own shard of the batch.
 
 1. `broadcast_parameters(model)`: overwrite every parameter AND buffer of `model`, in place, with rank 0's

@@ -24,7 +24,7 @@ broadcasts straight back against `x` (`x - x.mean(1, keepdims=True)`).
 |---|---|
 | `assert x.shape == (N, D), x.shape` at function boundaries | a wrong shape fails where it happens, not three lines later |
 | keep vectors as `(N,)`, and make columns explicit with `[:, None]` | mixing `(N,)` and `(N, 1)` is the silent `(N, N)` broadcast |
-| reduce with `keepdims=True` when the result is used against the input | no `[:, None]` needed afterwards |
+| reduce with `keepdims=True` when the result is used against the input | no `[:, None]` needed afterward |
 | name axes in comments, `# (B, T, D)`, and in einsum strings | readers (and interviewers) can check every line |
 
 ## Create
@@ -127,9 +127,9 @@ moves solve the Tensor Puzzles (see the PyTorch sheet).
 | position inside its segment | `np.arange(total) - np.repeat(starts, lengths)` | `(total,)` |
 | outer operation of two vectors | `np.add.outer(a, b)`, `np.subtract.outer(a, b)`, `a[:, None] < b` | `(N, M)` |
 
-## From loops to vectorised code
+## From loops to vectorized code
 
-| Loop you were about to write | Vectorised |
+| Loop you were about to write | Vectorized |
 |---|---|
 | `out[i] = f(x[i])` with arithmetic or math functions | apply it to the whole array: `np.exp(x) * w + b` |
 | `out[i, j] = f(a[i], b[j])` | `f(a[:, None], b[None, :])` → `(N, M)` |
@@ -145,7 +145,7 @@ moves solve the Tensor Puzzles (see the PyTorch sheet).
 | mean per group label | `group_mean` below |
 | loop over pairs i < j | `np.triu_indices(n, k=1)` |
 | triple loop for a matrix product | `A @ B`, or `np.einsum` for anything fancier |
-| `y[t] = x[t] + g * y[t - 1]` (a linear recurrence) | keep the O(T) loop; vectorising needs `g ** (t - s)` weights and O(T^2) memory |
+| `y[t] = x[t] + g * y[t - 1]` (a linear recurrence) | keep the O(T) loop; vectorizing needs `g ** (t - s)` weights and O(T^2) memory |
 
 ```python
 def moving_average(x, k):                  # (n,) -> (n - k + 1,): mean of each length-k window, O(n)
@@ -165,7 +165,7 @@ def ranks(x):                              # 0 = smallest; ties keep their origi
     return r
 
 
-def discounted_returns(rewards, gamma):    # G[t] = r[t] + gamma * G[t + 1]: a recurrence, so loop backwards
+def discounted_returns(rewards, gamma):    # G[t] = r[t] + gamma * G[t + 1]: a recurrence, so loop backward
     G = np.zeros(len(rewards))
     running = 0.0
     for t in range(len(rewards) - 1, -1, -1):
@@ -272,7 +272,7 @@ def pairwise_sq_dists(X, Y):                              # (N, D), (M, D) -> (N
 | one-hot | `np.eye(K)[y]` → `(N, K)` |
 | softmax + cross-entropy gradient w.r.t. logits | `(softmax(logits) - np.eye(K)[y]) / N` (np03) |
 | accuracy | `(logits.argmax(1) == y).mean()` |
-| standardise features | `(X - X.mean(0)) / (X.std(0) + 1e-8)`; reuse the **training** mean and std on test data |
+| standardize features | `(X - X.mean(0)) / (X.std(0) + 1e-8)`; reuse the **training** mean and std on test data |
 | train / test split | `p = rng.permutation(N); tr, te = p[:n_tr], p[n_tr:]` |
 | mini-batches | `for i in range(0, N, B): idx = p[i:i + B]` |
 | linear / ridge regression | `w = np.linalg.solve(X.T @ X + lam * np.eye(D), X.T @ y)` (np07) |

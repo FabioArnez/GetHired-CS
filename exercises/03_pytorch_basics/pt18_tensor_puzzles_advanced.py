@@ -5,7 +5,7 @@ Similar: Tensor Puzzles 12 to 21 (srush/Tensor-Puzzles)
 Why it matters: masks, scatter-adds and bucketing are the loop-free forms of "if", "add each
 item into its group" and "which bin is this in?". They run through ML code: padding masks for
 variable-length sequences, token or action histograms, segment sums in graph networks and
-object-centric world models, discretising continuous actions, depths or returns into bins.
+object-centric world models, discretizing continuous actions, depths or returns into bins.
 Building them from nothing but tables and matmuls makes you see the one-hot matrix hidden inside
 each library call, which is exactly what "how would you do this without a loop?" probes.
 

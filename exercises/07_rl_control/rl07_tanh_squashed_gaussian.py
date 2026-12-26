@@ -1,6 +1,6 @@
 """rl07 · Tanh-Squashed Gaussian Policy  (medium · 25 min)
 
-Skills: reparameterisation, change of variables, stable log-Jacobians     Similar: SAC (Haarnoja et al., 2018)
+Skills: reparameterization, change of variables, stable log-Jacobians     Similar: SAC (Haarnoja et al., 2018)
 Why it matters: SAC is the standard off-policy algorithm for continuous control (manipulation, real
 robots, drones). Its actor samples a Gaussian, squashes it with tanh and must correct the density
 for the squash; getting the Jacobian term wrong (or unstable) silently breaks the entropy bonus.
@@ -18,7 +18,7 @@ Implement, with PyTorch:
        -> (action, log_prob)`
    for a diagonal Gaussian with mean `mu` and log standard deviation `log_std` (both (B, A)):
      * draw eps = torch.randn(mu.shape, generator=generator, dtype=mu.dtype) and set
-       u = mu + exp(log_std) * eps (reparameterised: gradients flow to mu and log_std);
+       u = mu + exp(log_std) * eps (reparameterized: gradients flow to mu and log_std);
        if deterministic, u = mu (the evaluation-time action);
      * a = tanh(u), in (-1, 1);
      * log_prob = sum over action dims of [ log N(u; mu, std) - log(1 - tanh(u)^2) ]   -> (B,)

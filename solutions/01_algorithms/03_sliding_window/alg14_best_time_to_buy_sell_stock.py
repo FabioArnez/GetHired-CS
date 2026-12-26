@@ -62,7 +62,7 @@ def max_profit(prices: list[int]) -> int:
 #   only moves when a new, lower price appears, and then it jumps straight to today.
 # Common bugs:
 #   * max(prices) - min(prices): ignores time order. [2, 4, 1] would give 3, but the 1 comes last.
-#   * Initialising best to -inf (or prices[1] - prices[0]) and returning a negative profit.
+#   * Initializing best to -inf (or prices[1] - prices[0]) and returning a negative profit.
 #   * Crashing on [] or a single day.
 # Follow-ups interviewers ask:
 #   * Unlimited transactions (LeetCode 122)?  Sum every positive day-to-day difference:

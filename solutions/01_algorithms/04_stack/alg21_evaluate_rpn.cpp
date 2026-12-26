@@ -18,7 +18,7 @@ long long eval_rpn(const vector<string>& tokens) {
             case '+': a += b; break;
             case '-': a -= b; break;
             case '*': a *= b; break;
-            case '/': a /= b; break;  // C++ truncates towards zero, as asked
+            case '/': a /= b; break;  // C++ truncates toward zero, as asked
         }
     }
     return stack.back();
@@ -29,7 +29,7 @@ long long eval_rpn(const vector<string>& tokens) {
 // Notes
 // -----
 // Complexity: O(n) time, O(n) space.
-// * Integer division truncates towards zero in C++, so the Python pitfall (// floors) does not exist here. The sign
+// * Integer division truncates toward zero in C++, so the Python pitfall (// floors) does not exist here. The sign
 //   of % follows the left operand for the same reason.
 // * A switch cannot take a string, but it can take its first character.
 // * `long long& a` refers into the vector. It stays valid here because nothing is pushed while it is used: push_back

@@ -3,7 +3,7 @@
 Pattern: lower bound / upper bound ("first index where a condition is true")   Similar: LeetCode 34
 Why it matters: this is the binary search you actually use - bisect_left / bisect_right, counting
 occurrences, range queries on sorted data, finding the first checkpoint or threshold where a
-metric crosses a value. The half-open template here is the one to memorise.
+metric crosses a value. The half-open template here is the one to memorize.
 
 Problem
 -------

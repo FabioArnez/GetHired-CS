@@ -1,7 +1,7 @@
 """un05 · MC Dropout Inference  (medium · 20 min)
 
 Skills: module modes (train/eval), model.modules(), torch.no_grad (PyTorch)     Similar: Gal & Ghahramani 2016
-Why it matters: the cheapest Bayesian-flavoured uncertainty, and a favourite PyTorch
+Why it matters: the cheapest Bayesian-flavored uncertainty, and a favorite PyTorch
 "gotcha" question: model.train() at test time also switches BatchNorm to batch statistics and
 silently updates its running averages. Knowing exactly what .train()/.eval() touch is basic
 PyTorch literacy for any research-engineer loop.
@@ -44,7 +44,7 @@ import torch.nn as nn
 
 # >>> HIDE
 HINTS = [
-    "model.eval() recursively sets training=False on every submodule. Afterwards, walk model.modules() "
+    "model.eval() recursively sets training=False on every submodule. Afterward, walk model.modules() "
     "(recursive too) and call .train() on the dropout layers only.",
     "All dropout variants inherit from nn.modules.dropout._DropoutNd; or list them explicitly in an isinstance "
     "tuple: (nn.Dropout, nn.Dropout1d, nn.Dropout2d, nn.Dropout3d, nn.AlphaDropout, nn.FeatureAlphaDropout).",
@@ -81,10 +81,10 @@ def mc_predict(model: nn.Module, x: torch.Tensor, n_samples: int = 20) -> tuple[
 #   deterministic trunk once and sample dropout only in the last layers ("last-layer MC dropout"),
 #   or batch the S passes by repeating x along the batch dimension (one big forward; needs memory).
 # * The bug this exercise is about: model.train() for MC sampling
-#     - BatchNorm then normalises with the statistics of the test batch (outputs depend on which
+#     - BatchNorm then normalizes with the statistics of the test batch (outputs depend on which
 #       other samples are in the batch; a batch of 1 breaks) and UPDATES running_mean/var, so the
 #       deployed model drifts every time you estimate uncertainty;
-#     - other train-mode behaviour (stochastic depth, some augmentation layers) also switches on.
+#     - other train-mode behavior (stochastic depth, some augmentation layers) also switches on.
 # * Other pitfalls:
 #     - functional dropout, F.dropout(h, p, training=self.training) inside a custom module, follows
 #       the PARENT module's flag, not a Dropout layer's: enable_mc_dropout does not see it. Either

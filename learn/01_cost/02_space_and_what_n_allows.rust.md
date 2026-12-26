@@ -29,12 +29,12 @@ fn main() {
 }
 ```
 
-`push` is amortised O(1), as `append` is. `v.capacity()` tells you how many elements the current block can hold. When
+`push` is amortized O(1), as `append` is. `v.capacity()` tells you how many elements the current block can hold. When
 you know the final size, `Vec::with_capacity(n)` asks for the whole block at once, and nothing is moved later. `collect`
 does this by itself when the iterator knows its length.
 
 The step budget is larger than in Python: count on 10^8 to 10^9 simple steps per second in a release build. So O(n²) is
-still fine for n up to about 20 000. For n = 10^5 it is 10^10 steps, and that is too slow in Rust too.
+still fine for n up to about 20,000. For n = 10^5 it is 10^10 steps, and that is too slow in Rust too.
 
 Three things to know:
 

@@ -28,7 +28,7 @@ bool exist(vector<vector<char>>& board, const string& word) {
 // -----
 // Complexity: O(R * C * 3^L) time, O(L) stack.
 // * The bounds test must come first: || stops at the first true, so board[r][c] is never read outside the grid.
-//   Outside, operator[] is undefined behaviour, not an exception.
+//   Outside, operator[] is undefined behavior, not an exception.
 // * Keep r and c signed. With size_t, r - 1 at row 0 becomes a huge number, and r < 0 is never true.
 // * An exception between marking and restoring would leave the board changed. A small guard object that restores the
 //   cell in its destructor is the C++ answer to that (RAII).

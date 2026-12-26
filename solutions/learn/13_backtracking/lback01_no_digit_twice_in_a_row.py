@@ -76,9 +76,9 @@ def codes(n: int, m: int) -> list[list[int]]:
 # -----
 # Complexity: m choices for the first position and m - 1 for every later one, so m * (m - 1)^(n - 1) codes,
 #   each copied in n steps. Besides the output the search needs the path and n + 1 frames: O(n) space.
-# The twist was the rule between neighbours. It is tested before the choice is made, so a code that breaks it
+# The twist was the rule between neighbors. It is tested before the choice is made, so a code that breaks it
 #   is never built. The other way, building all m^n codes and throwing most of them away at the end, gives
-#   the same list and does far more work: for n = 10 and m = 4 it builds 1 048 576 codes to keep 78 732.
+#   the same list and does far more work: for n = 10 and m = 4 it builds 1,048,576 codes to keep 78,732.
 # `path and path[-1] == d`: an empty list counts as false, and `and` stops there, so `path[-1]` is never read
 #   on an empty path. Without the test, `path[-1]` raises IndexError at the first position.
 # The copy: `result.append(path)` ties every entry of `result` to the one list that the search keeps changing.

@@ -1,9 +1,9 @@
 """alg93 · Reverse Bits and Add Without Plus  (medium · 20 min)
 
 Pattern: fixed-width bit manipulation (masks, shifts, XOR + carry)   Similar: LeetCode 190, 371
-Why it matters: Python ints are unbounded, so 32-bit behaviour (wrap-around, two's complement,
+Why it matters: Python ints are unbounded, so 32-bit behavior (wrap-around, two's complement,
 the sign bit) has to be simulated with masks. These two short problems check that you can
-reason at the bit level; the same masking appears when packing quantised weights into bytes,
+reason at the bit level; the same masking appears when packing quantized weights into bytes,
 writing hash functions, or porting C and CUDA integer code to Python.
 
 Problem

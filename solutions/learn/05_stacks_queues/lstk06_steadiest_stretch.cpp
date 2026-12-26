@@ -24,7 +24,7 @@ int smallest_spread(const vector<int>& readings, int k) {
 // Notes
 // -----
 // Complexity: O(n) time. Each position enters each deque once and leaves it at most once. O(k) space.
-// * front() of an empty deque is undefined behaviour. Neither deque is empty here: position j was just added.
+// * front() of an empty deque is undefined behavior. Neither deque is empty here: position j was just added.
 // * j - k is negative at first, which is right with int. With size_t it wraps around and empties the deques.
 // * With one multiset<int> the highest reading is *s.rbegin() and the lowest is *s.begin(). That is O(n log k), and a
 //   shorter program. *s.end() is not the last element: it is one place behind it.

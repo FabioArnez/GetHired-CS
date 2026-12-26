@@ -65,7 +65,7 @@ def test_random_against_counting_every_unit():
 
 
 def test_large_times_need_events():
-    # 40 000 shifts with times up to about 10^12: counting unit by unit is out of the question
+    # 40,000 shifts with times up to about 10^12: counting unit by unit is out of the question
     n = 40_000
     step = 10**7
     shifts = [[k * step, k * step + step + 9] for k in range(n)]  # each shares 9 units with the next

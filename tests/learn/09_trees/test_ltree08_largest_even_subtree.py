@@ -134,7 +134,7 @@ def test_a_long_path_is_walked_once():
     got = m.largest_even_subtree(path)
     looks = CountingNode.looks
     assert got == n, f"a path of {n} even values is one all-even subtree: expected {n}, got {got!r}"
-    # one walk reads each value a few times; checking every subtree from scratch reads about n * n / 2 = 125 000
+    # one walk reads each value a few times; checking every subtree from scratch reads about n * n / 2 = 125,000
     assert looks <= 10 * n, (
         f"read node values {looks} times in a path of {n} nodes: each subtree was looked at again and again. "
         f"Let every call return what its parent needs (expected at most {10 * n} reads)"

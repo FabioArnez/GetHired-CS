@@ -105,7 +105,7 @@ articles that it advertises. Which call gives the prices of the advertised artic
   only the first rows (or columns) are served, without a message.
 
 **One pick per row** is the most common case, and there the first rule bites: the picks have shape (n,), one axis too
-few. Give them an axis of length 1 at the position of `dim`, and remove it afterwards:
+few. Give them an axis of length 1 at the position of `dim`, and remove it afterward:
 
 ```text
 x                                 (3, 4)
@@ -216,7 +216,7 @@ of its coach each bag lies. `weight` has the same shape. Which call gives the we
 - [x] `torch.zeros(6, 8).scatter_add_(1, shelf, weight)` :: The bags know where they lie, the coach stays the same, and the shelf number replaces the position along axis 1.
 :::
 
-## Two neighbours: `topk` and `masked_fill`
+## Two neighbors: `topk` and `masked_fill`
 
 **`x.topk(k, dim=1)`** returns two tensors, `.values` and `.indices`: the k largest values of every row, largest first,
 and their **positions**. The positions have shape (rows, k), so they fit into a `gather` as they are. With `visitors`
@@ -228,7 +228,7 @@ money = takings.gather(1, busiest)           # (shops, 2): looked up in another 
 ```
 
 **`x.masked_fill(mask, value)`** returns a new tensor in which every cell where `mask` is True holds `value`. It is used
-to neutralise cells before the next step: a reading that failed becomes 0 before a sum. The mask may be broadcast,
+to neutralize cells before the next step: a reading that failed becomes 0 before a sum. The mask may be broadcast,
 unlike an index.
 
 ::: predict
@@ -281,7 +281,7 @@ print(torch.equal(out, same))
 ## Your turn
 
 ::: arrange
-Two travellers each choose one of three tickets. Print what each of them pays.
+Two travelers each choose one of three tickets. Print what each of them pays.
 
 ```python
 import torch
@@ -313,7 +313,7 @@ source, and the result has the shape of the target, which you make yourself beca
 places there are.
 :::
 
-## How to recognise it
+## How to recognize it
 
 "For every row, the entries given by ..." is a gather: the price of each chosen article, the score of the right answer.
 "Every item belongs to ..., add them up" is a scatter-add. Before you write either, say what the numbers in the index count.

@@ -46,6 +46,6 @@ optional<unordered_map<string, int>> earliest_finish(const unordered_map<string,
 // * `Task& next` is a reference: without the & the loop would change a copy. References into an unordered_map stay
 //   valid when other keys are inserted, unlike references into a vector.
 // * duration is const, so it is read with at().
-// * With 10^5 tasks in one chain, the total leaves the range of an int when the durations are above about 20 000. Use
+// * With 10^5 tasks in one chain, the total leaves the range of an int when the durations are above about 20,000. Use
 //   long long then.
 // <<< HIDE

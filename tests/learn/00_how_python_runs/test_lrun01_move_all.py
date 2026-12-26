@@ -10,8 +10,8 @@ def check(src_items, dst_items):
     m.move_all(src, dst)
     call = f"move_all(src, dst) with src = {src_items} and dst = {dst_items}"
     want = list(dst_items) + list(src_items)
-    assert dst == want, f"{call}: afterwards the caller's dst is {dst}, expected {want}"
-    assert src == [], f"{call}: afterwards the caller's src is {src}, expected [] (change the object, not the name)"
+    assert dst == want, f"{call}: afterward the caller's dst is {dst}, expected {want}"
+    assert src == [], f"{call}: afterward the caller's src is {src}, expected [] (change the object, not the name)"
 
 
 def test_examples():
@@ -29,7 +29,7 @@ def test_moving_into_an_empty_list():
     check([1], [])
 
 
-def test_src_is_empty_afterwards():
+def test_src_is_empty_afterward():
     check([2, 2, 2], [2])
     check([0], [0, 0])
 

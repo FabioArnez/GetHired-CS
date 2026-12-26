@@ -14,7 +14,7 @@ unordered_map<string, string> current_addresses(const unordered_map<string, stri
         if (has_previous.contains(first)) continue;
         // <<< SOLUTION
         string address = first;
-        // 3. walk from the start to the end: afterwards `address` is where the page is now.
+        // 3. walk from the start to the end: afterward `address` is where the page is now.
         // >>> SOLUTION
         for (auto it = moved_to.find(address); it != moved_to.end(); it = moved_to.find(address)) {
             address = it->second;

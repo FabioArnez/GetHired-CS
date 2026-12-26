@@ -8,7 +8,7 @@ leads_to = ["alg47", "alg48", "alg36", "alg52"]
 summary = "Keep the k best items of a stream in a heap of k items, and take the next item of several sorted sources from a heap of their fronts."
 +++
 
-**After this lesson you can** recognise the two situations in which a heap beats sorting, the best k of many
+**After this lesson you can** recognize the two situations in which a heap beats sorting, the best k of many
 items and the next item of several sorted sources, and write each of them in a few lines with `heapq`.
 
 ## Start with a guess
@@ -112,7 +112,7 @@ for f in (sums_by_sorting, best_three_sums):
 
 Here is `best_three_sums` on `[5, 1, 9, 3, 2, 7, 8]`, one row per arrival:
 
-| `x` | `heap[0]` before | what happens | in the heap afterwards | `total` |
+| `x` | `heap[0]` before | what happens | in the heap afterward | `total` |
 |---|---|---|---|---|
 | 5 | | fill | 5 | 5 |
 | 1 | | fill | 1, 5 | 6 |
@@ -267,7 +267,7 @@ def next_departures(timetables, n):
 print(next_departures([[4, 9, 15], [2, 11], [6, 7, 8]], 5))
 ```
 
-| handed over | pushed after it | fronts in the heap afterwards |
+| handed over | pushed after it | fronts in the heap afterward |
 |---|---|---|
 | (start) | 4, 2 and 6 | 2, 4, 6 |
 | 2, from line 1 | 11 | 4, 6, 11 |
@@ -478,7 +478,7 @@ Sorting everything is reasonable when the lists are short, or when all the numbe
 in memory: then it is O(N log N) against O(N log k), and one line of code.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for **a heap of the k best** when a problem asks for the k largest, smallest or nearest of many items,
 k is much smaller than the number of items, and the items arrive one by one or an answer is needed along the

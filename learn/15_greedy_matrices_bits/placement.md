@@ -2,13 +2,13 @@ Questions for the placement check: does the learner know that a greedy choice ne
 do index arithmetic on a matrix?
 
 ::: quiz
-A lorry may carry 10 tonnes. Three crates weigh 6, 5 and 5 tonnes. A loader works greedily: it always takes
+A truck may carry 10 tons. Three crates weigh 6, 5 and 5 tons. A loader works greedily: it always takes
 the heaviest crate that still fits. Which statement is right?
 
-- [ ] The lorry leaves with 10 tonnes: taking the heaviest crate first always fills it best :: Trace the rule. After the 6, how much room is left, and which crate fits into it?
-- [ ] The lorry leaves with 10 tonnes: a greedy algorithm goes back when a choice turns out badly :: Going back is the one thing a greedy algorithm never does. It keeps the 6 and has to live with it.
-- [x] The lorry leaves with 6 tonnes although 5 + 5 would fit: this greedy rule is not safe here :: Right. After the 6 only 4 tonnes of room are left. A greedy rule may be trusted only when an argument shows that its choice is part of some best answer. Without one, the choices have to be compared, for example in a table over the weights.
-- [ ] The lorry leaves with 6 tonnes, and only trying every set of crates could do better :: The first half is right. But a table over the possible weights finds the best load without listing every set of crates.
+- [ ] The truck leaves with 10 tons: taking the heaviest crate first always fills it best :: Trace the rule. After the 6, how much room is left, and which crate fits into it?
+- [ ] The truck leaves with 10 tons: a greedy algorithm goes back when a choice turns out badly :: Going back is the one thing a greedy algorithm never does. It keeps the 6 and has to live with it.
+- [x] The truck leaves with 6 tons although 5 + 5 would fit: this greedy rule is not safe here :: Right. After the 6 only 4 tons of room are left. A greedy rule may be trusted only when an argument shows that its choice is part of some best answer. Without one, the choices have to be compared, for example in a table over the weights.
+- [ ] The truck leaves with 6 tons, and only trying every set of crates could do better :: The first half is right. But a table over the possible weights finds the best load without listing every set of crates.
 :::
 
 ::: predict

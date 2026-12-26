@@ -21,6 +21,6 @@ bool has_cycle(ListNode* head) {
 // Complexity: O(n) time, O(1) extra space.
 // * == on two ListNode* compares addresses: identity, exactly what is needed.
 // * `ListNode* slow, fast;` declares one pointer and one node: the star belongs to the name, not to the type.
-// * fast->next->next without the check on fast->next follows a null pointer, which is undefined behaviour.
+// * fast->next->next without the check on fast->next follows a null pointer, which is undefined behavior.
 // * An unordered_set<ListNode*> of visited nodes also works, in O(n) memory.
 // <<< HIDE

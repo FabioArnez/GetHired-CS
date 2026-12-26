@@ -137,7 +137,7 @@ def kv_cache_bytes(
 #   per token 2 * 32 * 32 * 128 * 2 B = 512 KiB; at 4096 tokens 2 GiB per sequence; a batch of
 #   32 such sequences needs 64 GiB, several times the 13.5 GB of fp16 weights. Mistral 7B uses
 #   GQA with 8 KV heads (ar08): 128 KiB per token, 4x less, and its sliding window (4096) caps
-#   the cache length. Other levers: MQA/GQA/MLA, int8/fp8 KV quantisation, paged allocation
+#   the cache length. Other levers: MQA/GQA/MLA, int8/fp8 KV quantization, paged allocation
 #   (vLLM's PagedAttention avoids fragmentation), evicting or compressing old tokens.
 # * The mask trap: F.scaled_dot_product_attention(is_causal=True) builds tril on a (T_new, S)
 #   matrix aligned at the TOP-LEFT. For a single decode step (T_new = 1) that allows only key 0;

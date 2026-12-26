@@ -23,7 +23,7 @@ vector<int> max_sliding_window(const vector<int>& nums, int k) {
 // Notes
 // -----
 // Complexity: O(n) time (every index enters and leaves the deque at most once), O(k) space.
-// * front() and back() of an empty deque are undefined behaviour. The test for empty() must come first; && does not
+// * front() and back() of an empty deque are undefined behavior. The test for empty() must come first; && does not
 //   evaluate its right side when the left side is false.
 // * i - k must be computed in int. With a size_t it wraps around for i < k, and every front would look expired.
 // * A priority_queue of pairs (value, index) with late removal also works, in O(n log n). It cannot remove an element

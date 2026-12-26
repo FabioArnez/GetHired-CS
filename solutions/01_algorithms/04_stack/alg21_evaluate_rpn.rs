@@ -16,7 +16,7 @@ pub fn eval_rpn(tokens: &[String]) -> i64 {
             "+" => a + b,
             "-" => a - b,
             "*" => a * b,
-            _ => a / b, // Rust truncates towards zero, as asked
+            _ => a / b, // Rust truncates toward zero, as asked
         });
     }
     stack.pop().unwrap()
@@ -29,7 +29,7 @@ pub fn eval_rpn(tokens: &[String]) -> i64 {
 // Complexity: O(n) time, O(n) space.
 // * match works on &str, so turn the String into one with as_str(). The last arm `_` must cover everything else:
 //   the compiler refuses a match with gaps.
-// * Division truncates towards zero; div_euclid and rem_euclid are the versions whose remainder is never negative.
+// * Division truncates toward zero; div_euclid and rem_euclid are the versions whose remainder is never negative.
 // * unwrap states "the expression is valid". For untrusted input return Result<i64, String> and use `?`.
 // * parse() knows from the type of the stack that it has to produce an i64.
 // <<< HIDE

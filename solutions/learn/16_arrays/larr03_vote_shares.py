@@ -36,7 +36,7 @@ HINTS = [
     "'The total of its own row': the rows stay, so the parties are the axis that is added up.",
     "votes.sum(axis=1) has shape (districts,), and that does not line up with (districts, parties).",
     "keepdims=True keeps the reduced axis with length 1: a shape of (districts, 1) lines up.",
-    "`argmax` returns a position and not a value. It takes the same axis, and nothing has to line up afterwards.",
+    "`argmax` returns a position and not a value. It takes the same axis, and nothing has to line up afterward.",
 ]
 # <<< HIDE
 

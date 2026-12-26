@@ -16,7 +16,7 @@ into the outer wall leave you where you are. `reset() -> s`, `step(a) -> (s_next
 Implement:
 
 1. `epsilon_greedy(q_row, epsilon, rng) -> int`: with probability epsilon a uniformly random action,
-   otherwise a greedy action, breaking ties UNIFORMLY AT RANDOM among the maximisers.
+   otherwise a greedy action, breaking ties UNIFORMLY AT RANDOM among the maximizers.
    `rng` is a `np.random.Generator`; use it for every random draw.
 2. `q_update(Q, s, a, r, s_next, done, alpha, gamma) -> float`: one in-place Q-learning update
        target = r                                  if done
@@ -50,7 +50,7 @@ import numpy as np
 HINTS = [
     "epsilon_greedy: if rng.random() < epsilon return rng.integers(len(q_row)); otherwise pick among "
     "np.flatnonzero(q_row == q_row.max()) with rng.choice. Plain argmax always returns the first "
-    "maximiser, which with a zero-initialised table means 'always go up' for a long time.",
+    "maximizer, which with a zero-initialized table means 'always go up' for a long time.",
     "q_update: the only difference between terminal and non-terminal transitions is whether you add "
     "gamma * Q[s_next].max(). Compute the TD error first, then update Q[s, a] in place, then return it.",
     "q_learning: Q = zeros; for each episode: s = env.reset(); for _ in range(max_steps): "
@@ -104,7 +104,7 @@ def epsilon_greedy(q_row: np.ndarray, epsilon: float, rng: np.random.Generator) 
     # >>> SOLUTION
     if rng.random() < epsilon:
         return int(rng.integers(len(q_row)))
-    best = np.flatnonzero(q_row == q_row.max())  # all maximisers: random tie-breaking
+    best = np.flatnonzero(q_row == q_row.max())  # all maximizers: random tie-breaking
     return int(rng.choice(best))
     # <<< SOLUTION
 
@@ -161,7 +161,7 @@ def q_learning(
 #   Expected SARSA replaces Q(s', a') with its expectation under the epsilon-greedy policy.
 # * Optimism: Q = 0 with rewards of -1 is optimistic, which drives systematic exploration (untried
 #   actions look better than tried ones). Random tie-breaking matters for the same reason.
-# * Maximisation bias: max over noisy estimates is biased upward; Double Q-learning keeps two tables
+# * Maximization bias: max over noisy estimates is biased upward; Double Q-learning keeps two tables
 #   and uses one to pick the argmax and the other to evaluate it (the same idea as Double DQN, rl06).
 # * Pitfalls: bootstrapping from terminal states (the goal gets a fake value, the cliff's -100 leaks);
 #   treating a time-limit cut as terminal; updating with the action for the NEXT step; using the

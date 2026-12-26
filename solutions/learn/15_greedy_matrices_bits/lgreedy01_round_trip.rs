@@ -5,7 +5,7 @@
 pub fn round_trip_start(fuel: &[i32], cost: &[i32]) -> Option<usize> {
     let mut start = 0; // the candidate: the station the drive would begin at
     let mut tank: i64 = 0; // what the candidate has left after the legs driven so far
-    let mut total: i64 = 0; // fuel taken on minus fuel burnt over all the legs, whatever the start
+    let mut total: i64 = 0; // fuel taken on minus fuel burned over all the legs, whatever the start
     for i in 0..fuel.len() {
         let gain = i64::from(fuel[i] - cost[i]);
         total += gain;

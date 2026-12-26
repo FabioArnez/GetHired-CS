@@ -74,13 +74,13 @@ HINTS = [
     "Step 1: in `__init__` make two nodes, `self.head = Node()` and `self.tail = Node()`, point `head.next` at "
     "the tail and `tail.prev` at the head, and keep a count. `push_back(x)` puts a new node between "
     "`self.tail.prev` (take hold of it in a local name first) and `self.tail`: four links have to be set, the "
-    "new node's `prev` and `next` and one link of each neighbour. Return the new node.",
-    "Steps 1 and 2 are one operation: put a node between two nodes that are neighbours. Write it once as a "
+    "new node's `prev` and `next` and one link of each neighbor. Return the new node.",
+    "Steps 1 and 2 are one operation: put a node between two nodes that are neighbors. Write it once as a "
     "helper method, for example `_link_between(node, before, after)`, and both pushes are one line each: "
     "between `tail.prev` and `tail`, or between `head` and `head.next`.",
     "Step 3: the first node is `self.head.next`. If the deque is empty that is the tail sentinel, which must "
     "never be unlinked, so test the count first and `raise IndexError`. To unlink a node, make its two "
-    "neighbours point at each other: `node.prev.next = node.next` and `node.next.prev = node.prev`.",
+    "neighbors point at each other: `node.prev.next = node.next` and `node.next.prev = node.prev`.",
     "Steps 4 and 5: the two lines that unlink a node never asked where the node is. So `remove(node)` is those "
     "two lines, the count and `return node.val`, and both pops can call it. `move_to_front(node)` is an unlink "
     "followed by the link-in of `push_front`, without making a new node: the count does not change.",
@@ -172,7 +172,7 @@ class LinkedDeque:
 
     # >>> HIDE
     def _link_between(self, node: Node, before: Node, after: Node) -> None:
-        """Put `node` between two neighbours: four links. The neighbours arrive as arguments, so they were
+        """Put `node` between two neighbors: four links. The neighbors arrive as arguments, so they were
         read before any link changed."""
         node.prev = before
         node.next = after
@@ -180,7 +180,7 @@ class LinkedDeque:
         after.prev = node
 
     def _unlink(self, node: Node) -> None:
-        """Take `node` out: its two neighbours point at each other. The sentinels guarantee both exist."""
+        """Take `node` out: its two neighbors point at each other. The sentinels guarantee both exist."""
         node.prev.next = node.next
         node.next.prev = node.prev
         node.prev = node.next = None  # a removed node no longer leads into the chain
@@ -193,14 +193,14 @@ class LinkedDeque:
 # Costs: every method O(1) except `to_list`, O(n). Memory: one node per value (a value and two references), plus
 #   the two sentinels.
 # Why the sentinels: without them `push_back` on an empty deque has to set both ends, and removing the first or
-#   last node has to move an end instead of a neighbour's link. That is four cases per method, and each is a
-#   place for a bug. With them, every value has two neighbours and each operation is the same few lines.
-# The order of the link changes: reach both neighbours BEFORE changing a link, or pass them as arguments as
+#   last node has to move an end instead of a neighbor's link. That is four cases per method, and each is a
+#   place for a bug. With them, every value has two neighbors and each operation is the same few lines.
+# The order of the link changes: reach both neighbors BEFORE changing a link, or pass them as arguments as
 #   `_link_between` does. After `before.next = node`, the expression `before.next` no longer leads to the old
-#   neighbour.
+#   neighbor.
 # Why `remove(node)` is the point of the lab: an array must shift everything behind a removed value, O(n), and
 #   a singly linked list must walk from the head to find the node in front, O(n). With `prev` the node itself
-#   leads to both neighbours. A cache that throws out the entry that was not used for the longest time needs
+#   leads to both neighbors. A cache that throws out the entry that was not used for the longest time needs
 #   exactly this pair: `remove` and `move_to_front` on a node it already holds (alg35).
 # What Python's own deque does differently:
 #   - `collections.deque` is also doubly linked, but its links join blocks of 64 slots, not single values. That

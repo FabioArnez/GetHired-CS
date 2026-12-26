@@ -21,7 +21,7 @@ vector<int> path_to_root(const vector<int>& h, int i) {
 // Notes
 // -----
 // Complexity: O(log n) time, one step per level: at most 20 values for a million items.
-// * Division of int rounds towards zero, so for the root the formula gives (0 - 1) / 2 == 0 and not -1 as in Python.
+// * Division of int rounds toward zero, so for the root the formula gives (0 - 1) / 2 == 0 and not -1 as in Python.
 //   Without the stop the loop would stay at the root for ever and fill the memory.
 // * With `size_t i` the same formula is wrong in another way: 0 - 1 is the largest number of the type, and half of it
 //   is an index far outside the vector.

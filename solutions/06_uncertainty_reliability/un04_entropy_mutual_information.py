@@ -87,7 +87,7 @@ def uncertainty_decomposition(probs: np.ndarray) -> tuple[np.ndarray, np.ndarray
 #   computing log(p) of the mean where the mean has exact zeros (clip!); forgetting the clip at 0.
 # * Caveats an expert should raise:
 #     - With S = 5 ensemble members or 10-30 MC-dropout samples, MI is a biased plug-in estimate
-#       (biased downwards: E_s H[p_s] is unbiased, but H is concave, so the entropy of a sample mean
+#       (biased downward: E_s H[p_s] is unbiased, but H is concave, so the entropy of a sample mean
 #       underestimates the entropy of the true posterior mean on average).
 #     - The additive split is contested: Wimmer et al. (2023) show the entropy/MI decomposition can
 #       violate desirable properties; alternatives include variance-based measures, expected pairwise

@@ -1,4 +1,4 @@
-// lrust04 · Largest Step Between Neighbours
+// lrust04 · Largest Step Between Neighbors
 pub fn largest_step(nums: &[i32]) -> Option<i32> {
     // >>> SOLUTION
     nums.windows(2).map(|w| (w[0] - w[1]).abs()).max()

@@ -32,7 +32,7 @@ int add(int a, int b) {
 // -----
 // Complexity: O(32) for both, O(1) space.
 // * Unsigned arithmetic wraps by definition, and a shift simply drops the bits that fall off. Signed overflow is
-//   undefined behaviour, and the compiler may use that to remove your check for it.
+//   undefined behavior, and the compiler may use that to remove your check for it.
 // * No mask is needed: uint32_t has exactly 32 bits. Since C++20, signed integers are two's complement by definition,
 //   so the conversion back is well defined.
 // * >> on a negative int copies the sign bit; on an unsigned value it brings in zeros.

@@ -31,7 +31,7 @@ Constraints
 Aim for
 -------
 O(n) time and O(1) extra space. Trying both piece lengths recursively is exponential, and a
-memoised recursion is O(n) but too deep for Python on 10^4 digits.
+memoized recursion is O(n) but too deep for Python on 10^4 digits.
 """
 
 from __future__ import annotations

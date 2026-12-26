@@ -30,5 +30,5 @@ pub fn free_times(bookings: &[[i64; 2]], opens: i64, closes: i64) -> Vec<[i64; 2
 // * The loop uses xs up. After it, xs is gone; write &xs to keep it.
 // * sort_unstable_by_key(|b| b[0]) sorts by the start alone and without extra memory. Equal starts may then come in
 //   any order, and max makes that harmless.
-// * [i64; 2] is Copy: the two numbers lie in the vector itself, side by side with their neighbours.
+// * [i64; 2] is Copy: the two numbers lie in the vector itself, side by side with their neighbors.
 // <<< HIDE

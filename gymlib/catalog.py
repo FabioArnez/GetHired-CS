@@ -207,14 +207,14 @@ def load_catalog() -> tuple[tuple[Exercise, ...], tuple[str, ...]]:
     return tuple(exercises), tuple(problems)
 
 
-def localise(ex: Exercise, lang: str) -> Exercise:
+def localize(ex: Exercise, lang: str) -> Exercise:
     """The exercise in this language if it exists there, otherwise in Python (NumPy, PyTorch, ...)."""
     return ex.in_lang(lang) or ex.in_lang(PYTHON)
 
 
 def gym_catalog(lang: str = PYTHON) -> tuple[Exercise, ...]:
     """The practice exercises: everything except the exercises that belong to lessons."""
-    return tuple(localise(e, lang) for e in load_catalog()[0] if not e.is_lesson)
+    return tuple(localize(e, lang) for e in load_catalog()[0] if not e.is_lesson)
 
 
 def variants(lang: str) -> tuple[list[Exercise], list[str]]:
@@ -235,7 +235,7 @@ def find(ex_id: str, lang: str | None = None) -> Exercise:
     for ex in load_catalog()[0]:
         if ex.id == base:
             if not named:
-                return localise(ex, lang or PYTHON)
+                return localize(ex, lang or PYTHON)
             if found := ex.in_lang(parse_lang(named)):
                 return found
     raise KeyError(ex_id)

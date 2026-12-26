@@ -4,7 +4,7 @@ Skills: class design, trie of dicts, path parsing, precise error semantics      
 Why it matters: practical-engineering rounds check that you can turn a loose spec into a clean
 class whose edge cases are all decided, not that you know a trick. "Implement a basic file system
 interface in Python" appears in one first-hand Google DeepMind research-engineer report (Glassdoor);
-the levelled format below mirrors CodeSignal-style progressive assessments (the platform Mistral uses).
+the leveled format below mirrors CodeSignal-style progressive assessments (the platform Mistral uses).
 
 Problem
 -------

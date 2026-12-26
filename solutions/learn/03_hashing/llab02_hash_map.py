@@ -77,7 +77,7 @@ HINTS = [
     "if the loop ends without a match, `raise KeyError(key)`. Do not return None for a missing key: None can be "
     "a stored value.",
     "Step 3: find the position of the pair in its bucket (`for i, pair in enumerate(bucket)`), take it out with "
-    "`bucket.pop(i)`, subtract 1 from the count and return `pair[1]`. Return straight away: the bucket must not "
+    "`bucket.pop(i)`, subtract 1 from the count and return `pair[1]`. Return right away: the bucket must not "
     "be changed while the loop goes on.",
     "Step 4: after a put that added a pair, test `self.size * 4 > len(self.buckets) * 3`. To grow: keep the old "
     "list of buckets in a local name, tie the field to `[[] for _ in range(2 * len(old))]`, then walk every pair "
@@ -177,7 +177,7 @@ class HashMap:
 # Costs: `put`, `get`, `in` and `remove` hash the key (one step for an int, the length of a string), go to one
 #   bucket and scan it. With at most 0.75 pairs per bucket on average, the scan is O(1) on average. Worst case
 #   O(n): every key in one bucket. Growth is O(n) and happens after 6, 12, 24, ... pairs, so `put` is O(1)
-#   amortised, by the argument that made `append` cheap in the dynamic-array lab. Memory: O(n).
+#   amortized, by the argument that made `append` cheap in the dynamic-array lab. Memory: O(n).
 # The invariant that carries everything: a pair is in bucket hash(key) % (current number of buckets). `get`
 #   relies on it to look in one place; growth has to restore it for every pair, because the divisor changed.
 # `[[]] * 8` is the classic first bug (one list, eight names), and returning None for a missing key the second

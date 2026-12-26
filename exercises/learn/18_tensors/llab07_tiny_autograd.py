@@ -45,7 +45,7 @@ Interface. a and b are `Num`, and one of the two may be a plain int or float ins
                              floats and `losses`, the list of the `steps` losses (floats), each measured before
                              its update.
 
-`backward` must not call itself, directly or through a helper: a test of step 6 goes back over a chain of 20 000
+`backward` must not call itself, directly or through a helper: a test of step 6 goes back over a chain of 20,000
 operations, and Python stops at about 1000 calls inside each other. Use a loop from the start.
 
 Do not define `__eq__`. Without it two different `Num` are never equal, even with the same value, and a `Num` can be
@@ -88,7 +88,7 @@ STEPS = [
     "`backward` for numbers that are used once: a chain and a tree",
     "`backward` for numbers that are used often: gradients add up, and every number passes back once, in time",
     "`-`, `/`, `**`, `exp` and `tanh`: more operations, and `backward` needs no change",
-    "`fit_line`: use it all to fit a line; and `backward` survives a chain of 20 000 operations",
+    "`fit_line`: use it all to fit a line; and `backward` survives a chain of 20,000 operations",
 ]
 
 

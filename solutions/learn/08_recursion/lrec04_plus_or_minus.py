@@ -71,7 +71,7 @@ def count_sign_ways(nums: list[int], target: int) -> int:
 # Notes
 # -----
 # Complexity: every number doubles the number of branches, so 2^n leaves and 2^(n+1) - 1 calls: O(2^n) time.
-#   The stack holds one path of the tree: n + 1 frames, O(n) extra space. With n <= 16 that is 131 071 calls.
+#   The stack holds one path of the tree: n + 1 frames, O(n) extra space. With n <= 16 that is 131,071 calls.
 # The twists, compared with the rucksack of the lesson: both branches use the number (there is no "skip"),
 #   nothing can be pruned (a later minus may still repair a total that is too large), and a leaf is worth
 #   1 or 0 depending on a test, where every leaf of the rucksack tree counted.

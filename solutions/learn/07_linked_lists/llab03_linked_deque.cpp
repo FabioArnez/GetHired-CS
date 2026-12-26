@@ -108,7 +108,7 @@ private:
     // <<< SOLUTION
     // >>> HIDE
 
-    // Put a node between two neighbours: four links. The neighbours arrive as arguments, so they were read before any
+    // Put a node between two neighbors: four links. The neighbors arrive as arguments, so they were read before any
     // link changed.
     static void link_between(Node* node, Node* before, Node* after) {
         node->prev = before;
@@ -117,7 +117,7 @@ private:
         after->prev = node;
     }
 
-    // Take a node out: its two neighbours point at each other. The sentinels guarantee that both exist.
+    // Take a node out: its two neighbors point at each other. The sentinels guarantee that both exist.
     static void unlink(Node* node) {
         node->prev->next = node->next;
         node->next->prev = node->prev;

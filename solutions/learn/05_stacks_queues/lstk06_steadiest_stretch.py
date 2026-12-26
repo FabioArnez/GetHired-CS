@@ -79,8 +79,8 @@ def smallest_spread(readings: list[int], k: int) -> int:
 #   highest, so each deque drops what it does not need on its own.
 # Do not read a front before the window is full: for j < k - 1 there is no stretch of k readings yet.
 # k = 1: every window is one reading, both fronts are that reading, and the spread is 0.
-# The slow way: `max(readings[i:i + k]) - min(readings[i:i + k])` for every i. With n = 100 000 and
-#   k = 50 000 that is about five thousand million comparisons.
+# The slow way: `max(readings[i:i + k]) - min(readings[i:i + k])` for every i. With n = 100,000 and
+#   k = 50,000 that is about five thousand million comparisons.
 # Another way that is fast enough: two heaps of (value, position) pairs, throwing away tops that have left
 #   the window. That is O(n log n), and more code.
 # Follow-up: the longest stretch whose spread is at most d. The same two deques, inside a window that grows

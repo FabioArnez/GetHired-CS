@@ -58,7 +58,7 @@ def test_ties_match_average_over_orderings(seed):
 
 def test_result_does_not_depend_on_input_order():
     rng = np.random.default_rng(20)
-    conf = np.round(rng.random(200), 1)  # heavy ties, like verbalised confidences
+    conf = np.round(rng.random(200), 1)  # heavy ties, like verbalized confidences
     loss = (rng.random(200) < 0.25).astype(float)
     base = m.aurc(conf, loss)
     for _ in range(3):

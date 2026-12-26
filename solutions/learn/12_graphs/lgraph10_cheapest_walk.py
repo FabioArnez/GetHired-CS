@@ -45,14 +45,14 @@ from __future__ import annotations
 import heapq
 
 HINTS = [
-    "The grid is a graph, as in the lesson on flood fill: a cell is a node, and its neighbours are the cells "
-    "above, below, left and right of it that lie inside the grid. What does it cost to move to a neighbour?",
+    "The grid is a graph, as in the lesson on flood fill: a cell is a node, and its neighbors are the cells "
+    "above, below, left and right of it that lie inside the grid. What does it cost to move to a neighbor?",
     "Stepping onto a cell costs the number in that cell, from whichever side you come. The start is not free "
     "either: the walk stands on it, so the first entry of the heap is (grid[0][0], 0, 0).",
     "Keep the best cost known so far for every cell (a grid filled with float('inf') will do), a set of the "
     "settled cells and a heap of (cost, row, column). Pop the smallest entry, skip it if its cell is settled, "
     "and return its cost if the cell is the bottom-right one.",
-    "Relax the four neighbours (nr, nc) that are inside the grid: new = cost + grid[nr][nc]; if new is less "
+    "Relax the four neighbors (nr, nc) that are inside the grid: new = cost + grid[nr][nc]; if new is less "
     "than best[nr][nc], write it down and push (new, nr, nc).",
 ]
 # <<< HIDE
@@ -88,7 +88,7 @@ def cheapest_walk(grid: list[list[int]]) -> int:
 #   holds at most 4 * R * C entries: O(R * C * log(R * C)) time and O(R * C) space.
 # The twist: the costs sit on the nodes, not on the edges. Turn them into edge costs by saying that an edge
 #   costs what its end cell costs. The start cell is then paid for once, at the beginning.
-# The graph is never built. As in the lesson on breadth-first search, a rule makes the neighbours of a cell
+# The graph is never built. As in the lesson on breadth-first search, a rule makes the neighbors of a cell
 #   at the moment they are needed.
 # Why not a table, as for walks that only go right and down? A table needs an order in which every cell
 #   depends only on cells filled before it. When a walk may turn back, a cell can depend on a cell to its

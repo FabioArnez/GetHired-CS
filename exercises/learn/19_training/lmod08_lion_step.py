@@ -1,11 +1,11 @@
 """lmod08 · One Step of Lion  (medium · 15 min)
 
-Lesson: What an optimiser does with a gradient (learn/19_training)
+Lesson: What an optimizer does with a gradient (learn/19_training)
 Kind: write it yourself.
 
 Problem
 -------
-Lion is an optimiser that keeps one running average per parameter and uses only the SIGN of its direction. Write
+Lion is an optimizer that keeps one running average per parameter and uses only the SIGN of its direction. Write
 `lion_step(params, state, lr, betas=(0.9, 0.99), weight_decay=0.0)`. It performs one step and returns None.
 
 `params` is a list of leaf tensors that require grad; the gradient of each is in its `.grad`. `state` is a dict that belongs

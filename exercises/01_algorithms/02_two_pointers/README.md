@@ -4,7 +4,7 @@
 **discards** positions that cannot be part of the answer. Each pointer moves at most n times, so the scan
 is O(n), usually with O(1) extra space.
 
-## How to recognise it
+## How to recognize it
 
 - The input is **sorted**, or you are allowed to sort it (pairs, triplets, "closest to target").
 - You compare or combine elements **from both ends**: palindromes, containers, "pair with sum".
@@ -14,7 +14,7 @@ is O(n), usually with O(1) extra space.
 If the question is about a **contiguous window** with a condition (longest substring with at most k ...),
 that is the sliding-window variant: `03_sliding_window`.
 
-## Two flavours
+## Two flavors
 
 **Opposite ends (converging).** `lo` starts at 0, `hi` at n - 1, and they move toward each other.
 
@@ -55,7 +55,7 @@ Interviewers often ask *why moving a pointer cannot skip the answer*. The answer
 > partners are all `<= a[hi]`. So `lo` is in no solution and I can drop it."
 
 For Container With Most Water (alg12) the argument is about the shorter line; for Trapping Rain Water
-(alg13) it is about which side's maximum is known to be the limiting one. Practise saying these.
+(alg13) it is about which side's maximum is known to be the limiting one. Practice saying these.
 
 ## Common bugs
 

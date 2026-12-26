@@ -1,6 +1,6 @@
 """lmod09 · A Loss for Counts  (easy · 10 min)
 
-Lesson: Losses and normalisation from the formula (learn/19_training)
+Lesson: Losses and normalization from the formula (learn/19_training)
 Kind: complete the missing lines.
 
 Problem

@@ -4,12 +4,12 @@ Skills: kinematic chains as prefix sums, analytic Jacobians, damped least square
 Why it matters: kinematics is the first topic listed in the robotics quiz reported for Google DeepMind
 robotics research-engineer loops (Glassdoor).
 Expect "derive the Jacobian", "what happens at a singularity?" and "why damping?". Damped least squares
-is ridge regression / Levenberg-Marquardt on the linearised problem, so the ML intuition carries over.
+is ridge regression / Levenberg-Marquardt on the linearized problem, so the ML intuition carries over.
 
 Problem
 -------
 A planar serial arm has n revolute joints and its base at the origin. Joint angles q (n,) are in
-radians, each measured RELATIVE to the previous link (q[0] from the world x-axis), counter-clockwise
+radians, each measured RELATIVE to the previous link (q[0] from the world x-axis), counterclockwise
 positive. Link lengths L (n,) are positive. Link i therefore points at the absolute angle
 theta_i = q[0] + ... + q[i]. Inputs may be lists or arrays; use NumPy only.
 
@@ -109,9 +109,9 @@ def ik_damped_least_squares(
         if err < tol:
             break
         if max_err is not None and err > max_err:
-            e = e * (max_err / err)  # only trust the linearisation over a short distance
+            e = e * (max_err / err)  # only trust the linearization over a short distance
         J = jacobian(q, L)
-        # ridge-regularised Gauss-Newton step; J J^T + lam^2 I is 2 x 2 and positive definite for lam > 0,
+        # ridge-regularized Gauss-Newton step; J J^T + lam^2 I is 2 x 2 and positive definite for lam > 0,
         # so the solve never fails, even where J is rank-deficient
         q = q + J.T @ np.linalg.solve(J @ J.T + lam**2 * eye, e)
     return q
@@ -125,7 +125,7 @@ def ik_damped_least_squares(
 #   O(n) plus a 2 x 2 solve. By the push-through identity J^T (J J^T + lam^2 I)^{-1} = (J^T J + lam^2 I)^{-1} J^T,
 #   so you may solve the n x n system instead; the m x m form (m = task dimension, here 2) is cheaper
 #   whenever n > m.
-# * What DLS is: dq = argmin ||J dq - e||^2 + lam^2 ||dq||^2, i.e. ridge regression on the linearised
+# * What DLS is: dq = argmin ||J dq - e||^2 + lam^2 ||dq||^2, i.e. ridge regression on the linearized
 #   problem, i.e. one Levenberg-Marquardt step on 1/2 ||target - f(q)||^2. lam -> 0 gives Gauss-Newton,
 #   the pseudo-inverse step J^+ e; lam -> infinity gives J^T e / lam^2, the "Jacobian transpose" method,
 #   which is plain gradient descent (the gradient of 1/2 ||e||^2 w.r.t. q is -J^T e).
@@ -140,7 +140,7 @@ def ik_damped_least_squares(
 #   when the manipulability sqrt(det(J J^T)) (Yoshikawa) or sigma_min drops below a threshold
 #   (DLS: Wampler 1986, Nakamura & Hanafusa 1986). LM-style: increase lam when a step raises the error,
 #   decrease it when the step is accepted.
-# * Why clamp e (Buss 2004 survey): the linearisation is only valid nearby. With a large e and small
+# * Why clamp e (Buss 2004 survey): the linearization is only valid nearby. With a large e and small
 #   lam, pure DLS takes big, wrong steps; for an unreachable target it jitters around the stretched pose
 #   instead of settling. Clamping ||e|| keeps steps short, and unreachable targets then converge to the
 #   least-squares pose: the arm pointing straight at the target.
@@ -149,14 +149,14 @@ def ik_damped_least_squares(
 #   the error. Fixes: start from a non-singular "home" pose, perturb q0, or restart.
 # * Redundancy: with n > 2 joints and a 2-D position task the solutions form a self-motion manifold.
 #   dq = J^+ e + (I - J^+ J) z adds any joint motion z projected onto the null space of J, which leaves
-#   the tip still to first order. Choose z = -k grad h(q) to optimise a secondary objective: distance to
+#   the tip still to first order. Choose z = -k grad h(q) to optimize a secondary objective: distance to
 #   joint limits, manipulability, obstacle clearance. Without z, DLS takes the (damped) minimum-norm
 #   step, so the solution found depends on q0. Task-priority frameworks (Siciliano & Slotine 1991) stack
 #   several tasks this way.
 # * Orientation: phi = sum(q), so its Jacobian row is [1, 1, ..., 1]; stack it under J to track a full
 #   (x, y, phi) pose. Wrap the angle error to (-pi, pi] and weight position against orientation, since
 #   their units differ.
-# * 3-D generalisation: each link is a homogeneous transform (see rl11). With Denavit-Hartenberg
+# * 3-D generalization: each link is a homogeneous transform (see rl11). With Denavit-Hartenberg
 #   parameters (theta_i, d_i, a_i, alpha_i), A_i = Rot_z(theta_i) Trans_z(d_i) Trans_x(a_i) Rot_x(alpha_i)
 #   and T_0n = A_1 ... A_n. The geometric Jacobian of a revolute joint is the 6-vector
 #   [z_i x (p_tip - p_i); z_i] (linear velocity; angular velocity); a prismatic joint gives [z_i; 0]. In

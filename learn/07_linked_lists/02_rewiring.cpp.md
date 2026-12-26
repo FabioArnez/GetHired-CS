@@ -37,7 +37,7 @@ void insert_after(ListNode* prev, int val) {
 Four things to know:
 
 - Python frees a node when nothing leads to it. C++ does not: a node that you skip stays in memory for ever (a leak),
-  unless you `delete` it. Read `gone->next` **before** the `delete`. Afterwards it is undefined behaviour.
+  unless you `delete` it. Read `gone->next` **before** the `delete`. Afterward it is undefined behavior.
 - `delete` only what was made with `new`, and only if the function owns the nodes. If the caller may still hold a
   pointer to the node, do not free it. Ask in the interview.
 - Return `dummy.next`, never `&dummy`: the dummy no longer exists after the `return`.

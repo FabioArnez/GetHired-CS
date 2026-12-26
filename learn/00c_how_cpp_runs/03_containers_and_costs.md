@@ -24,7 +24,7 @@ int main() {
 ```
 
 `age["bob"]` does not only look. When the key is missing, `[]` **inserts** it with the value 0, and the map has two
-entries afterwards. To ask without inserting, use `age.contains("bob")` or `age.find("bob")`.
+entries afterward. To ask without inserting, use `age.contains("bob")` or `age.find("bob")`.
 :::
 
 ## The table to know
@@ -92,7 +92,7 @@ void sort_down(vector<int>& v) {
 ```
 
 - [ ] Nothing, `>=` and `>` give the same order :: For numbers that all differ, yes. What does the function answer when a value meets its equal?
-- [x] For two equal values it says "a before b" and also "b before a", and `sort` may then read outside the vector :: Right. The comparison must be strict: `a > b`. With `>=` this is undefined behaviour, and it often crashes only on larger inputs.
+- [x] For two equal values it says "a before b" and also "b before a", and `sort` may then read outside the vector :: Right. The comparison must be strict: `a > b`. With `>=` this is undefined behavior, and it often crashes only on larger inputs.
 - [ ] It sorts from small to large :: The comparison says when `a` comes first: here, when it is larger.
 - [ ] `sort` cannot take a function :: It can. That is the usual way to sort by a key of your own.
 :::
@@ -125,7 +125,7 @@ other way round: it always has the smallest first.
 :::
 
 `pop()` returns nothing, for all containers. Read `top()`, `front()` or `back()` first, then `pop()`. Doing either on an
-empty container is undefined behaviour.
+empty container is undefined behavior.
 
 ## Your turn
 

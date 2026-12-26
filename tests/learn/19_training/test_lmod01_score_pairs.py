@@ -72,7 +72,7 @@ def test_gradients_arrive():
     assert scorer.bias.grad.item() == 20, f"bias.grad is {scorer.bias.grad.item()}, expected 20: the bias is in all 4 * 5 scores"
 
 
-def test_an_optimiser_can_train_it():
+def test_an_optimizer_can_train_it():
     torch.manual_seed(2)
     scorer = m.PairScorer(2, 3)
     readers, books, want = torch.randn(6, 2), torch.randn(7, 3), torch.randn(6, 7)

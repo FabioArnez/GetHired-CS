@@ -2,7 +2,7 @@
 
 LeetCode-style problems grouped by pattern, one folder per pattern, each with its own guide (`README.md`).
 This page covers what is common to all of them: a step-by-step method with what to *say* at each step, a
-Big-O cheat sheet, a table for recognising which pattern a problem needs, and a suggested order.
+Big-O cheat sheet, a table for recognizing which pattern a problem needs, and a suggested order.
 
 ```bash
 python gym.py list alg          # all algorithm exercises with status
@@ -50,7 +50,7 @@ produce *something*, and it defines what you are improving.
 > "The straightforward approach tries every pair: O(n^2) time, O(1) space. With n = 10^5 that is 10^10
 > operations, too slow, so let me look for something better."
 
-### Step 4. Optimise (5 to 10 min)
+### Step 4. Optimize (5 to 10 min)
 
 Find the **bottleneck**: the work the brute force repeats. Then reach for a tool that removes it (section 3):
 a hash map to replace a search, sorting to enable two pointers or binary search, a running aggregate to
@@ -62,7 +62,7 @@ a nod.
 > sound good before I code it?"
 
 If you are stuck: solve a smaller or special case (sorted input? all positive? k = 1?), or think about what
-the answer looks like and work backwards. Saying "I'm considering X; it fails because Y" is progress.
+the answer looks like and work backward. Saying "I'm considering X; it fails because Y" is progress.
 
 ### Step 5. Code (10 to 15 min)
 
@@ -81,7 +81,7 @@ a pointer that never moves, an update in the wrong order.
 ### Step 7. Complexity (1 min)
 
 Give time and space, and justify them in one sentence. If a loop is nested but the total work is bounded,
-say why (amortised argument).
+say why (amortized argument).
 
 > "O(n) time: one pass with O(1) dict operations. O(n) space for the dict in the worst case."
 
@@ -101,9 +101,9 @@ CPython does roughly 10^7 simple operations per second. Aim for well under a sec
 | 10 | O(n!) | permutations, brute force |
 | 20 | O(2^n · n) | subsets, bitmask DP, backtracking |
 | 500 | O(n^3) | triple loops, interval DP |
-| 5 000 | O(n^2) | double loops, 2-D DP |
+| 5,000 | O(n^2) | double loops, 2-D DP |
 | 10^5 to 10^6 | O(n log n) or O(n) | sorting, heaps, binary search, hashing, two pointers, sliding window |
-| 10^9 and more | O(log n) or O(1) | binary search on the answer, maths |
+| 10^9 and more | O(log n) or O(1) | binary search on the answer, math |
 
 The constraint is often the biggest hint in the statement.
 
@@ -116,7 +116,7 @@ The constraint is often the biggest hint in the statement.
 | heap push / pop | O(log n); heapify O(n) |
 | binary search | O(log n) |
 | BFS / DFS on a graph | O(V + E) |
-| memoised recursion | (number of states) × (work per state) |
+| memoized recursion | (number of states) × (work per state) |
 | backtracking | roughly (branching factor)^(depth) × (work per leaf) |
 | building all subsets / permutations | O(2^n · n) / O(n! · n) |
 | string concatenation in a loop | O(n^2) worst case; use `''.join` |
@@ -124,7 +124,7 @@ The constraint is often the biggest hint in the statement.
 ### Rules of thumb
 
 - **Nested loops are not automatically O(n^2).** If each element enters and leaves a structure at most once
-  (sliding window, monotonic stack, alg07), the total is O(n). Say "amortised" and explain the bound.
+  (sliding window, monotonic stack, alg07), the total is O(n). Say "amortized" and explain the bound.
 - **Space counts recursion depth** (O(h) for a tree of height h) but usually not the output.
 - **Sorting the input** costs O(n log n) and destroys the original indices; keep `(value, index)` pairs if
   you need them.
@@ -162,7 +162,7 @@ problem has optimal substructure (DP) or a greedy exchange argument.
 
 1. **`00_python_warmups`** first (py01 to py14, about 3 hours). It makes the idioms automatic so your attention
    goes to the algorithm. At minimum do py01, py02, py05, py06, py11, py12, py13.
-2. **`01_arrays_hashing`**, then **`02_two_pointers`**: the two moves behind most "optimise the brute force" steps.
+2. **`01_arrays_hashing`**, then **`02_two_pointers`**: the two moves behind most "optimize the brute force" steps.
 3. **`03_sliding_window`** (two pointers with a condition), **`04_stack`**, **`05_binary_search`**.
 4. **`06_linked_lists`** and **`07_trees`**: pointer manipulation and recursion. Trees are the gateway to graphs.
 5. **`08_heaps`** and **`09_intervals`**.
@@ -173,14 +173,14 @@ problem has optimal substructure (DP) or a greedy exchange argument.
 Within a folder, go from easy to hard (each guide lists its exercises in that order). Save "hard" problems
 for a second pass.
 
-How to practise:
+How to practice:
 
 - **Timebox.** Aim for the target minutes. At 1.5× the target, take a hint (`gym.py hint`); after the last
   hint and 10 more minutes, read the solution, close it, and write it again from scratch.
 - **Talk out loud**, even alone. It feels silly and it is the single most transferable habit.
 - **Write the complexity** as a comment above your function before running the tests.
 - **Read the Notes** after every pass (`gym.py solution ID`): follow-up questions and pitfalls live there.
-- **Redo** solved problems after a few days, then a week (`gym.py review`). Recognising a pattern quickly
+- **Redo** solved problems after a few days, then a week (`gym.py review`). Recognizing a pattern quickly
   matters more than having seen many problems once.
 - After groups 01 to 07, start doing **`gym.py mock`** rounds under time pressure.
 

@@ -96,7 +96,7 @@ Step through `largest` on five values. In this program the list is a variable of
 function reads it from there. That keeps the drawing of the calls small: each call shows only `lo` and `hi`.
 
 ::: trace calls=largest
-Watch the drawing of the calls. It grows downwards on the left first, and a new branch appears only when a call
+Watch the drawing of the calls. It grows downward on the left first, and a new branch appears only when a call
 has returned. The frames show which calls are waiting.
 
 ```python
@@ -167,8 +167,8 @@ n parts into one takes n − 1 joins.
 | n values | calls: 2n − 1 | levels: the deepest the stack gets |
 |---|---|---|
 | 8 | 15 | 4 |
-| 1 000 | 1 999 | 11 |
-| 1 000 000 | 1 999 999 | 21 |
+| 1,000 | 1,999 | 11 |
+| 1,000,000 | 1,999,999 | 21 |
 
 Each call does a fixed amount of work besides its two calls, so the time is O(n), the same class as a loop.
 What the halving buys is depth. The chain of the last lesson is n frames deep, and in Python it fails beyond
@@ -198,7 +198,7 @@ doubling 15 to 30. A range twice as long means two trees of 15 calls and one mor
 :::
 
 ::: quiz
-`largest` finds the largest value of a list by halves. It is called on a list of 1 000 000 values, as
+`largest` finds the largest value of a list by halves. It is called on a list of 1,000,000 values, as
 `largest(nums, 0, 999999)`. About how many frames of `largest` are open at the moment when the call stack is
 deepest?
 
@@ -213,8 +213,8 @@ def largest(nums, lo, hi):
 ```
 
 - [x] About 20: one for every level of the tree :: Right. The stack holds one path from the root to the running call, and a range of a million values is down to one value after about 20 halvings.
-- [ ] About 1 000 000: one for every value :: That is the number of base cases, and they never exist together: each has returned before the next one starts. Count the calls on the way from the first call down to one base case.
-- [ ] About 2 000 000: one for every call :: That is the number of calls in the whole run. A frame is closed when its call returns. Which calls are still open while one base case is running?
+- [ ] About 1,000,000: one for every value :: That is the number of base cases, and they never exist together: each has returned before the next one starts. Count the calls on the way from the first call down to one base case.
+- [ ] About 2,000,000: one for every call :: That is the number of calls in the whole run. A frame is closed when its call returns. Which calls are still open while one base case is running?
 - [ ] 2: the call that is running and the call that made it :: The call that made it is waiting, and so is the call that made that one, all the way up to the first call. How many times can a range of a million values be halved?
 :::
 
@@ -254,10 +254,10 @@ calls can double on each of them.
 |---|---|
 | 5 | 15 |
 | 10 | 177 |
-| 20 | 21 891 |
-| 30 | 2 692 537 |
-| 40 | 331 160 281 |
-| 50 | 40 730 022 147 |
+| 20 | 21,891 |
+| 30 | 2,692,537 |
+| 40 | 331,160,281 |
+| 50 | 40,730,022,147 |
 
 Each time n grows by 1, the number of calls grows by a factor of about 1.6. Add 10 to n and it is more than a
 hundred times as large. That is **exponential** growth. The exact rate is about 1.62ⁿ, and "exponential, at
@@ -316,7 +316,7 @@ def seq(n):
 **The fix is a memory.** Keep a dict from argument to answer. Before working an answer out, look whether it is
 in the dict already, and after working it out, store it there. Every different question is then worked out
 once: `seq(40)` needs 79 calls where it needed 331 million. Paying memory to avoid repeated work in this way is
-called **memoisation**, and Python has it ready-made: the line `@functools.cache` above a `def` gives the
+called **memoization**, and Python has it ready-made: the line `@functools.cache` above a `def` gives the
 function such a dict. It helps only when the tree has repeats, so it would do nothing for the recursion on
 halves. Building a whole method on this idea is dynamic programming, the subject of a later module.
 
@@ -423,7 +423,7 @@ starts.
 
 ::: note Names you will hear
 The shape on halves is called **divide and conquer**: split the input, solve the parts, join the answers.
-Merge sort is its best-known use. Remembering answers in a dict is **memoisation**, the first step into
+Merge sort is its best-known use. Remembering answers in a dict is **memoization**, the first step into
 dynamic programming. A choose-or-skip search that builds one series of decisions, and takes the last decision
 back before it tries the next choice, is called **backtracking**. All three are branching recursions, and you
 read all three with the same four steps.
@@ -469,7 +469,7 @@ In the tree of `largest`, the two halves of a range do not overlap, so every cal
 answer would ever be looked up a second time. `largest` is fast already: halving gives only about 2n calls.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Reach for a branching recursion in two situations:
 

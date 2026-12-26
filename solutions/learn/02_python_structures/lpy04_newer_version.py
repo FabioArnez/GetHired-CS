@@ -79,5 +79,5 @@ def compare_versions(a: str, b: str) -> int:
 #   cut them off the text with a slice, and repeat. Each removal at the front is O(n), so the total is O(n^2).
 # `int("05")` is 5: `int` ignores leading zeros in text. (Written in code, 05 is a syntax error.)
 # Follow-up: sort a list of version strings. `sorted(versions, key=...)` with a key function that returns
-#   the tuple of numbers; py08 in the gym practises sort keys.
+#   the tuple of numbers; py08 in the gym practices sort keys.
 # <<< HIDE

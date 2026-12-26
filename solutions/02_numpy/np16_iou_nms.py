@@ -1,7 +1,7 @@
 """np16 · IoU Matrix and Non-Maximum Suppression  (medium · 30 min)
 
-Skills: pairwise broadcasting, clipping, greedy loop with a vectorised inner step    Similar: torchvision.ops.nms
-Why it matters: every object detector ends with IoU + NMS, and it is a favourite "vectorise this"
+Skills: pairwise broadcasting, clipping, greedy loop with a vectorized inner step    Similar: torchvision.ops.nms
+Why it matters: every object detector ends with IoU + NMS, and it is a favorite "vectorize this"
 question in perception and robotics interviews. It also underlies detection-level uncertainty and
 OoD work: NMS decides which of the raw candidate boxes (and their scores) survive.
 
@@ -31,7 +31,7 @@ Examples
 Aim for
 -------
 box_iou with no Python loops (broadcast (N, 1) against (1, M)). nms: one Python loop over kept
-boxes, each step vectorised over the remaining candidates. Worst case O(N^2).
+boxes, each step vectorized over the remaining candidates. Worst case O(N^2).
 """
 
 from __future__ import annotations

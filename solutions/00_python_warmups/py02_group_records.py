@@ -61,7 +61,7 @@ def group_by(records: list[dict], key: str) -> dict:
     for rec in records:
         groups[rec[key]].append(rec)  # a new key starts as [] automatically
     # Rebuild as a plain dict with sorted keys: deterministic output, and no silent
-    # "missing key -> []" behaviour leaking to the caller.
+    # "missing key -> []" behavior leaking to the caller.
     return {k: groups[k] for k in sorted(groups)}
     # <<< SOLUTION
 

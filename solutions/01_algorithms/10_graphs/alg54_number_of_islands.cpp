@@ -37,7 +37,7 @@ int num_islands(const vector<vector<char>>& grid) {
 // -----
 // Complexity: O(R * C) time and extra space.
 // * auto [r, c] = todo.back() copies the pair, and it has to: a reference (auto&) would dangle after pop_back.
-// * Check the bounds before you read a cell. Outside a vector, operator[] is undefined behaviour, not an exception;
+// * Check the bounds before you read a cell. Outside a vector, operator[] is undefined behavior, not an exception;
 //   at() would throw.
 // * grid[0].size() needs a grid with at least one row: that is why the empty grid comes first.
 // * Signed int for rows and columns: with size_t, r - 1 for r = 0 becomes a huge number, and nr < 0 is never true.

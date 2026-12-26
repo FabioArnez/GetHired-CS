@@ -39,7 +39,7 @@ def test_matches_loop_reference():
         want = loop_reference(z_a, z_b, tau)
         assert abs(float(loss) - want) < 1e-4, (
             f"B={B}, D={D}, tau={tau}: got {float(loss):.6f}, expected {want:.6f} "
-            "(mean of the row-wise and column-wise cross-entropies on normalised embeddings)"
+            "(mean of the row-wise and column-wise cross-entropies on normalized embeddings)"
         )
 
 
@@ -48,7 +48,7 @@ def test_invariant_to_input_norms():
     z_a, z_b = torch.randn(6, 4, generator=g), torch.randn(6, 4, generator=g)
     base, _ = m.info_nce(z_a, z_b)
     scaled, _ = m.info_nce(3.0 * z_a, 0.1 * z_b)
-    torch.testing.assert_close(scaled, base, msg="rows must be L2-normalised before the dot products")
+    torch.testing.assert_close(scaled, base, msg="rows must be L2-normalized before the dot products")
 
 
 def test_symmetric_in_its_arguments():

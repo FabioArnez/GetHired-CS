@@ -15,7 +15,7 @@ int shortest_path_binary_matrix(vector<vector<int>> grid) {
         auto [r, c] = todo.front();
         todo.pop();
         if (r == n - 1 && c == n - 1) return length[r][c];  // cells leave the queue in order of distance
-        // The 8 neighbours, cut off at the border. (r, c) itself is skipped, because it has a length already.
+        // The 8 neighbors, cut off at the border. (r, c) itself is skipped, because it has a length already.
         for (int nr = max(r - 1, 0); nr <= min(r + 1, n - 1); ++nr) {
             for (int nc = max(c - 1, 0); nc <= min(c + 1, n - 1); ++nc) {
                 if (grid[nr][nc] != 0 || length[nr][nc] != 0) continue;

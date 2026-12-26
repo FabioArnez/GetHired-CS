@@ -17,7 +17,7 @@ long long count_packings(const vector<int>& weights, int room) {
         //    "leave it" (the count the cell holds) with "take it" (the count of the cell w places to the
         //    left, as it was before this item). Walk the capacities in the direction that keeps it so.
         // >>> SOLUTION
-        for (int c = room; c >= w; --c) ways[c] += ways[c - w];  // downwards: ways[c - w] is without this item yet
+        for (int c = room; c >= w; --c) ways[c] += ways[c - w];  // downward: ways[c - w] is without this item yet
         // <<< SOLUTION
     }
     return ways[room];  // 5. where the answer is: all items, the full capacity

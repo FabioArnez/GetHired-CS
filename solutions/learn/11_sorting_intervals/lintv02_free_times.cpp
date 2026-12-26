@@ -26,7 +26,7 @@ vector<vector<long long>> free_times(const vector<vector<long long>>& bookings, 
 // Complexity: O(n log n) time for the sort, O(n) extra space for the sorted copy and the answer.
 // * The local name free hides the C function free(void*). That is allowed. The names start and end are harmless too,
 //   but a variable called max would hide the function that the loop needs.
-// * free.push_back({far, start}) builds the inner vector from the two values. With round brackets, vector<long
+// * free.push_back({far, start}) builds the inner vector from the two values. With parentheses, vector<long
 //   long>(far, start) would mean far copies of start.
 // * const auto& booking avoids a copy per round. auto booking would allocate memory for each one.
 // * The answer is returned by value. The compiler builds it in place or moves it, so nothing is copied.

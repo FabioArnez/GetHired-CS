@@ -1,6 +1,6 @@
 // lsort01 · Pairs Out of Order
 //
-// 100 000 values in descending order have about 5 * 10^9 pairs out of order: the counts are `i64`.
+// 100,000 values in descending order have about 5 * 10^9 pairs out of order: the counts are `i64`.
 // The tests run their own copy of the first two functions around your `merge_and_count`; they stand here to show
 // where it is called.
 
@@ -53,7 +53,7 @@ pub fn merge_and_count(left: &[i32], right: &[i32]) -> (Vec<i32>, i64) {
 // Notes
 // -----
 // Complexity: O(n log n) time and O(n) extra space, the cost of merge sort.
-// * An i32 count is too small from about 65 536 values in descending order on: n * (n - 1) / 2 passes 2^31. A debug
+// * An i32 count is too small from about 65,536 values in descending order on: n * (n - 1) / 2 passes 2^31. A debug
 //   build panics then, a release build gives a wrong number.
 // * left.len() - i is a usize. Here it cannot go below 0, because the loop has just checked i < left.len(). `as i64`
 //   is needed, since Rust never mixes integer types by itself.

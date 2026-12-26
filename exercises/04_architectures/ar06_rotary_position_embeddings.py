@@ -24,7 +24,7 @@ Implement:
   * `rotate_half(x) -> tensor`: (..., Dh) -> (..., Dh), [x1, x2] -> [-x2, x1] where x1, x2
     are the first and second halves of the last dim.
   * `apply_rope(x, cos, sin) -> tensor`: x is (B, H, T, Dh), cos/sin are (T, Dh); return
-    x * cos + rotate_half(x) * sin (the formula above, vectorised). Same shape and dtype as x.
+    x * cos + rotate_half(x) * sin (the formula above, vectorized). Same shape and dtype as x.
 
 RoPE is applied to queries and keys (not values), per head, after the q/k projections.
 

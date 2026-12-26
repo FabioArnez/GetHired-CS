@@ -7,7 +7,7 @@ from gymlib.loader import load_for
 m = load_for(__file__)
 
 
-def randomise(module, seed=0):
+def randomize(module, seed=0):
     g = torch.Generator().manual_seed(seed)
     with torch.no_grad():
         for p in module.parameters():
@@ -41,7 +41,7 @@ def test_layernorm_example_and_init():
 
 @pytest.mark.parametrize("eps", [1e-5, 0.1])
 def test_layernorm_matches_pytorch(eps):
-    ref = randomise(nn.LayerNorm(8, eps=eps).double())
+    ref = randomize(nn.LayerNorm(8, eps=eps).double())
     mine = m.MyLayerNorm(8, eps=eps).double()
     mine.load_state_dict(ref.state_dict())  # same parameter names
     x = torch.randn(2, 3, 8, dtype=torch.float64) * 0.3 + 1.0
@@ -61,14 +61,14 @@ def test_layernorm_without_affine():
 @pytest.mark.parametrize("dtype", [torch.float32, torch.float64])
 @pytest.mark.parametrize("eps", [None, 1e-6, 0.5])
 def test_rmsnorm_matches_pytorch(dtype, eps):
-    ref = randomise(nn.RMSNorm(8, eps=eps).to(dtype))
+    ref = randomize(nn.RMSNorm(8, eps=eps).to(dtype))
     mine = m.MyRMSNorm(8, eps=eps).to(dtype)
     mine.load_state_dict(ref.state_dict())
     x = torch.randn(3, 5, 8, dtype=dtype) * 1e-3  # tiny inputs: eps matters
     compare_forward_backward(mine, ref, x, f"RMSNorm(eps={eps}, {dtype})")
 
 
-def test_rmsnorm_has_no_bias_and_no_centring():
+def test_rmsnorm_has_no_bias_and_no_centering():
     mine = m.MyRMSNorm(4)
     assert [n for n, _ in mine.named_parameters()] == ["weight"], "RMSNorm has a weight and no bias"
     x = torch.full((1, 4), 3.0)
@@ -91,7 +91,7 @@ def test_batchnorm_registration():
 @pytest.mark.parametrize("shape", [(16, 4), (6, 4, 5)])
 @pytest.mark.parametrize("momentum", [0.1, 0.3])
 def test_batchnorm_training_and_running_stats(shape, momentum):
-    ref = randomise(nn.BatchNorm1d(4, momentum=momentum).double())
+    ref = randomize(nn.BatchNorm1d(4, momentum=momentum).double())
     mine = m.MyBatchNorm1d(4, momentum=momentum).double()
     mine.load_state_dict(ref.state_dict())
     g = torch.Generator().manual_seed(1)
@@ -112,7 +112,7 @@ def test_batchnorm_training_and_running_stats(shape, momentum):
 
 @pytest.mark.parametrize("shape", [(10, 4), (3, 4, 7)])
 def test_batchnorm_eval_uses_running_stats(shape):
-    ref = randomise(nn.BatchNorm1d(4).double())
+    ref = randomize(nn.BatchNorm1d(4).double())
     with torch.no_grad():
         ref.running_mean.copy_(torch.tensor([0.5, -1.0, 2.0, 0.0]))
         ref.running_var.copy_(torch.tensor([1.5, 0.2, 3.0, 1.0]))

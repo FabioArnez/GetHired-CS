@@ -66,7 +66,7 @@ def product_except_self(nums: list[int]) -> list[int]:
 # Order of operations is the classic bug: in each pass, WRITE out[i] from the running product
 #   first, THEN fold nums[i] into it. Swapping the two lines includes nums[i] in its own product.
 # Variant with two explicit arrays (left[i], right[i]) is O(n) extra space: fine as the first
-#   answer, then optimise.
+#   answer, then optimize.
 # Follow-ups:
 #   * Also return how many zeros there are / handle the zero cases with division: count zeros,
 #     product of non-zeros; 0 zeros -> P / x, 1 zero -> P only at the zero's position, 2+ -> all 0.

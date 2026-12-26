@@ -61,7 +61,7 @@ def count_runs(nums: list[int], lo: int, hi: int) -> int:
 # Notes
 # -----
 # Complexity: n leaves and n - 1 joins, so 2n - 1 calls and O(n) time. The stack is about log2(n) frames
-#   deep, so O(log n) extra space: 100 000 values need 18 frames.
+#   deep, so O(log n) extra space: 100,000 values need 18 frames.
 # The twist was the join. The two halves are solved without knowing about each other, so anything that
 #   crosses the cut has to be repaired in the one step. Here the repair is one comparison. In merge sort it
 #   is the whole merge, and in many tree problems it is the path that goes through the root.

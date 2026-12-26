@@ -15,8 +15,8 @@ vector<int> one_way_reach(int n, const vector<pair<int, int>>& streets, int star
     while (!stack.empty()) {  // 4. repeat until nothing waits
         int node = stack.back();  // 2. take a node
         stack.pop_back();
-        for (int nb : adj[node]) {  // 3. look at each neighbour:
-            // a neighbour that has not been seen is marked and put on the stack
+        for (int nb : adj[node]) {  // 3. look at each neighbor:
+            // a neighbor that has not been seen is marked and put on the stack
             // >>> SOLUTION
             if (!seen[nb]) {
                 seen[nb] = true;

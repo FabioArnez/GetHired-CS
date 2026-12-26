@@ -46,7 +46,7 @@ change any code. Add `assert out.shape == (N, C)` lines in your solutions.
 
 * `X.sum(axis=0)` → `(D,)`: sums over the N rows (one value per column / feature).
 * `X.sum(axis=1)` → `(N,)`: one value per row / example.
-* `X.sum(axis=1, keepdims=True)` → `(N, 1)`: so `X / X.sum(axis=1, keepdims=True)` normalises rows.
+* `X.sum(axis=1, keepdims=True)` → `(N, 1)`: so `X / X.sum(axis=1, keepdims=True)` normalizes rows.
 * `axis=-1` is the last axis: the safe default for "per feature vector" operations on any batch shape.
 * `axis=(1, 2)` reduces several axes at once (e.g. per-channel statistics over height and width).
 
@@ -119,11 +119,11 @@ Consequences you will meet in the exercises:
 * **Promotion (NumPy 2)**: Python scalars adapt to the array (`float32_array * 2.0` stays
   float32), NumPy scalars do not (`float32_array * np.float64(2)` becomes float64). An int64
   array combined with a float32 array gives float64.
-* **Overflow / underflow of exp**: `np.exp(710)` is `inf`. Stabilise with the max trick (np02) and
+* **Overflow / underflow of exp**: `np.exp(710)` is `inf`. Stabilize with the max trick (np02) and
   compute losses from logits (np03, np08).
 * `np.float16` tops out at 65504; `bfloat16` is not a NumPy dtype.
 
-## 7. Vectorisation checklist: how to remove a Python loop
+## 7. Vectorization checklist: how to remove a Python loop
 
 1. **Write the loop version first.** It is your correctness reference and your test.
 2. **Name the output shape.** Every loop index that survives becomes an axis of the result.
@@ -141,7 +141,7 @@ Consequences you will meet in the exercises:
 10. **Compare against the loop** on small random inputs with `np.testing.assert_allclose`.
 
 Some loops are sequential by nature (gradient-descent steps, EM iterations, recurrences such
-as an exponential moving average): keep that outer loop and vectorise its body.
+as an exponential moving average): keep that outer loop and vectorize its body.
 
 ## 8. Must-know functions
 
@@ -175,11 +175,11 @@ as an exponential moving average): keep that outer loop and vectorise its body.
 | np04 | Indexing Drills: Gather, Top-k, Ranks | `take_along_axis`, `argpartition`, ranks, masks |
 | np05 | Einsum Drills | subscripts, batch indices, ellipsis |
 | np06 | Sliding Windows and 1-D Convolution | cumsum, strided views, conv vs cross-correlation |
-| np07 | Linear Regression: Closed Form, Ridge, Gradient Descent | `lstsq` / `solve`, unpenalised bias, GD |
+| np07 | Linear Regression: Closed Form, Ridge, Gradient Descent | `lstsq` / `solve`, unpenalized bias, GD |
 | np08 | Logistic Regression from Scratch | stable sigmoid, loss from logits, gradient check |
-| np09 | k-Means with k-means++ Initialisation | vectorised assignment, `np.add.at`, D² sampling |
+| np09 | k-Means with k-means++ Initialization | vectorized assignment, `np.add.at`, D² sampling |
 | np10 | PCA via SVD and Whitening | SVD, explained variance, whitening, effective rank |
-| np11 | k-Nearest-Neighbours Classifier | distances, top-k, vectorised vote with ties |
+| np11 | k-Nearest-Neighbors Classifier | distances, top-k, vectorized vote with ties |
 | np12 | Two-Layer MLP with Manual Backprop | chain rule on matrices, shapes of gradients |
 | np13 | Gradient Checking with Finite Differences | central differences, relative error, float64 |
 | np14 | Batch Norm Forward and Backward | per-feature statistics, a non-trivial backward pass |
@@ -189,7 +189,7 @@ as an exponential moving average): keep that outer loop and vectorise its body.
 | np18 | Sampling: Inverse CDF, Categorical, Gumbel-Max, Box–Muller | turning uniforms into distributions |
 | np19 | Gaussians: Log-Density via Cholesky and KL Divergence | triangular solves, log-determinants |
 | np20 | Gaussian Mixture Model with EM | responsibilities in log space, M-step updates |
-| np21 | Monte Carlo and Importance Sampling | estimators, variance, self-normalised weights |
+| np21 | Monte Carlo and Importance Sampling | estimators, variance, self-normalized weights |
 | np22 | The Epps–Pulley Normality Statistic | characteristic functions, a test statistic in closed form |
 | np23 | Matrix Inversion with Gauss–Jordan and Partial Pivoting | pivoting, LU, why you solve instead of invert |
 | np24 | KL Divergence Between Continuous Densities, Numerically | quadrature in log space, Monte Carlo with standard errors |

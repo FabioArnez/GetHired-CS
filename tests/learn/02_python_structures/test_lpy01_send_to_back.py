@@ -35,7 +35,7 @@ def test_every_item_is_the_value():
     check([0], 0)
 
 
-def test_neighbouring_occurrences():
+def test_neighboring_occurrences():
     # two equal values side by side: a loop that removes from the list it is walking skips the second one
     check([1, 2, 2, 3], 2)
     check([6, 6, 1, 6, 6], 6)

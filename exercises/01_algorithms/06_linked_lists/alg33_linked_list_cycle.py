@@ -4,7 +4,7 @@ Pattern: fast/slow pointers (Floyd's tortoise and hare)              Similar: Le
 Why it matters: the O(1)-memory cycle detector. The same two-speed idea finds the middle of a list,
 detects cycles in any iterated function x -> f(x) (Pollard's rho, "happy numbers", pseudo-random
 generator periods) and finds a duplicate in an array without extra memory. The follow-up - where
-does the cycle start? - is a favourite and needs a short proof.
+does the cycle start? - is a favorite and needs a short proof.
 
 Problem
 -------

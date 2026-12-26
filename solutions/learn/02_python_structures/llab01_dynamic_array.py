@@ -18,7 +18,7 @@ Interface. n is the number of values in the array.
     DynamicArray()     an empty array on a block of 4 slots
     len(a)             the number of values (not the number of slots)                     O(1)
     a.capacity()       the number of slots of the current block, spare ones included      O(1)
-    a.append(x)        put x after the last value; returns None                           O(1) amortised
+    a.append(x)        put x after the last value; returns None                           O(1) amortized
                        If the block is full: first make a block with twice as many slots and copy every
                        value into it. So the capacity goes 4, 8, 16, ... It never shrinks.
     a.get(i)           the value at index i                                               O(1)
@@ -84,7 +84,7 @@ HINTS = [
     "Step 6: `insert` moves values to the right, so start at the END: slot `size` takes the value of slot "
     "`size - 1`, then `size - 1` takes `size - 2`, down to slot `i + 1`. Starting at `i` would overwrite values "
     "that have not moved yet. `delete` moves values to the left, so it starts next to the gap: slot `i` takes "
-    "the value of slot `i + 1`, and so on upwards. Grow before you shift, and write None into the slot that "
+    "the value of slot `i + 1`, and so on upward. Grow before you shift, and write None into the slot that "
     "`delete` and `pop` free.",
 ]
 # <<< HIDE
@@ -150,7 +150,7 @@ class DynamicArray:
         if self.size == len(self.slots):
             self._grow()
         j = self.size
-        while j > i:  # from the end backwards, so that every value moves into a slot that is already free
+        while j > i:  # from the end backward, so that every value moves into a slot that is already free
             self.slots[j] = self.slots[j - 1]
             j -= 1
         self.slots[i] = x
@@ -161,7 +161,7 @@ class DynamicArray:
         # >>> SOLUTION
         self._check(i)
         x = self.slots[i]
-        for j in range(i, self.size - 1):  # forwards: slot j takes the value on its right
+        for j in range(i, self.size - 1):  # forward: slot j takes the value on its right
             self.slots[j] = self.slots[j + 1]
         self.size -= 1
         self.slots[self.size] = None  # the last value now exists twice: clear the old slot
@@ -186,18 +186,18 @@ class DynamicArray:
 # >>> HIDE
 # Notes
 # -----
-# Costs: `get`, `set`, `pop`, `len`, `capacity` O(1); `append` O(1) amortised; `insert(i, x)` and `delete(i)`
+# Costs: `get`, `set`, `pop`, `len`, `capacity` O(1); `append` O(1) amortized; `insert(i, x)` and `delete(i)`
 #   O(n - i), so O(n) at the front and O(1) at the end. Extra memory: at most as many spare slots as values
 #   (right after a growth), so O(n).
 # Why doubling: the blocks that get copied have 4, 8, 16, ... slots. For n appends those sizes add up to less
-#   than 2n, so n appends cost O(n) together: O(1) each, amortised. Growing by a fixed number of slots copies
+#   than 2n, so n appends cost O(n) together: O(1) each, amortized. Growing by a fixed number of slots copies
 #   everything every few appends: about n * n / (2 * step) copies, which is O(n) per append.
 # The two bugs this lab is built to make you meet once: shifting to the right from the wrong end (every later
 #   slot ends up with the same value), and trusting Python with the index check (`block[size]` and `block[-1]`
 #   are spare slots, not errors).
 # What Python's own list does differently:
 #   - It grows by about one eighth of its length, not by doubling (in CPython the new capacity is roughly
-#     n + n/8 + 6). That wastes less memory and copies more often; the cost of append is still amortised O(1),
+#     n + n/8 + 6). That wastes less memory and copies more often; the cost of append is still amortized O(1),
 #     because the step is in proportion to the length.
 #   - It also shrinks: when a list falls to under half of its block, `pop` moves it to a smaller block.
 #   - It accepts negative indices (`nums[-1]`) by adding the length, and it has slices.

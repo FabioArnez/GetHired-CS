@@ -16,7 +16,7 @@ A library wants to know which book suits which reader. A reader is described by 
 `forward(readers, books)` takes tensors of shape (n, left) and (m, right) and returns the scores, shape (n, m).
 
 The starting values are given: `weight` starts as the random tensor `start`, `bias` starts at 0. Both must be registered, so
-that an optimiser finds them and `state_dict()` holds them under exactly these names.
+that an optimizer finds them and `state_dict()` holds them under exactly these names.
 
 Examples
 --------
@@ -69,7 +69,7 @@ class PairScorer(nn.Module):
 # >>> HIDE
 # Notes
 # -----
-# With `self.weight = start` alone the forward pass gives the same numbers and no error, and the optimiser never sees the
+# With `self.weight = start` alone the forward pass gives the same numbers and no error, and the optimizer never sees the
 #   tensor. The names and shapes in state_dict() are the quickest check.
 # Number of parameters: left * right + 1.
 # Cost: O(n * left * right + n * m * right). Mixing the readers first is right when there are more books than readers;

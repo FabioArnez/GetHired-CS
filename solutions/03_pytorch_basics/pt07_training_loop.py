@@ -15,7 +15,7 @@ Move every batch to `device` before using it.
 
   * `train_one_epoch(model, loader, optimizer, loss_fn, device="cpu") -> float`
       Put the model in training mode, then for every batch: reset the gradients, forward,
-      loss, backward, optimiser step. Return the sample-weighted mean training loss of the
+      loss, backward, optimizer step. Return the sample-weighted mean training loss of the
       epoch: sum over batches of (batch loss * batch size) / number of samples, using the
       loss value of each batch as computed during the forward pass (before its step).
   * `evaluate(model, loader, loss_fn, device="cpu") -> tuple[float, float]`
@@ -127,7 +127,7 @@ def fit(
 # * The five lines, in this order: zero_grad, forward, loss, backward, step. zero_grad may also
 #   go right after step; what matters is exactly one reset per update. Forgetting it makes
 #   every step use the sum of all past gradients (training diverges or crawls).
-# * eval() vs no_grad(): orthogonal. eval() changes layer BEHAVIOUR (Dropout, BatchNorm);
+# * eval() vs no_grad(): orthogonal. eval() changes layer BEHAVIOR (Dropout, BatchNorm);
 #   no_grad() changes AUTOGRAD (no graph recorded). Using only no_grad keeps dropout on and lets
 #   BatchNorm update its running stats from validation data (data leakage + noisy metrics);
 #   using only eval() builds a graph for nothing (memory). torch.inference_mode() is a
@@ -135,12 +135,12 @@ def fit(
 # * Why sample-weighted: with 10 samples in batches of 4, 4, 2, the mean of batch means
 #   gives the last 2 samples weight 1/6 each instead of 1/10. It matters for small validation
 #   sets and for any metric you compare across batch sizes.
-# * `loss.item()` synchronises with the GPU; in fast loops log every N steps, or accumulate a
+# * `loss.item()` synchronizes with the GPU; in fast loops log every N steps, or accumulate a
 #   detached tensor and call .item() once per epoch. Avoid `total += loss`: it links the graph of
 #   every batch to `total`. After backward() the saved activations are already freed, so only
 #   the small graph nodes pile up; without backward() (a validation loop that forgot no_grad)
 #   every activation stays in memory, and that is the classic leak.
-# * set_to_none=True (the default now) frees gradient memory and lets the optimiser skip params
+# * set_to_none=True (the default now) frees gradient memory and lets the optimizer skip params
 #   that received no gradient; zeros would still be "stepped" by momentum/weight decay.
 # * Extensions interviewers ask for next: LR scheduler step (pt10), gradient clipping between
 #   backward and step (pt10), gradient accumulation (pt15), mixed precision (torch.autocast +

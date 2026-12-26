@@ -14,7 +14,7 @@ Write `ReturningClamp`, a torch.autograd.Function with the values of a clamp and
   * backward(ctx, grad) decides for every cell. A step of gradient descent moves x against its gradient, so x goes down
     when the gradient is positive and up when it is negative. Pass the incoming gradient on unchanged
         - where lo <= x <= hi, the two ends included,
-        - and where x is outside, if a step against the gradient moves x towards the range.
+        - and where x is outside, if a step against the gradient moves x toward the range.
     In all other cells return 0.
 
 `lo` and `hi` are Python numbers with lo < hi. The wrapper `returning_clamp(x, lo, hi)` is given.

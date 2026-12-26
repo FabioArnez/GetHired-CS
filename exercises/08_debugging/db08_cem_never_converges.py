@@ -7,7 +7,7 @@ always returns a plan, just a bad one, and it is easy to blame the world model i
 
 The situation
 -------------
-`cem_plan(cost_fn, horizon, action_dim, ...)` minimises `cost_fn` over action sequences of shape
+`cem_plan(cost_fn, horizon, action_dim, ...)` minimizes `cost_fn` over action sequences of shape
 (H, A) = (horizon, action_dim) with the cross-entropy method:
 
   1. Start from a diagonal Gaussian: mean 0 and std init_std for every time step and action dim (H, A).

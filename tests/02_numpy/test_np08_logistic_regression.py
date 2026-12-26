@@ -55,8 +55,8 @@ def test_loss_matches_naive_for_moderate_logits():
     w, b = rng.normal(size=2), 0.3
     for l2 in (0.0, 0.7):
         np.testing.assert_allclose(m.logistic_loss(w, b, X, y, l2), naive_bce(w, b, X, y, l2), rtol=1e-10,
-                                   err_msg=f"l2={l2}: L = mean BCE + (l2 / 2) ||w||^2, bias not penalised")
-    # the bias is not regularised: changing b only changes the data term
+                                   err_msg=f"l2={l2}: L = mean BCE + (l2 / 2) ||w||^2, bias not penalized")
+    # the bias is not regularized: changing b only changes the data term
     np.testing.assert_allclose(m.logistic_loss(w, 5.0, X, y, 0.7) - m.logistic_loss(w, 5.0, X, y, 0.0),
                                0.35 * w @ w, rtol=1e-10)
 
@@ -108,7 +108,7 @@ def test_l2_shrinks_weights():
     assert np.linalg.norm(w1) < 0.8 * np.linalg.norm(w0), (
         f"||w|| with l2=0.1 is {np.linalg.norm(w1):.3f}, without {np.linalg.norm(w0):.3f}: l2 should shrink w"
     )
-    # at the optimum of the regularised loss the gradient vanishes
+    # at the optimum of the regularized loss the gradient vanishes
     w, b = m.fit_logistic(X, y, lr=0.5, n_steps=300, l2=0.1)
     gw, gb = m.logistic_grad(w, b, X, y, 0.1)
     assert np.linalg.norm(gw) + abs(gb) < 1e-3, "with l2 > 0 the loss is strongly convex: GD should reach grad ~ 0"

@@ -21,7 +21,7 @@ Shapes: X (N, D), weights (K,), means (K, D), covs (K, D, D), resp (N, K).
         covs[k] = sum_n resp[n, k] (x_n - means[k])(x_n - means[k])^T / N_k + reg * I.
         (You may assume N_k > 0 for every k.)
   * farthest_point_init(X, n_components, rng) -> (K, D)
-        Greedy farthest-point initialisation: the first mean is X[i] for a random i; each next
+        Greedy farthest-point initialization: the first mean is X[i] for a random i; each next
         mean is the data point with the largest distance to its nearest already-chosen mean.
   * fit_gmm(X, n_components, rng, n_iter=200, tol=1e-8, reg=1e-6, init_means=None)
         -> (weights, means, covs, log_likelihoods)
@@ -45,7 +45,7 @@ Shapes
 
 Aim for
 -------
-Vectorised over N. A loop over the K components is fine. Assert (or at least check) that the
+Vectorized over N. A loop over the K components is fine. Assert (or at least check) that the
 log-likelihood never decreases: it is the best EM debugging tool.
 """
 

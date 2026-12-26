@@ -3,7 +3,7 @@
 Skills: freezing, low-rank updates, weight merging, module surgery    Similar: LoRA (Hu et al., 2021), HF PEFT
 Why it matters: parameter-efficient fine-tuning is how most teams adapt large models, and "write a
 LoRA layer" is a common short live-coding question. The follow-ups check that you understand the
-initialisation, the scaling, merging for inference and why the memory saving is real.
+initialization, the scaling, merging for inference and why the memory saving is real.
 
 Problem
 -------
@@ -15,21 +15,21 @@ Problem
      * `self.base`: the given nn.Linear, FROZEN (requires_grad False for its weight and bias).
      * `self.lora_A`: nn.Parameter (r, in_features), random init (e.g. kaiming_uniform_(a=sqrt(5)),
        the nn.Linear default), so that it is not all zeros.
-     * `self.lora_B`: nn.Parameter (out_features, r), initialised to ZEROS, so the layer computes
-       exactly base(x) at initialisation.
+     * `self.lora_B`: nn.Parameter (out_features, r), initialized to ZEROS, so the layer computes
+       exactly base(x) at initialization.
      * `self.scaling = alpha / r` and `self.merged` (bool, False at start).
    Only lora_A and lora_B require grad.
 
    * `forward(x)` accepts any leading dims (..., in_features) -> (..., out_features).
    * `merge()`: fold the update into the frozen weight, W <- W + scaling * B A, then set merged = True;
-     afterwards forward must NOT add the LoRA branch again (outputs are unchanged by merging).
+     afterward forward must NOT add the LoRA branch again (outputs are unchanged by merging).
      Calling merge() twice is a no-op.
    * `unmerge()`: undo it, W <- W - scaling * B A, merged = False (no-op if not merged).
    Neither may be recorded by autograd (use torch.no_grad()).
 
 2. `add_lora(model, r, alpha) -> model`: freeze every parameter of `model`, then replace every
    nn.Linear inside it (at any depth, e.g. inside nested nn.Sequential) by LoRALinear(that_linear, r,
-   alpha), in place. Return the model. Afterwards the only trainable parameters are the LoRA ones.
+   alpha), in place. Return the model. Afterward the only trainable parameters are the LoRA ones.
 
 Examples
 --------
@@ -44,8 +44,8 @@ Shapes
 
 Aim for
 -------
-Never materialise B @ A in forward (two thin matmuls cost O(r (in + out)) per token instead of
-O(in * out)); materialise it only in merge / unmerge.
+Never materialize B @ A in forward (two thin matmuls cost O(r (in + out)) per token instead of
+O(in * out)); materialize it only in merge / unmerge.
 """
 
 from __future__ import annotations

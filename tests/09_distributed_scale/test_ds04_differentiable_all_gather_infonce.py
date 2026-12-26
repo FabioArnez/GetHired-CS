@@ -110,7 +110,7 @@ def test_loss_value_equals_global_batch_loss(outs):
     mean_loss = sum(out["default"]["loss"] for out in outs) / WORLD
     assert mean_loss == pytest.approx(ref["loss"], rel=1e-5), (
         f"mean over ranks of the per-rank losses = {mean_loss:.6f}, expected the global-batch loss "
-        f"{ref['loss']:.6f} (check the label offset rank * B and the normalisation)"
+        f"{ref['loss']:.6f} (check the label offset rank * B and the normalization)"
     )
 
 

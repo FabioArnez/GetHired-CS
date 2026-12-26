@@ -3,7 +3,7 @@
 Skills: torch.autograd.Function, ctx.save_for_backward, surrogate gradients   Similar: QAT, DANN (Ganin 2015)
 Why it matters: whenever the forward pass is not differentiable (rounding, sampling, argmax)
 or you want a gradient that is deliberately not the true one (adversarial feature learning),
-you write a custom Function. Quantisation-aware training rests on the straight-through
+you write a custom Function. Quantization-aware training rests on the straight-through
 estimator; domain-adversarial training rests on the gradient reversal layer. Interviewers
 ask you to write one from memory and to explain why gradcheck would reject it.
 
@@ -27,7 +27,7 @@ Problem
      It must pass torch.autograd.gradcheck in float64.
   B. `RoundSTE`: forward = torch.round(x) (round half to even); backward = identity (pass the
      incoming gradient through unchanged, as if round were y = x).
-     Then `fake_quantize(x, scale, n_bits=8)`: symmetric signed fake quantisation
+     Then `fake_quantize(x, scale, n_bits=8)`: symmetric signed fake quantization
          q = clamp(round_ste(x / scale), -2**(n_bits-1), 2**(n_bits-1) - 1) * scale
      Forward and gradient must match torch.fake_quantize_per_tensor_affine(x, scale, 0, qmin, qmax):
      gradient 1 where the ROUNDED value r = round(x / scale) satisfies qmin <= r <= qmax (bounds

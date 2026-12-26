@@ -49,7 +49,7 @@ of a. The tests check this in `self.parent`. It keeps every item within log2(n) 
 
 Step 4, path compression: when `find(x)` has returned the root r, then x and every item that the walk from x
 passed have r as their parent, and no other cell of `self.parent` has changed. `find` must not call itself: one
-test plants a chain of 50 000 items, far deeper than the 1000 nested calls that Python allows. With steps 3 and
+test plants a chain of 50,000 items, far deeper than the 1000 nested calls that Python allows. With steps 3 and
 4 together, a long series of operations costs practically O(1) for each of them.
 
 Examples

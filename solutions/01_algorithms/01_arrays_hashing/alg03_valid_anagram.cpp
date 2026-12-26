@@ -16,8 +16,8 @@ bool is_anagram(const string& s, const string& t) {
 // Notes
 // -----
 // Complexity: O(n) time, O(1) extra space (26 ints).
-// * `array<int, 26> counts;` without the {} leaves the numbers uninitialised, and reading them is undefined
-//   behaviour.
+// * `array<int, 26> counts;` without the {} leaves the numbers uninitialized, and reading them is undefined
+//   behavior.
 // * For any byte as input, take 256 counters and cast the index to unsigned char: a plain char may be negative.
 // * Sorting needs copies, because the strings are const: O(n log n) time and O(n) space.
 // * std::is_permutation answers the question in one call, but it may take O(n^2) comparisons.

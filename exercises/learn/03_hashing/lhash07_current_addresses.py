@@ -40,7 +40,7 @@ def current_addresses(moved_to: dict[str, str]) -> dict[str, str]:
         # TODO: your code here
         raise NotImplementedError
         address = first
-        # 3. walk from the start to the end: afterwards `address` is where the page is now.
+        # 3. walk from the start to the end: afterward `address` is where the page is now.
         # TODO: your code here
         raise NotImplementedError
         result[first] = address

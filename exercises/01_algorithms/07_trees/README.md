@@ -5,7 +5,7 @@ combines answers from the two subtrees, or a **breadth-first sweep** level by le
 deciding what the recursive function returns, and in the base case. Binary search trees (BSTs) add
 one fact worth knowing cold: an in-order traversal of a BST visits the values in sorted order.
 
-## Recognise it
+## Recognize it
 
 * The input is a `root` node, or a list that describes a tree.
 * Words like **depth, height, path, ancestor, subtree, leaf, level, row, column, view**.
@@ -68,7 +68,7 @@ def diameter(root):
             return 0
         l, r = height(node.left), height(node.right)
         best = max(best, l + r)         # the path that bends here
-        return 1 + max(l, r)            # only one arm can continue upwards
+        return 1 + max(l, r)            # only one arm can continue upward
     height(root)
     return best
 ```
@@ -178,7 +178,7 @@ n for a chain) and O(w) for BFS (w = widest level, up to n / 2).
 |---|---|---|
 | alg37 | Maximum Depth of a Binary Tree | the bare DFS template: base case + combine |
 | alg38 | Invert a Binary Tree | modifying pointers while recursing |
-| alg86 | Same Tree and Subtree of Another Tree | a DFS over two trees in lock-step; serialisation for O(n + m) |
+| alg86 | Same Tree and Subtree of Another Tree | a DFS over two trees in lock-step; serialization for O(n + m) |
 | alg39 | Diameter of a Binary Tree | return one thing (height), track another (best path) |
 | alg40 | Level-Order Traversal | BFS by level, `for _ in range(len(queue))` |
 | alg41 | Right Side View | a BFS variation, and a tempting wrong shortcut |
@@ -186,4 +186,4 @@ n for a chain) and O(w) for BFS (w = widest level, up to n / 2).
 | alg44 | k-th Smallest Element in a BST | iterative in-order, early stop, deep trees |
 | alg43 | Lowest Common Ancestor | a recursion that reports what it found; identity, not value |
 | alg45 | Vertical Order Traversal | coordinates + one sort on a tuple key; precise tie-breaking |
-| alg46 | Serialise and Deserialise a Binary Tree | designing an unambiguous format; recursive parsing |
+| alg46 | Serialize and Deserialize a Binary Tree | designing an unambiguous format; recursive parsing |

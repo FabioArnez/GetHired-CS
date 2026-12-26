@@ -11,7 +11,7 @@ Problem
       Words are separated by runs of whitespace. Return the words in reverse order joined by
       single spaces, with no leading or trailing spaces.
   * is_palindrome(s: str) -> bool
-      True if s reads the same backwards after lower-casing it and dropping every character
+      True if s reads the same backward after lower-casing it and dropping every character
       that is not alphanumeric (str.isalnum). The empty string is a palindrome.
   * first_unique_index(s: str) -> int
       Index of the first character that occurs exactly once in s, or -1.
@@ -92,7 +92,7 @@ def run_length_encode(s: str) -> str:
 # Complexity: O(n) each. is_palindrome uses O(n) extra memory for the cleaned copy; the
 #   two-pointer version (skip non-alphanumerics from both ends) is O(1) extra; see alg09.
 # ''.join vs +=: strings are immutable, so s += t may copy s every time: O(n^2) total in
-#   the worst case. CPython often optimises += in place when nothing else references s, but
+#   the worst case. CPython often optimizes += in place when nothing else references s, but
 #   that is an implementation detail (not in PyPy, and it breaks as soon as another reference
 #   exists). Collect pieces in a list and join once: always O(total length).
 # split() vs split(" "): "a  b".split(" ") == ['a', '', 'b'] (empty strings between spaces);

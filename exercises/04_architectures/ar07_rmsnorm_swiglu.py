@@ -9,8 +9,8 @@ Problem
 -------
 Implement:
 
-  * `RMSNorm(dim, eps=1e-6)` with a learnable `weight` of shape (dim,), initialised to ones.
-    `forward(x)` normalises over the last dim:
+  * `RMSNorm(dim, eps=1e-6)` with a learnable `weight` of shape (dim,), initialized to ones.
+    `forward(x)` normalizes over the last dim:
 
         y = x / sqrt(mean(x^2) + eps) * weight
 

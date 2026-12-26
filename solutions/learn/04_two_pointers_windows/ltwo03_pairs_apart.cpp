@@ -23,7 +23,7 @@ vector<pair<int, int>> pairs_apart(const vector<int>& nums, int d) {
             out.push_back({nums[i], nums[j]});  // a match: report it, and both values leave
             ++i;
             ++j;
-            // 3. skip equal neighbours: step past the copies of the value that j stood on a moment ago.
+            // 3. skip equal neighbors: step past the copies of the value that j stood on a moment ago.
             // >>> SOLUTION
             while (j < ssize(nums) && nums[j] == nums[j - 1]) ++j;
             // <<< SOLUTION
@@ -37,7 +37,7 @@ vector<pair<int, int>> pairs_apart(const vector<int>& nums, int d) {
 // -----
 // Complexity: O(n) time, O(1) extra space besides the output. Both pointers only move to the right.
 // * The order of the two tests matters: && stops at the first false, so nums[j] is read only when j is inside. The
-//   other order reads one place behind the vector, which often seems to work and is undefined behaviour.
+//   other order reads one place behind the vector, which often seems to work and is undefined behavior.
 // * j < nums.size() compares a signed with an unsigned number. It works for j >= 0, but the compiler warns, and with
 //   j == -1 it would be false. ssize(nums) is signed.
 // * nums[j] - nums[i] can overflow if the values may use the whole range of int: subtract as long long then.

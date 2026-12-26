@@ -37,7 +37,7 @@ int count_value(const vector<Item>& items, int target) {
 Four things to know:
 
 - A recursion that goes too deep is a **stack overflow**. The program crashes, and no `catch` can stop that. The main
-  thread usually has 8 MB on Linux and macOS and 1 MB on Windows. A small function gets about 100 000 frames deep, a
+  thread usually has 8 MB on Linux and macOS and 1 MB on Windows. A small function gets about 100,000 frames deep, a
   hundred times more than in Python, but not a million.
 - Write `const vector<int>&` for a parameter that goes down. Without the `&`, every call copies the whole vector: the
   cost of `nums[1:]` in Python, hidden in one missing character.

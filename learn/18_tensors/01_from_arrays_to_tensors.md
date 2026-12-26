@@ -102,7 +102,7 @@ with the numbers written out in reading order, or `x` itself if they already are
 Now both directions of a change of shape are easy to judge:
 
 - **Splitting** one axis into two always works with `view`. The strides of the two parts follow from the old one.
-- **Merging** two neighbouring axes works with `view` only if one step along the left axis jumps as far as a whole walk
+- **Merging** two neighboring axes works with `view` only if one step along the left axis jumps as far as a whole walk
   along the right one. In `x`, axes 1 and 2 pass: 4 is 4 times 1. In the permuted tensor the last two do not: a step along
   the left one jumps 1, a walk along the right one 2 times 12.
 
@@ -203,7 +203,7 @@ The code does this in three steps, and the same three steps do every rearrangeme
 2. **Move** (`permute`): put the axes in the order in which they should vary in the result, the slowest first. Day by day,
    then morning before evening, then station by station: day, reading, station. Those are the old axes 1, 2, 0, and the
    shape is (4, 2, 3).
-3. **Merge** (`reshape`): join neighbours, here reading and station, to (4, 6).
+3. **Merge** (`reshape`): join neighbors, here reading and station, to (4, 6).
 
 The rule to remember is about step 3. **Two axes can be merged only when they stand next to each other, the slow one on
 the left, the fast one on the right.** Everything before it serves to make that true.
@@ -282,13 +282,13 @@ write any code, name the axes in the order in which the numbers lie, and in the 
 `x` has shape (5, 3, 4), and `y = x.permute(1, 2, 0)` has shape (3, 4, 5). `y.view(3, 20)` raises an error, and
 `y.reshape(3, 20)` works. Why, and what does `reshape` do that `view` refuses to do?
 ---
-`permute` changes the order of the axes but leaves the numbers where they are. The last two axes of `y` are neighbours
+`permute` changes the order of the axes but leaves the numbers where they are. The last two axes of `y` are neighbors
 now, but in memory they are far apart, and no single stride can walk through both. `view` never copies, so it raises an
 error. `reshape` writes the numbers into a new block in reading order, which costs O(n), and its result no longer shares
 memory with `x`.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Whenever numbers must be **grouped differently** ("per day and not per station", "channel by channel", "one long row for
 each ..."), name the axes as they lie and as you want them. Then split, move, merge. A shape alone proves nothing: say

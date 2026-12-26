@@ -18,7 +18,7 @@ Interface. n is the number of values in the array.
     DynamicArray()     an empty array on a block of 4 slots
     len(a)             the number of values (not the number of slots)                     O(1)
     a.capacity()       the number of slots of the current block, spare ones included      O(1)
-    a.append(x)        put x after the last value; returns None                           O(1) amortised
+    a.append(x)        put x after the last value; returns None                           O(1) amortized
                        If the block is full: first make a block with twice as many slots and copy every
                        value into it. So the capacity goes 4, 8, 16, ... It never shrinks.
     a.get(i)           the value at index i                                               O(1)

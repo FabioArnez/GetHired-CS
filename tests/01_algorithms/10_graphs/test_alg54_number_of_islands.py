@@ -12,7 +12,7 @@ def g(*rows):
 
 
 def brute_islands(grid):
-    """Reference: union-find over land cells, joining right and down neighbours."""
+    """Reference: union-find over land cells, joining right and down neighbors."""
     parent = {}
 
     def find(x):

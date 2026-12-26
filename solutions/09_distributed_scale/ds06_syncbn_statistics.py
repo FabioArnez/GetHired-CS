@@ -113,14 +113,14 @@ def sync_batch_norm(
 #   A plain dist.all_reduce gives the right forward and a silently wrong backward.
 # * When it matters: with 2 images per GPU the statistics come from 2 samples whose pixels are
 #   strongly correlated, so they jump from step to step (effectively a tiny sample), the
-#   normalisation injects noise, and the train/eval gap (batch vs running stats) grows. With 64
+#   normalization injects noise, and the train/eval gap (batch vs running stats) grows. With 64
 #   GPUs x 2 images, SyncBN estimates from 128 samples. Alternatives: GroupNorm / LayerNorm (no
 #   batch dependence, the default in transformers and diffusion models), frozen BN for detectors.
 # * DDP interplay: DDP with broadcast_buffers=True overwrites every rank's running stats with rank
 #   0's before each forward; with SyncBN the running stats are identical anyway. Convert with
 #   nn.SyncBatchNorm.convert_sync_batchnorm(model) before wrapping in DDP.
 # * Cost: one all-reduce of 2C + 1 numbers per BN layer per forward (and 2C in backward): latency-
-#   bound, not bandwidth-bound, so it serialises dozens of tiny collectives into the step.
+#   bound, not bandwidth-bound, so it serializes dozens of tiny collectives into the step.
 # * Follow-ups: "BN in SSL" (SimCLR needed global BN to stop the model cheating via batch
 #   statistics; MoCo shuffles BN across GPUs for the same reason). Related: ds02 uneven means,
 #   ds05 SIGReg (same pattern with characteristic-function means).

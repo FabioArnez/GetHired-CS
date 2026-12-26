@@ -25,6 +25,6 @@ optional<int> best_hop_score(const vector<int>& cells) {
 //   Python.
 // * An int has no infinity. INT_MIN looks like one, but INT_MIN + cells[i] overflows for a negative number. If you
 //   want a plain vector<int>, choose a value such as -1'000'000'000 that leaves room for the sums, and test for it.
-// * *before reads the value of an optional. On an empty one that is undefined behaviour, so the if comes first.
+// * *before reads the value of an optional. On an empty one that is undefined behavior, so the if comes first.
 // * best[i - 3] with i = 2 reads in front of the vector, without an error.
 // <<< HIDE

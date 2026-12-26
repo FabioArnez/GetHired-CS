@@ -41,5 +41,5 @@ pub fn best_all_different(nums: &[i32], k: usize) -> Option<i64> {
 // * One loop instead of two: the window fills up during the first k rounds. nums[..k] would panic for k > n; here that
 //   case needs no test, because the map never reaches k keys.
 // * count borrows the map for a change. The borrow ends with its last use, in the if, so remove is allowed after it.
-// * 40 000 values of up to 100 000 add up to more than 3 * 10^9, more than an i32 holds.
+// * 40,000 values of up to 100,000 add up to more than 3 * 10^9, more than an i32 holds.
 // <<< HIDE

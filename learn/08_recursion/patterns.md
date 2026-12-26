@@ -24,7 +24,7 @@ entry on a line of its own, moved two spaces to the right for every menu it sits
 A team has 14 tasks, each with a number of hours. Every task is done either on Monday or on Tuesday, and no day
 may get more than 8 hours. In how many ways can the tasks be shared out between the two days?
 
-- [x] A function that decides one task, Monday or Tuesday, then calls itself for the next task :: One decision with two choices for each task, and every complete series of decisions has to be counted: a tree with one level for each task. Each call passes down the hours that are left on the two days. With 14 tasks that is at most 2¹⁴ leaves, about 16 000.
+- [x] A function that decides one task, Monday or Tuesday, then calls itself for the next task :: One decision with two choices for each task, and every complete series of decisions has to be counted: a tree with one level for each task. Each call passes down the hours that are left on the two days. With 14 tasks that is at most 2¹⁴ leaves, about 16,000.
 - [ ] Sort the tasks by hours, then give each one to the day that has fewer hours so far :: That builds one way of sharing them out, and not even always a valid one. The question is how many ways there are.
 - [ ] Two pointers that close in from both ends of the sorted tasks :: Two pointers find pairs in sorted data. A way of sharing out 14 tasks is not a pair of tasks.
 - [ ] A window that grows on the right and shrinks on the left :: A window covers tasks that stand next to each other in the list. The tasks of one day can be any of the 14, in no particular stretch.

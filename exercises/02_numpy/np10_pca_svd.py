@@ -1,9 +1,9 @@
 """np10 · PCA via SVD and Whitening  (medium · 25 min)
 
-Skills: centring, np.linalg.svd, explained variance, projections, whitening     Similar: sklearn PCA
+Skills: centering, np.linalg.svd, explained variance, projections, whitening     Similar: sklearn PCA
 Why it matters: PCA is the linear-algebra question every ML interview can ask, and the SVD
-behind it is how you analyse representations: spectra, effective rank, dimensional collapse in
-self-supervised learning (JEPA / VICReg-style regularisers act on exactly these eigenvalues).
+behind it is how you analyze representations: spectra, effective rank, dimensional collapse in
+self-supervised learning (JEPA / VICReg-style regularizers act on exactly these eigenvalues).
 
 Problem
 -------
@@ -14,8 +14,8 @@ k = n_components (1 <= k <= d). Keep these attribute names (the tests read them)
         mean_                      (d,)    column means of X
         components_                (k, d)  principal directions as ORTHONORMAL ROWS, sorted by
                                            decreasing variance (top right-singular vectors of
-                                           the centred X)
-        singular_values_           (k,)    the top-k singular values of the centred X
+                                           the centered X)
+        singular_values_           (k,)    the top-k singular values of the centered X
         explained_variance_        (k,)    variance along each component, s^2 / (N - 1)
                                            (the top eigenvalues of np.cov(X, rowvar=False))
         explained_variance_ratio_  (k,)    explained_variance_ / (total variance of X, summed
@@ -27,8 +27,8 @@ k = n_components (1 <= k <= d). Keep these attribute names (the tests read them)
 
 and a function
 
-    effective_rank(X) -> float     exp(entropy) of the normalised singular values of X, taken
-                                   as given (NOT centred): p_i = s_i / sum_j s_j, entropy
+    effective_rank(X) -> float     exp(entropy) of the normalized singular values of X, taken
+                                   as given (NOT centered): p_i = s_i / sum_j s_j, entropy
                                    H = -sum_i p_i log p_i (terms with p_i = 0 count as 0).
                                    Equals r for r equal non-zero singular values, 1 for rank 1.
 

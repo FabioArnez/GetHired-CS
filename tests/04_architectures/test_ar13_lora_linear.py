@@ -16,7 +16,7 @@ def make(r=4, alpha=8.0, bias=True):
     return base, m.LoRALinear(base, r, alpha)
 
 
-def randomise_B(layer, seed=1):
+def randomize_B(layer, seed=1):
     with torch.no_grad():
         layer.lora_B.copy_(torch.randn(layer.lora_B.shape, generator=torch.Generator().manual_seed(seed)))
 
@@ -34,7 +34,7 @@ def test_shapes_init_and_scaling():
     assert layer.lora_A.shape == (4, IN), f"lora_A must be (r, in) = (4, {IN}), got {tuple(layer.lora_A.shape)}"
     assert layer.lora_B.shape == (OUT, 4), f"lora_B must be (out, r) = ({OUT}, 4), got {tuple(layer.lora_B.shape)}"
     assert torch.count_nonzero(layer.lora_B) == 0, "lora_B must start at zero"
-    assert torch.count_nonzero(layer.lora_A) > 0, "lora_A must be randomly initialised (not zeros)"
+    assert torch.count_nonzero(layer.lora_A) > 0, "lora_A must be randomly initialized (not zeros)"
     assert layer.scaling == pytest.approx(2.0), "scaling = alpha / r"
     assert layer.merged is False
     assert m.LoRALinear(nn.Linear(3, 3), r=8, alpha=4).scaling == pytest.approx(0.5)
@@ -59,7 +59,7 @@ def test_only_lora_parameters_are_trainable():
 @pytest.mark.parametrize("r, alpha", [(1, 1.0), (4, 8.0), (6, 3.0)])
 def test_forward_formula(r, alpha):
     base, layer = make(r=r, alpha=alpha)
-    randomise_B(layer)
+    randomize_B(layer)
     x = torch.randn(2, 3, IN)  # extra leading dims
     delta = (alpha / r) * layer.lora_B @ layer.lora_A  # (out, in)
     want = F.linear(x, base.weight + delta, base.bias)
@@ -82,7 +82,7 @@ def test_gradients_at_init_only_reach_B():
 
 def test_merge_and_unmerge_keep_outputs():
     base, layer = make(r=4, alpha=8.0)
-    randomise_B(layer)
+    randomize_B(layer)
     W0 = base.weight.detach().clone()
     x = torch.randn(6, IN)
     y = layer(x).detach()

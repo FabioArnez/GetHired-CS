@@ -64,7 +64,7 @@ def switch_off(joined: torch.Tensor, on: torch.Tensor) -> torch.Tensor:
     # >>> SOLUTION
     mixed = torch.where(on[:, None], parts, average)  # (heads, 1), (time, heads, head_dim), (heads, head_dim)
     # <<< SOLUTION
-    # 3. merge heads and head_dim, which are still neighbours
+    # 3. merge heads and head_dim, which are still neighbors
     return mixed.reshape(time, dim)
 
 

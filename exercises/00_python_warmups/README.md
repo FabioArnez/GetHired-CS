@@ -25,7 +25,7 @@ Work through them in order. Each takes 10 to 20 minutes. If you finish early, re
 | py08 | Sorting Records with Keys | dataclasses, multi-key sorts, stability |
 | py09 | Batching Iterator | `iter` + `islice`, lazy generators, ceiling division |
 | py10 | Grid Helpers | 2-D lists without aliasing, `zip(*grid)` |
-| py11 | Memoisation with functools.cache | `@cache`, closures, recursion depth |
+| py11 | Memoization with functools.cache | `@cache`, closures, recursion depth |
 | py12 | Deques and Streaming Windows | `deque`, O(1) running statistics |
 | py13 | Complexity Detective | spotting hidden O(n) operations |
 | py14 | A Small Matrix Class | dunder methods, `NotImplemented`, `@property`, `@classmethod` |
@@ -41,7 +41,7 @@ Average-case costs in CPython. n is the size of the container.
 | Operation | Cost | Note |
 |---|---|---|
 | `xs[i]`, `xs[i] = v`, `len(xs)` | O(1) | |
-| `xs.append(v)`, `xs.pop()` | O(1) amortised | at the END only |
+| `xs.append(v)`, `xs.pop()` | O(1) amortized | at the END only |
 | `xs.pop(0)`, `xs.insert(0, v)`, `xs.pop(i)`, `xs.insert(i, v)` | O(n) | shifts everything after i. Use a `deque` for a queue |
 | `v in xs`, `xs.index(v)`, `xs.count(v)`, `xs.remove(v)` | O(n) | linear scan. Use a `set` for membership |
 | `xs[a:b]` | O(b - a) | **slicing copies**; `xs[1:]` inside a loop gives O(n²) |
@@ -119,7 +119,7 @@ A plain dict also keeps order; `next(iter(d))` is the oldest key and `d[k] = d.p
 ```python
 for i, x in enumerate(xs):              # index and value; enumerate(xs, start=1) for 1-based
 for a, b in zip(xs, ys):                # parallel iteration; stops at the shorter one
-for prev, cur in zip(xs, xs[1:]):       # neighbours; itertools.pairwise(xs) avoids the copy
+for prev, cur in zip(xs, xs[1:]):       # neighbors; itertools.pairwise(xs) avoids the copy
 cols = list(zip(*grid))                 # transpose (columns come out as tuples)
 
 sorted(runs, key=lambda r: (-r.score, r.name))   # score descending, then name ascending
@@ -279,7 +279,7 @@ FAILED tests/00_python_warmups/test_py01_word_frequencies.py::test_top_k_ties_ar
 3 failed, 4 passed in 0.02s
 ```
 
-- **The test name** tells you which behaviour is being checked (`ties_are_alphabetical`).
+- **The test name** tells you which behavior is being checked (`ties_are_alphabetical`).
 - **The `E` lines** are the evidence. The first is the test's own message (expected vs got, and on which
   input). pytest then shows both sides of the `==` (left: your result, right: the expected value) and the
   first difference.

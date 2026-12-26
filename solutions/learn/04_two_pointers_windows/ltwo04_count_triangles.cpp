@@ -28,7 +28,7 @@ int count_triangles(const vector<int>& lengths) {
 // -----
 // Complexity: O(n log n) for the sort plus O(n^2) for the walks: O(n^2). O(n) extra space for the copy.
 // * The parameter could be vector<int> lengths, by value: the call then makes the copy, and you sort the parameter.
-// * With n = 2000 there are at most 1 331 334 000 triples, which just fits in an int. From n = 2346 on it does not:
+// * With n = 2000 there are at most 1,331,334,000 triples, which just fits in an int. From n = 2346 on it does not:
 //   then count must be a long long.
 // * a[lo] + a[hi] overflows for lengths above 2^30. Then test a[lo] > a[k] - a[hi], which cannot overflow, because all
 //   lengths are positive.

@@ -29,7 +29,7 @@ Three things to know:
 
 - `sort` is **not** stable: equal items may change places. Python's `sorted` never does that. When their order matters,
   use `stable_sort`, or compare one more field.
-- A comparator must return `false` for two equal items. With `<=` instead of `<` the behaviour is undefined, and the
+- A comparator must return `false` for two equal items. With `<=` instead of `<` the behavior is undefined, and the
   program may read outside the vector.
 - `lower_bound` never says "not found". Check `it != nums.end() && *it == x`. On a `set` or a `map` call the member
   function `s.lower_bound(x)`: the free function has to walk there step by step, O(n).

@@ -80,7 +80,7 @@ def first_index_exceeding(xs: list[float], threshold: float) -> int:
 #   (O(1) extra memory until you wrap them in list()).
 # zip(xs, xs[1:]) builds a copy of xs (O(n) memory); pairwise does not, and also works on
 #   generators, which cannot be sliced. zip stops at the shorter input, which is what makes
-#   the "pairs of neighbours" idiom work (3.10+: zip(..., strict=True) raises instead).
+#   the "pairs of neighbors" idiom work (3.10+: zip(..., strict=True) raises instead).
 # accumulate(xs, initial=0) prepends 0: the "prefix sum with a leading zero" used to get any
 #   range sum in O(1): sum(xs[i:j]) == P[j] - P[i] with P = [0, xs0, xs0+xs1, ...].
 #   That identity is the whole idea behind alg08 (subarray sum equals k).

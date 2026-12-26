@@ -68,7 +68,7 @@ A queue: join at the back, leave from the front.
 Here are the same six operations on a stack and on a queue, one row per operation. Only the "remove" rows
 differ.
 
-| operation | stack returns | stack afterwards (top on the right) | queue returns | queue afterwards (front on the left) |
+| operation | stack returns | stack afterward (top on the right) | queue returns | queue afterward (front on the left) |
 |---|---|---|---|---|
 | add 1 | | 1 | | 1 |
 | add 2 | | 1 2 | | 1 2 |
@@ -128,7 +128,7 @@ def text_after(keys):
 
 Here it is on `"ab<cd<<e"`, one row per key:
 
-| key | action | stack afterwards (top on the right) |
+| key | action | stack afterward (top on the right) |
 |---|---|---|
 | `a` | push | a |
 | `b` | push | a b |
@@ -145,7 +145,7 @@ Now step through the same function on other keys. One line is different: line 6 
 name, `gone`, so that the view can ask which character each backspace removes.
 
 ::: trace stack=stack
-The cell labelled "top" is the only one that a backspace can reach. There are four backspaces in these keys,
+The cell labeled "top" is the only one that a backspace can reach. There are four backspaces in these keys,
 and one of them finds the box empty.
 
 ```python
@@ -195,8 +195,8 @@ Serve a whole line of n items this way and the moves add up to about n²/2:
 
 | items in the line | slots moved to serve them all with `pop(0)` |
 |---|---|
-| 1 000 | about 500 000 |
-| 100 000 | about 5 000 000 000 |
+| 1,000 | about 500,000 |
+| 100,000 | about 5,000,000,000 |
 
 Run it. Then change `40_000` to `80_000` and run again: the list version takes about four times as long, the
 deque version about twice.
@@ -275,7 +275,7 @@ def served_order(events):
 
 On `["ann", "bob", None, "cy", None, None, None]`:
 
-| event | action | queue afterwards (front on the left) | served so far |
+| event | action | queue afterward (front on the left) | served so far |
 |---|---|---|---|
 | `"ann"` | join | ann | |
 | `"bob"` | join | ann bob | |
@@ -289,7 +289,7 @@ Now step through the same function on another list of events. One line of it is 
 gives the person who leaves the queue a name, `who`, so that the view can ask who is served next.
 
 ::: trace queue=queue
-New names join at the cell labelled "back", and the desk serves the cell labelled "front". Before each
+New names join at the cell labeled "back", and the desk serves the cell labeled "front". Before each
 `popleft()` the view asks who is served.
 
 ```python
@@ -329,7 +329,7 @@ A program stores a million readings and keeps asking for the reading at a positi
 `readings[i]`. It never adds or removes anything at the front. Which structure should hold the readings?
 
 - [x] A list :: Right. A list reaches any index in one step. A deque has to walk from the nearer end to reach a position in the middle, which is O(n).
-- [ ] A deque, because it is at least as fast as a list at everything :: A deque is faster at one thing only: adding and removing at the left end. Think about how it would reach index 500 000.
+- [ ] A deque, because it is at least as fast as a list at everything :: A deque is faster at one thing only: adding and removing at the left end. Think about how it would reach index 500,000.
 - [ ] Either one: indexing is O(1) in both :: That holds for a list. In a deque only the two ends are O(1). A position in the middle is reached by walking along the chain of blocks.
 :::
 
@@ -422,7 +422,7 @@ moves nothing: O(1) per item and O(n) for the whole line. A list is still the ri
 `append` and `pop()` both work at its right end.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Ask who leaves first. If the answer is "the most recent one", use a stack: the signals are "undo", "go back",
 "nested", "matching" and "the last one that is still open". If the answer is "the one that has waited longest",

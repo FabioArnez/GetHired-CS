@@ -91,7 +91,7 @@ def sealed_cells(grid: list[str]) -> int:
 #   be reached from the edge?" have the same answer here, because a step can always be walked back. The second
 #   question needs one fill: put all the starts on the stack at once and the loop does not care how many there are.
 # The slow plan, one fill per open cell, repeats the same work again and again: every cell of a big room walks
-#   the whole room. On a 300 x 300 plan that is up to 90 000 fills of up to 90 000 cells.
+#   the whole room. On a 300 x 300 plan that is up to 90,000 fills of up to 90,000 cells.
 # A grid of strings cannot be changed in place, so `seen` is a separate set here. With a list of lists you could
 #   overwrite reached cells instead and count the "." that are left; then say aloud that the input is changed.
 # Bugs to expect: forgetting the corners or one of the four sides when collecting the edge cells; testing

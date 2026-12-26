@@ -65,7 +65,7 @@ def can_jump(nums: list[int]) -> bool:
 # Complexity: O(n) time, O(1) space.
 #
 # Equivalent backward greedy: goal = last; for i from last - 1 down to 0: if i + nums[i] >= goal:
-#   goal = i. Answer: goal == 0. ("Can I reach the goal from i?" moves the goal leftwards.)
+#   goal = i. Answer: goal == 0. ("Can I reach the goal from i?" moves the goal leftward.)
 #
 # Common bugs:
 #   * Checking `nums[i] == 0` and returning False: a zero is only fatal if you cannot jump OVER it.

@@ -75,7 +75,7 @@ def test_leaves_no_hook_behind_and_keeps_other_hooks():
     model[1].register_forward_hook(lambda module, inputs, output: calls.append(1))
     x = torch.randn(3, 2)
     first = m.zero_shares(model, [x])
-    assert hooks_on(model) == 1, f"the model had 1 hook before the call (not yours) and has {hooks_on(model)} afterwards"
+    assert hooks_on(model) == 1, f"the model had 1 hook before the call (not yours) and has {hooks_on(model)} afterward"
     assert m.zero_shares(model, [x]) == first, "a second measurement of the same batch gave another result"
     assert len(calls) == 2, f"the hook that was there before ran {len(calls)} times in two measurements, expected 2"
 

@@ -66,7 +66,7 @@ def count_pairs_within(nums: list[int], limit: int) -> int:
 # Complexity: O(n) time (n - 1 rounds), O(1) extra space.
 # The twist: one look settles a whole position, as in the lesson, but here "settled" means counted. When the two
 #   ends fit, lo fits with everything between the pointers, so the count grows by hi - lo in one step.
-# Why counting pair by pair cannot work: on [1, 1, ..., 1] with limit 2 the answer is n(n - 1)/2. For n = 200 000
+# Why counting pair by pair cannot work: on [1, 1, ..., 1] with limit 2 the answer is n(n - 1)/2. For n = 200,000
 #   that is about 2 * 10^10, so any loop that adds 1 per pair is far too slow.
 # A second correct solution is a binary search per value (bisect_right for limit - nums[i], to the right of i):
 #   O(n log n) time, O(1) space. Say it if you think of it first, then use the order of BOTH ends to drop the log.

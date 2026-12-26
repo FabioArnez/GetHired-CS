@@ -56,7 +56,7 @@ def test_random_against_brute_force():
 
 
 def test_exponential_trap():
-    # Without memoisation, recursion explores ~Fibonacci(200) splittings of the a's before failing.
+    # Without memoization, recursion explores ~Fibonacci(200) splittings of the a's before failing.
     words = ["a", "aa", "aaa", "aaaa", "aaaaa"]
     check("a" * 200 + "b", words, False)
     check("a" * 200, words, True)
@@ -68,7 +68,7 @@ def test_long_string_many_words():
     vocab = sorted({"".join(rng.choice("abc") for _ in range(rng.randint(2, 20))) for _ in range(1000)})
     pieces = [rng.choice(vocab) for _ in range(40)]
     s = "".join(pieces)[:300]
-    # Answer from an independent memoised search over suffixes.
+    # Answer from an independent memoized search over suffixes.
     memo = {}
 
     def can(i):

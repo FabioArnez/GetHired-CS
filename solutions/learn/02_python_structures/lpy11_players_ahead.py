@@ -9,7 +9,7 @@ Problem
 how many scores are strictly greater than `new`. That number is also the index at which `new` would enter the
 board, in front of any scores equal to it.
 
-The loop is the binary search of the lesson. The list runs downwards here, so decide again which half can be
+The loop is the binary search of the lesson. The list runs downward here, so decide again which half can be
 thrown away.
 
 Examples
@@ -34,7 +34,7 @@ HINTS = [
     "Part 1 is `lo, hi = 0, len(scores)`. With `hi = len(scores) - 1` the function could never answer "
     "'everybody is ahead'.",
     "Part 4: if `scores[mid] > new`, then mid is ahead, and so is everything to its left, because the list "
-    "runs downwards. The answer is to the right of mid: `lo = mid + 1`.",
+    "runs downward. The answer is to the right of mid: `lo = mid + 1`.",
     "Otherwise `scores[mid]` is not ahead, so mid itself could be the answer: `hi = mid`. Both branches make "
     "the range smaller, so the loop ends.",
 ]
@@ -63,7 +63,7 @@ def players_ahead(scores: list[int], new: int) -> int:
 # Notes
 # -----
 # Complexity: the range halves every round: O(log n) time, O(1) space. A million scores need about 20 looks.
-# The twist: the list is sorted downwards, so the test flips. In the lesson's loop "too small" (`< target`)
+# The twist: the list is sorted downward, so the test flips. In the lesson's loop "too small" (`< target`)
 #   sent the search to the right. Here "still ahead" (`> new`) does.
 # A way to think that works for any binary search: the positions answer a yes/no question ("is this score
 #   ahead of new?") with yes, yes, ..., yes, no, no, ..., no. The loop finds the first "no".

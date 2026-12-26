@@ -45,7 +45,7 @@ import torch.nn.functional as F
 HINTS = [
     "Snapshot the buffers ({n: b.clone() for n, b in model.named_buffers()}) before and after each helper. "
     "Which helpers change BatchNorm's running_mean or num_batches_tracked?",
-    "torch.no_grad() only switches off gradient tracking; it does NOT change the behaviour of Dropout or "
+    "torch.no_grad() only switches off gradient tracking; it does NOT change the behavior of Dropout or "
     "BatchNorm. That is what model.eval() / model.train() do.",
     "model.train() is recursive: it puts BatchNorm in training mode too. For MC dropout, put the whole "
     "model in eval mode and then switch ONLY the nn.Dropout modules back to train mode.",
@@ -68,16 +68,16 @@ class Net(nn.Module):
 
 def make_blobs(n: int = 300, seed: int = 0) -> tuple[torch.Tensor, torch.Tensor]:
     g = torch.Generator().manual_seed(seed)
-    centres = torch.tensor([[2.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 2.0, 0.0]])
+    centers = torch.tensor([[2.0, 0.0, 0.0, 0.0], [0.0, 2.0, 0.0, 0.0], [0.0, 0.0, 2.0, 0.0]])
     y = torch.randint(0, 3, (n,), generator=g)
-    x = centres[y] + 0.7 * torch.randn(n, 4, generator=g) + 5.0  # offset: BatchNorm statistics matter
+    x = centers[y] + 0.7 * torch.randn(n, 4, generator=g) + 5.0  # offset: BatchNorm statistics matter
     return x, y
 
 
 def evaluate(model: nn.Module, x: torch.Tensor, y: torch.Tensor) -> float:
     # >>> SOLUTION
     model.eval()  # dropout off, BatchNorm uses (and does not update) its running statistics
-    with torch.no_grad():  # no graph: saves memory, but does NOT change layer behaviour
+    with torch.no_grad():  # no graph: saves memory, but does NOT change layer behavior
         logits = model(x)
     return (logits.argmax(dim=1) == y).float().mean().item()
     # === STUB
@@ -154,14 +154,14 @@ def mc_dropout_predict(model: nn.Module, x: torch.Tensor, n_samples: int = 20) -
 # -----
 # The three bugs
 # 1. evaluate() never calls model.eval(): torch.no_grad() only disables autograd. In train mode dropout
-#    is active (accuracy fluctuates between identical calls), BatchNorm normalises with the statistics
+#    is active (accuracy fluctuates between identical calls), BatchNorm normalizes with the statistics
 #    of the evaluation batch (accuracy depends on batch size and composition; a batch of one crashes)
 #    and every call updates the running statistics with validation data (evaluation changes the model).
 #    Find it: evaluate the same checkpoint twice and with batch size 1; snapshot the buffers around the
 #    call. Fix: model.eval() before the forward pass.
 # 2. mc_dropout_predict() calls model.train(): dropout is on, as wanted, but so is BatchNorm's training
-#    mode, so each of the n_samples passes normalises with test-batch statistics and pushes the running
-#    statistics towards the test distribution. Later deterministic predictions change, and the MC
+#    mode, so each of the n_samples passes normalizes with test-batch statistics and pushes the running
+#    statistics toward the test distribution. Later deterministic predictions change, and the MC
 #    samples mix model uncertainty with batch composition. Find it: snapshot the BatchNorm buffers
 #    around the call; with p = 0 every MC sample must equal the eval-mode prediction. Fix: model.eval(),
 #    then .train() on the nn.Dropout modules only (nn.Dropout1d/2d/3d are separate classes: include
@@ -169,7 +169,7 @@ def mc_dropout_predict(model: nn.Module, x: torch.Tensor, n_samples: int = 20) -
 # 3. train() calls model.train() once, before the loop. Once evaluate() is fixed, the first evaluation
 #    switches to eval mode, and every later step trains with dropout off and BatchNorm frozen at its
 #    running statistics (bug 1 was masking this one: fixing a bug can expose another):
-#    regularisation silently disappears (the curve "changes character") and the running statistics
+#    regularization silently disappears (the curve "changes character") and the running statistics
 #    stop following the changing features. Fix: model.train() at the start of every step (or right
 #    after each evaluation). A helper that restores the previous mode also works:
 #    was_training = model.training; ...; model.train(was_training).

@@ -231,7 +231,7 @@ class CountingTrie:
 #   root passes every word; sorting words in `complete` (not wrong, but the walk order is alphabetical already).
 # What Python offers instead: there is no trie in the standard library. For whole words a `Counter` (a dict)
 #   is simpler and faster: `count` in O(1) on average. For prefix questions on words that do not change, a
-#   sorted list answers with `bisect`: all words with one prefix are neighbours, so two binary searches find
+#   sorted list answers with `bisect`: all words with one prefix are neighbors, so two binary searches find
 #   the block in O(L log n), and the memory is the words alone. The trie wins when words come and go between
 #   the questions, because inserting into a sorted list is O(n).
 # The plain version, a set of words without counts and without removal, is the gym exercise alg78.

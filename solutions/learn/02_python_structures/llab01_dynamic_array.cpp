@@ -79,7 +79,7 @@ public:
         // >>> SOLUTION
         check(i);
         int x = slots[i];
-        for (int j = i; j < used - 1; ++j) slots[j] = slots[j + 1];  // forwards: slot j takes the value on its right
+        for (int j = i; j < used - 1; ++j) slots[j] = slots[j + 1];  // forward: slot j takes the value on its right
         --used;
         return x;
         // <<< SOLUTION
@@ -113,7 +113,7 @@ private:
 // >>> HIDE
 // Notes
 // -----
-// Complexity: get, set, pop, size and capacity O(1); append O(1) amortised; insert and delete O(n - i). Memory: O(n).
+// Complexity: get, set, pop, size and capacity O(1); append O(1) amortized; insert and delete O(n - i). Memory: O(n).
 // * slots = move(bigger) hands the new block over and frees the old one. With int* you would write new int[n] and
 //   delete[] yourself, and then a destructor, a copy constructor and an assignment operator too (the rule of three).
 // * A unique_ptr cannot be copied, so this class cannot be copied either: the compiler says so. With a plain int* it

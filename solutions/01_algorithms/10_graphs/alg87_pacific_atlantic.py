@@ -2,7 +2,7 @@
 
 Pattern: reverse multi-source search (uphill from each ocean), then intersect   Similar: LeetCode 417
 Why it matters: "which cells can reach a target set?" is answered by ONE search that starts
-from the targets and walks the edges backwards, instead of one search per cell. The same
+from the targets and walks the edges backward, instead of one search per cell. The same
 reversal gives drainage basins on elevation maps, "can this state reach a goal?" sets in
 planning, and backward reachability in model checking.
 
@@ -14,8 +14,8 @@ left edge of the grid; the Atlantic Ocean lies along the bottom edge and the rig
 So every cell in the top row or the left column borders the Pacific, and every cell in the
 bottom row or the right column borders the Atlantic (a corner cell can border both).
 
-Rain water on a cell can move to any of its 4 neighbours (up, down, left, right) whose
-height is LESS THAN OR EQUAL TO the current cell's height, and from there onwards by the
+Rain water on a cell can move to any of its 4 neighbors (up, down, left, right) whose
+height is LESS THAN OR EQUAL TO the current cell's height, and from there onward by the
 same rule. Water on a cell that borders an ocean can flow into that ocean.
 
 Return the coordinates [r, c] of every cell from which water can reach BOTH oceans, in any
@@ -25,7 +25,7 @@ Examples
 --------
     pacific_atlantic([[1, 2],
                       [4, 3]])        ->  [[0, 1], [1, 0], [1, 1]]
-        # 1 at [0, 0] borders the Pacific, but both its neighbours are higher.
+        # 1 at [0, 0] borders the Pacific, but both its neighbors are higher.
     pacific_atlantic([[3, 3, 3],
                       [3, 1, 3],
                       [3, 3, 3]])     ->  every cell except [1, 1]
@@ -49,11 +49,11 @@ from __future__ import annotations
 HINTS = [
     "Searching downhill from every cell repeats the same work over and over. Turn the question "
     "around: starting from the ocean, which cells could have sent water to it?",
-    "Water goes from a cell to a neighbour that is not higher. Backwards, from the ocean you may "
-    "step from a cell to a neighbour that is NOT LOWER. One search from all Pacific border cells "
+    "Water goes from a cell to a neighbor that is not higher. Backward, from the ocean you may "
+    "step from a cell to a neighbor that is NOT LOWER. One search from all Pacific border cells "
     "at once finds every cell that drains to the Pacific; the same for the Atlantic.",
     "reach(sources): seen grid + stack seeded with all the border cells of one ocean; pop (r, c), "
-    "push each unseen in-bounds neighbour with heights[nr][nc] >= heights[r][c] (mark it on push). "
+    "push each unseen in-bounds neighbor with heights[nr][nc] >= heights[r][c] (mark it on push). "
     "Answer: the cells seen by both searches.",
 ]
 # <<< HIDE
@@ -91,7 +91,7 @@ def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
 # Notes
 # -----
 # Complexity: O(R * C) time and space. Each of the two searches pushes every cell at most once
-#   and looks at 4 neighbours; the final scan is O(R * C).
+#   and looks at 4 neighbors; the final scan is O(R * C).
 #
 # Why the per-cell search is O((R * C)^2): from each of the R * C cells you may explore a large
 # part of the grid. On a ramp heights[r][c] = r + c, water from (r, c) can reach the whole
@@ -100,12 +100,12 @@ def pacific_atlantic(heights: list[list[int]]) -> list[list[int]]:
 # ~4 * 10^8 for 200 x 200. Early exit when both oceans are found does not help there.
 #
 # The reversal: "can water get from x to the ocean?" is reachability in the flow graph
-# (x -> y when y is a neighbour with height <= x's). Reversing every edge, it is "can the ocean
+# (x -> y when y is a neighbor with height <= x's). Reversing every edge, it is "can the ocean
 # reach x?", and ONE multi-source search from all the ocean's border cells answers it for
-# every cell at once. In the reversed graph you step to neighbours that are >= the current
+# every cell at once. In the reversed graph you step to neighbors that are >= the current
 # height: uphill or level.
 #
-# Plateaus (equal heights): water flows both ways between equal neighbours, so the flow graph
+# Plateaus (equal heights): water flows both ways between equal neighbors, so the flow graph
 # has cycles. A visited grid handles that; there is no need to treat ties specially, as long as
 # the comparison is >= (with > the all-equal grid would report only the border cells).
 #

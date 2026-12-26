@@ -18,14 +18,14 @@ Before any explanation, try the question below. A wrong guess costs nothing, and
 explanation stick.
 
 ::: quiz
-A list of 1 000 000 heights rises strictly up to a single highest value and falls strictly after it. You have
-read two neighbouring values and nothing else: `heights[400_000]` is 812 and `heights[400_001]` is 815. Where is
+A list of 1,000,000 heights rises strictly up to a single highest value and falls strictly after it. You have
+read two neighboring values and nothing else: `heights[400_000]` is 812 and `heights[400_001]` is 815. Where is
 the highest value?
 
-- [ ] Somewhere to the left of position 400 000 :: If the top were to the left, the list would already be falling here. 812 followed by 815 is a rise.
-- [x] At position 400 001 or somewhere to its right :: Yes. The list is still rising at position 400 000, and it rises only before the top. One comparison has ruled out positions 0 to 400 000.
-- [ ] At position 400 001 exactly :: 815 is larger than 812, but the list may go on rising after it. The comparison tells you the side, not the place.
-- [ ] It cannot be known: the list is not sorted, so every value must be read :: The list is not sorted, but it is not arbitrary either. "Rises, then falls" is enough to tell from two neighbours on which side of the top you are standing.
+- [ ] Somewhere to the left of position 400,000 :: If the top were to the left, the list would already be falling here. 812 followed by 815 is a rise.
+- [x] At position 400,001 or somewhere to its right :: Yes. The list is still rising at position 400,000, and it rises only before the top. One comparison has ruled out positions 0 to 400,000.
+- [ ] At position 400,001 exactly :: 815 is larger than 812, but the list may go on rising after it. The comparison tells you the side, not the place.
+- [ ] It cannot be known: the list is not sorted, so every value must be read :: The list is not sorted, but it is not arbitrary either. "Rises, then falls" is enough to tell from two neighbors on which side of the top you are standing.
 :::
 
 ## The slow way, and why sorted-list thinking does not help
@@ -48,22 +48,22 @@ nums[i] > nums[i + 1]    no   no   no   yes  yes  yes  -
 ```
 
 The answers run no, no, no, yes, yes, yes, and the first yes is the peak. The last position has no right
-neighbour, so it has no answer. It is the peak when no position before it says yes, which is the case of a list
+neighbor, so it has no answer. It is the peak when no position before it says yes, which is the case of a list
 that rises all the way.
 
 | n values | the scan reads | halving reads |
 |---|---|---|
-| 1 000 | 1 000 | at most 20 |
-| 1 000 000 | 1 000 000 | at most 40 |
+| 1,000 | 1,000 | at most 20 |
+| 1,000,000 | 1,000,000 | at most 40 |
 
-Halving reads two values per round, `nums[mid]` and its right neighbour.
+Halving reads two values per round, `nums[mid]` and its right neighbor.
 
 ## The recipe: four steps before you write the loop
 
 The same four steps work on every shape of data in this lesson.
 
 1. **Name what you are looking for.** One position, and the range of positions it can be in.
-2. **Find the question at `mid`.** A question you can answer by looking at `mid` and perhaps a neighbour or an
+2. **Find the question at `mid`.** A question you can answer by looking at `mid` and perhaps a neighbor or an
    end of the range, whose answer **proves** that one half cannot contain what you are looking for.
 3. **Keep the other half.** For each answer, decide whether `mid` itself stays (`hi = mid`) or goes
    (`lo = mid + 1`).
@@ -106,7 +106,7 @@ from `lo` to `hi`, both included. The view stops three times and asks where `lo`
 line.
 
 ::: trace span=nums[lo..hi]
-Each round compares `nums[mid]` with its right neighbour. Watch which side of `mid` stays shaded.
+Each round compares `nums[mid]` with its right neighbor. Watch which side of `mid` stays shaded.
 
 ```python
 nums = [2, 3, 6, 10, 12, 11, 7, 4]
@@ -121,7 +121,7 @@ print(lo, nums[lo])
 ```
 
 Three rounds, six values read, and the values 2, 3, 6 and 4 were never looked at. Every cell that lost its
-shade was ruled out by a comparison of two neighbours somewhere else.
+shade was ruled out by a comparison of two neighbors somewhere else.
 :::
 
 ::: predict
@@ -218,7 +218,7 @@ position     0    1    2    3    4    5    6    7    8
 nums         3    3    5    5    8    9    9    12   12
 ```
 
-A scan that compares neighbours is O(n). To halve, go through the recipe.
+A scan that compares neighbors is O(n). To halve, go through the recipe.
 
 **1. Name what you are looking for.** The position of the single value. It is one of the positions 0 to
 `len(nums) - 1`.
@@ -226,7 +226,7 @@ A scan that compares neighbours is O(n). To halve, go through the recipe.
 **2. Find the question at `mid`.** Look at where the pairs start. To the left of the single value every pair
 starts at an even position: 0 and 2 above. The single value takes one position only, so to its right everything
 is shifted by one, and every pair starts at an odd position: 5 and 7. So stand on an even position and ask:
-**does this value match its right neighbour?**
+**does this value match its right neighbor?**
 
 | even position `i` | `nums[i]` and `nums[i + 1]` | do they match? |
 |---|---|---|
@@ -236,7 +236,7 @@ is shifted by one, and every pair starts at an odd position: 5 and 7. So stand o
 | 6 | 9 and 12 | no |
 
 The answers run yes, yes, no, no: one switch. The first even position that says no is the single value.
-Position 8 has no right neighbour, and it is the answer when no position before it says no.
+Position 8 has no right neighbor, and it is the answer when no position before it says no.
 
 **3. Keep the other half.** A match at `mid` proves that the single value is to the right of this pair:
 `lo = mid + 2`. No match proves that it is at `mid` or to its left: `hi = mid`.
@@ -251,7 +251,7 @@ def single_position(nums):
         mid = (lo + hi) // 2
         if mid % 2 == 1:
             mid -= 1                        #    stand on an even position
-        if nums[mid] == nums[mid + 1]:      # 2. does the value match its right neighbour?
+        if nums[mid] == nums[mid + 1]:      # 2. does the value match its right neighbor?
             lo = mid + 2                    # 3. yes: the single value is to the right of this pair
         else:
             hi = mid                        # 3. no: it is at mid or to its left
@@ -274,7 +274,7 @@ for i in range(0, len(nums) - 1, 2):
 
 Notice what the question never used: the order of the values. The list above happens to be sorted, but
 `[8, 8, 3, 6, 6, 1, 1]` works as well. The property that makes the question exist is "the copies of a value are
-neighbours, and exactly one value has no copy". Binary search needs a property of that kind, and "sorted" is
+neighbors, and exactly one value has no copy". Binary search needs a property of that kind, and "sorted" is
 only the most common one.
 
 ::: trace span=nums[lo..hi]
@@ -320,10 +320,10 @@ print(single_position([1, 2, 2, 5, 5]))
 print(single_position([8, 8, 3, 6, 6, 1, 1]))
 ```
 
-In the first list every even position that has a right neighbour finds a match, so `lo` moves right until it
+In the first list every even position that has a right neighbor finds a match, so `lo` moves right until it
 meets `hi` at position 6, the 9. In the second list no even position finds a match, and `hi` comes down to 0.
 The third list is not sorted at all, and the search is still right: the 3 at position 2 is the first even
-position whose right neighbour is a different value.
+position whose right neighbor is a different value.
 :::
 
 ## Rotated sorted lists: one observation
@@ -339,7 +339,7 @@ swap the two parts     7    9    11   13   1    3    5
 
 It rises, drops once, and rises again, and every value after the drop is smaller than every value before it. It
 is not a mountain: almost everywhere `nums[mid]` is followed by a larger value, to the left of the drop and to
-the right of it, so a look at the neighbour does not tell you on which side the drop is.
+the right of it, so a look at the neighbor does not tell you on which side the drop is.
 
 The question that works compares `nums[mid]` with an end of the range. The list has one drop only. So the drop
 is in the left half or in the right half, and **the half without the drop is sorted in the ordinary way**. (A
@@ -374,8 +374,8 @@ statement is certain?
 :::
 
 ::: note Coming from Java or C++
-Code that looks at a neighbour of `mid` must make sure the neighbour exists. In Java an index of -1 throws an
-exception, and in C++ it is undefined behaviour. In Python `nums[-1]` is legal: it is the last item. So a
+Code that looks at a neighbor of `mid` must make sure the neighbor exists. In Java an index of -1 throws an
+exception, and in C++ it is undefined behavior. In Python `nums[-1]` is legal: it is the last item. So a
 `nums[mid - 1]` with `mid` equal to 0 does not crash. It quietly compares with the far end of the list and the
 search goes the wrong way. `nums[mid + 1]` beyond the end does raise `IndexError`. The loops of this lesson look
 to the right only, and `mid < hi` keeps that read inside the range.
@@ -424,15 +424,15 @@ Binary search is usually introduced as a way to search a sorted list. What does 
 binary search to work on it? Give one example of a list that is not sorted and still has it, and say what goes
 wrong when a list does not have it.
 ---
-It needs a question that can be answered by looking at one position, perhaps with a neighbour or an end of the
+It needs a question that can be answered by looking at one position, perhaps with a neighbor or an end of the
 range, and whose answer proves that one half cannot contain what you are looking for. A list that rises to one
 top and then falls has such a question ("is it falling here?" tells on which side the top is), and so has a
-list of neighbouring pairs with one single value ("does this even position match its neighbour?"). Without such
+list of neighboring pairs with one single value ("does this even position match its neighbor?"). Without such
 a property the loop still halves and still ends, but it throws a half away without proof: the answer is wrong,
 and no error says so.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Think of halving whenever a problem statement describes the **shape** of the data: "rises and then falls",
 "sorted and then rotated", "every value twice except one", "the two lists are equal up to one change". Other

@@ -56,7 +56,7 @@ def closest_value(nums: list[int], x: int) -> int:
         else:
             lo = mid + 1  # mid is smaller than x, and so is everything to its left
     # Everything to the left of lo is smaller than x, everything from lo on is at least x.
-    # So the closest value is one of the two neighbours of the boundary.
+    # So the closest value is one of the two neighbors of the boundary.
     if lo == 0:
         return nums[0]  # no value is smaller than x
     if lo == len(nums):

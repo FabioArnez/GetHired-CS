@@ -1418,7 +1418,7 @@ def structure_text(name: str, e: dict, objs: dict, grid: bool = False) -> str:
 
 
 # ----------------------------------------------------------------------------- graphs, forests, intervals
-# A graph is written the way interview code writes it: a dict from a node to its neighbours (`{"A": ["B", "C"]}`,
+# A graph is written the way interview code writes it: a dict from a node to its neighbors (`{"A": ["B", "C"]}`,
 # with weights `{"A": [("B", 4)]}` or `{"A": {"B": 4}}`) or a list of lists in which the index is the node.
 
 

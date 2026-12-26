@@ -9,7 +9,7 @@ gradient size whatever the number of GPUs, and FSDP simply runs the two halves a
 Problem
 -------
 Simulate N workers (ranks 0..N-1) connected in a ring, with NumPy only (no torch.distributed). Worker w may
-only send to its RIGHT neighbour (w + 1) % N. Time advances in synchronous steps: in every step, EVERY worker
+only send to its RIGHT neighbor (w + 1) % N. Time advances in synchronous steps: in every step, EVERY worker
 sends exactly one message. You "send" by copying a chunk from one worker's state into another's.
 
 Chunks: a vector of length L is split into N chunks with np.array_split(v, N): chunk c of worker w's vector
@@ -22,11 +22,11 @@ the number of elements in the message. Record empty messages too (numel 0).
 1. `reduce_scatter_ring(buffers) -> (shards, log)`
    buffers: list of N 1-D arrays of the same length L >= 1; worker w starts with buffers[w].
    Run N - 1 steps. In each step every worker sends ONE chunk of its current partial sums to its right
-   neighbour, which ADDS it to its own copy of that chunk. Choose the chunks so that, at the end, worker i
+   neighbor, which ADDS it to its own copy of that chunk. Choose the chunks so that, at the end, worker i
    holds chunk i fully reduced:   shards[i] == sum over w of np.array_split(buffers[w], N)[i].
 2. `all_gather_ring(shards) -> (full, log)`
    Worker i starts with shards[i] = chunk i (1-D; lengths may differ, e.g. from np.array_split).
-   Run N - 1 steps. In each step every worker sends one chunk it already has to its right neighbour, which
+   Run N - 1 steps. In each step every worker sends one chunk it already has to its right neighbor, which
    STORES it. At the end every worker holds the whole vector: full[w] == np.concatenate(shards) for all w,
    each worker with its own array (no two workers share memory).
 3. `all_reduce_ring(buffers) -> (full, log)`

@@ -29,7 +29,7 @@ pub fn diameter(root: &Option<Rc<RefCell<TreeNode>>>) -> i32 {
         let node = node.borrow();
         let (l, r) = (height(&node.left, best), height(&node.right, best));
         *best = (*best).max(l + r);      // the path that bends here
-        1 + l.max(r)                     // only one arm can continue upwards
+        1 + l.max(r)                     // only one arm can continue upward
     }
     let mut best = 0;
     height(root, &mut best);

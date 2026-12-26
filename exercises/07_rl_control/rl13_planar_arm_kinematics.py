@@ -4,12 +4,12 @@ Skills: kinematic chains as prefix sums, analytic Jacobians, damped least square
 Why it matters: kinematics is the first topic listed in the robotics quiz reported for Google DeepMind
 robotics research-engineer loops (Glassdoor).
 Expect "derive the Jacobian", "what happens at a singularity?" and "why damping?". Damped least squares
-is ridge regression / Levenberg-Marquardt on the linearised problem, so the ML intuition carries over.
+is ridge regression / Levenberg-Marquardt on the linearized problem, so the ML intuition carries over.
 
 Problem
 -------
 A planar serial arm has n revolute joints and its base at the origin. Joint angles q (n,) are in
-radians, each measured RELATIVE to the previous link (q[0] from the world x-axis), counter-clockwise
+radians, each measured RELATIVE to the previous link (q[0] from the world x-axis), counterclockwise
 positive. Link lengths L (n,) are positive. Link i therefore points at the absolute angle
 theta_i = q[0] + ... + q[i]. Inputs may be lists or arrays; use NumPy only.
 

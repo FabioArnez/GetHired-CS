@@ -32,7 +32,7 @@ other[1][2] = 7;    // grid[1][2] is still 0
 
 Four things to know:
 
-- `m[-1]` is not the last row and not an error. It reads memory outside the vector: undefined behaviour. So a position
+- `m[-1]` is not the last row and not an error. It reads memory outside the vector: undefined behavior. So a position
   that may lie outside is tested before it is used as an index. `m.at(r).at(c)` checks and throws `out_of_range`.
 - `vector<int>(cols, 0)` is copied into each row, so the rows are separate. The trap of `[[0] * 3] * 2` does not exist
   here. The opposite trap does: `auto row = m[0];` is a copy, and a change to it does not reach `m`. Write

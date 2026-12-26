@@ -1,6 +1,6 @@
 """un10 · Bootstrap Confidence Intervals and Seed Budgets  (medium · 25 min)
 
-Skills: vectorised resampling, pairing, binomial intervals (NumPy)     Similar: rliable (Agarwal et al. 2021)
+Skills: vectorized resampling, pairing, binomial intervals (NumPy)     Similar: rliable (Agarwal et al. 2021)
 Why it matters: "method A succeeds on 87% of episodes, B on 83%: is A better?" is the daily
 question of a model-evaluation team, and the core of experimental-design interviews. You are
 expected to produce an interval, pair the comparison when both methods ran on the same
@@ -21,7 +21,7 @@ Two-sided intervals at level 1 - alpha; z = NormalDist().inv_cdf(1 - alpha / 2).
         resample episode indices, and use the same indices for a and b.
   * wilson_interval(k, n, alpha=0.05) -> (lo, hi)
         Wilson score interval for a success probability after k successes in n trials:
-            centre = (p + z^2 / (2n)) / (1 + z^2 / n),   p = k / n
+            center = (p + z^2 / (2n)) / (1 + z^2 / n),   p = k / n
             half   = z / (1 + z^2 / n) * sqrt(p (1 - p) / n + z^2 / (4 n^2))
         It is the set of p0 that a two-sided score test does not reject: |p - p0| <= z sqrt(p0 (1 - p0) / n).
   * episodes_needed(p, half_width, alpha=0.05) -> int

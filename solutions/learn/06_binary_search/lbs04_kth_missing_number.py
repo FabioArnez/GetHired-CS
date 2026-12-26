@@ -5,7 +5,7 @@ Kind: write it yourself.
 
 Problem
 -------
-`nums` is a list of different positive integers, sorted from small to large. Count upwards from 1: some positive
+`nums` is a list of different positive integers, sorted from small to large. Count upward from 1: some positive
 integers are not in the list. Return the `k`-th of them, where k >= 1.
 
 The number you are looking for is not in the list, so there is no value to search for. Find a question about
@@ -25,7 +25,7 @@ Constraints
 
 Aim for
 -------
-O(log n) time, O(1) extra space. Counting upwards from 1 can take a billion steps, and walking along the list
+O(log n) time, O(1) extra space. Counting upward from 1 can take a billion steps, and walking along the list
 is O(n): do neither.
 
 Similar: LeetCode 1539
@@ -84,5 +84,5 @@ def kth_missing(nums: list[int], k: int) -> int:
 #   * `> k` in place of `>= k`: when exactly k numbers are missing in front of nums[mid], the k-th of them is
 #     smaller than nums[mid], so that position must pass.
 #   * Returning nums[lo - 1] + something: needs a special case for lo == 0. `k + lo` needs none.
-# The slow ways: counting upwards with a set of the values is O(k + n), and one pass along the list is O(n).
+# The slow ways: counting upward with a set of the values is O(k + n), and one pass along the list is O(n).
 # <<< HIDE

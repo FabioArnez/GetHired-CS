@@ -201,7 +201,7 @@ class RunningMedian:
 #   works with deviations from the mean, so the numbers stay small. Rule: never subtract two big,
 #   nearly equal numbers. (Kahan summation or two-pass is the other fix; Welford is one-pass.)
 # Population vs sample: n vs n - 1 (Bessel). torch.var defaults to unbiased (n - 1), numpy to n.
-#   BatchNorm normalises with the biased estimate but stores the unbiased one in running_var.
+#   BatchNorm normalizes with the biased estimate but stores the unbiased one in running_var.
 # Merge (Chan et al.): lets shards compute (n, mean, M2) independently and combine them in any
 #   order: a tree reduction. This is exactly what SyncBatchNorm does across GPUs (see ds06), and
 #   how metric loggers aggregate per-worker statistics. Guard n == 0 to avoid dividing by zero.

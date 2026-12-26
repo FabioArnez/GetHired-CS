@@ -1,7 +1,7 @@
 """alg48 · k Closest Points to the Origin  (medium · 20 min)
 
 Pattern: top-k smallest with a size-k max-heap (negated keys)    Similar: LeetCode 973
-Why it matters: k-nearest-neighbour retrieval in miniature (embedding search, kNN-based
+Why it matters: k-nearest-neighbor retrieval in miniature (embedding search, kNN-based
 OoD scores, prototype methods). It also checks two habits: compare squared distances (no
 sqrt, exact integers) and simulate a max-heap with Python's min-heap.
 

@@ -72,7 +72,7 @@ On the smallest tree that shows the difference:
 ```
 
 On a larger tree the same rule applies at every node. To do it by hand, treat each subtree as one block first,
-and open the blocks afterwards:
+and open the blocks afterward:
 
 ```text
           6
@@ -337,7 +337,7 @@ def breadth_first(root):
 
 On the six-node tree drawn above, one row per round:
 
-| node taken | children added | queue afterwards (front on the left) | `out` |
+| node taken | children added | queue afterward (front on the left) | `out` |
 |---|---|---|---|
 | 6 | 2, 7 | 2 7 | 6 |
 | 2 | 9, 4 | 7 9 4 | 6 2 |
@@ -464,7 +464,7 @@ A binary tree has about a million nodes, and all of its 20 levels are full. A pr
 and may use either walk. Which statement about the extra memory is right?
 
 - [ ] Breadth first needs less: a queue holds one level, and a level is small :: The levels double on the way down. Work out how many nodes the lowest of 20 full levels holds.
-- [x] Depth first needs less: its waiting calls follow the height :: Right. The height is 19 here, so about 20 calls wait. The queue has to hold the whole lowest level at one moment: about 500 000 nodes, half of the tree.
+- [x] Depth first needs less: its waiting calls follow the height :: Right. The height is 19 here, so about 20 calls wait. The queue has to hold the whole lowest level at one moment: about 500,000 nodes, half of the tree.
 - [ ] They need the same, because both visit every node once :: That is their time. The memory is what waits at one moment: a path of calls in one walk, a level of nodes in the other.
 - [ ] Breadth first needs less: it uses a loop, and a loop needs no memory :: The loop is cheap, but the queue it works on is memory, and it holds every node that has been found and not yet handled.
 :::
@@ -517,10 +517,10 @@ waiting node every time?
 The children of a node are one level deeper than the node, and they are added behind everything that is already
 waiting. So every node of one depth leaves the queue before any node of the next depth, and the walk goes level
 by level. If the newest node is taken, a child is handled straight after its parent, before the parent's
-neighbours on the same level: the walk dives down one subtree first, which is depth first.
+neighbors on the same level: the walk dives down one subtree first, which is depth first.
 :::
 
-## How to recognise it
+## How to recognize it
 
 Ask what must be known, or done, before a node can be handled.
 

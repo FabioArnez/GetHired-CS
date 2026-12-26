@@ -10,4 +10,4 @@ lesson turns that into a template of three steps. The second adds the check that
 search goes down it, state that must be undone together with the path, and the search for a path on a grid.
 
 You need the lesson on branching recursion (the tree of calls, one level for each decision), and for the second
-lesson the lesson on grids as graphs (a cell, its four neighbours and the bounds check).
+lesson the lesson on grids as graphs (a cell, its four neighbors and the bounds check).

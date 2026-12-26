@@ -71,7 +71,7 @@ def im2col(x: np.ndarray, kh: int, kw: int, stride: int = 1, padding: int = 0) -
     OW = (W + 2 * padding - kw) // stride + 1
 
     cols = np.empty((N, C, kh, kw, OH, OW), dtype=x.dtype)
-    for u in range(kh):  # loop over kernel offsets only: KH*KW big vectorised copies
+    for u in range(kh):  # loop over kernel offsets only: KH*KW big vectorized copies
         for v in range(kw):
             cols[:, :, u, v] = xp[:, :, u : u + stride * (OH - 1) + 1 : stride, v : v + stride * (OW - 1) + 1 : stride]
     # (N, C, KH, KW, OH, OW) -> (N, OH, OW, C, KH, KW) -> flatten the receptive field in (c, u, v) order.
@@ -111,7 +111,7 @@ def max_pool2d(x: np.ndarray, kernel: int = 2, stride: int = 2) -> np.ndarray:
 # Notes
 # -----
 # * Cost: the GEMM is O(N * OH * OW * F * C * KH * KW) FLOPs -- the same as the naive 7-loop conv,
-#   but executed by an optimised BLAS. The price is memory: cols holds KH*KW copies of the input
+#   but executed by an optimized BLAS. The price is memory: cols holds KH*KW copies of the input
 #   (9x for a 3x3 kernel). That blow-up is why cuDNN also has implicit-GEMM, Winograd and FFT paths.
 # * Alternative im2col without the offset loop: np.lib.stride_tricks.sliding_window_view(xp, (kh, kw),
 #   axis=(2, 3))[:, :, ::stride, ::stride] gives a (N, C, OH, OW, KH, KW) view with zero copies;
@@ -121,7 +121,7 @@ def max_pool2d(x: np.ndarray, kernel: int = 2, stride: int = 2) -> np.ndarray:
 # * Common bugs: forgetting the stride in the slice stop (off-by-one output size); reshaping
 #   (N, C, OH, OW, ...) directly without the transpose (mixes channels and pixels -- shapes still
 #   match, values are wrong); flipping the kernel (that is mathematical convolution, not what deep
-#   learning libraries compute); initialising max-pool with zeros.
+#   learning libraries compute); initializing max-pool with zeros.
 # Follow-ups
 #   - "Backward of conv2d?": dW = dout_mat.T @ cols (reshape back to (F, C, KH, KW)); db = dout summed
 #     over (N, OH, OW); dcols = dout_mat @ W_mat, then col2im scatter-ADDS each column back to its
