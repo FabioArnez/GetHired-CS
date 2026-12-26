@@ -23,7 +23,8 @@ redos and runs mock rounds.**
 ## Quick start
 
 ```bash
-cd training-gym
+git clone https://github.com/FabioArnez/GetHired-CS.git
+cd GetHired-CS
 uv sync                          # Python 3.12 venv with numpy, torch, pytest
 source .venv/bin/activate        # or prefix commands with `uv run`
 
