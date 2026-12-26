@@ -324,3 +324,7 @@ how to build a lesson that works for a beginner and still lets an experienced re
 validates them (every question has feedback, every snippet runs, predicted output is stable, every step-through
 program runs the same way twice and reaches each of its questions). `python gym.py learn LESSON --steps` prints a
 lesson's step-through blocks as text, with the answers, without touching your progress.
+
+## Licence
+
+[MIT](LICENSE). Work by others that is included here is listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
