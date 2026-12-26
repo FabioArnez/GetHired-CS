@@ -279,7 +279,7 @@ def route(method: str, parts: list[str], body: dict) -> dict:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "training-gym"
+    server_version = "GetHired-CS"
 
     def log_message(self, fmt, *args):  # keep the terminal quiet
         pass
@@ -377,7 +377,7 @@ def make_server(port: int = 8765, token: str | None = None) -> ThreadingHTTPServ
 def serve(port: int = 8765, open_browser: bool = True, token: str | None = None) -> None:
     server = make_server(port, token)
     url = f"http://127.0.0.1:{server.server_address[1]}/"
-    print(f"training-gym GUI running at {url}  (Ctrl+C to stop)", flush=True)
+    print(f"GetHired-CS GUI running at {url}  (Ctrl+C to stop)", flush=True)
     if open_browser:
         webbrowser.open(url)
     try:

@@ -657,7 +657,7 @@ wheels = [
 ]
 
 [[package]]
-name = "training-gym"
+name = "gethired-cs"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

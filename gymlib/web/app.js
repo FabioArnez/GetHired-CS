@@ -1,6 +1,6 @@
 "use strict";
 
-// training-gym GUI. Talks to gymlib/webapp.py; all progress logic lives on the server (gymlib/service.py).
+// GetHired-CS GUI. Talks to gymlib/webapp.py; all progress logic lives on the server (gymlib/service.py).
 
 const TOKEN = window.GYM_TOKEN;
 const $ = (sel) => document.querySelector(sel);
@@ -1414,7 +1414,7 @@ async function openExercise(id) {
   setElapsed(d.elapsed);
   updateButtons();
   renderTree();
-  document.title = `${baseId(d.id)} · ${d.title} — Training Gym`;
+  document.title = `${baseId(d.id)} · ${d.title} — GetHired-CS`;
 }
 
 async function refreshDetail() {
@@ -1619,7 +1619,7 @@ function showView(name) {
   $("#workspace").hidden = true;
   $("#panel").hidden = true;
   document.querySelectorAll(".topnav a").forEach((a) => a.classList.toggle("active", a.dataset.view === name));
-  document.title = `${TITLES[name]} — Training Gym`;
+  document.title = `${TITLES[name]} — GetHired-CS`;
   renderTree();
 }
 

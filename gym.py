@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""training-gym: your interview workout CLI.
+"""GetHired-CS: your interview workout CLI.
 
     python gym.py                  overview: progress, what to do next
     python gym.py list [TRACK]     all exercises with status
@@ -472,7 +472,7 @@ def cmd_progress(args) -> None:
 
 
 def cmd_overview(args) -> None:
-    print(bold("\n  training-gym") + dim("  —  reps beat talent when talent doesn't do reps\n"))
+    print(bold("\n  GetHired-CS") + dim("  —  reps beat talent when talent doesn't do reps\n"))
     cmd_progress(args)
     cmd_next(argparse.Namespace(track=None))
     print(dim("\n  python gym.py lang | learn | list | start ID | test ID | hint ID | review | mock | --help"))

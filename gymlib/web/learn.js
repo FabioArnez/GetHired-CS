@@ -327,7 +327,7 @@ async function showLesson(id, mode) {
     return;
   }
   L.lesson = v;
-  document.title = `${v.title} — Training Gym`;
+  document.title = `${v.title} — GetHired-CS`;
   box.innerHTML = "";
   box.append(el("p", "crumbs", `<a href="#learn">Learn</a> › ${esc(v.module_title)}`));
   box.append(el("h1", "", esc(v.title)));
@@ -2404,7 +2404,7 @@ async function showPlan() {
   showView("learn");
   const box = $("#learn");
   box.innerHTML = `<p class="muted">Loading…</p>`;
-  document.title = "Your plan — Training Gym";
+  document.title = "Your plan — GetHired-CS";
   L.lesson = null;
   try {
     renderPlan(await api("GET", "/api/learn/plan"));
@@ -2495,7 +2495,7 @@ async function showPlacement(part = "") {
   showView("learn");
   const box = $("#learn");
   box.innerHTML = `<p class="muted">Loading…</p>`;
-  document.title = "Placement check — Training Gym";
+  document.title = "Placement check — GetHired-CS";
   L.lesson = null;
   let v;
   try {
@@ -2647,7 +2647,7 @@ async function showPatterns() {
   showView("learn");
   const box = $("#learn");
   box.innerHTML = `<p class="muted">Loading…</p>`;
-  document.title = "Which technique fits? — Training Gym";
+  document.title = "Which technique fits? — GetHired-CS";
   L.lesson = null;
   let r;
   try {
@@ -2735,7 +2735,7 @@ async function showLessonReview() {
     box.innerHTML = `<p class="crumbs"><a href="#learn">Learn</a></p><p class="lock">${esc(e.message)}</p>`;
     return;
   }
-  document.title = "Lesson review — Training Gym";
+  document.title = "Lesson review — GetHired-CS";
   L.lesson = null;
   L.review = { items: r.items, i: 0, right: 0 };
   renderReviewItem();

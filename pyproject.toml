@@ -1,7 +1,7 @@
 [project]
-name = "training-gym"
+name = "gethired-cs"
 version = "0.1.0"
-description = "A NumPy / PyTorch / algorithms training gym for research-scientist and research-engineer interviews."
+description = "A gym for computer-science and machine-learning interviews: exercises, lessons, flashcards and mock rounds."
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0",
