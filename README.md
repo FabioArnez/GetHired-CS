@@ -23,6 +23,16 @@ uv run python gym.py gui
 The gym opens in your browser. It works offline and keeps your progress on your computer. Prefer the terminal? `uv run python gym.py`
 shows what to do next, and [these commands](docs/commands.md) do the rest.
 
+**Optional: C++ and Rust.** To solve the algorithms in these languages too, install the compiler of the one you want. Everything else works
+without them.
+
+| Language | You need | How to get it |
+|---|---|---|
+| C++ | `clang++` with C++20 | Mac: `xcode-select --install` · Linux: the package `clang` |
+| Rust | `rustc` 1.88 or newer | [rustup.rs](https://rustup.rs) |
+
+The gym has been tested on macOS so far. Linux should work too; Windows is untested.
+
 ## How it works
 
 ![Learn, start, code, test, compare with the solution; the exercise comes back after 3, 7, 21 and 60 days](docs/images/practice-loop.svg)
