@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+# personal progress lives in .gym/ — remove this line if you want to commit it
+.gym/

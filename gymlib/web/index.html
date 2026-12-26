@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training Gym</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2563eb">
+<link rel="stylesheet" href="/vendor/codemirror/codemirror.min.css">
+<link rel="stylesheet" href="/vendor/codemirror/theme/material-darker.min.css">
+<link rel="stylesheet" href="/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="/style.css">
+<script>window.GYM_TOKEN = "__GYM_TOKEN__";</script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#today">training-gym</a>
+  <nav class="topnav" aria-label="Views">
+    <a href="#today" data-view="today">Today</a>
+    <a href="#learn" data-view="learn">Learn</a>
+    <a href="#progress" data-view="progress">Progress</a>
+    <a href="#mock" data-view="mock">Mock interview</a>
+    <a href="#quiz" data-view="quiz">Flashcards</a>
+    <a href="#cheatsheets" data-view="cheatsheets">Cheat sheets</a>
+  </nav>
+  <button id="btn-list" aria-expanded="false" aria-controls="sidebar">☰ List</button>
+  <a id="mock-banner" class="mock-banner" href="#mock" hidden></a>
+  <span id="overall" class="muted small"></span>
+  <label class="lang-pick muted small" title="Data structures and algorithms in Python, C++ or Rust. Everything else stays in Python."><select id="lang" aria-label="Language"></select></label>
+  <span class="spacer"></span>
+  <span class="muted keys"><kbd>⌘/Ctrl</kbd>+<kbd>S</kbd> save · <kbd>⌘/Ctrl</kbd>+<kbd>Enter</kbd> run tests · <kbd>⌘/Ctrl</kbd>+<kbd>K</kbd> cheat sheet</span>
+</header>
+
+<div class="layout">
+  <aside id="sidebar" class="sidebar">
+    <div id="side-mode" class="seg side-mode" role="group" aria-label="What the list shows">
+      <button data-mode="exercises" aria-pressed="true">Exercises</button><button data-mode="lessons" aria-pressed="false">Lessons</button>
+    </div>
+    <input id="filter" type="search" placeholder="Filter: alg, numpy, two pointers…" autocomplete="off" aria-label="Filter exercises">
+    <div id="filter-more" class="filter-more">
+      <select id="filter-status" aria-label="Status"><option value="">any status</option><option value="due">due for a redo</option><option value="progress">in progress</option><option value="new">not started</option><option value="solved">solved</option></select>
+      <select id="filter-diff" aria-label="Difficulty"><option value="">any difficulty</option><option>easy</option><option>medium</option><option>hard</option></select>
+    </div>
+    <nav id="tree" aria-label="Exercises"></nav>
+  </aside>
+  <div class="gutter gutter-l" data-pane="sidebar" role="separator" aria-orientation="vertical" aria-controls="sidebar" aria-label="Resize the exercise list" tabindex="0" title="Drag to resize · double-click to reset"></div>
+
+  <main class="center">
+    <section id="view-today" class="view">
+      <div id="today"></div>
+      <details class="howto">
+        <summary>How a session works</summary>
+        <ol class="steps">
+          <li><b>Read the problem</b> (right panel) and open the <b>Steps</b> tab: clarify, work an example, state a brute force, then optimise, out loud.</li>
+          <li>Stuck on the approach? The <b>Pattern guide</b> tab shows the template for this kind of problem.</li>
+          <li>Forgot an API or a template? The <b>Cheat sheet</b> tab (<kbd>⌘/Ctrl</kbd>+<kbd>K</kbd>) has algorithm templates, Python, C++, Rust, NumPy and PyTorch, searchable. It opens beside a lesson too.</li>
+          <li><b>Write your code</b> in the editor. The timer starts when you begin.</li>
+          <li><b>Try it</b> on your own inputs (bottom tab) to see what your function returns and prints.</li>
+          <li><b>Run the tests</b> with <kbd>⌘/Ctrl</kbd>+<kbd>Enter</kbd>. Read the first failure: which input, what was expected, what you returned. A line number in a message takes you to that line; <kbd>⌘/Ctrl</kbd>+<kbd>/</kbd> comments lines out.</li>
+          <li><b>Hints</b> unlock gradually towards the target time. Struggling a little first is what makes the pattern stick.</li>
+          <li><b>After passing</b>, compare your code with the reference and read its Notes. The gym schedules a redo in a few days.</li>
+        </ol>
+        <p class="muted">Your code lives in <code>exercises/</code>, so you can also switch to your editor or the <code>gym.py</code> CLI at any time.</p>
+      </details>
+    </section>
+    <section id="view-learn" class="view" hidden><div id="learn"></div></section>
+    <section id="view-progress" class="view" hidden><div id="progress"></div></section>
+    <section id="view-mock" class="view" hidden><div id="mock"></div></section>
+    <section id="view-quiz" class="view" hidden><div id="quiz"></div></section>
+    <section id="view-cheatsheets" class="view wide" hidden><h1>Cheat sheets</h1><div id="cheat-view"></div></section>
+
+    <section id="workspace" class="workspace" hidden>
+      <div class="exhead">
+        <div class="extitle">
+          <span id="ex-status" class="status-dot"></span>
+          <span id="ex-id" class="exid"></span>
+          <span id="ex-title" class="title"></span>
+          <span id="ex-diff" class="badge"></span>
+          <span id="ex-meta" class="muted small"></span>
+        </div>
+        <div class="exactions">
+          <span id="ex-langs" class="seg" role="group" aria-label="Language of this exercise" hidden></span>
+          <span id="timer" class="timer" title="Time since you started this attempt / target time"></span>
+          <button id="btn-start" class="primary">▶ Start timer</button>
+          <button id="btn-save" title="⌘/Ctrl+S">Save</button>
+          <button id="btn-run" class="primary" title="⌘/Ctrl+Enter">Run tests</button>
+          <button id="btn-reset" class="ghost" title="Start again from a fresh stub (your attempt is backed up)">Reset</button>
+        </div>
+      </div>
+      <div class="editor-wrap"><textarea id="editor" spellcheck="false"></textarea></div>
+      <div class="bottom">
+        <div class="tabbar" role="tablist">
+          <button class="tab active" data-btab="results">Tests</button>
+          <button class="tab" data-btab="try">Try it</button>
+        </div>
+        <section id="results" class="pane results" aria-live="polite"></section>
+        <section id="try" class="pane try" hidden>
+          <div id="try-log" class="try-log"></div>
+          <div class="try-input">
+            <textarea id="try-expr" rows="1" spellcheck="false" aria-label="Expression to run"></textarea>
+            <button id="btn-try" class="primary">Run</button>
+          </div>
+          <p class="muted small">Calls your <b>saved</b> file · <kbd>Enter</kbd> runs · <kbd>Shift</kbd>+<kbd>Enter</kbd> new line · <kbd>↑</kbd>/<kbd>↓</kbd> history · what your code prints is shown too<span id="try-lang"></span></p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="gutter gutter-r" data-pane="panel" role="separator" aria-orientation="vertical" aria-controls="panel" aria-label="Resize the problem panel" tabindex="0" title="Drag to resize · double-click to reset"></div>
+  <aside id="panel" class="panel" hidden>
+    <div class="tabbar sticky" role="tablist">
+      <button class="tab active" data-ptab="problem">Problem</button>
+      <button class="tab" data-ptab="steps">Steps <span id="steps-count" class="muted small"></span></button>
+      <button class="tab" data-ptab="guide">Pattern guide</button>
+      <button class="tab" data-ptab="cheat" title="⌘/Ctrl+K">Cheat sheet</button>
+      <button class="tab" data-ptab="mine" title="Your answers in every language, and earlier attempts" hidden>My code <span id="mine-count" class="muted small"></span></button>
+      <button id="btn-side-close" class="link" title="Close (Esc)">Close</button>
+    </div>
+    <div id="ptab-problem">
+      <section>
+        <h3>Problem</h3>
+        <div id="lesson-links" class="lesson-links" hidden></div>
+        <div id="given-link" class="lesson-links muted small" hidden></div>
+        <div id="statement" class="md"></div>
+      </section>
+      <section>
+        <h3>Hints <span id="hint-count" class="muted small"></span></h3>
+        <div id="hints"></div>
+      </section>
+      <section>
+        <h3>Reference solution</h3>
+        <p class="muted small">Best read after you pass: compare it with your code and read the Notes (complexity, pitfalls, follow-up questions).</p>
+        <button id="btn-solution" class="ghost">Show solution</button>
+      </section>
+    </div>
+    <div id="ptab-steps" hidden><div id="steps"></div></div>
+    <div id="ptab-guide" hidden><div id="guide"></div></div>
+    <div id="ptab-cheat" hidden><div id="cheat"></div></div>
+    <div id="ptab-mine" hidden><div id="mine"></div></div>
+  </aside>
+</div>
+
+<dialog id="confirm">
+  <form method="dialog">
+    <h3 id="confirm-title"></h3>
+    <div id="confirm-body"></div>
+    <menu><button value="cancel" class="ghost">Cancel</button><button value="ok" class="primary" id="confirm-ok">OK</button></menu>
+  </form>
+</dialog>
+
+<dialog id="solution" class="wide">
+  <form method="dialog">
+    <h3 id="solution-title">Reference solution</h3>
+    <div class="compare">
+      <div><div class="cmp-label">Your code</div><div id="cmp-mine" class="cmp-code"></div></div>
+      <div><div class="cmp-label">Reference</div><div id="cmp-ref" class="cmp-code"></div></div>
+    </div>
+    <h4 class="cmp-label">Notes · complexity, pitfalls, follow-up questions</h4>
+    <div id="cmp-notes" class="md cmp-notes"></div>
+    <menu><button value="close" class="primary">Close</button></menu>
+  </form>
+</dialog>
+
+<dialog id="given" class="wide">
+  <form method="dialog">
+    <h3 id="given-title" tabindex="-1" autofocus></h3>
+    <div id="given-text" class="md"></div>
+    <p id="given-label" class="muted small"></p>
+    <div id="given-code"></div>
+    <menu><button value="close" class="primary">Close</button></menu>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="/vendor/codemirror/codemirror.min.js"></script>
+<script src="/vendor/codemirror/addon/mode/simple.min.js"></script>
+<script src="/vendor/codemirror/mode/python/python.min.js"></script>
+<script src="/vendor/codemirror/mode/clike/clike.min.js"></script>
+<script src="/vendor/codemirror/mode/rust/rust.min.js"></script>
+<script src="/vendor/codemirror/addon/edit/matchbrackets.min.js"></script>
+<script src="/vendor/codemirror/addon/fold/foldcode.min.js"></script>
+<script src="/vendor/marked/marked.min.js"></script>
+<script src="/vendor/katex/katex.min.js"></script>
+<script src="/vendor/katex/contrib/auto-render.min.js"></script>
+<script src="/learn.js"></script>
+<script src="/mine.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
